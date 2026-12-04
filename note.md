@@ -71,6 +71,10 @@ execute if score tmp.canset board matches 0 run return 0
 
 ## 自定义命令分队：列表是“每个队伍对应的命令”，分到第 i 队的每个玩家都会执行第 i 条命令
 /function utils:team/distribute_cmd {players:"@a[tag=game.wait]",cmds:["function game/join/a","function game/join/b"]}
+
+## 带初始人数：players 只放“还没入队的人”，seed 记录每队已经手动入队的人数，total 是全部参与人数
+/function utils:team/distribute_cmd_seeded {players:"@a[tag=game.wait]",cmds:["function game/join/a","function game/join/b"],seed:{"0":1,"1":0},total:12}
+/function utils:team/distribute_seeded {players:"@a[tag=game.wait]",teams:["teama","teamb"],after:"",seed:{"0":1,"1":0},total:12}
 ```
 
 参数说明：
@@ -82,10 +86,13 @@ execute if score tmp.canset board matches 0 run return 0
   例如 `"tp @s 0 100 0"` 或 `"function game/after_join"`；不需要就写 `""`。三个参数都要写全。
 - `cmds` 里的命令同样是**以被分配的玩家为执行者**运行，所以 `["say 我加入了 A 队"]` 会每人说一次；
   想每队只说一次就写成 `"execute as @a[tag=队伍标签] run say ..."` 之类的形式。
+- `seed` / `total`（只有 `*_seeded` 版本）：用于“开局前已经有人手动选队”的场景。`seed` 的下标和
+  `teams` / `cmds` 对应，记录该队已有多少人；`total` 是全部参与人数（含已入队的人）。`players` 只传还没入队的人。
 
 分配规则与保证：
 
-- 每队人数上限 `cap = 向上取整(候选人数 / 队伍数)`，按**开始分配前**的人数算一次，中途不重算。
+- 每队人数上限 `cap = 向上取整(总人数 / 队伍数)`；普通调用总人数 = 候选人数，seeded 调用总人数 = `total`。
+  按**开始分配前**的人数算一次，中途不重算。
 - 每一批人都分进“当前人数最少的一队”，且**整队人数不超过这一队的空位**，所以同队优先不会让任何一队超出 `cap`，
   人数始终尽量均匀；例如 12 人 4 队 + 一个 3 人组队 → `3/3/3/3`（组队同队）；6 人 4 队 + 一个 3 人组队 →
   `cap=2` 放不下 → 拆开随机分 → `2/2/1/1`。
@@ -98,7 +105,9 @@ execute if score tmp.canset board matches 0 run return 0
 
 - `team/distribute.mcfunction` —— 普通分队入口（写参数包后交给 lib/start）
 - `team/distribute_cmd.mcfunction` —— 自定义命令分队入口
-- `team/lib/start.mcfunction` —— 校验参数、收候选池、算每队人数上限、清空人数记录
+- `team/distribute_seeded.mcfunction` —— 普通分队（带初始人数 seed / total）
+- `team/distribute_cmd_seeded.mcfunction` —— 自定义命令分队（带初始人数 seed / total）
+- `team/lib/start.mcfunction` —— 校验参数、收候选池、算每队人数上限、初始化人数记录（支持 seed）
 - `team/lib/step.mcfunction` —— 主循环：找人数最少的一队 → 选一批人 → 执行该队动作 → 继续
 - `team/lib/min_i.mcfunction` —— 宏：比较第 i 队人数，记录最少的一队
 - `team/lib/apply_i.mcfunction` —— 宏：把这一批人按第 i 队处理（含人数统计与 after）
@@ -107,12 +116,14 @@ execute if score tmp.canset board matches 0 run return 0
 
 ## 已接入分队 API 的游戏（组队优先）
 
-下面 5 个游戏的“分队”已经全部改成调用 `utils:team/distribute_cmd`，所以同一个组队会尽量被分到同一队
-（整队放不下时按上面的规则拆开随机分，并给被拆的人一句提示）。每个游戏都有一组
-`<游戏>/team/<队>.mcfunction`，里面只做“进这一队”这一件事（`team join <MC队伍>` 或 `tag @s add <标签>`）。
+下面这些游戏的“分队”已经全部改成调用 `utils:team/distribute_cmd`（起床战争用带 seed 的版本），
+所以同一个组队会尽量被分到同一队（整队放不下时按上面的规则拆开随机分，并给被拆的人一句提示）。
+每个游戏都有一组 `<游戏>/team/<队>.mcfunction`，里面只做“进这一队”这一件事
+（`team join <MC队伍>` 或 `tag @s add <标签>`）。
 
 | 游戏 | 分队函数 | 分队小函数 | 分到哪 |
 |---|---|---|---|
+| 起床战争 bedwars | `resets/resetover` → `before/distribute_remaining` | `before/distribute_seeded` → `utils:team/distribute_cmd_seeded` | MC 队伍 `bw.red/...`（2/4/8 队） |
 | 战桥 duel | `duel/spr.mcfunction` | `duel/team/{blue,yellow}` | MC 队伍 `play.duel.blue/yellow` |
 | Battle Box | `battle/spr.mcfunction` | `battle/team/{r,b}` | MC 队伍 `play.battle.r/b` |
 | 绵羊突击队 | `sheepwars/random_team.mcfunction` | `sheepwars/team/{a,b}` | MC 队伍 `play.sheepwars.a/b` |

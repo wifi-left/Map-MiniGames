@@ -14,5 +14,9 @@ execute if score @s bw.tmp.p matches -13499..-4500 run tag @s add bw.tower.f3
 execute if entity @p[distance=..8,team=bw.blue] run tag @s add bw.tower.cblue
 execute if entity @p[distance=..8,team=bw.red] run tag @s add bw.tower.cred
 execute if entity @p[distance=..8,team=bw.yellow] run tag @s add bw.tower.cyellow
+execute if entity @p[distance=..8,team=bw.orange] run tag @s add bw.tower.corange
+execute if entity @p[distance=..8,team=bw.black] run tag @s add bw.tower.cblack
+execute if entity @p[distance=..8,team=bw.white] run tag @s add bw.tower.cwhite
+execute if entity @p[distance=..8,team=bw.pink] run tag @s add bw.tower.cpink
 execute if entity @p[distance=..8,team=bw.green] run tag @s add bw.tower.cgreen
 tag @s remove bw.tower.noface

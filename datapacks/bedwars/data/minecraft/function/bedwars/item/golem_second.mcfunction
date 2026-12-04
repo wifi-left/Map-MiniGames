@@ -4,6 +4,10 @@
 execute if entity @s[team=bw.blue] run data modify entity @s angry_at set from entity @a[tag=bw.play,gamemode=adventure,team=!bw.blue,distance=..24,sort=nearest,limit=1] UUID
 execute if entity @s[team=bw.red] run data modify entity @s angry_at set from entity @a[tag=bw.play,gamemode=adventure,team=!bw.red,distance=..24,sort=nearest,limit=1] UUID
 execute if entity @s[team=bw.yellow] run data modify entity @s angry_at set from entity @a[tag=bw.play,gamemode=adventure,team=!bw.yellow,distance=..24,sort=nearest,limit=1] UUID
+execute if entity @s[team=bw.orange] run data modify entity @s angry_at set from entity @a[tag=bw.play,gamemode=adventure,team=!bw.orange,distance=..24,sort=nearest,limit=1] UUID
+execute if entity @s[team=bw.black] run data modify entity @s angry_at set from entity @a[tag=bw.play,gamemode=adventure,team=!bw.black,distance=..24,sort=nearest,limit=1] UUID
+execute if entity @s[team=bw.white] run data modify entity @s angry_at set from entity @a[tag=bw.play,gamemode=adventure,team=!bw.white,distance=..24,sort=nearest,limit=1] UUID
+execute if entity @s[team=bw.pink] run data modify entity @s angry_at set from entity @a[tag=bw.play,gamemode=adventure,team=!bw.pink,distance=..24,sort=nearest,limit=1] UUID
 execute if entity @s[team=bw.green] run data modify entity @s angry_at set from entity @a[tag=bw.play,gamemode=adventure,team=!bw.green,distance=..24,sort=nearest,limit=1] UUID
 
 # 头顶名称：每秒刷新剩余血量与剩余寿命

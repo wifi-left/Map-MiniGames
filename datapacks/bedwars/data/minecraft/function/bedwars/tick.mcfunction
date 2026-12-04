@@ -1,3 +1,13 @@
+# 非对局状态（等待 / 倒计时 / 重置中）：只保留公共重置 API、定点工具和基础清理，
+# 跳过下面所有对局内逐 tick 逻辑（全实体扫描、每玩家背包扫描、盔甲发放、商店检查等），
+# 避免在起床大厅空转把 MSPT 拉高
+execute unless score bw.state state matches 1.. if score utils.reset.active state matches 1 run function utils:reset/tick
+execute unless score bw.state state matches 1.. if entity @e[tag=bw.debug.point] run function minecraft:bedwars/debug/point_tick
+execute unless score bw.state state matches 1.. run scoreboard players reset @a bw.board
+execute unless score bw.state state matches 1.. run scoreboard players reset @a bw.tower.use
+execute unless score bw.state state matches 1.. run scoreboard players reset @a bw.golem.use
+execute unless score bw.state state matches 1.. run return 0
+
 execute if score bw.state state matches 1.. run function minecraft:bedwars/summon
 
 execute as @a[tag=bw.play,scores={die=1..}] at @s run function minecraft:bedwars/during/player/loot
@@ -54,6 +64,9 @@ execute as @a[scores={bw.class.pick=1..}] at @s run function minecraft:bedwars/i
 # ③ 丢掉「职业选择」→ 收回掉落物并还给他（等于不准丢弃）
 execute as @a[scores={bw.class.drop=1..}] at @s run function minecraft:bedwars/item/class_drop
 
+## 追踪指南针：dialog 里选了要追踪的队伍
+execute if score bw.state state matches 1..5 as @a[scores={bw.track.pick=1..}] at @s run function minecraft:bedwars/item/track_pick
+
 ## 永久床模式：床被挖掉当 tick 就复原（placebed 每行都按 bw.mode board 分派，实际只执行约 8 个 setblock）
 execute if score bw.mode state matches 7 run function minecraft:bedwars/resets/placebed
 
@@ -72,7 +85,12 @@ kill @e[type=item,nbt={Item:{id:"minecraft:red_bed"}}]
 kill @e[type=item,nbt={Item:{id:"minecraft:blue_bed"}}]
 kill @e[type=item,nbt={Item:{id:"minecraft:yellow_bed"}}]
 kill @e[type=item,nbt={Item:{id:"minecraft:lime_bed"}}]
-kill @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{bw:1}}}}]
+kill @e[type=item,nbt={Item:{id:"minecraft:orange_bed"}}]
+kill @e[type=item,nbt={Item:{id:"minecraft:black_bed"}}]
+kill @e[type=item,nbt={Item:{id:"minecraft:white_bed"}}]
+kill @e[type=item,nbt={Item:{id:"minecraft:pink_bed"}}]
+# 商店防误放掉出来的物品带 bw.shopdrop 标记，跳过这条清理规则（否则职业临时工具刚掉出来就被清掉）
+kill @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{bw:1}}}},tag=!bw.shopdrop]
 kill @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{shop:1}}}}]
 
 execute as @e[tag=bedwars.icon] at @s run rotate @s ~5 ~
@@ -85,12 +103,13 @@ execute if score bw.state state matches 1.. as @a[tag=bw.play] at @s as @e[dista
 scoreboard players reset @a bw.board
 #Item:{id:"minecraft:emerald",Count:1b,tag:{HideFlags:63,Can1Destroy:["#minecraft:bedblocks"],CanPlaceOn:["#minecraft:bwplace"]}}
 
-execute as @a[x=-225,y=9,z=111,distance=0..2,gamemode=!creative] at @s run function minecraft:bedwars/during/player/died
+execute as @a[x=-302,y=154,z=1710,distance=0..2,gamemode=!creative] at @s run function minecraft:bedwars/during/player/died
 
 # 
 
-execute as @e[x=-392,y=-64,z=299,dx=176,dy=140,dz=-178,type=egg] at @s run function minecraft:bedwars/item/eggtick
-kill @e[type=chicken,x=-392,y=-64,z=299,dx=176,dy=140,dz=-178]
+## 搭桥蛋：只处理落在游戏区域内部（留 1 格余量）的蛋，避免羊毛放到重置区域外
+execute as @e[x=-491,y=-60,z=1898,dx=374,dy=180,dz=-376,type=egg] at @s run function minecraft:bedwars/item/eggtick
+kill @e[type=chicken,x=-492,y=-64,z=1899,dx=376,dy=192,dz=-378]
 
 ## Kill Shop Items
 kill @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{bwshopitem:1}}}}]
@@ -113,7 +132,7 @@ execute as @a[tag=bw.player] if items entity @s weapon.offhand water_bucket[!cus
 
 function minecraft:bedwars/armor
 
-execute as @e[type=#bw_entities, x=-216, y=67, z=299, dx=-176, dy=5, dz=-178] run kill @s
+execute as @e[type=#bw_entities, x=-116, y=117, z=1899, dx=-376, dy=3, dz=-378] run kill @s
 
 ## 公共重置 API：重置进行中时每 tick 推进（放在 tick 末尾，避免收尾和下一局同 tick 启动）
 execute if score utils.reset.active state matches 1 run function utils:reset/tick

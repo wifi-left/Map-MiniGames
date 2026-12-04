@@ -26,6 +26,6 @@ gamemode spectator @a[tag=bw.player]
 clear @a[tag=bw.player]
 effect clear @a[tag=bw.player]
 function bedwars/after/over
-forceload remove -216 300 -393 121
+function minecraft:bedwars/resets/area_forceload_remove
 kill @e[type=item]
 

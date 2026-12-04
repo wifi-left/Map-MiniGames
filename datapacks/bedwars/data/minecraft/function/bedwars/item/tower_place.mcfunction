@@ -3,11 +3,12 @@
 execute if entity @s[tag=bw.tower.noface] at @s run function minecraft:bedwars/item/tower_place_fallback
 
 # 边界校验（占地 5×5、高 7 层，再各留 2 格余量，含 y 轴）
-# 游戏区域 y 下限是 -60，塔基最低到 -60；塔顶最高到 y=66，因为 y≥67 每秒会被清空
+# 当前游戏区域：x[-492,-116]、z[1521,1899]、y 下限 -64；y>=117 每秒会被清空
+# 塔基最低 -64（留 4 格余量后取 -60）；塔顶最高 116 → 基座 y 最高 110
 execute store result score @s bw.tmp.x run data get entity @s Pos[0] 100
 execute store result score @s bw.tmp.y run data get entity @s Pos[1] 100
 execute store result score @s bw.tmp.z run data get entity @s Pos[2] 100
 scoreboard players set @s bw.tmp.ok 0
-execute if score @s bw.tmp.x matches -38800..-22000 if score @s bw.tmp.y matches -6000..6000 if score @s bw.tmp.z matches 12500..29500 run scoreboard players set @s bw.tmp.ok 1
+execute if score @s bw.tmp.x matches -48800..-12000 if score @s bw.tmp.y matches -6000..11000 if score @s bw.tmp.z matches 152500..189500 run scoreboard players set @s bw.tmp.ok 1
 execute if score @s bw.tmp.ok matches 0 at @s run function minecraft:bedwars/item/tower_refuse
 execute if score @s bw.tmp.ok matches 1 run function minecraft:bedwars/item/tower_begin

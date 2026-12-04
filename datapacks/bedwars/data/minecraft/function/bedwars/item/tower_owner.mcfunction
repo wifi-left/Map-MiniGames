@@ -12,6 +12,10 @@ execute if score @s bw.tmp.p matches -13499..-4500 as @e[tag=bw.tower.noface,sor
 execute as @s[team=bw.blue] as @e[tag=bw.tower.noface,sort=nearest,limit=1,distance=..8] run tag @s add bw.tower.cblue
 execute as @s[team=bw.red] as @e[tag=bw.tower.noface,sort=nearest,limit=1,distance=..8] run tag @s add bw.tower.cred
 execute as @s[team=bw.yellow] as @e[tag=bw.tower.noface,sort=nearest,limit=1,distance=..8] run tag @s add bw.tower.cyellow
+execute as @s[team=bw.orange] as @e[tag=bw.tower.noface,sort=nearest,limit=1,distance=..8] run tag @s add bw.tower.corange
+execute as @s[team=bw.black] as @e[tag=bw.tower.noface,sort=nearest,limit=1,distance=..8] run tag @s add bw.tower.cblack
+execute as @s[team=bw.white] as @e[tag=bw.tower.noface,sort=nearest,limit=1,distance=..8] run tag @s add bw.tower.cwhite
+execute as @s[team=bw.pink] as @e[tag=bw.tower.noface,sort=nearest,limit=1,distance=..8] run tag @s add bw.tower.cpink
 execute as @s[team=bw.green] as @e[tag=bw.tower.noface,sort=nearest,limit=1,distance=..8] run tag @s add bw.tower.cgreen
 
 # 3) 定好了就不再重复匹配（之后 tower_place 见到 noface 才说明统计没触发 → 走兜底）

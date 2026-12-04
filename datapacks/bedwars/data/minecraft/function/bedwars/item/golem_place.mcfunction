@@ -8,6 +8,10 @@ execute if entity @s[tag=bw.golem.noface] run tellraw @a[tag=bw.player] ["§8[§
 execute if entity @s[tag=bw.golem.noface] at @s as @a[tag=bw.play,sort=nearest,limit=1,team=bw.blue] run team join bw.blue @e[tag=bw.golem.spawn,limit=1]
 execute if entity @s[tag=bw.golem.noface] at @s as @a[tag=bw.play,sort=nearest,limit=1,team=bw.red] run team join bw.red @e[tag=bw.golem.spawn,limit=1]
 execute if entity @s[tag=bw.golem.noface] at @s as @a[tag=bw.play,sort=nearest,limit=1,team=bw.yellow] run team join bw.yellow @e[tag=bw.golem.spawn,limit=1]
+execute if entity @s[tag=bw.golem.noface] at @s as @a[tag=bw.play,sort=nearest,limit=1,team=bw.orange] run team join bw.orange @e[tag=bw.golem.spawn,limit=1]
+execute if entity @s[tag=bw.golem.noface] at @s as @a[tag=bw.play,sort=nearest,limit=1,team=bw.black] run team join bw.black @e[tag=bw.golem.spawn,limit=1]
+execute if entity @s[tag=bw.golem.noface] at @s as @a[tag=bw.play,sort=nearest,limit=1,team=bw.white] run team join bw.white @e[tag=bw.golem.spawn,limit=1]
+execute if entity @s[tag=bw.golem.noface] at @s as @a[tag=bw.play,sort=nearest,limit=1,team=bw.pink] run team join bw.pink @e[tag=bw.golem.spawn,limit=1]
 execute if entity @s[tag=bw.golem.noface] at @s as @a[tag=bw.play,sort=nearest,limit=1,team=bw.green] run team join bw.green @e[tag=bw.golem.spawn,limit=1]
 
 # ② 常驻化

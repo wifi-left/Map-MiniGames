@@ -9,6 +9,10 @@ scoreboard players reset @s pickblue
 scoreboard players reset @s pickgreen
 scoreboard players reset @s pickred
 scoreboard players reset @s pickyellow
+scoreboard players reset @s pickorange
+scoreboard players reset @s pickblack
+scoreboard players reset @s pickwhite
+scoreboard players reset @s pickpink
 tag @s remove bw.attack
 tag @s remove bw.armor
 tag @s remove bw.speed

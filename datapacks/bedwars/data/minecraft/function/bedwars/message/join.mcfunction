@@ -8,7 +8,7 @@ title @s reset
 tag @s remove bw.play
 
 tellraw @a ["§a§l[MESSAGE] ",{"selector":"@s"},"§7 加入了 §9§l起床战争 Bedwars§7 ."]
-execute in overworld run tp @s -302 76 210 0 0
+execute in overworld run tp @s -302 125 1710 0 0
 execute if score bw.state state matches 1.. run function bedwars/message/spec
 execute if score bw.state state matches ..-1 run tellraw @s ["\n§e您已加入队列。\n"]
 execute if score bw.state state matches -1 run gamemode spectator @s
@@ -30,6 +30,10 @@ scoreboard players reset @s pickblue
 scoreboard players reset @s pickgreen
 scoreboard players reset @s pickred
 scoreboard players reset @s pickyellow
+scoreboard players reset @s pickorange
+scoreboard players reset @s pickblack
+scoreboard players reset @s pickwhite
+scoreboard players reset @s pickpink
 tag @s remove bw.attack
 tag @s remove bw.armor
 tag @s remove bw.speed

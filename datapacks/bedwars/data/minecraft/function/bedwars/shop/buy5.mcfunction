@@ -14,6 +14,10 @@ execute as @s[team=bw.green] if score bw.sharpness.green board matches 4.. run t
 execute as @s[team=bw.red] if score bw.sharpness.red board matches 4.. run tag @s remove bw.buy.canbuy
 execute as @s[team=bw.blue] if score bw.sharpness.blue board matches 4.. run tag @s remove bw.buy.canbuy
 execute as @s[team=bw.yellow] if score bw.sharpness.yellow board matches 4.. run tag @s remove bw.buy.canbuy
+execute as @s[team=bw.orange] if score bw.sharpness.orange board matches 4.. run tag @s remove bw.buy.canbuy
+execute as @s[team=bw.black] if score bw.sharpness.black board matches 4.. run tag @s remove bw.buy.canbuy
+execute as @s[team=bw.white] if score bw.sharpness.white board matches 4.. run tag @s remove bw.buy.canbuy
+execute as @s[team=bw.pink] if score bw.sharpness.pink board matches 4.. run tag @s remove bw.buy.canbuy
 
 tellraw @s[tag=!bw.buy.canbuy] ["§c你已经把它升到满级了！"]
 playsound minecraft:entity.enderman.teleport player @s[tag=!bw.buy.canbuy] ~ ~ ~ 1 0 1
@@ -31,9 +35,25 @@ execute as @s[team=bw.red] if score bw.sharpness.red board matches 2 run scorebo
 execute as @s[team=bw.red] if score bw.sharpness.red board matches 3 run scoreboard players set bw.buy.sharpness.need board 40
 
 execute as @s[team=bw.yellow] if score bw.sharpness.yellow board matches 0 run scoreboard players set bw.buy.sharpness.need board 8
+execute as @s[team=bw.orange] if score bw.sharpness.orange board matches 0 run scoreboard players set bw.buy.sharpness.need board 8
+execute as @s[team=bw.black] if score bw.sharpness.black board matches 0 run scoreboard players set bw.buy.sharpness.need board 8
+execute as @s[team=bw.white] if score bw.sharpness.white board matches 0 run scoreboard players set bw.buy.sharpness.need board 8
+execute as @s[team=bw.pink] if score bw.sharpness.pink board matches 0 run scoreboard players set bw.buy.sharpness.need board 8
 execute as @s[team=bw.yellow] if score bw.sharpness.yellow board matches 1 run scoreboard players set bw.buy.sharpness.need board 20
+execute as @s[team=bw.orange] if score bw.sharpness.orange board matches 1 run scoreboard players set bw.buy.sharpness.need board 20
+execute as @s[team=bw.black] if score bw.sharpness.black board matches 1 run scoreboard players set bw.buy.sharpness.need board 20
+execute as @s[team=bw.white] if score bw.sharpness.white board matches 1 run scoreboard players set bw.buy.sharpness.need board 20
+execute as @s[team=bw.pink] if score bw.sharpness.pink board matches 1 run scoreboard players set bw.buy.sharpness.need board 20
 execute as @s[team=bw.yellow] if score bw.sharpness.yellow board matches 2 run scoreboard players set bw.buy.sharpness.need board 30
+execute as @s[team=bw.orange] if score bw.sharpness.orange board matches 2 run scoreboard players set bw.buy.sharpness.need board 30
+execute as @s[team=bw.black] if score bw.sharpness.black board matches 2 run scoreboard players set bw.buy.sharpness.need board 30
+execute as @s[team=bw.white] if score bw.sharpness.white board matches 2 run scoreboard players set bw.buy.sharpness.need board 30
+execute as @s[team=bw.pink] if score bw.sharpness.pink board matches 2 run scoreboard players set bw.buy.sharpness.need board 30
 execute as @s[team=bw.yellow] if score bw.sharpness.yellow board matches 3 run scoreboard players set bw.buy.sharpness.need board 40
+execute as @s[team=bw.orange] if score bw.sharpness.orange board matches 3 run scoreboard players set bw.buy.sharpness.need board 40
+execute as @s[team=bw.black] if score bw.sharpness.black board matches 3 run scoreboard players set bw.buy.sharpness.need board 40
+execute as @s[team=bw.white] if score bw.sharpness.white board matches 3 run scoreboard players set bw.buy.sharpness.need board 40
+execute as @s[team=bw.pink] if score bw.sharpness.pink board matches 3 run scoreboard players set bw.buy.sharpness.need board 40
 
 execute as @s[team=bw.blue] if score bw.sharpness.blue board matches 0 run scoreboard players set bw.buy.sharpness.need board 8
 execute as @s[team=bw.blue] if score bw.sharpness.blue board matches 1 run scoreboard players set bw.buy.sharpness.need board 20
@@ -55,8 +75,20 @@ execute as @s[tag=bw.buy.success,team=bw.red] run tellraw @a[team=bw.red] [{"sel
 execute as @s[tag=bw.buy.success,team=bw.red] as @a[team=bw.red] run function minecraft:bedwars/during/player/sharp_sword_item
 
 execute as @s[tag=bw.buy.success,team=bw.yellow] run scoreboard players add bw.sharpness.yellow board 1
+execute as @s[tag=bw.buy.success,team=bw.orange] run scoreboard players add bw.sharpness.orange board 1
+execute as @s[tag=bw.buy.success,team=bw.black] run scoreboard players add bw.sharpness.black board 1
+execute as @s[tag=bw.buy.success,team=bw.white] run scoreboard players add bw.sharpness.white board 1
+execute as @s[tag=bw.buy.success,team=bw.pink] run scoreboard players add bw.sharpness.pink board 1
 execute as @s[tag=bw.buy.success,team=bw.yellow] run tellraw @a[team=bw.yellow] [{"selector":"@s"},"§a购买了§6团队锋利 ",{"score":{"objective":"board","name":"bw.sharpness.yellow"},"color":"gold"},"§a（对之后发放的剑生效）"]
+execute as @s[tag=bw.buy.success,team=bw.orange] run tellraw @a[team=bw.orange] [{"selector":"@s"},"§a购买了§6团队锋利 ",{"score":{"objective":"board","name":"bw.sharpness.orange"},"color":"gold"},"§a（对之后发放的剑生效）"]
+execute as @s[tag=bw.buy.success,team=bw.black] run tellraw @a[team=bw.black] [{"selector":"@s"},"§a购买了§6团队锋利 ",{"score":{"objective":"board","name":"bw.sharpness.black"},"color":"gold"},"§a（对之后发放的剑生效）"]
+execute as @s[tag=bw.buy.success,team=bw.white] run tellraw @a[team=bw.white] [{"selector":"@s"},"§a购买了§6团队锋利 ",{"score":{"objective":"board","name":"bw.sharpness.white"},"color":"gold"},"§a（对之后发放的剑生效）"]
+execute as @s[tag=bw.buy.success,team=bw.pink] run tellraw @a[team=bw.pink] [{"selector":"@s"},"§a购买了§6团队锋利 ",{"score":{"objective":"board","name":"bw.sharpness.pink"},"color":"gold"},"§a（对之后发放的剑生效）"]
 execute as @s[tag=bw.buy.success,team=bw.yellow] as @a[team=bw.yellow] run function minecraft:bedwars/during/player/sharp_sword_item
+execute as @s[tag=bw.buy.success,team=bw.orange] as @a[team=bw.orange] run function minecraft:bedwars/during/player/sharp_sword_item
+execute as @s[tag=bw.buy.success,team=bw.black] as @a[team=bw.black] run function minecraft:bedwars/during/player/sharp_sword_item
+execute as @s[tag=bw.buy.success,team=bw.white] as @a[team=bw.white] run function minecraft:bedwars/during/player/sharp_sword_item
+execute as @s[tag=bw.buy.success,team=bw.pink] as @a[team=bw.pink] run function minecraft:bedwars/during/player/sharp_sword_item
 
 execute as @s[tag=bw.buy.success,team=bw.blue] run scoreboard players add bw.sharpness.blue board 1
 execute as @s[tag=bw.buy.success,team=bw.blue] run tellraw @a[team=bw.blue] [{"selector":"@s"},"§a购买了§6团队锋利 ",{"score":{"objective":"board","name":"bw.sharpness.blue"},"color":"gold"},"§a（对之后发放的剑生效）"]

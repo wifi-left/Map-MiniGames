@@ -12,6 +12,18 @@ scoreboard players set bw.green.trap.3 board -1
 scoreboard players set bw.yellow.trap.1 board -1
 scoreboard players set bw.yellow.trap.2 board -1
 scoreboard players set bw.yellow.trap.3 board -1
+scoreboard players set bw.orange.trap.1 board -1
+scoreboard players set bw.orange.trap.2 board -1
+scoreboard players set bw.orange.trap.3 board -1
+scoreboard players set bw.black.trap.1 board -1
+scoreboard players set bw.black.trap.2 board -1
+scoreboard players set bw.black.trap.3 board -1
+scoreboard players set bw.white.trap.1 board -1
+scoreboard players set bw.white.trap.2 board -1
+scoreboard players set bw.white.trap.3 board -1
+scoreboard players set bw.pink.trap.1 board -1
+scoreboard players set bw.pink.trap.2 board -1
+scoreboard players set bw.pink.trap.3 board -1
 scoreboard players reset * bw.tmp.ir
 scoreboard players reset * bw.tmp.gd
 scoreboard players reset * bw.tmp.dm
@@ -23,6 +35,10 @@ scoreboard players reset * pickblue
 scoreboard players reset * pickgreen
 scoreboard players reset * pickred
 scoreboard players reset * pickyellow
+scoreboard players reset * pickorange
+scoreboard players reset * pickblack
+scoreboard players reset * pickwhite
+scoreboard players reset * pickpink
 tag @a remove bw.attack
 tag @a remove bw.armor
 tag @a remove bw.speed
@@ -40,7 +56,7 @@ gamemode spectator @a[tag=bw.player]
 clear @a[tag=bw.player]
 effect clear @a[tag=bw.player]
 schedule function bedwars/after/tp 5s
-forceload remove -216 300 -393 121
+function minecraft:bedwars/resets/area_forceload_remove
 # 掉落物等一律按类型清理的实体都交给 clear_entities（只在起床范围内清）
 
 bossbar set minigames:bedwars value 1

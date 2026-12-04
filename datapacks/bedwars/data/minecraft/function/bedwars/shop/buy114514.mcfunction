@@ -23,5 +23,13 @@ execute if score @s[tag=!bw.speed,team=bw.blue] bw.tmp.dm matches 6.. run tellra
 execute if score @s[tag=!bw.speed,team=bw.blue] bw.tmp.dm matches 6.. run tag @a[team=bw.blue] add bw.speed
 
 execute if score @s[tag=!bw.speed,team=bw.yellow] bw.tmp.dm matches 6.. run tellraw @a[team=bw.yellow] [{"selector":"@s"},"§a购买了§6团队速度加成"]
+execute if score @s[tag=!bw.speed,team=bw.orange] bw.tmp.dm matches 6.. run tellraw @a[team=bw.orange] [{"selector":"@s"},"§a购买了§6团队速度加成"]
+execute if score @s[tag=!bw.speed,team=bw.black] bw.tmp.dm matches 6.. run tellraw @a[team=bw.black] [{"selector":"@s"},"§a购买了§6团队速度加成"]
+execute if score @s[tag=!bw.speed,team=bw.white] bw.tmp.dm matches 6.. run tellraw @a[team=bw.white] [{"selector":"@s"},"§a购买了§6团队速度加成"]
+execute if score @s[tag=!bw.speed,team=bw.pink] bw.tmp.dm matches 6.. run tellraw @a[team=bw.pink] [{"selector":"@s"},"§a购买了§6团队速度加成"]
 execute if score @s[tag=!bw.speed,team=bw.yellow] bw.tmp.dm matches 6.. run tag @a[team=bw.yellow] add bw.speed
+execute if score @s[tag=!bw.speed,team=bw.orange] bw.tmp.dm matches 6.. run tag @a[team=bw.orange] add bw.speed
+execute if score @s[tag=!bw.speed,team=bw.black] bw.tmp.dm matches 6.. run tag @a[team=bw.black] add bw.speed
+execute if score @s[tag=!bw.speed,team=bw.white] bw.tmp.dm matches 6.. run tag @a[team=bw.white] add bw.speed
+execute if score @s[tag=!bw.speed,team=bw.pink] bw.tmp.dm matches 6.. run tag @a[team=bw.pink] add bw.speed
 

@@ -38,6 +38,10 @@ execute as @s if score @s bw.board matches 1.. run tag @s add bw.buy.114513
 execute as @s store success score @s bw.board run clear @s golden_apple[custom_data~{shop:9}]
 execute as @s if score @s bw.board matches 1.. run tag @s add bw.buy.9
 
+# 追溯指针（选择器）
+execute as @s store success score @s bw.board run clear @s recovery_compass[custom_data~{shop:-59}]
+execute as @s if score @s bw.board matches 1.. run tag @s add bw.buy.-59
+
 
 execute as @s store success score @s bw.board run clear @s white_wool[custom_data~{shop:-2}]
 execute as @s if score @s bw.board matches 1.. run tag @s add bw.buy.-2
@@ -522,6 +526,11 @@ execute as @s[tag=bw.buy.9] at @s run playsound minecraft:block.note_block.pling
 execute if score bw.shopmode board matches 0 as @s[tag=bw.buy.9] at @s run function minecraft:bedwars/shop/buy9
 execute if score bw.shopmode board matches 1 as @s[tag=bw.buy.9] at @s run function minecraft:bedwars/shop_xp/buy9
 tag @s remove bw.buy.9
+
+# 追踪指南针（只在普通模式出售）
+execute as @s[tag=bw.buy.-59] at @s run playsound minecraft:block.note_block.pling player @s ~ ~ ~ 1 2 1
+execute if score bw.shopmode board matches 0 as @s[tag=bw.buy.-59] at @s run function minecraft:bedwars/shop/buy59
+tag @s remove bw.buy.-59
 
 execute as @s store success score @s bw.board run clear @s *[custom_data~{shop:-36}]
 execute as @s if score @s bw.board matches 1.. run playsound minecraft:block.note_block.pling player @s ~ ~ ~ 1 2 1

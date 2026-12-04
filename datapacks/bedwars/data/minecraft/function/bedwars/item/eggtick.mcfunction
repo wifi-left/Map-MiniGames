@@ -8,6 +8,10 @@ execute as @s[tag=blue] if score @s board matches 2.. at @s run function minecra
 execute as @s[tag=red] if score @s board matches 2.. at @s run function minecraft:bedwars/item/eggblock {block:"red_wool"}
 execute as @s[tag=green] if score @s board matches 2.. at @s run function minecraft:bedwars/item/eggblock {block:"lime_wool"}
 execute as @s[tag=yellow] if score @s board matches 2.. at @s run function minecraft:bedwars/item/eggblock {block:"yellow_wool"}
+execute as @s[tag=orange] if score @s board matches 2.. at @s run function minecraft:bedwars/item/eggblock {block:"orange_wool"}
+execute as @s[tag=black] if score @s board matches 2.. at @s run function minecraft:bedwars/item/eggblock {block:"black_wool"}
+execute as @s[tag=white] if score @s board matches 2.. at @s run function minecraft:bedwars/item/eggblock {block:"white_wool"}
+execute as @s[tag=pink] if score @s board matches 2.. at @s run function minecraft:bedwars/item/eggblock {block:"pink_wool"}
 execute as @s[tag=!succeed] if score @s board matches 2.. at @s run function minecraft:bedwars/item/eggblock {block:"white_wool"}
 scoreboard players add @s board 1
 execute if score @s board matches 2.. at @s run playsound entity.chicken.egg player @a

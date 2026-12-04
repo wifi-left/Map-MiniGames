@@ -29,3 +29,23 @@ execute if score bw.forge.green board matches 1.. run scoreboard players set bw.
 execute if score bw.forge.green board matches 2.. run scoreboard players set bw.set.gd.green board 100
 execute if score bw.forge.green board matches 3 run scoreboard players set bw.set.ef.green board 1200
 execute if score bw.forge.green board matches 4 run scoreboard players set bw.set.ef.green board 600
+
+execute if score bw.forge.orange board matches 1.. run scoreboard players set bw.set.ir.orange board 30
+execute if score bw.forge.orange board matches 2.. run scoreboard players set bw.set.gd.orange board 100
+execute if score bw.forge.orange board matches 3 run scoreboard players set bw.set.ef.orange board 1200
+execute if score bw.forge.orange board matches 4 run scoreboard players set bw.set.ef.orange board 600
+
+execute if score bw.forge.black board matches 1.. run scoreboard players set bw.set.ir.black board 30
+execute if score bw.forge.black board matches 2.. run scoreboard players set bw.set.gd.black board 100
+execute if score bw.forge.black board matches 3 run scoreboard players set bw.set.ef.black board 1200
+execute if score bw.forge.black board matches 4 run scoreboard players set bw.set.ef.black board 600
+
+execute if score bw.forge.white board matches 1.. run scoreboard players set bw.set.ir.white board 30
+execute if score bw.forge.white board matches 2.. run scoreboard players set bw.set.gd.white board 100
+execute if score bw.forge.white board matches 3 run scoreboard players set bw.set.ef.white board 1200
+execute if score bw.forge.white board matches 4 run scoreboard players set bw.set.ef.white board 600
+
+execute if score bw.forge.pink board matches 1.. run scoreboard players set bw.set.ir.pink board 30
+execute if score bw.forge.pink board matches 2.. run scoreboard players set bw.set.gd.pink board 100
+execute if score bw.forge.pink board matches 3 run scoreboard players set bw.set.ef.pink board 1200
+execute if score bw.forge.pink board matches 4 run scoreboard players set bw.set.ef.pink board 600

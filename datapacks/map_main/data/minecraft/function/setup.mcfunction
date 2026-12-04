@@ -84,6 +84,9 @@ scoreboard objectives remove bw.class.tmp
 scoreboard objectives add bw.class.tmp dummy
 scoreboard objectives remove bw.class
 scoreboard objectives add bw.class dummy "起床|职业"
+# 追踪指南针：队伍选择 dialog 的按钮用 /trigger 回传（1 红 / 2 蓝 / 3 黄 / 4 绿）
+scoreboard objectives remove bw.track.pick
+scoreboard objectives add bw.track.pick trigger "起床|追踪指南针"
 # 魔法牛奶 / 无敌卷轴 的剩余秒数
 scoreboard objectives remove bw.milk.t
 scoreboard objectives add bw.milk.t dummy

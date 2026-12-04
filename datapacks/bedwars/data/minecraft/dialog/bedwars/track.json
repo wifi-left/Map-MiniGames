@@ -1,0 +1,72 @@
+{
+  "type": "minecraft:multi_action",
+  "title": "\u00a7b\u00a7l追溯指针",
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": "\u00a77选择要追踪的队伍（不能选自己所在的队伍）。选中后追溯指针会变成对应队伍的追踪指南针；拿在手上时，行动栏显示最近的一名该队玩家的距离、名称和队伍。"
+    }
+  ],
+  "actions": [
+    {
+      "label": "\u00a7c红队",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger bw.track.pick set 1"
+      }
+    },
+    {
+      "label": "\u00a79蓝队",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger bw.track.pick set 2"
+      }
+    },
+    {
+      "label": "\u00a7e黄队",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger bw.track.pick set 3"
+      }
+    },
+    {
+      "label": "\u00a7a绿队",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger bw.track.pick set 4"
+      }
+    },
+    {
+      "label": "\u00a76橙队",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger bw.track.pick set 5"
+      }
+    },
+    {
+      "label": "\u00a70黑队",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger bw.track.pick set 6"
+      }
+    },
+    {
+      "label": "\u00a7f白队",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger bw.track.pick set 7"
+      }
+    },
+    {
+      "label": "\u00a7d粉队",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger bw.track.pick set 8"
+      }
+    }
+  ],
+  "exit_action": {
+    "label": "\u00a77取消"
+  },
+  "pause": false
+}

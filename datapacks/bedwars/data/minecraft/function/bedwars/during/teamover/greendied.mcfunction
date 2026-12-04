@@ -11,12 +11,13 @@ tellraw @a[tag=bw.player] ["\n§r§l团灭 > §a绿队§c已被淘汰！\n"]
 scoreboard players reset bw.green state
 scoreboard players reset bd.green state
 ##✓✗✖❁
-# setblock -371 31 210 yellow_bed[facing=west]
-# setblock -372 31 210 yellow_bed[facing=west,part=head]
-# setblock -305 31 142 red_bed[facing=north]
-# setblock -305 31 141 red_bed[facing=north,part=head]
-setblock -237 31 208 air
-setblock -236 31 208 air
-# setblock -303 31 276 blue_bed[facing=south]
-# setblock -303 31 277 blue_bed[facing=south,part=head]
+# setblock -371 31 1710 yellow_bed[facing=west]
+# setblock -372 31 1710 yellow_bed[facing=west,part=head]
+# setblock -305 31 1642 red_bed[facing=north]
+# setblock -305 31 1641 red_bed[facing=north,part=head]
+# setblock -303 31 1776 blue_bed[facing=south]
+# setblock -303 31 1777 blue_bed[facing=south,part=head]
 
+
+# 床方块按当前地图的定点配置移除（不依赖固定坐标）
+execute if data storage bedwars:points current.beds.green run function bedwars/resets/beds/remove with storage bedwars:points current.beds.green

@@ -5,7 +5,7 @@
 title @a[tag=bw.player] title ["\u00a7aBedwars"]
 title @a[tag=bw.player] subtitle ["\u00a7fEnjoy the game!"]
 # 游玩区域 forceload：复制已经结束，API 的临时 forceload 已清理，这里重新添加游戏期间需要的区域
-execute in minecraft:overworld run forceload add -216 300 -393 121
+function minecraft:bedwars/resets/area_forceload_add
 execute as @e[tag=diamond,type=marker] at @s run summon minecraft:text_display ~ ~2.8 ~ {Tags:["bedwars","diamond.title"],text:"\u00a7b\u00a7l钻石生成点",CustomNameVisible:0b,billboard:"vertical",see_through:false,view_range:0.4f}
 execute as @e[tag=diamond,type=marker] at @s run summon minecraft:text_display ~ ~2.5 ~ {Tags:["bedwars","diamond.subtitle"],text:"To be edited",CustomNameVisible:0b,billboard:"vertical",see_through:false,view_range:0.4f}
 execute as @e[tag=emerald,type=marker] at @s run summon minecraft:text_display ~ ~2.8 ~ {Tags:["bedwars","emerald.title"],text:"\u00a72\u00a7l绿宝石生成点",CustomNameVisible:0b,billboard:"vertical",see_through:false,view_range:0.4f}
@@ -19,6 +19,10 @@ team join bw.wait @a[tag=GLOBAL.SPEC,team=bw.green]
 team join bw.wait @a[tag=GLOBAL.SPEC,team=bw.blue]
 team join bw.wait @a[tag=GLOBAL.SPEC,team=bw.red]
 team join bw.wait @a[tag=GLOBAL.SPEC,team=bw.yellow]
+team join bw.wait @a[tag=GLOBAL.SPEC,team=bw.orange]
+team join bw.wait @a[tag=GLOBAL.SPEC,team=bw.black]
+team join bw.wait @a[tag=GLOBAL.SPEC,team=bw.white]
+team join bw.wait @a[tag=GLOBAL.SPEC,team=bw.pink]
 gamemode spectator @a[tag=GLOBAL.SPEC,team=bw.wait]
 tag @a[team=bw.wait,tag=!GLOBAL.SPEC] add bw.play
 title @a[tag=bw.player] reset
@@ -27,21 +31,20 @@ title @a[tag=bw.player] subtitle ["\u00a7a游戏开始！"]
 
 execute if score bw.custom_team board matches 0 run function bedwars/before/selected_team
 
-# 组队优先的分队：每队人数上限按“开始分配前的总人数”算一次
-# （不能放到随后的逐人分配里按剩余人数算，否则上限会一路缩水，组队明明放得下也会被拆开）
-scoreboard players set team.total board 0
-execute as @a[team=bw.wait,tag=!GLOBAL.SPEC] run scoreboard players add team.total board 1
-scoreboard players set team.num board 4
-execute if score bw.teamcount state matches 2 run scoreboard players set team.num board 2
-scoreboard players set team.cap board 1
-execute if score team.total board matches 1.. run scoreboard players operation team.cap board = team.total board
-execute if score team.total board matches 1.. run scoreboard players operation team.cap board /= team.num board
-execute if score team.total board matches 1.. run scoreboard players operation team.rem board = team.total board
-execute if score team.total board matches 1.. run scoreboard players operation team.rem board %= team.num board
-execute if score team.rem board matches 1.. run scoreboard players add team.cap board 1
+# 组队优先的分队：全部参与人数（已手动选队 + 等待分配）交给统一分队 API
+scoreboard players set bw.team.total board 0
+execute as @a[team=bw.wait,tag=!GLOBAL.SPEC] run scoreboard players add bw.team.total board 1
+execute as @a[team=bw.red,tag=!GLOBAL.SPEC] run scoreboard players add bw.team.total board 1
+execute as @a[team=bw.blue,tag=!GLOBAL.SPEC] run scoreboard players add bw.team.total board 1
+execute as @a[team=bw.yellow,tag=!GLOBAL.SPEC] run scoreboard players add bw.team.total board 1
+execute as @a[team=bw.green,tag=!GLOBAL.SPEC] run scoreboard players add bw.team.total board 1
+execute as @a[team=bw.orange,tag=!GLOBAL.SPEC] run scoreboard players add bw.team.total board 1
+execute as @a[team=bw.black,tag=!GLOBAL.SPEC] run scoreboard players add bw.team.total board 1
+execute as @a[team=bw.white,tag=!GLOBAL.SPEC] run scoreboard players add bw.team.total board 1
+execute as @a[team=bw.pink,tag=!GLOBAL.SPEC] run scoreboard players add bw.team.total board 1
 
-execute unless score bw.teamcount state matches 2 run execute as @a[team=bw.wait,tag=!GLOBAL.SPEC] at @s run function minecraft:bedwars/before/random_team
-execute if score bw.teamcount state matches 2 run execute as @a[team=bw.wait,tag=!GLOBAL.SPEC] at @s run function minecraft:bedwars/before/random_team_2teams
+# 剩余玩家交给 utils:team/distribute_cmd_seeded；seed 会把已手动入队的人计入最少人数判断
+execute if entity @a[team=bw.wait,tag=!GLOBAL.SPEC] if score bw.team.n board matches 2.. run function minecraft:bedwars/before/distribute_remaining
 scoreboard players reset * bw.team
 tag @a[team=bw.wait] remove bw.play
 tellraw @a ["§a§l[MESSAGE] §6起床战争§b游戏已经开始！"]
@@ -49,37 +52,60 @@ tellraw @a[team=bw.blue] ["§6你加入了§9蓝队"]
 tellraw @a[team=bw.green] ["§6你加入了§a绿队"]
 tellraw @a[team=bw.red] ["§6你加入了§c红队"]
 tellraw @a[team=bw.yellow] ["§6你加入了§e黄队"]
+tellraw @a[team=bw.orange] ["§6你加入了§6橙队"]
+tellraw @a[team=bw.black] ["§6你加入了§0黑队"]
+tellraw @a[team=bw.white] ["§6你加入了§f白队"]
+tellraw @a[team=bw.pink] ["§6你加入了§d粉队"]
 tellraw @a[team=bw.wait] ["§7你现在处于旁观模式。"]
 gamemode adventure @a[team=bw.yellow]
 gamemode adventure @a[team=bw.blue]
 gamemode adventure @a[team=bw.green]
 gamemode adventure @a[team=bw.red]
+gamemode adventure @a[team=bw.orange]
+gamemode adventure @a[team=bw.black]
+gamemode adventure @a[team=bw.white]
+gamemode adventure @a[team=bw.pink]
 # execute as @a run function minecraft:bedwars/before/teleport
 execute as @a[tag=bw.play] run function bedwars/during/player/onlytpspawn
 
 scoreboard players operation @a[tag=bw.play] globle.game = bw globle.game
 
-scoreboard players set bd.blue state 1
-scoreboard players set bd.green state 1
-scoreboard players set bd.yellow state 1
-scoreboard players set bd.red state 1
-scoreboard players set bw.blue state 1
-scoreboard players set bw.green state 1
-scoreboard players set bw.yellow state 1
-scoreboard players set bw.red state 1
+# 只启用本局实际队伍（4 队地图上不会启用橙/黑/白/粉）
+execute if score bw.team.n board matches 1.. run scoreboard players set bd.red state 1
+execute if score bw.team.n board matches 2.. run scoreboard players set bd.blue state 1
+execute if score bw.team.n board matches 3.. run scoreboard players set bd.yellow state 1
+execute if score bw.team.n board matches 4.. run scoreboard players set bd.green state 1
+execute if score bw.team.n board matches 5.. run scoreboard players set bd.orange state 1
+execute if score bw.team.n board matches 6.. run scoreboard players set bd.black state 1
+execute if score bw.team.n board matches 7.. run scoreboard players set bd.white state 1
+execute if score bw.team.n board matches 8.. run scoreboard players set bd.pink state 1
+execute if score bw.team.n board matches 1.. run scoreboard players set bw.red state 1
+execute if score bw.team.n board matches 2.. run scoreboard players set bw.blue state 1
+execute if score bw.team.n board matches 3.. run scoreboard players set bw.yellow state 1
+execute if score bw.team.n board matches 4.. run scoreboard players set bw.green state 1
+execute if score bw.team.n board matches 5.. run scoreboard players set bw.orange state 1
+execute if score bw.team.n board matches 6.. run scoreboard players set bw.black state 1
+execute if score bw.team.n board matches 7.. run scoreboard players set bw.white state 1
+execute if score bw.team.n board matches 8.. run scoreboard players set bw.pink state 1
 
+# 侧边栏队伍行（只显示实际队伍）
+function bedwars/resets/team_rows
 
-data merge block -302 30 131 {Items:[]}
-
-data merge block -226 30 211 {Items:[]}
-
-data merge block -306 30 287 {Items:[]}
-
-data merge block -382 30 207 {Items:[]}
 
 function bedwars/resets/placebed
 
 execute if score bw.mode state matches 1 as @e[tag=bw.bed.beds] at @s run setblock ~ ~ ~ air
+# 无床模式：床状态同步为「已破坏」，否则重生判定会以为床还活着
+execute if score bw.mode state matches 1 run scoreboard players reset bd.red state
+execute if score bw.mode state matches 1 run scoreboard players reset bd.blue state
+execute if score bw.mode state matches 1 run scoreboard players reset bd.yellow state
+execute if score bw.mode state matches 1 run scoreboard players reset bd.green state
+execute if score bw.mode state matches 1 run scoreboard players reset bd.orange state
+execute if score bw.mode state matches 1 run scoreboard players reset bd.black state
+execute if score bw.mode state matches 1 run scoreboard players reset bd.white state
+execute if score bw.mode state matches 1 run scoreboard players reset bd.pink state
+# 无床模式没有床可破坏，直接刷新一次人数显示（否则侧边栏会一直显示 ✓）
+execute if score bw.mode state matches 1 run function bedwars/during/updateinfo/update
 
 execute if score bw.mode state matches 1 run tellraw @a[tag=bw.player] ["\n   §c§l无床模式§6已启用。\n"]
 execute if score bw.mode state matches 2 run tellraw @a[tag=bw.player] ["\n   §a§l全解锁模式§6已启用。\n"]
@@ -90,22 +116,31 @@ execute if score bw.mode state matches 5 run tellraw @a[tag=bw.player] ["\n   §
 execute if score bw.mode state matches 6 run tellraw @a[tag=bw.player] ["\n   §4§l僵尸潮§6已启用（每 2 分钟各队基地刷一波僵尸）。\n"]
 execute if score bw.mode state matches 7 run tellraw @a[tag=bw.player] ["\n   §5§l永久床§6已启用（床无法破坏，重生次数用尽即淘汰）。\n"]
 
-execute if score bw.mode state matches 0 if score bw.teamcount state matches 2 run scoreboard players display name bw.info1 bw.info ["游戏模式：§a两队§r · §d普通"]
-execute if score bw.mode state matches 0 unless score bw.teamcount state matches 2 run scoreboard players display name bw.info1 bw.info ["游戏模式：§b四队§r · §d普通"]
-execute if score bw.mode state matches 1 if score bw.teamcount state matches 2 run scoreboard players display name bw.info1 bw.info ["游戏模式：§a两队§r · §c无床"]
-execute if score bw.mode state matches 1 unless score bw.teamcount state matches 2 run scoreboard players display name bw.info1 bw.info ["游戏模式：§b四队§r · §c无床"]
-execute if score bw.mode state matches 2 if score bw.teamcount state matches 2 run scoreboard players display name bw.info1 bw.info ["游戏模式：§a两队§r · §e全解锁"]
-execute if score bw.mode state matches 2 unless score bw.teamcount state matches 2 run scoreboard players display name bw.info1 bw.info ["游戏模式：§b四队§r · §e全解锁"]
-execute if score bw.mode state matches 3 if score bw.teamcount state matches 2 run scoreboard players display name bw.info1 bw.info ["游戏模式：§a两队§r · §d经验模式"]
-execute if score bw.mode state matches 3 unless score bw.teamcount state matches 2 run scoreboard players display name bw.info1 bw.info ["游戏模式：§b四队§r · §d经验模式"]
-execute if score bw.mode state matches 4 if score bw.teamcount state matches 2 run scoreboard players display name bw.info1 bw.info ["游戏模式：§a两队§r · §6双倍资源"]
-execute if score bw.mode state matches 4 unless score bw.teamcount state matches 2 run scoreboard players display name bw.info1 bw.info ["游戏模式：§b四队§r · §6双倍资源"]
-execute if score bw.mode state matches 5 if score bw.teamcount state matches 2 run scoreboard players display name bw.info1 bw.info ["游戏模式：§a两队§r · §a职业模式"]
-execute if score bw.mode state matches 5 unless score bw.teamcount state matches 2 run scoreboard players display name bw.info1 bw.info ["游戏模式：§b四队§r · §a职业模式"]
-execute if score bw.mode state matches 6 if score bw.teamcount state matches 2 run scoreboard players display name bw.info1 bw.info ["游戏模式：§a两队§r · §4僵尸潮"]
-execute if score bw.mode state matches 6 unless score bw.teamcount state matches 2 run scoreboard players display name bw.info1 bw.info ["游戏模式：§b四队§r · §4僵尸潮"]
-execute if score bw.mode state matches 7 if score bw.teamcount state matches 2 run scoreboard players display name bw.info1 bw.info ["游戏模式：§a两队§r · §5永久床"]
-execute if score bw.mode state matches 7 unless score bw.teamcount state matches 2 run scoreboard players display name bw.info1 bw.info ["游戏模式：§b四队§r · §5永久床"]
+# 侧边栏信息行：队伍数量用本局实际队伍数（地图不支持 8 队时会自动显示四队）
+execute if score bw.mode state matches 0 if score bw.team.n board matches 2 run scoreboard players display name bw.info1 bw.info ["游戏模式：§a两队§r · §d普通"]
+execute if score bw.mode state matches 0 if score bw.team.n board matches 8 run scoreboard players display name bw.info1 bw.info ["游戏模式：§d八队§r · §d普通"]
+execute if score bw.mode state matches 0 unless score bw.team.n board matches 2 unless score bw.team.n board matches 8 run scoreboard players display name bw.info1 bw.info ["游戏模式：§b四队§r · §d普通"]
+execute if score bw.mode state matches 1 if score bw.team.n board matches 2 run scoreboard players display name bw.info1 bw.info ["游戏模式：§a两队§r · §c无床"]
+execute if score bw.mode state matches 1 if score bw.team.n board matches 8 run scoreboard players display name bw.info1 bw.info ["游戏模式：§d八队§r · §c无床"]
+execute if score bw.mode state matches 1 unless score bw.team.n board matches 2 unless score bw.team.n board matches 8 run scoreboard players display name bw.info1 bw.info ["游戏模式：§b四队§r · §c无床"]
+execute if score bw.mode state matches 2 if score bw.team.n board matches 2 run scoreboard players display name bw.info1 bw.info ["游戏模式：§a两队§r · §e全解锁"]
+execute if score bw.mode state matches 2 if score bw.team.n board matches 8 run scoreboard players display name bw.info1 bw.info ["游戏模式：§d八队§r · §e全解锁"]
+execute if score bw.mode state matches 2 unless score bw.team.n board matches 2 unless score bw.team.n board matches 8 run scoreboard players display name bw.info1 bw.info ["游戏模式：§b四队§r · §e全解锁"]
+execute if score bw.mode state matches 3 if score bw.team.n board matches 2 run scoreboard players display name bw.info1 bw.info ["游戏模式：§a两队§r · §d经验模式"]
+execute if score bw.mode state matches 3 if score bw.team.n board matches 8 run scoreboard players display name bw.info1 bw.info ["游戏模式：§d八队§r · §d经验模式"]
+execute if score bw.mode state matches 3 unless score bw.team.n board matches 2 unless score bw.team.n board matches 8 run scoreboard players display name bw.info1 bw.info ["游戏模式：§b四队§r · §d经验模式"]
+execute if score bw.mode state matches 4 if score bw.team.n board matches 2 run scoreboard players display name bw.info1 bw.info ["游戏模式：§a两队§r · §6双倍资源"]
+execute if score bw.mode state matches 4 if score bw.team.n board matches 8 run scoreboard players display name bw.info1 bw.info ["游戏模式：§d八队§r · §6双倍资源"]
+execute if score bw.mode state matches 4 unless score bw.team.n board matches 2 unless score bw.team.n board matches 8 run scoreboard players display name bw.info1 bw.info ["游戏模式：§b四队§r · §6双倍资源"]
+execute if score bw.mode state matches 5 if score bw.team.n board matches 2 run scoreboard players display name bw.info1 bw.info ["游戏模式：§a两队§r · §a职业模式"]
+execute if score bw.mode state matches 5 if score bw.team.n board matches 8 run scoreboard players display name bw.info1 bw.info ["游戏模式：§d八队§r · §a职业模式"]
+execute if score bw.mode state matches 5 unless score bw.team.n board matches 2 unless score bw.team.n board matches 8 run scoreboard players display name bw.info1 bw.info ["游戏模式：§b四队§r · §a职业模式"]
+execute if score bw.mode state matches 6 if score bw.team.n board matches 2 run scoreboard players display name bw.info1 bw.info ["游戏模式：§a两队§r · §4僵尸潮"]
+execute if score bw.mode state matches 6 if score bw.team.n board matches 8 run scoreboard players display name bw.info1 bw.info ["游戏模式：§d八队§r · §4僵尸潮"]
+execute if score bw.mode state matches 6 unless score bw.team.n board matches 2 unless score bw.team.n board matches 8 run scoreboard players display name bw.info1 bw.info ["游戏模式：§b四队§r · §4僵尸潮"]
+execute if score bw.mode state matches 7 if score bw.team.n board matches 2 run scoreboard players display name bw.info1 bw.info ["游戏模式：§a两队§r · §5永久床"]
+execute if score bw.mode state matches 7 if score bw.team.n board matches 8 run scoreboard players display name bw.info1 bw.info ["游戏模式：§d八队§r · §5永久床"]
+execute if score bw.mode state matches 7 unless score bw.team.n board matches 2 unless score bw.team.n board matches 8 run scoreboard players display name bw.info1 bw.info ["游戏模式：§b四队§r · §5永久床"]
 
 
 execute if score bw.mode state matches 2 run function minecraft:bedwars/resets/unlock_all_buffs
@@ -136,23 +171,39 @@ execute if score bw.mode state matches 4 run scoreboard players operation bw.set
 execute if score bw.mode state matches 4 run scoreboard players operation bw.set.ir.red board /= bw.half board
 execute if score bw.mode state matches 4 run scoreboard players operation bw.set.ir.blue board /= bw.half board
 execute if score bw.mode state matches 4 run scoreboard players operation bw.set.ir.yellow board /= bw.half board
+execute if score bw.mode state matches 4 run scoreboard players operation bw.set.ir.orange board /= bw.half board
+execute if score bw.mode state matches 4 run scoreboard players operation bw.set.ir.black board /= bw.half board
+execute if score bw.mode state matches 4 run scoreboard players operation bw.set.ir.white board /= bw.half board
+execute if score bw.mode state matches 4 run scoreboard players operation bw.set.ir.pink board /= bw.half board
 execute if score bw.mode state matches 4 run scoreboard players operation bw.set.gd.green board /= bw.half board
 execute if score bw.mode state matches 4 run scoreboard players operation bw.set.gd.red board /= bw.half board
 execute if score bw.mode state matches 4 run scoreboard players operation bw.set.gd.blue board /= bw.half board
 execute if score bw.mode state matches 4 run scoreboard players operation bw.set.gd.yellow board /= bw.half board
+execute if score bw.mode state matches 4 run scoreboard players operation bw.set.gd.orange board /= bw.half board
+execute if score bw.mode state matches 4 run scoreboard players operation bw.set.gd.black board /= bw.half board
+execute if score bw.mode state matches 4 run scoreboard players operation bw.set.gd.white board /= bw.half board
+execute if score bw.mode state matches 4 run scoreboard players operation bw.set.gd.pink board /= bw.half board
 
 # 僵尸潮（mode 6）：首次 2 分钟后开刷
 execute if score bw.mode state matches 6 run scoreboard players set bw.zombie.t board 120
 
-# 永久床（mode 7）：每队重生次数（4 队 6 次 / 2 队 10 次）
+# 永久床（mode 7）：每队重生次数（4 队 6 次 / 2 队 10 次 / 8 队 6 次）
 execute if score bw.mode state matches 7 run scoreboard players set bw.lives.green board 6
 execute if score bw.mode state matches 7 run scoreboard players set bw.lives.red board 6
 execute if score bw.mode state matches 7 run scoreboard players set bw.lives.blue board 6
 execute if score bw.mode state matches 7 run scoreboard players set bw.lives.yellow board 6
-execute if score bw.mode state matches 7 if score bw.teamcount state matches 2 run scoreboard players set bw.lives.green board 10
-execute if score bw.mode state matches 7 if score bw.teamcount state matches 2 run scoreboard players set bw.lives.red board 10
-execute if score bw.mode state matches 7 if score bw.teamcount state matches 2 run scoreboard players set bw.lives.blue board 10
-execute if score bw.mode state matches 7 if score bw.teamcount state matches 2 run scoreboard players set bw.lives.yellow board 10
+execute if score bw.mode state matches 7 run scoreboard players set bw.lives.orange board 6
+execute if score bw.mode state matches 7 run scoreboard players set bw.lives.black board 6
+execute if score bw.mode state matches 7 run scoreboard players set bw.lives.white board 6
+execute if score bw.mode state matches 7 run scoreboard players set bw.lives.pink board 6
+execute if score bw.mode state matches 7 if score bw.team.n board matches 2 run scoreboard players set bw.lives.green board 10
+execute if score bw.mode state matches 7 if score bw.team.n board matches 2 run scoreboard players set bw.lives.red board 10
+execute if score bw.mode state matches 7 if score bw.team.n board matches 2 run scoreboard players set bw.lives.blue board 10
+execute if score bw.mode state matches 7 if score bw.team.n board matches 2 run scoreboard players set bw.lives.yellow board 10
+execute if score bw.mode state matches 7 if score bw.team.n board matches 2 run scoreboard players set bw.lives.orange board 10
+execute if score bw.mode state matches 7 if score bw.team.n board matches 2 run scoreboard players set bw.lives.black board 10
+execute if score bw.mode state matches 7 if score bw.team.n board matches 2 run scoreboard players set bw.lives.white board 10
+execute if score bw.mode state matches 7 if score bw.team.n board matches 2 run scoreboard players set bw.lives.pink board 10
 
 # 铁/金生成器按「离哪支队伍的基地（床）最近」打上队伍标签（只有铁和金分团队）
 function minecraft:bedwars/resets/gen_team_tag
@@ -167,3 +218,6 @@ execute if score bw.mode state matches 5 run function minecraft:bedwars/resets/c
 
 xp set @a[tag=bw.player] 0 levels
 xp set @a[tag=bw.player] 0 points
+
+# 补货：商店每秒补货现在只在 bw.state = 1.. 时执行，开局这里立即填充一次，避免开局瞬间空商店
+function minecraft:bedwars/shop/resetshop

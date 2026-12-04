@@ -16,10 +16,15 @@ execute if entity @a[scores={bw.kill=1..}] at @a[scores={bw.kill=1..}] run score
 execute if entity @a[scores={bw.kill=1..}] at @a[scores={bw.kill=1..}] run scoreboard players operation @a[scores={bw.kill=1..},limit=1] bw.tmp.dm = @s bw.tmp.dm
 execute if entity @a[scores={bw.kill=1..}] at @a[scores={bw.kill=1..}] run scoreboard players operation @a[scores={bw.kill=1..},limit=1] bw.tmp.em = @s bw.tmp.em
 
-execute at @e[limit=1,tag=bw.bed.yellow] if block ~ ~ ~ yellow_bed run tag @s[team=bw.yellow] add bw.fhing
-execute at @e[limit=1,tag=bw.bed.green] if block ~ ~ ~ lime_bed run tag @s[team=bw.green] add bw.fhing
-execute at @e[limit=1,tag=bw.bed.blue] if block ~ ~ ~ blue_bed run tag @s[team=bw.blue] add bw.fhing
-execute at @e[limit=1,tag=bw.bed.red] if block ~ ~ ~ red_bed run tag @s[team=bw.red] add bw.fhing
+# 床还活着 => 可以重生（按 bd.<队> 状态判断，不依赖地图里的床方块类型）
+execute if score bd.red state matches 1.. as @s[team=bw.red] run tag @s add bw.fhing
+execute if score bd.blue state matches 1.. as @s[team=bw.blue] run tag @s add bw.fhing
+execute if score bd.yellow state matches 1.. as @s[team=bw.yellow] run tag @s add bw.fhing
+execute if score bd.green state matches 1.. as @s[team=bw.green] run tag @s add bw.fhing
+execute if score bd.orange state matches 1.. as @s[team=bw.orange] run tag @s add bw.fhing
+execute if score bd.black state matches 1.. as @s[team=bw.black] run tag @s add bw.fhing
+execute if score bd.white state matches 1.. as @s[team=bw.white] run tag @s add bw.fhing
+execute if score bd.pink state matches 1.. as @s[team=bw.pink] run tag @s add bw.fhing
 execute as @s[tag=!bw.fhing] run tag @s remove bw.play
 tag @s remove bw.fhing
 

@@ -6,6 +6,10 @@ scoreboard players set bw.armor.tmp board 0
 execute as @s[team=bw.red] run scoreboard players operation bw.armor.tmp board = bw.armor.red board
 execute as @s[team=bw.green] run scoreboard players operation bw.armor.tmp board = bw.armor.green board
 execute as @s[team=bw.yellow] run scoreboard players operation bw.armor.tmp board = bw.armor.yellow board
+execute as @s[team=bw.orange] run scoreboard players operation bw.armor.tmp board = bw.armor.orange board
+execute as @s[team=bw.black] run scoreboard players operation bw.armor.tmp board = bw.armor.black board
+execute as @s[team=bw.white] run scoreboard players operation bw.armor.tmp board = bw.armor.white board
+execute as @s[team=bw.pink] run scoreboard players operation bw.armor.tmp board = bw.armor.pink board
 execute as @s[team=bw.blue] run scoreboard players operation bw.armor.tmp board = bw.armor.blue board
 
 execute unless entity @s[scores={bw.armor=0..}] run scoreboard players set @s bw.armor 0

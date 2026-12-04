@@ -6,16 +6,16 @@
 #      免得顺手把同一存档里其它小游戏（雪战、TNT 大战、枪战…）的东西也一起清掉
 #
 # 起床范围的盒子（覆盖竞技场 + 出生/旁观平台 + 大厅；其它小游戏都在很远处，互不重叠）：
-#   x -400..-210   y -70..85   z 100..305
+#   x -500..-108   y -70..160  z 1513..1907
 # 地图家具（床标记 bw.bed.* / 资源生成点 iron·gold·diamond·emerald / 商店招牌 shop·shop2·dmshop /
 # 生成点文字 bedwars·bedwars.icon）属于地图，由 resets/points/<地图> 负责，不在本文件清理
 
 # ① 按类型清的（仅起床范围）
-kill @e[type=arrow,x=-400,y=-70,z=305,dx=190,dy=155,dz=-205]
-kill @e[type=egg,x=-400,y=-70,z=305,dx=190,dy=155,dz=-205]
-kill @e[type=creeper,x=-400,y=-70,z=305,dx=190,dy=155,dz=-205]
-kill @e[type=fireball,x=-400,y=-70,z=305,dx=190,dy=155,dz=-205]
-kill @e[type=item,x=-400,y=-70,z=305,dx=190,dy=155,dz=-205]
+kill @e[type=arrow,x=-500,y=-70,z=1907,dx=392,dy=230,dz=-394]
+kill @e[type=egg,x=-500,y=-70,z=1907,dx=392,dy=230,dz=-394]
+kill @e[type=creeper,x=-500,y=-70,z=1907,dx=392,dy=230,dz=-394]
+kill @e[type=fireball,x=-500,y=-70,z=1907,dx=392,dy=230,dz=-394]
+kill @e[type=item,x=-500,y=-70,z=1907,dx=392,dy=230,dz=-394]
 
 # ② 按标签清的（本包自己的临时召唤物）
 # 火球（火焰弹）：本体 + 影子/向量标记

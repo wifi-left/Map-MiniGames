@@ -22,5 +22,13 @@ execute if score @s[tag=!bw.jump,team=bw.blue] bw.tmp.dm matches 8.. run tellraw
 execute if score @s[tag=!bw.jump,team=bw.blue] bw.tmp.dm matches 8.. run tag @a[team=bw.blue] add bw.jump
 
 execute if score @s[tag=!bw.jump,team=bw.yellow] bw.tmp.dm matches 8.. run tellraw @a[team=bw.yellow] [{"selector":"@s"},"§a购买了§6团队跳跃加成"]
+execute if score @s[tag=!bw.jump,team=bw.orange] bw.tmp.dm matches 8.. run tellraw @a[team=bw.orange] [{"selector":"@s"},"§a购买了§6团队跳跃加成"]
+execute if score @s[tag=!bw.jump,team=bw.black] bw.tmp.dm matches 8.. run tellraw @a[team=bw.black] [{"selector":"@s"},"§a购买了§6团队跳跃加成"]
+execute if score @s[tag=!bw.jump,team=bw.white] bw.tmp.dm matches 8.. run tellraw @a[team=bw.white] [{"selector":"@s"},"§a购买了§6团队跳跃加成"]
+execute if score @s[tag=!bw.jump,team=bw.pink] bw.tmp.dm matches 8.. run tellraw @a[team=bw.pink] [{"selector":"@s"},"§a购买了§6团队跳跃加成"]
 execute if score @s[tag=!bw.jump,team=bw.yellow] bw.tmp.dm matches 8.. run tag @a[team=bw.yellow] add bw.jump
+execute if score @s[tag=!bw.jump,team=bw.orange] bw.tmp.dm matches 8.. run tag @a[team=bw.orange] add bw.jump
+execute if score @s[tag=!bw.jump,team=bw.black] bw.tmp.dm matches 8.. run tag @a[team=bw.black] add bw.jump
+execute if score @s[tag=!bw.jump,team=bw.white] bw.tmp.dm matches 8.. run tag @a[team=bw.white] add bw.jump
+execute if score @s[tag=!bw.jump,team=bw.pink] bw.tmp.dm matches 8.. run tag @a[team=bw.pink] add bw.jump
 

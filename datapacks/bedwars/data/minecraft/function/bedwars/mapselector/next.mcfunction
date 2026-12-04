@@ -11,6 +11,7 @@ execute if score tmp.canset board matches 0 run tellraw @s ["§c游戏仅管理�
 execute if score tmp.canset board matches 0 run playsound block.anvil.land player @s ~ ~ ~ 1 1 0
 execute if score tmp.canset board matches 0 run return 0
 
-execute if score bw.map board matches ..6 run scoreboard players add bw.map board 1
+# 地图数量由 bedwars:maps 注册表决定（数据驱动）
+execute if score bw.map board < bw.map.count board run scoreboard players add bw.map board 1
 function bedwars/mapselector/show
 

@@ -31,4 +31,6 @@ execute store result storage utils:reset chk.z int 1 run scoreboard players get 
 execute store result score utils.reset.ret state run function utils:reset/is_loaded with storage utils:reset chk
 execute if score utils.reset.ret state matches 0 run return 0
 
-scoreboard players set utils.reset.ready state 1
+# 游戏区域（清场范围）可能比粘贴区更大，有 current.game 时再等它加载完
+execute if data storage utils:reset current.game run function utils:reset/check_loaded_game
+execute unless data storage utils:reset current.game run scoreboard players set utils.reset.ready state 1

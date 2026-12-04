@@ -16,4 +16,31 @@ scoreboard players set bw.reset.interval state 1
 # 写入地图定点配置（storage bedwars:points）
 function bedwars/resets/points/config
 
+# 地图注册表（顺序 / 名称 / 支持的最大队伍数都在 bedwars:maps 里）
+function bedwars/maps/config
+
+# 大厅选项默认值（已有进度就保持）
+scoreboard players add bw.map board 0
+scoreboard players add bw.teamcount state 0
+
+# 8 队（bw.orange / bw.black / bw.white / bw.pink）的队伍属性已在存档里配置好，这里不再重复 setup
+
+# 自毁床检测计分项（统计玩家挖掉了多少张该颜色的床；绿色床是 lime_bed）
+scoreboard objectives remove pickblue
+scoreboard objectives remove pickgreen
+scoreboard objectives remove pickyellow
+scoreboard objectives remove pickred
+scoreboard objectives add pickblue minecraft.mined:minecraft.blue_bed
+scoreboard objectives add pickgreen minecraft.mined:minecraft.lime_bed
+scoreboard objectives add pickyellow minecraft.mined:minecraft.yellow_bed
+scoreboard objectives add pickred minecraft.mined:minecraft.red_bed
+scoreboard objectives remove pickorange
+scoreboard objectives remove pickblack
+scoreboard objectives remove pickwhite
+scoreboard objectives remove pickpink
+scoreboard objectives add pickorange minecraft.mined:minecraft.orange_bed
+scoreboard objectives add pickblack minecraft.mined:minecraft.black_bed
+scoreboard objectives add pickwhite minecraft.mined:minecraft.white_bed
+scoreboard objectives add pickpink minecraft.mined:minecraft.pink_bed
+
 

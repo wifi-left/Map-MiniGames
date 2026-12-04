@@ -1,4 +1,7 @@
 title @s reset
+
+tag @s remove bw.fhing
+tag @s remove bw.scrolling
 tag @s remove total.sel.a
 tag @s remove total.sel.b
 tag @s remove elytra.win
@@ -135,6 +138,10 @@ scoreboard players reset @s pickblue
 scoreboard players reset @s pickgreen
 scoreboard players reset @s pickred
 scoreboard players reset @s pickyellow
+scoreboard players reset @s pickorange
+scoreboard players reset @s pickpink
+scoreboard players reset @s pickwhite
+scoreboard players reset @s pickblack
 tag @s remove bw.attack
 tag @s remove bw.armor
 tag @s remove bw.speed

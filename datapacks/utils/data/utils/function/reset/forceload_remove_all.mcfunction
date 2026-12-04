@@ -1,4 +1,4 @@
-# 公共重置 API：移除本次任务添加的所有 forceload
+# 公共重置 API：移除本次任务添加的所有 forceload（自动分条）
 # 游玩区域的 forceload 由调用方在 on_finish 里重新添加，不在这里保留
 
 # 源区域
@@ -15,12 +15,12 @@ execute store result score utils.reset.fx state run data get storage utils:reset
 execute store result score utils.reset.fz state run data get storage utils:reset current.copy.dest_min[2]
 scoreboard players operation utils.reset.ex state += utils.reset.fx state
 scoreboard players operation utils.reset.ez state += utils.reset.fz state
-data modify storage utils:reset fl.dim set from storage utils:reset current.copy.dest_dimension
-execute store result storage utils:reset fl.x1 int 1 run scoreboard players get utils.reset.fx state
-execute store result storage utils:reset fl.z1 int 1 run scoreboard players get utils.reset.fz state
-execute store result storage utils:reset fl.x2 int 1 run scoreboard players get utils.reset.ex state
-execute store result storage utils:reset fl.z2 int 1 run scoreboard players get utils.reset.ez state
-function utils:reset/op_forceload_remove with storage utils:reset fl
+data modify storage utils:reset fr.dim set from storage utils:reset current.copy.dest_dimension
+execute store result storage utils:reset fr.x1 int 1 run scoreboard players get utils.reset.fx state
+execute store result storage utils:reset fr.z1 int 1 run scoreboard players get utils.reset.fz state
+execute store result storage utils:reset fr.x2 int 1 run scoreboard players get utils.reset.ex state
+execute store result storage utils:reset fr.z2 int 1 run scoreboard players get utils.reset.ez state
+function utils:reset/forceload_remove
 
 # 游戏区域（如果配置了）
 execute if data storage utils:reset current.game run function utils:reset/forceload_remove_game

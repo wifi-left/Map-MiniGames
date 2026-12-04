@@ -14,6 +14,10 @@ execute as @s[team=bw.green] if score bw.respawn.green board matches 2.. run tag
 execute as @s[team=bw.red] if score bw.respawn.red board matches 2.. run tag @s remove bw.buy.canbuy
 execute as @s[team=bw.blue] if score bw.respawn.blue board matches 2.. run tag @s remove bw.buy.canbuy
 execute as @s[team=bw.yellow] if score bw.respawn.yellow board matches 2.. run tag @s remove bw.buy.canbuy
+execute as @s[team=bw.orange] if score bw.respawn.orange board matches 2.. run tag @s remove bw.buy.canbuy
+execute as @s[team=bw.black] if score bw.respawn.black board matches 2.. run tag @s remove bw.buy.canbuy
+execute as @s[team=bw.white] if score bw.respawn.white board matches 2.. run tag @s remove bw.buy.canbuy
+execute as @s[team=bw.pink] if score bw.respawn.pink board matches 2.. run tag @s remove bw.buy.canbuy
 
 tellraw @s[tag=!bw.buy.canbuy] ["§c你已经把它升到满级了！"]
 playsound minecraft:entity.enderman.teleport player @s[tag=!bw.buy.canbuy] ~ ~ ~ 1 0 1
@@ -30,7 +34,15 @@ execute as @s[team=bw.blue] if score bw.respawn.blue board matches 0 run scorebo
 execute as @s[team=bw.blue] if score bw.respawn.blue board matches 1 run scoreboard players set bw.buy.respawn.need board 10
 
 execute as @s[team=bw.yellow] if score bw.respawn.yellow board matches 0 run scoreboard players set bw.buy.respawn.need board 5
+execute as @s[team=bw.orange] if score bw.respawn.orange board matches 0 run scoreboard players set bw.buy.respawn.need board 5
+execute as @s[team=bw.black] if score bw.respawn.black board matches 0 run scoreboard players set bw.buy.respawn.need board 5
+execute as @s[team=bw.white] if score bw.respawn.white board matches 0 run scoreboard players set bw.buy.respawn.need board 5
+execute as @s[team=bw.pink] if score bw.respawn.pink board matches 0 run scoreboard players set bw.buy.respawn.need board 5
 execute as @s[team=bw.yellow] if score bw.respawn.yellow board matches 1 run scoreboard players set bw.buy.respawn.need board 10
+execute as @s[team=bw.orange] if score bw.respawn.orange board matches 1 run scoreboard players set bw.buy.respawn.need board 10
+execute as @s[team=bw.black] if score bw.respawn.black board matches 1 run scoreboard players set bw.buy.respawn.need board 10
+execute as @s[team=bw.white] if score bw.respawn.white board matches 1 run scoreboard players set bw.buy.respawn.need board 10
+execute as @s[team=bw.pink] if score bw.respawn.pink board matches 1 run scoreboard players set bw.buy.respawn.need board 10
 
 execute if score @s bw.tmp.dm >= bw.buy.respawn.need board run tag @s add bw.buy.success
 execute as @s[tag=bw.buy.success] if score bw.buy.respawn.need board matches 5 run clear @s diamond 5
@@ -46,7 +58,15 @@ execute as @s[tag=bw.buy.success,team=bw.blue] run scoreboard players add bw.res
 execute as @s[tag=bw.buy.success,team=bw.blue] run tellraw @a[team=bw.blue] [{"selector":"@s"},"§a购买了§6快速重生 ",{"score":{"objective":"board","name":"bw.respawn.blue"},"color":"gold"}]
 
 execute as @s[tag=bw.buy.success,team=bw.yellow] run scoreboard players add bw.respawn.yellow board 1
+execute as @s[tag=bw.buy.success,team=bw.orange] run scoreboard players add bw.respawn.orange board 1
+execute as @s[tag=bw.buy.success,team=bw.black] run scoreboard players add bw.respawn.black board 1
+execute as @s[tag=bw.buy.success,team=bw.white] run scoreboard players add bw.respawn.white board 1
+execute as @s[tag=bw.buy.success,team=bw.pink] run scoreboard players add bw.respawn.pink board 1
 execute as @s[tag=bw.buy.success,team=bw.yellow] run tellraw @a[team=bw.yellow] [{"selector":"@s"},"§a购买了§6快速重生 ",{"score":{"objective":"board","name":"bw.respawn.yellow"},"color":"gold"}]
+execute as @s[tag=bw.buy.success,team=bw.orange] run tellraw @a[team=bw.orange] [{"selector":"@s"},"§a购买了§6快速重生 ",{"score":{"objective":"board","name":"bw.respawn.orange"},"color":"gold"}]
+execute as @s[tag=bw.buy.success,team=bw.black] run tellraw @a[team=bw.black] [{"selector":"@s"},"§a购买了§6快速重生 ",{"score":{"objective":"board","name":"bw.respawn.black"},"color":"gold"}]
+execute as @s[tag=bw.buy.success,team=bw.white] run tellraw @a[team=bw.white] [{"selector":"@s"},"§a购买了§6快速重生 ",{"score":{"objective":"board","name":"bw.respawn.white"},"color":"gold"}]
+execute as @s[tag=bw.buy.success,team=bw.pink] run tellraw @a[team=bw.pink] [{"selector":"@s"},"§a购买了§6快速重生 ",{"score":{"objective":"board","name":"bw.respawn.pink"},"color":"gold"}]
 
 tellraw @s[tag=!bw.buy.success] ["§c你的资源不够买这个东西！你共需要：",{"score":{"objective":"board","name":"bw.buy.respawn.need"},"color":"red"},"§c个钻石。"]
 playsound minecraft:entity.enderman.teleport player @s[tag=!bw.buy.success] ~ ~ ~ 1 0 1

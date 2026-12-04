@@ -10,3 +10,7 @@ scoreboard players reset * pickblue
 scoreboard players reset * pickgreen
 scoreboard players reset * pickred
 scoreboard players reset * pickyellow
+scoreboard players reset * pickorange
+scoreboard players reset * pickblack
+scoreboard players reset * pickwhite
+scoreboard players reset * pickpink
