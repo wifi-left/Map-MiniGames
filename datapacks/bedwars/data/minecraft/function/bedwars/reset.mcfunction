@@ -33,8 +33,8 @@ bossbar set minigames:bedwars players
 bossbar set minigames:bedwars players @a[team=bw.wait]
 bossbar set minigames:bedwars visible true
 
-# -216 -31 299 -392 -1 121
-forceload add -216 300 -393 121
+# 游玩区域的 forceload 在 resets/resetover（复制完成后）统一添加；
+# 复制期间由 utils:reset 临时 forceload，复制完会清理
 
 scoreboard players reset @e[type=sheep,tag=bw.tntsheep]
 kill @e[type=sheep,tag=bw.tntsheep]
@@ -48,18 +48,12 @@ kill @e[tag=bw.tower.spawn]
 tag @a remove bw.scrolling
 
 scoreboard players set bw.state state -1
-schedule clear bedwars/resets/mogu
-schedule clear bedwars/resets/unnamed
-schedule clear bedwars/resets/space
-schedule clear bedwars/resets/special1
-schedule clear bedwars/resets/glassworld
-schedule clear bedwars/resets/shenjing
 scoreboard players set bw.reset board -11
 title @a[tag=bw.player] times 0 200 0
 gamemode spectator @a[tag=bw.player,gamemode=adventure]
 execute if score bw.mode board matches ..0 store result score bw.mode board run random value 1..7
 
-function minecraft:bedwars/check_loaded_and_start_reset
+function bedwars/resets/start
 
 scoreboard objectives modify bw.info displayname ["\u00a7e\u00a7l起床战争"]
 scoreboard players reset * bw.info

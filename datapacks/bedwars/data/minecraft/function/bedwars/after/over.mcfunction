@@ -1,3 +1,5 @@
+# 游戏结束：如果还有没跑完的地图复制，立即终止
+function utils:reset/cancel
 scoreboard players set bw.red.trap.1 board -1
 scoreboard players set bw.red.trap.2 board -1
 scoreboard players set bw.red.trap.3 board -1

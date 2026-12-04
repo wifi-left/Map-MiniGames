@@ -4,6 +4,8 @@
 ## 
 title @a[tag=bw.player] title ["\u00a7aBedwars"]
 title @a[tag=bw.player] subtitle ["\u00a7fEnjoy the game!"]
+# 游玩区域 forceload：复制已经结束，API 的临时 forceload 已清理，这里重新添加游戏期间需要的区域
+execute in minecraft:overworld run forceload add -216 300 -393 121
 execute as @e[tag=diamond,type=marker] at @s run summon minecraft:text_display ~ ~2.8 ~ {Tags:["bedwars","diamond.title"],text:"\u00a7b\u00a7l钻石生成点",CustomNameVisible:0b,billboard:"vertical",see_through:false,view_range:0.4f}
 execute as @e[tag=diamond,type=marker] at @s run summon minecraft:text_display ~ ~2.5 ~ {Tags:["bedwars","diamond.subtitle"],text:"To be edited",CustomNameVisible:0b,billboard:"vertical",see_through:false,view_range:0.4f}
 execute as @e[tag=emerald,type=marker] at @s run summon minecraft:text_display ~ ~2.8 ~ {Tags:["bedwars","emerald.title"],text:"\u00a72\u00a7l绿宝石生成点",CustomNameVisible:0b,billboard:"vertical",see_through:false,view_range:0.4f}
@@ -13,12 +15,6 @@ execute as @e[tag=emerald,type=marker] at @s run summon minecraft:armor_stand ~ 
 
 tellraw @a[tag=bw.player] ["§a重置完毕！"]
 scoreboard players set bw.reset board 0
-execute in airworld run forceload remove -573 299 -397 121
-execute in airworld run forceload remove -753 121 -577 299
-schedule clear bedwars/resets/mogu
-schedule clear bedwars/resets/unnamed
-# schedule clear bedwars/resets
-# schedule clear bedwars/resets/unnamed
 team join bw.wait @a[tag=GLOBAL.SPEC,team=bw.green]
 team join bw.wait @a[tag=GLOBAL.SPEC,team=bw.blue]
 team join bw.wait @a[tag=GLOBAL.SPEC,team=bw.red]

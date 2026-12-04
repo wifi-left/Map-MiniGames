@@ -20,6 +20,7 @@
 /dimensions/minecraft/the_nether
 /players
 /mcdoc
+/wiki_cache
 
 */.zcode/*
 **/.zcodeignore

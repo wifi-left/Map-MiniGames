@@ -11,16 +11,12 @@ execute if score tmp.canset board matches 0 run tellraw @s ["§c游戏仅管理�
 execute if score tmp.canset board matches 0 run playsound block.anvil.land player @s ~ ~ ~ 1 1 0
 execute if score tmp.canset board matches 0 run return 0
 
-## WARNING: Macros may be not fully supported yet.
 $scoreboard players add wolf.setting.$(setting) state 1
 
-## WARNING: Macros may be not fully supported yet.
 $execute if score wolf.setting.$(setting) state matches 2.. run scoreboard players set wolf.setting.$(setting) state 0
 
-## WARNING: Macros may be not fully supported yet.
 $execute if score wolf.setting.$(setting) state matches 1 run data modify block ~ ~ ~ front_text.messages[2] set value "\u00a7a[启用]"
 
-## WARNING: Macros may be not fully supported yet.
 $execute if score wolf.setting.$(setting) state matches 0 run data modify block ~ ~ ~ front_text.messages[2] set value "\u00a7c[禁用]"
 
 

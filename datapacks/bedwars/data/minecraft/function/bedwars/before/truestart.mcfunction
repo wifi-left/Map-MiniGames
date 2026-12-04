@@ -9,11 +9,6 @@ scoreboard players operation bw globle.game = globle globle.game
 scoreboard players operation bw.mode board = bw.map board
 tag @a[team=bw.wait] add bw.player
 execute as @a[team=bw.wait] at @s run playsound entity.ender_dragon.growl player @s
-schedule clear bedwars/resets/space
-schedule clear bedwars/resets/mogu
-schedule clear bedwars/resets/unnamed
-schedule clear bedwars/resets/glassworld
-schedule clear bedwars/resets/special1
 function minecraft:bedwars/reset
 
 

@@ -3,12 +3,8 @@
 ## If you encounter a problem, make an issue on https://github.com/wifi-left/Datapack-Upgrader
 ## 
 # say @a[tag=bw.play]
-schedule clear bedwars/resets/mogu
-schedule clear bedwars/resets/unnamed
-schedule clear bedwars/resets/space
-schedule clear bedwars/resets/special1
-schedule clear bedwars/resets/glassworld
-schedule clear bedwars/resets/siheyuan
+# 游戏中途终止：立即停止还没跑完的地图复制
+function utils:reset/cancel
 scoreboard players reset * bw.tmp.ir
 scoreboard players reset * bw.tmp.gd
 scoreboard players reset * bw.tmp.dm

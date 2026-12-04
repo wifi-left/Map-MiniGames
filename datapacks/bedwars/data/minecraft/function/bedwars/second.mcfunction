@@ -22,6 +22,9 @@ execute as @e[tag=bw.bug,scores={board=45..}] run kill @s
 ## 铁傀儡守卫：每秒刷新索敌目标与寿命
 execute as @e[tag=bw.golem] at @s run function minecraft:bedwars/item/golem_second
 
+## 最终对决凋灵：每秒检查/刷新仇恨（目标失效时才改锁最近的敌对玩家）
+execute as @e[type=wither,tag=bw.entity] at @s run function minecraft:bedwars/events/wither_second
+
 ## 魔法牛奶 / 无敌卷轴：按秒递减
 execute as @a[scores={bw.milk.t=1..}] run scoreboard players remove @s bw.milk.t 1
 execute as @a[tag=bw.milk,scores={bw.milk.t=..0}] run function minecraft:bedwars/item/milk_end

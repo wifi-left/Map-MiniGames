@@ -66,7 +66,7 @@ execute as @a[tag=bw.scrolling] at @s run function minecraft:bedwars/item/scroll
 
 
 ## Other
-spawnpoint @a[tag=bw.player] -225 9 111 0 0
+execute if score bw.state state matches 1..5 run function bedwars/resets/points/set_spawnpoint with storage bedwars:points spawnpoint
 
 kill @e[type=item,nbt={Item:{id:"minecraft:red_bed"}}]
 kill @e[type=item,nbt={Item:{id:"minecraft:blue_bed"}}]
@@ -114,3 +114,9 @@ execute as @a[tag=bw.player] if items entity @s weapon.offhand water_bucket[!cus
 function minecraft:bedwars/armor
 
 execute as @e[type=#bw_entities, x=-216, y=67, z=299, dx=-176, dy=5, dz=-178] run kill @s
+
+## 公共重置 API：重置进行中时每 tick 推进（放在 tick 末尾，避免收尾和下一局同 tick 启动）
+execute if score utils.reset.active state matches 1 run function utils:reset/tick
+
+## 定点工具：处理 debug 标记实体（逻辑在 debug/point_tick）
+execute if entity @e[tag=bw.debug.point] run function minecraft:bedwars/debug/point_tick
