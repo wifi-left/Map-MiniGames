@@ -87,7 +87,7 @@ data modify storage minecraft:t_says tasks.use append value {id:62,msg:["射出�
 data modify storage minecraft:t_says tasks.use append value {id:63,msg:["钓一次鱼"],time:8,start:"minecraft:t_says/scene/start/give_use",judge:"minecraft:t_says/scene/judging/none"}
 data modify storage minecraft:t_says tasks.use append value {id:64,msg:["吃掉一个面包"],time:6,start:"minecraft:t_says/scene/start/give_use",judge:"minecraft:t_says/scene/judging/none"}
 data modify storage minecraft:t_says tasks.use append value {id:65,msg:["喝掉一瓶药水"],time:6,start:"minecraft:t_says/scene/start/give_use",judge:"minecraft:t_says/scene/judging/none"}
-data modify storage minecraft:t_says tasks.use append value {id:66,msg:["放置一个白色羊毛"],time:6,start:"minecraft:t_says/scene/start/give_use",judge:"minecraft:t_says/scene/judging/none"}
+data modify storage minecraft:t_says tasks.use append value {id:66,msg:["吃一个白色羊毛"],time:6,start:"minecraft:t_says/scene/start/give_use",judge:"minecraft:t_says/scene/judging/none"}
 data modify storage minecraft:t_says tasks.use append value {id:67,msg:["别扔鸡蛋"],time:6,start:"minecraft:t_says/scene/start/give_use",judge:"minecraft:t_says/scene/judging/none",opts:{timeout:"all"}}
 
 ## ---- 方块站位类：混凝土（id -20..-11）----

@@ -1,4 +1,4 @@
-fill 203 40 393 163 20 353 air replace #t_says/scene_blocks strict
+fill 204 40 394 162 20 352 air replace #t_says/scene_blocks strict
 kill @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{"t_says_can_throw":true}}}}]
 # 战斗类任务的靶子（击杀木乃伊）与箭雨的临时标记
 kill @e[tag=t_says.target]
