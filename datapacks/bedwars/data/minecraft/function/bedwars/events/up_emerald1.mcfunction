@@ -2,8 +2,8 @@
 ## Datapack Upgrader v1.0.2 by wifi_left
 ## If you encounter a problem, make an issue on https://github.com/wifi-left/Datapack-Upgrader
 ## 
-# 事件：绿宝石升级 I（绿宝石 60s → 50s）；下一个事件 = 钻石升级 II（3:00）
-scoreboard players set bw.set.em board 1000
+# 事件：绿宝石升级 I（绿宝石 72s → 60s）；下一个事件 = 钻石升级 II（3:00）
+scoreboard players set bw.set.em board 1200
 
 scoreboard players set bw.event state 2
 scoreboard players set bw.event.countdown board 180

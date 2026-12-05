@@ -160,8 +160,8 @@ scoreboard players operation bw.event.time tick -= bw.event.countdown board
 execute store result bossbar minigames:bedwars value run scoreboard players get bw.event.time tick
 
 # 地图级生成器的基础速度（后面的升级事件会在此基础上加快）
-scoreboard players set bw.set.em board 1200
-scoreboard players set bw.set.dm board 960
+scoreboard players set bw.set.em board 1440
+scoreboard players set bw.set.dm board 1200
 
 # 双倍资源（mode 4）：所有生成器间隔减半（含每队的铁/金）
 scoreboard players set bw.half board 2
@@ -205,8 +205,7 @@ execute if score bw.mode state matches 7 if score bw.team.n board matches 2 run 
 execute if score bw.mode state matches 7 if score bw.team.n board matches 2 run scoreboard players set bw.lives.white board 10
 execute if score bw.mode state matches 7 if score bw.team.n board matches 2 run scoreboard players set bw.lives.pink board 10
 
-# 铁/金生成器按「离哪支队伍的基地（床）最近」打上队伍标签（只有铁和金分团队）
-function minecraft:bedwars/resets/gen_team_tag
+# 铁/金生成器的队伍标签已由 resets/points/*（build_points.py 生成）在召唤时写好，运行时不再按距离判定
 
 kill @e[type=item]
 
