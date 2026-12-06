@@ -37,5 +37,7 @@ execute if score bw.team.n board matches 8.. run scoreboard players display name
 
 # 8 队时侧边栏很满：隐藏两行“没有任何信息：0”
 # （保留 info1「游戏模式：xxx」和事件行 bw.event）
-execute if score bw.team.n board matches 8 run scoreboard players reset bw.info2 bw.info
-execute if score bw.team.n board matches 8 run scoreboard players reset bw.info3 bw.info
+execute if score bw.team.n board matches 5.. run scoreboard players reset bw.info2 bw.info
+execute if score bw.team.n board matches 5.. run scoreboard players reset bw.info3 bw.info
+execute if score bw.team.n board matches 7.. run scoreboard players reset bw.air4
+

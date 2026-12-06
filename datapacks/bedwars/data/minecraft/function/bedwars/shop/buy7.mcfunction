@@ -22,30 +22,30 @@ tellraw @s[tag=!bw.buy.canbuy] ["§c你已经把它升到满级了！"]
 playsound minecraft:entity.enderman.teleport player @s[tag=!bw.buy.canbuy] ~ ~ ~ 1 0 1
 execute as @s[tag=!bw.buy.canbuy] run return 0
 
-scoreboard players set bw.buy.haste.need board 4
-execute as @s[team=bw.green] if score bw.haste.green board matches 0 run scoreboard players set bw.buy.haste.need board 4
-execute as @s[team=bw.green] if score bw.haste.green board matches 1 run scoreboard players set bw.buy.haste.need board 6
+scoreboard players set bw.buy.haste.need board 6
+execute as @s[team=bw.green] if score bw.haste.green board matches 0 run scoreboard players set bw.buy.haste.need board 6
+execute as @s[team=bw.green] if score bw.haste.green board matches 1 run scoreboard players set bw.buy.haste.need board 8
 
-execute as @s[team=bw.red] if score bw.haste.red board matches 0 run scoreboard players set bw.buy.haste.need board 4
-execute as @s[team=bw.red] if score bw.haste.red board matches 1 run scoreboard players set bw.buy.haste.need board 6
+execute as @s[team=bw.red] if score bw.haste.red board matches 0 run scoreboard players set bw.buy.haste.need board 6
+execute as @s[team=bw.red] if score bw.haste.red board matches 1 run scoreboard players set bw.buy.haste.need board 8
 
-execute as @s[team=bw.yellow] if score bw.haste.yellow board matches 0 run scoreboard players set bw.buy.haste.need board 4
-execute as @s[team=bw.orange] if score bw.haste.orange board matches 0 run scoreboard players set bw.buy.haste.need board 4
-execute as @s[team=bw.black] if score bw.haste.black board matches 0 run scoreboard players set bw.buy.haste.need board 4
-execute as @s[team=bw.white] if score bw.haste.white board matches 0 run scoreboard players set bw.buy.haste.need board 4
-execute as @s[team=bw.pink] if score bw.haste.pink board matches 0 run scoreboard players set bw.buy.haste.need board 4
-execute as @s[team=bw.yellow] if score bw.haste.yellow board matches 1 run scoreboard players set bw.buy.haste.need board 6
-execute as @s[team=bw.orange] if score bw.haste.orange board matches 1 run scoreboard players set bw.buy.haste.need board 6
-execute as @s[team=bw.black] if score bw.haste.black board matches 1 run scoreboard players set bw.buy.haste.need board 6
-execute as @s[team=bw.white] if score bw.haste.white board matches 1 run scoreboard players set bw.buy.haste.need board 6
-execute as @s[team=bw.pink] if score bw.haste.pink board matches 1 run scoreboard players set bw.buy.haste.need board 6
+execute as @s[team=bw.yellow] if score bw.haste.yellow board matches 0 run scoreboard players set bw.buy.haste.need board 6
+execute as @s[team=bw.orange] if score bw.haste.orange board matches 0 run scoreboard players set bw.buy.haste.need board 6
+execute as @s[team=bw.black] if score bw.haste.black board matches 0 run scoreboard players set bw.buy.haste.need board 6
+execute as @s[team=bw.white] if score bw.haste.white board matches 0 run scoreboard players set bw.buy.haste.need board 6
+execute as @s[team=bw.pink] if score bw.haste.pink board matches 0 run scoreboard players set bw.buy.haste.need board 6
+execute as @s[team=bw.yellow] if score bw.haste.yellow board matches 1 run scoreboard players set bw.buy.haste.need board 8
+execute as @s[team=bw.orange] if score bw.haste.orange board matches 1 run scoreboard players set bw.buy.haste.need board 8
+execute as @s[team=bw.black] if score bw.haste.black board matches 1 run scoreboard players set bw.buy.haste.need board 8
+execute as @s[team=bw.white] if score bw.haste.white board matches 1 run scoreboard players set bw.buy.haste.need board 8
+execute as @s[team=bw.pink] if score bw.haste.pink board matches 1 run scoreboard players set bw.buy.haste.need board 8
 
-execute as @s[team=bw.blue] if score bw.haste.blue board matches 0 run scoreboard players set bw.buy.haste.need board 4
-execute as @s[team=bw.blue] if score bw.haste.blue board matches 1 run scoreboard players set bw.buy.haste.need board 6
+execute as @s[team=bw.blue] if score bw.haste.blue board matches 0 run scoreboard players set bw.buy.haste.need board 6
+execute as @s[team=bw.blue] if score bw.haste.blue board matches 1 run scoreboard players set bw.buy.haste.need board 8
 
 execute if score @s bw.tmp.dm >= bw.buy.haste.need board run tag @s add bw.buy.success
-execute as @s[tag=bw.buy.success] if score bw.buy.haste.need board matches 4 run clear @s diamond 4
 execute as @s[tag=bw.buy.success] if score bw.buy.haste.need board matches 6 run clear @s diamond 6
+execute as @s[tag=bw.buy.success] if score bw.buy.haste.need board matches 8 run clear @s diamond 8
 
 
 execute as @s[tag=bw.buy.success,team=bw.green] run scoreboard players add bw.haste.green board 1

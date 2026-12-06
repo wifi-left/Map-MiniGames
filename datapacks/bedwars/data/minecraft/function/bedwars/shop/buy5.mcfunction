@@ -60,11 +60,17 @@ execute as @s[team=bw.blue] if score bw.sharpness.blue board matches 1 run score
 execute as @s[team=bw.blue] if score bw.sharpness.blue board matches 2 run scoreboard players set bw.buy.sharpness.need board 30
 execute as @s[team=bw.blue] if score bw.sharpness.blue board matches 3 run scoreboard players set bw.buy.sharpness.need board 40
 
+# 8 队模式：价格减半（向下取整）；4 队模式保持原价
+scoreboard players set bw.buy.half board 2
+execute if score bw.team.n board matches 8 run scoreboard players operation bw.buy.sharpness.need board /= bw.buy.half board
 execute if score @s bw.tmp.dm >= bw.buy.sharpness.need board run tag @s add bw.buy.success
 execute as @s[tag=bw.buy.success] if score bw.buy.sharpness.need board matches 8 run clear @s diamond 8
 execute as @s[tag=bw.buy.success] if score bw.buy.sharpness.need board matches 20 run clear @s diamond 20
 execute as @s[tag=bw.buy.success] if score bw.buy.sharpness.need board matches 30 run clear @s diamond 30
 execute as @s[tag=bw.buy.success] if score bw.buy.sharpness.need board matches 40 run clear @s diamond 40
+execute as @s[tag=bw.buy.success] if score bw.buy.sharpness.need board matches 4 run clear @s diamond 4
+execute as @s[tag=bw.buy.success] if score bw.buy.sharpness.need board matches 10 run clear @s diamond 10
+execute as @s[tag=bw.buy.success] if score bw.buy.sharpness.need board matches 15 run clear @s diamond 15
 
 execute as @s[tag=bw.buy.success,team=bw.green] run scoreboard players add bw.sharpness.green board 1
 execute as @s[tag=bw.buy.success,team=bw.green] run tellraw @a[team=bw.green] [{"selector":"@s"},"§a购买了§6团队锋利 ",{"score":{"objective":"board","name":"bw.sharpness.green"},"color":"gold"},"§a（对之后发放的剑生效）"]

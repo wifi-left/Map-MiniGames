@@ -83,6 +83,7 @@ function utils:reset/start {map:"mogu"}
     dest_min: [x, y, z]
   },
   setup: "命名空间:路径",        // 复制完成后、清 forceload 前执行（生成点位/标记）
+  fillbiome: "minecraft:plains", // 可选：复制时把粘贴盒填成该生物群系
   on_step: "命名空间:路径",      // 每批完成后执行（进度显示，可选）
   on_finish: "命名空间:路径"     // 全部完成后执行（重新加游玩区 forceload、开局逻辑）
 }
@@ -90,6 +91,7 @@ function utils:reset/start {map:"mogu"}
 
 - `game`：清场范围；**粘贴盒之外的部分会被清成空气**，粘贴盒本身由复制覆盖。
 - `copy`：源区域尺寸决定粘贴盒大小：粘贴盒 = `dest_min` + `(source_max - source_min)`。
+- `fillbiome`（可选）：每批复制完成后，对同一目标区域执行 `fillbiome`，把整个粘贴盒填成该生物群系（写生物群系 id，例如 `"minecraft:plains"`）。
 - `setup` 在临时 forceload 还在时执行；`on_finish` 在 forceload 已移除后执行。
 
 ### 生命周期
@@ -124,7 +126,7 @@ function utils:reset/start {map:"mogu"}
 | 3 | 东侧（`粘贴盒.max.x + 1` ~ `game.max.x`，只取粘贴盒 y 范围） |
 | 4 | 北侧（`game.min.z` ~ `粘贴盒.min.z - 1`，只取粘贴盒 x/y 范围） |
 | 5 | 南侧（`粘贴盒.max.z + 1` ~ `game.max.z`，只取粘贴盒 x/y 范围） |
-| 6 | 复制源区域 → 粘贴盒（`clone ... strict`） |
+| 6 | 复制源区域 → 粘贴盒（`clone ... strict`）；配置了 `fillbiome` 时同批次执行 `fillbiome` |
 
 ### 分批与性能
 

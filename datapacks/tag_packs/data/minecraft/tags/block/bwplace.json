@@ -17,6 +17,7 @@
     "glowstone",
     "sea_lantern",
     "slime_block",
-    "bedrock"
+    "bedrock",
+    "beacon"
   ]
 }

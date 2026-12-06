@@ -60,7 +60,13 @@ execute as @s[team=bw.blue] if score bw.forge.blue board matches 1 run scoreboar
 execute as @s[team=bw.blue] if score bw.forge.blue board matches 2 run scoreboard players set bw.buy.forge.need board 12
 execute as @s[team=bw.blue] if score bw.forge.blue board matches 3 run scoreboard players set bw.buy.forge.need board 16
 
+# 8 队模式：锻造炉价格 4/8/12/16 -> 2/4/8/16；4 队模式保持原价
+execute if score bw.team.n board matches 8 if score bw.buy.forge.need board matches 4 run scoreboard players set bw.buy.forge.need board 2
+execute if score bw.team.n board matches 8 if score bw.buy.forge.need board matches 8 run scoreboard players set bw.buy.forge.need board 4
+execute if score bw.team.n board matches 8 if score bw.buy.forge.need board matches 12 run scoreboard players set bw.buy.forge.need board 8
+execute if score bw.team.n board matches 8 if score bw.buy.forge.need board matches 16 run scoreboard players set bw.buy.forge.need board 16
 execute if score @s bw.tmp.dm >= bw.buy.forge.need board run tag @s add bw.buy.success
+execute as @s[tag=bw.buy.success] if score bw.buy.forge.need board matches 2 run clear @s diamond 2
 execute as @s[tag=bw.buy.success] if score bw.buy.forge.need board matches 4 run clear @s diamond 4
 execute as @s[tag=bw.buy.success] if score bw.buy.forge.need board matches 8 run clear @s diamond 8
 execute as @s[tag=bw.buy.success] if score bw.buy.forge.need board matches 12 run clear @s diamond 12

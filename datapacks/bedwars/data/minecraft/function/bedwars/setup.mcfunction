@@ -43,4 +43,11 @@ scoreboard objectives add pickblack minecraft.mined:minecraft.black_bed
 scoreboard objectives add pickwhite minecraft.mined:minecraft.white_bed
 scoreboard objectives add pickpink minecraft.mined:minecraft.pink_bed
 
-
+# team modify bw.blue prefix ["",{text:"🛏 蓝",bold:true,color:blue},{text:" | ",color:dark_gray}]
+# team modify bw.red prefix ["",{text:"🛏 红",bold:true,color:red},{text:" | ",color:dark_gray}]
+# team modify bw.yellow prefix ["",{text:"🛏 黄",bold:true,color:yellow},{text:" | ",color:dark_gray}]
+# team modify bw.green prefix ["",{text:"🛏 绿",bold:true,color:green},{text:" | ",color:dark_gray}]
+# team modify bw.black prefix ["",{text:"🛏 黑",bold:true,color:black},{text:" | ",color:dark_gray}]
+# team modify bw.white prefix ["",{text:"🛏 白",bold:true,color:white},{text:" | ",color:dark_gray}]
+# team modify bw.orange prefix ["",{text:"🛏 橙",bold:true,color:"#F9801D"},{text:" | ",color:dark_gray}]
+# team modify bw.pink prefix ["",{text:"🛏 粉",bold:true,color:"#F38BAA"},{text:" | ",color:dark_gray}]

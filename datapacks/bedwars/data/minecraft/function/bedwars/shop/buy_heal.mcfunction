@@ -23,30 +23,35 @@ tellraw @s[tag=!bw.buy.canbuy] ["§c你已经把它升到满级了！"]
 playsound minecraft:entity.enderman.teleport player @s[tag=!bw.buy.canbuy] ~ ~ ~ 1 0 1
 execute as @s[tag=!bw.buy.canbuy] run return 0
 
-scoreboard players set bw.buy.heal.need board 1
-execute as @s[team=bw.green] if score bw.heal.green board matches 0 run scoreboard players set bw.buy.heal.need board 1
-execute as @s[team=bw.green] if score bw.heal.green board matches 1 run scoreboard players set bw.buy.heal.need board 2
+scoreboard players set bw.buy.heal.need board 3
+execute as @s[team=bw.green] if score bw.heal.green board matches 0 run scoreboard players set bw.buy.heal.need board 3
+execute as @s[team=bw.green] if score bw.heal.green board matches 1 run scoreboard players set bw.buy.heal.need board 5
 
-execute as @s[team=bw.red] if score bw.heal.red board matches 0 run scoreboard players set bw.buy.heal.need board 1
-execute as @s[team=bw.red] if score bw.heal.red board matches 1 run scoreboard players set bw.buy.heal.need board 2
+execute as @s[team=bw.red] if score bw.heal.red board matches 0 run scoreboard players set bw.buy.heal.need board 3
+execute as @s[team=bw.red] if score bw.heal.red board matches 1 run scoreboard players set bw.buy.heal.need board 5
 
-execute as @s[team=bw.blue] if score bw.heal.blue board matches 0 run scoreboard players set bw.buy.heal.need board 1
-execute as @s[team=bw.blue] if score bw.heal.blue board matches 1 run scoreboard players set bw.buy.heal.need board 2
+execute as @s[team=bw.blue] if score bw.heal.blue board matches 0 run scoreboard players set bw.buy.heal.need board 3
+execute as @s[team=bw.blue] if score bw.heal.blue board matches 1 run scoreboard players set bw.buy.heal.need board 5
 
-execute as @s[team=bw.yellow] if score bw.heal.yellow board matches 0 run scoreboard players set bw.buy.heal.need board 1
-execute as @s[team=bw.orange] if score bw.heal.orange board matches 0 run scoreboard players set bw.buy.heal.need board 1
-execute as @s[team=bw.black] if score bw.heal.black board matches 0 run scoreboard players set bw.buy.heal.need board 1
-execute as @s[team=bw.white] if score bw.heal.white board matches 0 run scoreboard players set bw.buy.heal.need board 1
-execute as @s[team=bw.pink] if score bw.heal.pink board matches 0 run scoreboard players set bw.buy.heal.need board 1
-execute as @s[team=bw.yellow] if score bw.heal.yellow board matches 1 run scoreboard players set bw.buy.heal.need board 2
-execute as @s[team=bw.orange] if score bw.heal.orange board matches 1 run scoreboard players set bw.buy.heal.need board 2
-execute as @s[team=bw.black] if score bw.heal.black board matches 1 run scoreboard players set bw.buy.heal.need board 2
-execute as @s[team=bw.white] if score bw.heal.white board matches 1 run scoreboard players set bw.buy.heal.need board 2
-execute as @s[team=bw.pink] if score bw.heal.pink board matches 1 run scoreboard players set bw.buy.heal.need board 2
+execute as @s[team=bw.yellow] if score bw.heal.yellow board matches 0 run scoreboard players set bw.buy.heal.need board 3
+execute as @s[team=bw.orange] if score bw.heal.orange board matches 0 run scoreboard players set bw.buy.heal.need board 3
+execute as @s[team=bw.black] if score bw.heal.black board matches 0 run scoreboard players set bw.buy.heal.need board 3
+execute as @s[team=bw.white] if score bw.heal.white board matches 0 run scoreboard players set bw.buy.heal.need board 3
+execute as @s[team=bw.pink] if score bw.heal.pink board matches 0 run scoreboard players set bw.buy.heal.need board 3
+execute as @s[team=bw.yellow] if score bw.heal.yellow board matches 1 run scoreboard players set bw.buy.heal.need board 5
+execute as @s[team=bw.orange] if score bw.heal.orange board matches 1 run scoreboard players set bw.buy.heal.need board 5
+execute as @s[team=bw.black] if score bw.heal.black board matches 1 run scoreboard players set bw.buy.heal.need board 5
+execute as @s[team=bw.white] if score bw.heal.white board matches 1 run scoreboard players set bw.buy.heal.need board 5
+execute as @s[team=bw.pink] if score bw.heal.pink board matches 1 run scoreboard players set bw.buy.heal.need board 5
 
+# 8 队模式：治疗池回到 1 / 2 钻
+execute if score bw.team.n board matches 8 if score bw.buy.heal.need board matches 3 run scoreboard players set bw.buy.heal.need board 1
+execute if score bw.team.n board matches 8 if score bw.buy.heal.need board matches 5 run scoreboard players set bw.buy.heal.need board 2
 execute if score @s bw.tmp.dm >= bw.buy.heal.need board run tag @s add bw.buy.success
 execute as @s[tag=bw.buy.success] if score bw.buy.heal.need board matches 1 run clear @s diamond 1
 execute as @s[tag=bw.buy.success] if score bw.buy.heal.need board matches 2 run clear @s diamond 2
+execute as @s[tag=bw.buy.success] if score bw.buy.heal.need board matches 3 run clear @s diamond 3
+execute as @s[tag=bw.buy.success] if score bw.buy.heal.need board matches 5 run clear @s diamond 5
 
 execute as @s[tag=bw.buy.success,team=bw.green] run scoreboard players add bw.heal.green board 1
 execute as @s[tag=bw.buy.success,team=bw.green] run tellraw @a[team=bw.green] [{"selector":"@s"},"§a购买了§6治疗池 ",{"score":{"objective":"board","name":"bw.heal.green"},"color":"gold"}]

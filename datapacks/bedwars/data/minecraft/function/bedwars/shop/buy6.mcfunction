@@ -59,9 +59,18 @@ execute as @s[team=bw.blue] if score bw.armor.blue board matches 1 run scoreboar
 execute as @s[team=bw.blue] if score bw.armor.blue board matches 2 run scoreboard players set bw.buy.armor.need board 20
 execute as @s[team=bw.blue] if score bw.armor.blue board matches 3 run scoreboard players set bw.buy.armor.need board 30
 
+# 8 队模式：保护价格 5/10/20/30 -> 2/4/8/16；4 队模式保持原价
+execute if score bw.team.n board matches 8 if score bw.buy.armor.need board matches 5 run scoreboard players set bw.buy.armor.need board 2
+execute if score bw.team.n board matches 8 if score bw.buy.armor.need board matches 10 run scoreboard players set bw.buy.armor.need board 4
+execute if score bw.team.n board matches 8 if score bw.buy.armor.need board matches 20 run scoreboard players set bw.buy.armor.need board 8
+execute if score bw.team.n board matches 8 if score bw.buy.armor.need board matches 30 run scoreboard players set bw.buy.armor.need board 16
 execute if score @s bw.tmp.dm >= bw.buy.armor.need board run tag @s add bw.buy.success
+execute as @s[tag=bw.buy.success] if score bw.buy.armor.need board matches 2 run clear @s diamond 2
+execute as @s[tag=bw.buy.success] if score bw.buy.armor.need board matches 4 run clear @s diamond 4
 execute as @s[tag=bw.buy.success] if score bw.buy.armor.need board matches 5 run clear @s diamond 5
+execute as @s[tag=bw.buy.success] if score bw.buy.armor.need board matches 8 run clear @s diamond 8
 execute as @s[tag=bw.buy.success] if score bw.buy.armor.need board matches 10 run clear @s diamond 10
+execute as @s[tag=bw.buy.success] if score bw.buy.armor.need board matches 16 run clear @s diamond 16
 execute as @s[tag=bw.buy.success] if score bw.buy.armor.need board matches 20 run clear @s diamond 20
 execute as @s[tag=bw.buy.success] if score bw.buy.armor.need board matches 30 run clear @s diamond 30
 

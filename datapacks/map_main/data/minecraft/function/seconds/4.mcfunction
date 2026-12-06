@@ -14,12 +14,16 @@ bossbar set minecraft:boom players @a[team=boom]
 
 
 tag @a[tag=bw.player] remove bw.player
+
 tag @a[team=bw.blue] add bw.player
 tag @a[team=bw.green] add bw.player
 tag @a[team=bw.yellow] add bw.player
 tag @a[team=bw.red] add bw.player
+tag @a[team=bw.orange] add bw.player
+tag @a[team=bw.black] add bw.player
+tag @a[team=bw.white] add bw.player
+tag @a[team=bw.pink] add bw.player
 tag @a[team=bw.wait] add bw.player
-
 
 execute if entity @a[tag=bw.player] run function minecraft:bedwars/second
 execute unless entity @a[tag=bw.player] unless score bw.state state matches 0 run function minecraft:bedwars/second

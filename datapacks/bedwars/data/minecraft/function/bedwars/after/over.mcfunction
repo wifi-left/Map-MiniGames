@@ -70,3 +70,4 @@ execute as @e[tag=bw.pf] at @s run function minecraft:bedwars/item/platform_retr
 tag @a remove bw.scrolling
 function minecraft:bedwars/resets/clear_entities
 
+team modify bw.wait prefix ["",{text:"🛏 等待",bold:true,color:aqua},{text:" | ",color:dark_gray}]

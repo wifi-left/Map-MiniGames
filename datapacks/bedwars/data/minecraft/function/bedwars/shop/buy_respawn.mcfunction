@@ -44,9 +44,13 @@ execute as @s[team=bw.black] if score bw.respawn.black board matches 1 run score
 execute as @s[team=bw.white] if score bw.respawn.white board matches 1 run scoreboard players set bw.buy.respawn.need board 10
 execute as @s[team=bw.pink] if score bw.respawn.pink board matches 1 run scoreboard players set bw.buy.respawn.need board 10
 
+# 8 队模式：价格减半（向下取整）；4 队模式保持原价
+scoreboard players set bw.buy.half board 2
+execute if score bw.team.n board matches 8 run scoreboard players operation bw.buy.respawn.need board /= bw.buy.half board
 execute if score @s bw.tmp.dm >= bw.buy.respawn.need board run tag @s add bw.buy.success
 execute as @s[tag=bw.buy.success] if score bw.buy.respawn.need board matches 5 run clear @s diamond 5
 execute as @s[tag=bw.buy.success] if score bw.buy.respawn.need board matches 10 run clear @s diamond 10
+execute as @s[tag=bw.buy.success] if score bw.buy.respawn.need board matches 2 run clear @s diamond 2
 
 execute as @s[tag=bw.buy.success,team=bw.green] run scoreboard players add bw.respawn.green board 1
 execute as @s[tag=bw.buy.success,team=bw.green] run tellraw @a[team=bw.green] [{"selector":"@s"},"§a购买了§6快速重生 ",{"score":{"objective":"board","name":"bw.respawn.green"},"color":"gold"}]

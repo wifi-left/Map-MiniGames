@@ -29,6 +29,8 @@ title @a[tag=bw.player] reset
 title @a[tag=bw.player] title ["\u00a7eBedwars"]
 title @a[tag=bw.player] subtitle ["\u00a7a游戏开始！"]
 
+team modify bw.wait prefix ["",{text:"🛏 旁观",bold:true,color:gray},{text:" | ",color:dark_gray}]
+
 execute if score bw.custom_team board matches 0 run function bedwars/before/selected_team
 
 # 组队优先的分队：全部参与人数（已手动选队 + 等待分配）交给统一分队 API
@@ -160,7 +162,7 @@ scoreboard players operation bw.event.time tick -= bw.event.countdown board
 execute store result bossbar minigames:bedwars value run scoreboard players get bw.event.time tick
 
 # 地图级生成器的基础速度（后面的升级事件会在此基础上加快）
-scoreboard players set bw.set.em board 1440
+scoreboard players set bw.set.em board 1800
 scoreboard players set bw.set.dm board 1200
 
 # 双倍资源（mode 4）：所有生成器间隔减半（含每队的铁/金）

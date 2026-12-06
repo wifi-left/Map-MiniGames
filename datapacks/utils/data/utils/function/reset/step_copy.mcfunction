@@ -25,4 +25,18 @@ execute store result storage utils:reset op.dest_x int 1 run scoreboard players 
 execute store result storage utils:reset op.dest_y int 1 run scoreboard players get utils.reset.bdy state
 execute store result storage utils:reset op.dest_z int 1 run scoreboard players get utils.reset.bdz state
 
+# 这一批的目标区域另一角（尺寸与源批次相同），给可选的 fillbiome 用
+scoreboard players operation utils.reset.bdx2 state = utils.reset.bx2 state
+scoreboard players operation utils.reset.bdx2 state -= utils.reset.bx1 state
+scoreboard players operation utils.reset.bdx2 state += utils.reset.bdx state
+scoreboard players operation utils.reset.bdy2 state = utils.reset.by2 state
+scoreboard players operation utils.reset.bdy2 state -= utils.reset.by1 state
+scoreboard players operation utils.reset.bdy2 state += utils.reset.bdy state
+scoreboard players operation utils.reset.bdz2 state = utils.reset.bz2 state
+scoreboard players operation utils.reset.bdz2 state -= utils.reset.bz1 state
+scoreboard players operation utils.reset.bdz2 state += utils.reset.bdz state
+
 function utils:reset/op_clone with storage utils:reset op
+
+# 可选：把这一批对应的粘贴区域填成 current.fillbiome 指定的生物群系
+execute if data storage utils:reset current.fillbiome run function utils:reset/fillbiome_batch

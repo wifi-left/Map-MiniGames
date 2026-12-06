@@ -52,6 +52,9 @@ function bedwars/shop/resetshop
 ## Events
 execute if score bw.state state matches 1.. run function bedwars/events/eventsecond
 
+## 出生点 / 商店附近的放置保护（每秒一次）
+function minecraft:bedwars/protect/tick
+
 # 建造高度限制（上限 y116）：只清理“接近限高”的玩家/实体附近，不再每秒清整个扩大后的限高带
 # 121~122 是新增的两层屏障，属于硬顶，不参与清理
 # 玩家能放置的最高位置大约在脚下 +6 格，因此只处理 y>=110 的目标；半径 8 覆盖放置距离

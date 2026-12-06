@@ -2,7 +2,7 @@
 ## Datapack Upgrader v1.0.2 by wifi_left
 ## If you encounter a problem, make an issue on https://github.com/wifi-left/Datapack-Upgrader
 ## 
-# 事件：绿宝石升级 III（绿宝石 48s → 36s）；下一个事件 = 床破坏（5:00）
+# 事件：绿宝石升级 III（绿宝石 54s → 36s）；下一个事件 = 床破坏（5:00）
 scoreboard players set bw.set.em board 720
 
 scoreboard players set bw.event state 6
