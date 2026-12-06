@@ -1,0 +1,31 @@
+{
+    "criteria": {
+        "a": {
+            "trigger": "minecraft:entity_hurt_player",
+            "conditions": {
+                "player": {
+                    "type": "entity_properties",
+                    "entity": "this",
+                    "predicate": {
+                        "team": "play.killer"
+                    }
+                },
+                "damage": {
+                    "source_entity": {
+                        "entity_type": "player",
+                        "team": "play.killer",
+                        "nbt": "{SelectedItem:{components:{\"minecraft:custom_data\":{killer_item:\"knife\"}}}}"
+                    }
+                }
+            }
+        }
+    },
+    "requirements": [
+        [
+            "a"
+        ]
+    ],
+    "rewards": {
+        "function": "killerever/knife/hurt"
+    }
+}

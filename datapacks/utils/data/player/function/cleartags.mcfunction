@@ -158,3 +158,16 @@ tag @s remove zombie.nehelp
 tag @s remove parkouring
 tag @s remove mazing
 tag @s remove play.total
+
+scoreboard players reset @s killer.by
+scoreboard players reset @s bw.tmp.dm
+scoreboard players reset @s bw.tmp.em
+scoreboard players reset @s bw.tmp.ir
+scoreboard players reset @s bw.tmp.gd
+
+# 密室杀手：临时计分状态（冷却 / 本局得分）
+scoreboard players reset @s killer.cd
+scoreboard players reset @s killer.points
+
+# 密室杀手：中途退出会残留的半持久标签（加完当 tick 就删的临时标签不在这里）
+tag @s remove killer.keykill

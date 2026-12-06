@@ -96,4 +96,4 @@
     If the function is called by a `/[function](https://minecraft.wiki/w/Commands/function "Commands/function")` command, its return value and successfulness is returned to the `/[function](https://minecraft.wiki/w/Commands/function "Commands/function")` command. See also `/[function](https://minecraft.wiki/w/Commands/function "Commands/function")` article for the details.
     
     If the function is called by a `/[execute](https://minecraft.wiki/w/Commands/execute "Commands/execute") if function` command, its return value is checked whether it is not `0`.
-16. 实用工具脚本写入 `../debug/scripts/`
+16. 实用工具脚本写入 `../debug/scripts/`; 工具存放在 `../debug/tools/`

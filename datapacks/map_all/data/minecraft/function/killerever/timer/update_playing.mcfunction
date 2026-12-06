@@ -1,0 +1,3 @@
+function minecraft:killerever/timer/calc
+function minecraft:killerever/timer/format with storage killer:timer args
+function minecraft:killerever/timer/name_playing with storage killer:timer fmt

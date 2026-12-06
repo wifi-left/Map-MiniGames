@@ -129,6 +129,15 @@ scoreboard objectives add spec trigger ["\u00a77全局旁观者操作"]
 scoreboard objectives remove quickplay
 scoreboard objectives add quickplay trigger "快速加入"
 scoreboard objectives add music_trigger trigger "音乐操作"
+# 密室杀手：手枪手动冷却
+scoreboard objectives remove killer.cd
+scoreboard objectives add killer.cd dummy "密室杀手枪冷却"
+# 密室杀手：击杀者记录（值 = 击杀者的 park.uuid）
+scoreboard objectives remove killer.by
+scoreboard objectives add killer.by dummy "密室杀手击杀者"
+# 密室杀手：小游戏派对本局得分（杀手 获胜3+存活1；平民 获胜2+存活1+击杀过杀手1，上限 4）
+scoreboard objectives remove killer.points
+scoreboard objectives add killer.points dummy "密室杀手本局得分"
 
 scoreboard objectives remove globle.game
 scoreboard players set globle globle.game 1
@@ -150,6 +159,14 @@ bossbar set minecraft:battle color green
 bossbar set minecraft:battle max 60
 
 bossbar set minecraft:battle value 0
+# 密室杀手：回合倒计时 bossbar
+bossbar remove killerever:timer
+bossbar add killerever:timer "密室杀手"
+bossbar set killerever:timer color red
+bossbar set killerever:timer style progress
+bossbar set killerever:timer max 16
+bossbar set killerever:timer value 0
+bossbar set killerever:timer players
 # function selfcheck/check
 say §b§l若您是第一次使用此地图，请管理员（或者控制台）先运行 §6/function selfcheck/check §b§l检查兼容情况。§a(建议在有玩家的情况下测试)
 say 建议您安装 https://modrinth.com/mod/speech-manager-by-command-scoreboard 模组（仅需服务端），即可在需要的时候控制玩家说话，提升游戏体验感。
@@ -205,6 +222,8 @@ execute unless score GENERAL.dev_mode board matches 1 run function minecraft:dev
 execute in overworld run forceload remove -1 -1 0 0 
 execute in overworld run forceload add -1 -1 0 0 
 
-# 注册快捷开始游戏的自动ID与加入命令（供 /trigger quickplay set <id> 使用）
-scoreboard players set quickplay.showmode temp 0
-function minecraft:lobby/quickplay/quickplay_lists
+# 注册快捷开始游戏的自动ID与加入命令，并一次性构建对话框缓存（供 /trigger quickplay set <id> 使用）
+function minecraft:lobby/quickplay/build
+# 密室杀手设置默认值
+function minecraft:killerever/settings/init
+function minecraft:killerever/timer/init
