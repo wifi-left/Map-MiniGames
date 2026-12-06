@@ -1,1 +1,1 @@
-tellraw @s ["\u00a7aMap Version: \u00a7b\u00a7l2026.11.22 (17:12:19)"]
+tellraw @s ["\u00a7aMap Version: \u00a7b\u00a7l2026.12.06 (17:54:22)"]
