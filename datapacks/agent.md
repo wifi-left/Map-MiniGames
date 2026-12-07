@@ -97,3 +97,4 @@
     
     If the function is called by a `/[execute](https://minecraft.wiki/w/Commands/execute "Commands/execute") if function` command, its return value is checked whether it is not `0`.
 16. 实用工具脚本写入 `../debug/scripts/`; 工具存放在 `../debug/tools/`
+17. 一些提示信息（包括一些通用API代码）：`../note.md`

@@ -2,6 +2,8 @@
 ## Datapack Upgrader v1.0.2 by wifi_left
 ## If you encounter a problem, make an issue on https://github.com/wifi-left/Datapack-Upgrader
 ## 
+# 地图选择：0=随机，1=庄园之歌，2=洞窟之家，3=雪山
+execute unless score hideseek.settings.map state matches 0..3 run scoreboard players set hideseek.settings.map state 0
 scoreboard players operation hideseek.settings.map board = hideseek.settings.map state
 execute if score hideseek.settings.map board matches 0 store result score hideseek.settings.map board run random value 1..3
 scoreboard players set start.player tick 0

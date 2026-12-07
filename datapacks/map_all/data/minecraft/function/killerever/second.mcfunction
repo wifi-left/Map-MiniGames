@@ -8,7 +8,7 @@ effect give @a[team=play.killer,gamemode=adventure] minecraft:resistance 5 25 tr
 
 # 全员隐形靴子：每秒检查，没有/不是本局靴子就补发（两张地图通用）
 # 灵魂绑定 + 免摔伤 100 + 攻击伤害 -2 + 着火时间 -100%（attribute 不显示在 tooltip）
-execute as @a[team=play.killer,gamemode=adventure] unless items entity @s armor.feet leather_boots[custom_data~{killer:1}] run item replace entity @s armor.feet with leather_boots[custom_data={killer:1},enchantments={binding_curse:1},unbreakable={},attribute_modifiers=[{id:"fall",type:safe_fall_distance,amount:100,operation:"add_value"},{id:"killer.boots.attack",type:attack_damage,amount:-2,operation:"add_value"},{id:"killer.boots.fire",type:burning_time,amount:-100,operation:"add_multiplied_total"}],item_model="air",tooltip_display={hide_tooltip:true}]
+execute as @a[team=play.killer,gamemode=adventure] unless items entity @s armor.feet leather[custom_data~{killer:1}] run item replace entity @s armor.feet with leather[equippable={slot:"feet"},custom_data={killer:1},enchantments={binding_curse:1},unbreakable={},attribute_modifiers=[{id:"fall",type:safe_fall_distance,amount:100,operation:"add_value"},{id:"killer.boots.attack",type:attack_damage,amount:-2,operation:"add_value"},{id:"killer.boots.fire",type:burning_time,amount:-100,operation:"add_multiplied_total"}],item_model="air",tooltip_display={hide_tooltip:true}]
 
 # 人数统计（只算冒险模式的存活玩家）
 scoreboard players set play.killer.player tick 0
@@ -51,3 +51,6 @@ tag @a remove killer.cd.ending
 
 # 10 金锭自动兑换
 execute if score killer.state state matches 2 as @a[team=play.killer,gamemode=adventure] run function minecraft:killerever/game/exchange
+
+# 织布机弹跳（仅 1 号地图 Trial Chambers：站在织布机上方获得漂浮）
+execute if score killer.map.now board matches 1 as @a[team=play.killer,gamemode=!spectator] at @s if block ~ ~-2 ~ loom run effect give @s levitation 1 15 true

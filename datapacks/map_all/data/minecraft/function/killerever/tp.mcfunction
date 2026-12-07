@@ -14,8 +14,9 @@ tag @a remove killer.saver
 tag @a remove killer.runner
 tag @a remove killer.tobeassained
 
-# 清理两张图的 forceload（cleanup 正常已移除，这里兜底）
+# 清理各图的 forceload（cleanup 正常已移除，这里兜底）
 schedule clear minecraft:killerever/maps/cleanup
 forceload remove -382 -407 -284 -309
 forceload remove -281 -394 -209 -303
+forceload remove 180 -620 256 -478
 bossbar set killerever:timer players

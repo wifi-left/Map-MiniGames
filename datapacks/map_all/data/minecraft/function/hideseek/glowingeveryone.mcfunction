@@ -9,5 +9,6 @@ title @a[team=hide.play.hun] subtitle ["\u00a7e发光 2 秒"]
 title @a[team=hide.play.ani] actionbar ["\u00a7a事件：\u00a7e发光 2 秒"]
 execute as @e[tag=hide.wtf] run function minecraft:hideseek/during/ran_block_tp
 execute as @e[tag=hide.wtf] at @s align xyz run tp @s ~ ~ ~
+execute as @e[tag=hide.wtf] run function minecraft:hideseek/during/fake_mimic
 
 

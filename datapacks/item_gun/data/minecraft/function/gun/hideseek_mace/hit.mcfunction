@@ -9,6 +9,8 @@ execute as @a[tag=hitted] unless data entity @s {Invulnerable:1b} run damage @s 
 
 execute as @a[tag=hitted] at @s run function gun/hideseek_mace/foreach
 tag @s remove sel
+# 瞬间弹道不会再经过 gun/move 的收尾，这里负责清掉命中标记
+tag @a[tag=hitted] remove hitted
 
 tag @a[tag=hit.player] remove hit.player
 function gun/die

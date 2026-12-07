@@ -24,19 +24,22 @@ bossbar set killerever:timer color yellow
 bossbar set killerever:timer max 16
 bossbar set killerever:timer value 16
 
-# 地图选择：0=随机，1=Trial Chambers（旧地图），2=巨树度假村（新地图）
-execute unless score killer.map state matches 0..2 run scoreboard players set killer.map state 0
+# 地图选择：0=随机，1=Trial Chambers（旧地图），2=巨树度假村（新地图），3=雪山村庄
+execute unless score killer.map state matches 0..3 run scoreboard players set killer.map state 0
 scoreboard players operation killer.map.now board = killer.map state
-execute if score killer.map.now board matches 0 store result score killer.map.now board run random value 1..2
+execute if score killer.map.now board matches 0 store result score killer.map.now board run random value 1..3
 execute if score killer.map.now board matches 1 run tellraw @a[team=play.killer] ["\n§b§l密室杀手 ＞ §6本次地图：§aTrial Chambers\n"]
 execute if score killer.map.now board matches 2 run tellraw @a[team=play.killer] ["\n§b§l密室杀手 ＞ §6本次地图：§a巨树度假村\n"]
+execute if score killer.map.now board matches 3 run tellraw @a[team=play.killer] ["\n§b§l密室杀手 ＞ §6本次地图：§a雪山村庄\n"]
 
 # 地图重置：先移除残留 forceload，再加；cleanup 等区块加载后清理掉落物，最后移除 forceload
 schedule clear minecraft:killerever/maps/cleanup
 execute if score killer.map.now board matches 1 run forceload remove -281 -394 -209 -303
 execute if score killer.map.now board matches 2 run forceload remove -382 -407 -284 -309
+execute if score killer.map.now board matches 3 run forceload remove 180 -620 256 -478
 execute if score killer.map.now board matches 1 run forceload add -281 -394 -209 -303
 execute if score killer.map.now board matches 2 run forceload add -382 -407 -284 -309
+execute if score killer.map.now board matches 3 run forceload add 180 -620 256 -478
 function minecraft:killerever/maps/cleanup
 
 spawnpoint @a[team=play.killer] -232 -60 -308
@@ -47,3 +50,4 @@ scoreboard players set killer.time tick 16
 # 先只把玩家分散到地图，身份等到 15 秒后再分配
 execute if score killer.map.now board matches 1 as @a[team=play.killer,gamemode=adventure] in overworld run function minecraft:killerever/maps/player_pos_old
 execute if score killer.map.now board matches 2 as @a[team=play.killer,gamemode=adventure] in overworld run function minecraft:killerever/maps/player_pos_grove
+execute if score killer.map.now board matches 3 as @a[team=play.killer,gamemode=adventure] in overworld run function minecraft:killerever/maps/player_pos_snow
