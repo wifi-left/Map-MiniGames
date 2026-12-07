@@ -1,5 +1,5 @@
-# 巨树度假村：开局玩家分散点（8 个出生点）
-execute store result score killer.temp temp run random value 1..8
+# 巨树度假村：开局玩家分散点（36 个出生点）
+execute store result score killer.temp temp run random value 1..36
 execute if score killer.temp temp matches 1 run tp @s -358 -38 -392 0 0
 execute if score killer.temp temp matches 2 run tp @s -365 -38 -370 0 0
 execute if score killer.temp temp matches 3 run tp @s -362 -38 -358 0 0
@@ -8,3 +8,31 @@ execute if score killer.temp temp matches 5 run tp @s -365 -38 -346 0 0
 execute if score killer.temp temp matches 6 run tp @s -358 -38 -324 0 0
 execute if score killer.temp temp matches 7 run tp @s -361 -47 -334 0 0
 execute if score killer.temp temp matches 8 run tp @s -360 -47 -382 0 0
+execute if score killer.temp temp matches 9 run tp @s -339 -47 -352 0 0
+execute if score killer.temp temp matches 10 run tp @s -339 -47 -363 0 0
+execute if score killer.temp temp matches 11 run tp @s -328 -47 -363 0 0
+execute if score killer.temp temp matches 12 run tp @s -329 -47 -353 0 0
+execute if score killer.temp temp matches 13 run tp @s -312 -47 -358 0 0
+execute if score killer.temp temp matches 14 run tp @s -305 -47 -358 0 0
+execute if score killer.temp temp matches 15 run tp @s -313 -47 -344 0 0
+execute if score killer.temp temp matches 16 run tp @s -318 -47 -348 0 0
+execute if score killer.temp temp matches 17 run tp @s -318 -47 -341 0 0
+execute if score killer.temp temp matches 18 run tp @s -319 -47 -326 0 0
+execute if score killer.temp temp matches 19 run tp @s -319 -47 -318 0 0
+execute if score killer.temp temp matches 20 run tp @s -325 -47 -317 0 0
+execute if score killer.temp temp matches 21 run tp @s -325 -47 -325 0 0
+execute if score killer.temp temp matches 22 run tp @s -321 -47 -394 0 0
+execute if score killer.temp temp matches 23 run tp @s -327 -47 -396 0 0
+execute if score killer.temp temp matches 24 run tp @s -326 -47 -390 0 0
+execute if score killer.temp temp matches 25 run tp @s -358 -38 -375 0 0
+execute if score killer.temp temp matches 26 run tp @s -358 -38 -368 0 0
+execute if score killer.temp temp matches 27 run tp @s -358 -38 -349 0 0
+execute if score killer.temp temp matches 28 run tp @s -358 -38 -342 0 0
+execute if score killer.temp temp matches 29 run tp @s -358 -47 -343 0 0
+execute if score killer.temp temp matches 30 run tp @s -358 -47 -350 0 0
+execute if score killer.temp temp matches 31 run tp @s -358 -47 -366 0 0
+execute if score killer.temp temp matches 32 run tp @s -358 -47 -374 0 0
+execute if score killer.temp temp matches 33 run tp @s -356 -47 -358 0 0
+execute if score killer.temp temp matches 34 run tp @s -360 -47 -358 0 0
+execute if score killer.temp temp matches 35 run tp @s -367 -47 -354 0 0
+execute if score killer.temp temp matches 36 run tp @s -367 -47 -362 0 0

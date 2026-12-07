@@ -167,6 +167,7 @@ bossbar set killerever:timer style progress
 bossbar set killerever:timer max 16
 bossbar set killerever:timer value 0
 bossbar set killerever:timer players
+bossbar set killerever:timer players @a[team=play.killer]
 # function selfcheck/check
 say §b§l若您是第一次使用此地图，请管理员（或者控制台）先运行 §6/function selfcheck/check §b§l检查兼容情况。§a(建议在有玩家的情况下测试)
 say 建议您安装 https://modrinth.com/mod/speech-manager-by-command-scoreboard 模组（仅需服务端），即可在需要的时候控制玩家说话，提升游戏体验感。

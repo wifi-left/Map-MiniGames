@@ -4,7 +4,14 @@
     {
       "entries": [
         {
-          "type": "minecraft:empty"
+          "type": "minecraft:item",
+          "name": "paper",
+          "modifier": {
+            "type": "set_custom_data",
+            "tag": {
+              "fishing.tmp": true
+            }
+          }
         }
       ],
       "rolls": 1

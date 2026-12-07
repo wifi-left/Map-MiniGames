@@ -2,7 +2,9 @@
   "criteria": {
     "on_fishing_up": {
       "trigger": "minecraft:fishing_rod_hooked",
-      "conditions": {}
+      "conditions": {
+        "item": {}
+      }
     }
   },
   "requirements": [

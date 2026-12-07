@@ -4,8 +4,12 @@
 # 死亡区兜底
 execute positioned -232 -60 -308 as @a[team=play.killer,distance=0..2,gamemode=adventure] at @s run function minecraft:killerever/died
 
-# 老地图：所有存活玩家强制穿隐形靴子（灵魂绑定 + 免摔伤）
-execute if score killer.map.now board matches 1 as @a[team=play.killer,gamemode=adventure] at @s unless items entity @s armor.feet leather_boots[custom_data~{killer:1}] run item replace entity @s armor.feet with leather_boots[custom_data={killer:1},enchantments={binding_curse:1},unbreakable={},attribute_modifiers=[{id:"fall",type:safe_fall_distance,amount:100,operation:"add_value"}],item_model="air",tooltip_display={hide_tooltip:true}]
+# 环境伤害：触碰即淘汰（岩浆 / 硫磺尖刺尖端 / 滴水石锥尖端，仅游戏进行中）
+execute if score killer.state state matches 2 as @a[team=play.killer,gamemode=adventure] at @s if block ~ ~ ~ lava run function minecraft:killerever/died
+execute if score killer.state state matches 2 as @a[team=play.killer,gamemode=adventure] at @s if block ~ ~-1 ~ sulfur_spike[thickness=tip,vertical_direction=up] run function minecraft:killerever/died
+execute if score killer.state state matches 2 as @a[team=play.killer,gamemode=adventure] at @s if block ~ ~-1 ~ minecraft:pointed_dripstone[thickness=tip,vertical_direction=up] run function minecraft:killerever/died
+
+# 老地图的隐形靴子已改到 second.mcfunction 里统一每秒补发（两张地图通用）
 
 # 飞刀（arrow）飞行 + 粒子轨迹
 execute as @e[type=arrow,tag=killer.knife.fly] at @s run function minecraft:killerever/item/knife_arrow_tick

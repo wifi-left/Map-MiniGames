@@ -6,6 +6,10 @@ spawnpoint @a[team=play.killer] -232 -60 -308
 # 持续无敌：每秒刷新 5 秒抗性提升 25（只防伤害，不防飞刀/枪的逻辑淘汰）
 effect give @a[team=play.killer,gamemode=adventure] minecraft:resistance 5 25 true
 
+# 全员隐形靴子：每秒检查，没有/不是本局靴子就补发（两张地图通用）
+# 灵魂绑定 + 免摔伤 100 + 攻击伤害 -2 + 着火时间 -100%（attribute 不显示在 tooltip）
+execute as @a[team=play.killer,gamemode=adventure] unless items entity @s armor.feet leather_boots[custom_data~{killer:1}] run item replace entity @s armor.feet with leather_boots[custom_data={killer:1},enchantments={binding_curse:1},unbreakable={},attribute_modifiers=[{id:"fall",type:safe_fall_distance,amount:100,operation:"add_value"},{id:"killer.boots.attack",type:attack_damage,amount:-2,operation:"add_value"},{id:"killer.boots.fire",type:burning_time,amount:-100,operation:"add_multiplied_total"}],item_model="air",tooltip_display={hide_tooltip:true}]
+
 # 人数统计（只算冒险模式的存活玩家）
 scoreboard players set play.killer.player tick 0
 scoreboard players set play.killer.killer tick 0
@@ -29,6 +33,10 @@ execute if score killer.state state matches 2 if score killer.time tick matches 
 # 金锭生成（每 4 秒）
 scoreboard players add killer.2second tick 1
 execute if score killer.2second tick matches 4 run function minecraft:killerever/2second
+
+# 老地图：药水兑换用的炼药锅自动回满（仅旧图有这两个兑换点）
+execute if score killer.map.now board matches 1 positioned -264 -48 -361 run function minecraft:killerever/special/cauldron_cooldown
+execute if score killer.map.now board matches 1 positioned -238 -31 -383 run function minecraft:killerever/special/cauldron_cooldown
 
 # 手枪冷却
 tag @a[team=play.killer,scores={killer.cd=1}] add killer.cd.ending

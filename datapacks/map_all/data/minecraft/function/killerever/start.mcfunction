@@ -16,6 +16,8 @@ scoreboard players set @a killer.points 0
 tag @a remove killer.keykill
 
 # 15 秒身份公布倒计时 bossbar
+clear @a[team=play.killer]
+effect clear @a[team=play.killer]
 bossbar set killerever:timer players @a[team=play.killer]
 bossbar set killerever:timer name "§c§l密室杀手 §r§7· §e身份公布倒计时"
 bossbar set killerever:timer color yellow

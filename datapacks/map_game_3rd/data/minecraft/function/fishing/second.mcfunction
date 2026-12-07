@@ -9,3 +9,4 @@ scoreboard players set 10 board 10
 scoreboard players operation fishing.temp temp %= 10 board
 execute if score fishing.state state matches 3 if score fishing.temp temp matches 0 run function minecraft:fishing/show_rank
 # execute in airworld run fill -57 -63 652 -135 -62 574 air
+clear @a[team=fishing] paper[custom_data~{"fishing.tmp":true}]
