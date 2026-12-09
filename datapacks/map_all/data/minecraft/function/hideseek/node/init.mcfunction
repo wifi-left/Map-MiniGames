@@ -25,6 +25,7 @@ execute if score hide.enabledcnt board matches 3..5 run function hideseek/node/s
 # 节点进度 / 点亮 / 拆除记录清零
 scoreboard players set hide.litcnt board 0
 scoreboard players set hide.lithold board -1
+scoreboard players set hide.litlock board 0
 scoreboard players set hide.nodehint board 0
 scoreboard players set hide.n1 board 0
 scoreboard players set hide.n2 board 0

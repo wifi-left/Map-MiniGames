@@ -18,7 +18,6 @@ scoreboard players set @s hide.cd.fly 0
 scoreboard players set @s hide.cd.gun 0
 scoreboard players set @s hide.award 0
 clear @s carved_pumpkin[custom_data~{hide_down:1}]
-tag @s remove hide.selfrevive
 tag @s remove hide.flying
 tag @s remove hide.cosplay
 tag @s remove hide.completer

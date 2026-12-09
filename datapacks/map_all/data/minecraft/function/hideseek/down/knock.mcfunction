@@ -10,6 +10,9 @@ scoreboard players set hide.tauntbonus board 0
 execute if score @s hide.tauntwin matches 1.. run scoreboard players set hide.tauntbonus board 1
 execute at @s as @a[team=hide.play.hun,gamemode=adventure,distance=..32,sort=nearest,limit=1] run function hideseek/down/attacker_award
 
+# 只剩 1 名躲藏者：被击倒直接转化为猎人
+execute if score hide.animalscount board matches 1 run return run function hideseek/down/last_convert
+
 # 倒地时长：猎/躲比例越高，转化越慢（15 / 20 / 25 / 30 秒）
 scoreboard players set @s hide.down 15
 execute if score hide.huntscount board = hide.animalscount board run scoreboard players set @s hide.down 20
@@ -18,10 +21,6 @@ scoreboard players operation hide.temp board = hide.animalscount board
 scoreboard players set 2 temp 2
 scoreboard players operation hide.temp board *= 2 temp
 execute if score hide.huntscount board >= hide.temp board run scoreboard players set @s hide.down 30
-
-# 小局保护：只剩 1 个动物时，第一次倒地改为 10 秒后自救
-execute if score hide.animalscount board matches 1 unless entity @s[tag=hide.selfrevive] run scoreboard players set @s hide.down 10
-execute if score hide.animalscount board matches 1 unless entity @s[tag=hide.selfrevive] run tag @s add hide.selfrevive
 
 # 清除嘲讽 / 气息 / 救援进度
 scoreboard players set @s hide.taunt 0

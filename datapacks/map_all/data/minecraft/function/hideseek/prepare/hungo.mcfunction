@@ -5,15 +5,15 @@ scoreboard players set hide.state state 1
 scoreboard players set hide.gunlock board 20
 scoreboard players set hide.ranktimer board 0
 scoreboard players set hide.lithold board -1
-# 正式开始：移除准备阶段的高亮方块
-kill @e[tag=hide.node_glow]
+scoreboard players set hide.litlock board 15
+# 猎人出发后保留准备阶段的节点高亮，不再移除
 # 猎人出发时刷新一次补给箱（清空后按战利品表重填）
 function hideseek/supply/refill_all
 effect clear @a[team=hide.play.hun,gamemode=adventure] minecraft:slowness
 execute as @a[team=hide.play.hun,gamemode=adventure] run function hideseek/config/hun_spawn
 execute as @a[team=hide.play.hun,gamemode=adventure] run function hideseek/during/hunitem
 
-tellraw @a[team=hide.play.ani] [{"text":"\n[躲猫猫] 猎人出动！请小心！\n",color:"red"},{"text":"站到节点 3 格内即可开始点亮；全部点亮并守到最后 60 秒获胜。\n",color:"green"}]
+tellraw @a[team=hide.play.ani] [{"text":"\n[躲猫猫] 猎人出动！请小心！\n",color:"red"},{"text":"猎人出发 15 秒后才能点亮节点；全部点亮并守到最后 60 秒获胜。\n",color:"green"}]
 tellraw @a[team=hide.play.hun] [{"text":"\n[躲猫猫] 出发！前 20 秒枪械不可用。\n",color:"gold"}]
 tellraw @a[team=hide.play.ani] [{"text":"[躲猫猫] 补给箱已刷新。","color":"green"}]
 tellraw @a[team=hide.play.hun] [{"text":"[躲猫猫] 补给箱已刷新。","color":"green"}]

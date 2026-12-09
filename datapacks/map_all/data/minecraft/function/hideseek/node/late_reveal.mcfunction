@@ -1,6 +1,6 @@
 ##
 ## 躲猫猫：70% 进度仍未集齐节点 → 高亮全部已启用节点
-## 只放 block_display 轮廓，不改变节点方块与点亮状态。
+## 只放 block_display 轮廓，不改变节点方块与点亮状态；已高亮的节点自动跳过。
 ##
 execute if score hide.e1 board matches 1 run function hideseek/node/late_reveal_one with storage hideseek:map nodes[0]
 execute if score hide.e2 board matches 1 run function hideseek/node/late_reveal_one with storage hideseek:map nodes[1]
