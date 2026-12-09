@@ -52,9 +52,8 @@ execute if score hide.need board matches 4.. run scoreboard players set hide.nee
 function hideseek/reset_players
 function hideseek/roles/distribute
 
-# 节点启用 + 准备阶段光柱展示
+# 节点启用（高亮改到猎人出发后）
 function hideseek/node/init
-function hideseek/node/reveal
 
 scoreboard players operation hide.huntgo board = hide.prepare board
 scoreboard players set hide.gunlock board 20

@@ -25,7 +25,7 @@ execute as @e[type=snowball] at @s if block ~ ~-1 ~ soul_sand if block ~ ~ ~ wat
 scoreboard players add hide.tickcnt board 1
 execute if score hide.tickcnt board matches 10.. run scoreboard players set hide.tickcnt board 0
 execute if score hide.tickcnt board matches 0 run function hideseek/track/footstep
-execute if score hide.tickcnt board matches 0 run function hideseek/node/beam
+execute if score hide.state state matches 1 if score hide.tickcnt board matches 0 run function hideseek/node/beam
 # 每 0.25 秒：靠近节点的即时提示
 execute if score hide.state state matches 1 if score hide.tickcnt board matches 5 run function hideseek/node/prompt_ani
 execute if score hide.state state matches 1 if score hide.tickcnt board matches 5 run function hideseek/node/prompt_hun

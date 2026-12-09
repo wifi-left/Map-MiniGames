@@ -6,7 +6,8 @@ scoreboard players set hide.gunlock board 20
 scoreboard players set hide.ranktimer board 0
 scoreboard players set hide.lithold board -1
 scoreboard players set hide.litlock board 15
-# 猎人出发后保留准备阶段的节点高亮，不再移除
+# 猎人出发后再高亮全部节点，避免躲藏者提前蹲点
+function hideseek/node/reveal
 # 猎人出发时刷新一次补给箱（清空后按战利品表重填）
 function hideseek/supply/refill_all
 effect clear @a[team=hide.play.hun,gamemode=adventure] minecraft:slowness
