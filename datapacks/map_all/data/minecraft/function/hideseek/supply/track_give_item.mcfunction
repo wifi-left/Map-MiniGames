@@ -1,0 +1,1 @@
+$give @s minecraft:compass[minecraft:max_stack_size=1,minecraft:custom_data={hide_use:"tracker"},minecraft:item_name="\u00a7d追踪盘",minecraft:lore=[{text:"指针指向最近敌人最后的坐标",color:"gray",italic:false}],minecraft:lodestone_tracker={target:{dimension:"$(dim)",pos:[I;$(x),$(y),$(z)]},tracked:false}]

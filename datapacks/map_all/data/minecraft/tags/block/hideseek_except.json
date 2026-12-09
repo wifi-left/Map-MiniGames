@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "#air",
+    "light",
+    "structure_void",
+    "water",
+    "lava",
+    "barrier"
+  ]
+}
+

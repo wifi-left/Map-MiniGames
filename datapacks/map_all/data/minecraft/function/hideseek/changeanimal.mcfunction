@@ -7,11 +7,6 @@ execute as @e[tag=hide.animals,tag=hide.cosplay] if score @s LRS_START_DJS = @a[
 tag @s remove seel
 
 # 空气/不可见方块不允许伪装（#hideseek 通过 #bwplace 包含 replaceable）
-execute at @s align xyz if block ~ ~-0.3 ~ air run return run function hideseek/changeanimal_fail
-execute at @s align xyz if block ~ ~-0.3 ~ cave_air run return run function hideseek/changeanimal_fail
-execute at @s align xyz if block ~ ~-0.3 ~ void_air run return run function hideseek/changeanimal_fail
-execute at @s align xyz if block ~ ~-0.3 ~ light run return run function hideseek/changeanimal_fail
-execute at @s align xyz if block ~ ~-0.3 ~ structure_void run return run function hideseek/changeanimal_fail
 
 item replace block 0 2 0 container.0 with air
 execute at @s align xyz if block ~ ~-0.3 ~ #hideseek run summon minecraft:block_display ~ ~ ~ {Invulnerable:1b,Tags:["hianimal","hide.animals","neww"],block_state:"minecraft:diamond_block"}
@@ -34,3 +29,4 @@ tag @e[tag=neww] remove neww
 tag @e remove shouldtp
 
 advancement grant @s only games/hide_block_animal
+return 1

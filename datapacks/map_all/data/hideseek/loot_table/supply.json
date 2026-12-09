@@ -1,0 +1,196 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 4,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:paper",
+          "weight": 28,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:max_stack_size": 1,
+              "minecraft:consumable": {
+                "consume_seconds": 0.0,
+                "animation": "none",
+                "sound": "minecraft:item.brush.brushing.gravel",
+                "has_consume_particles": false,
+                "on_consume_effects": []
+              },
+              "minecraft:custom_data": {"hide_use": "speed"},
+              "minecraft:custom_name": "\u00a7b疾行雪花\u00a77 - 右键使用",
+              "minecraft:item_model": "minecraft:snowball",
+              "minecraft:lore": [{"text": "一次性道具", "color": "dark_gray", "italic": false}]
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:paper",
+          "weight": 20,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:max_stack_size": 1,
+              "minecraft:consumable": {
+                "consume_seconds": 0.0,
+                "animation": "none",
+                "sound": "minecraft:item.brush.brushing.gravel",
+                "has_consume_particles": false,
+                "on_consume_effects": []
+              },
+              "minecraft:custom_data": {"hide_use": "smoke"},
+              "minecraft:custom_name": "\u00a77烟雾\u00a77 - 右键使用",
+              "minecraft:item_model": "minecraft:gunpowder",
+              "minecraft:lore": [{"text": "一次性道具", "color": "dark_gray", "italic": false}]
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:splash_potion",
+          "weight": 5,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:custom_name": "\u00a7e眩晕药水",
+              "minecraft:potion_contents": {
+                "custom_effects": [
+                  {"id": "minecraft:slowness", "duration": 100, "amplifier": 1},
+                  {"id": "minecraft:blindness", "duration": 100, "amplifier": 0}
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:paper",
+          "weight": 2,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:max_stack_size": 1,
+              "minecraft:consumable": {
+                "consume_seconds": 0.0,
+                "animation": "none",
+                "sound": "minecraft:item.brush.brushing.gravel",
+                "has_consume_particles": false,
+                "on_consume_effects": []
+              },
+              "minecraft:custom_data": {"hide_use": "track"},
+              "minecraft:custom_name": "\u00a7d追踪盘\u00a77 - 右键使用",
+              "minecraft:item_model": "minecraft:compass",
+              "minecraft:lore": [{"text": "一次性道具", "color": "dark_gray", "italic": false}]
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:paper",
+          "weight": 13,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:max_stack_size": 1,
+              "minecraft:consumable": {
+                "consume_seconds": 0.0,
+                "animation": "none",
+                "sound": "minecraft:item.brush.brushing.gravel",
+                "has_consume_particles": false,
+                "on_consume_effects": []
+              },
+              "minecraft:custom_data": {"hide_use": "repair"},
+              "minecraft:custom_name": "\u00a7a修补器\u00a77 - 右键使用",
+              "minecraft:item_model": "minecraft:amethyst_shard",
+              "minecraft:lore": [{"text": "一次性道具", "color": "dark_gray", "italic": false}]
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:paper",
+          "weight": 10,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:max_stack_size": 1,
+              "minecraft:consumable": {
+                "consume_seconds": 0.0,
+                "animation": "none",
+                "sound": "minecraft:item.brush.brushing.gravel",
+                "has_consume_particles": false,
+                "on_consume_effects": []
+              },
+              "minecraft:custom_data": {"hide_use": "radar"},
+              "minecraft:custom_name": "\u00a7c雷达\u00a77 - 右键使用",
+              "minecraft:item_model": "minecraft:spyglass",
+              "minecraft:lore": [{"text": "一次性道具", "color": "dark_gray", "italic": false}]
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:paper",
+          "weight": 8,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:max_stack_size": 1,
+              "minecraft:consumable": {
+                "consume_seconds": 0.0,
+                "animation": "none",
+                "sound": "minecraft:item.brush.brushing.gravel",
+                "has_consume_particles": false,
+                "on_consume_effects": []
+              },
+              "minecraft:custom_data": {"hide_use": "decoy"},
+              "minecraft:custom_name": "\u00a77诱饵\u00a77 - 右键使用",
+              "minecraft:item_model": "minecraft:oak_planks",
+              "minecraft:lore": [{"text": "一次性道具", "color": "dark_gray", "italic": false}]
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stick",
+          "weight": 12,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:max_stack_size": 1,
+              "minecraft:enchantments": {"minecraft:knockback": 2},
+              "minecraft:custom_data": {"hide_use": "knockback"},
+              "minecraft:custom_name": "\u00a7e击退棒",
+              "minecraft:lore": [{"text": "左键：击退目标（不造成倒地）", "color": "gray", "italic": false}]
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:paper",
+          "weight": 2,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:max_stack_size": 1,
+              "minecraft:consumable": {
+                "consume_seconds": 0.0,
+                "animation": "none",
+                "sound": "minecraft:item.brush.brushing.gravel",
+                "has_consume_particles": false,
+                "on_consume_effects": []
+              },
+              "minecraft:custom_data": {"hide_use": "reveal"},
+              "minecraft:custom_name": "\u00a7d全图高亮\u00a77 - 右键使用",
+              "minecraft:item_model": "minecraft:ender_eye",
+              "minecraft:lore": [{"text": "高亮敌方全队 2 秒", "color": "gray", "italic": false}]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -228,3 +228,47 @@ function minecraft:lobby/quickplay/build
 # 密室杀手设置默认值
 function minecraft:killerever/settings/init
 function minecraft:killerever/timer/init
+
+# 躲猫猫：贡献值/倒地/救援等按玩家保存的计分项
+scoreboard objectives remove hide.cp
+scoreboard objectives remove hide.surv
+scoreboard objectives remove hide.survtime
+scoreboard objectives remove hide.down
+scoreboard objectives remove hide.rescue
+scoreboard objectives remove hide.sup
+scoreboard objectives remove hide.taunt
+scoreboard objectives remove hide.tauntwin
+scoreboard objectives remove hide.breath
+scoreboard objectives remove hide.once
+scoreboard objectives remove hide.smoke
+scoreboard objectives remove hide.ray
+scoreboard objectives remove hide.cd.disguise
+scoreboard objectives remove hide.cd.decoy
+scoreboard objectives remove hide.cd.fly
+scoreboard objectives remove hide.cd.gun
+scoreboard objectives remove hide.award
+scoreboard objectives add hide.cp dummy "躲猫猫|贡献值"
+scoreboard objectives add hide.surv dummy "躲猫猫|存活计分次数"
+scoreboard objectives add hide.survtime dummy "躲猫猫|存活计时"
+scoreboard objectives add hide.down dummy "躲猫猫|倒地剩余秒数"
+scoreboard objectives add hide.rescue dummy "躲猫猫|救援进度"
+scoreboard objectives add hide.sup dummy "躲猫猫|补给领取阶段"
+scoreboard objectives add hide.taunt dummy "躲猫猫|嘲讽表现"
+scoreboard objectives add hide.tauntwin dummy "躲猫猫|嘲讽判定"
+scoreboard objectives add hide.breath dummy "躲猫猫|气息"
+scoreboard objectives add hide.once dummy "躲猫猫|是否已被计过分"
+scoreboard objectives add hide.smoke dummy "躲猫猫|烟雾剩余秒数"
+scoreboard objectives add hide.ray dummy "躲猫猫|枪械弹道剩余格数"
+scoreboard objectives add hide.cd.disguise dummy "躲猫猫|伪装冷却"
+scoreboard objectives add hide.cd.decoy dummy "躲猫猫|诱饵冷却"
+scoreboard objectives add hide.cd.fly dummy "躲猫猫|飞行冷却"
+scoreboard objectives add hide.cd.gun dummy "躲猫猫|枪械冷却"
+scoreboard objectives add hide.award dummy "躲猫猫|本局得分"
+
+# 躲猫猫 bossbar（时间 / 节点 / 存活）
+bossbar remove minecraft:hideseek
+bossbar add minecraft:hideseek "躲猫猫"
+bossbar set minecraft:hideseek color blue
+bossbar set minecraft:hideseek max 300
+# 躲猫猫设置默认值（地图 / 猎人数量 / 节点数量）
+function minecraft:hideseek/settings/init

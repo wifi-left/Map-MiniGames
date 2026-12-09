@@ -1,17 +1,16 @@
 ##
-## Datapack Upgrader v1.0.2 by wifi_left
-## If you encounter a problem, make an issue on https://github.com/wifi-left/Datapack-Upgrader
-## 
+## 躲猫猫：躲藏者进场（以玩家为 @s 执行）
+##
 team join hide.play.ani
 clear @s
-# give @s 
-# item replace entity @s inventory.26 with arrow
-# give @s 
+effect clear @s
+effect give @s minecraft:invisibility infinite 0 true
+effect give @s minecraft:water_breathing infinite 0 true
+gamemode adventure @s
 scoreboard players set @s LRS_START_DJS 1
-# 按当前地图分发开局位置（详见 hideseek/maps/<n>/ani_spawn）
-function hideseek/maps/ani_spawn
-
+function hideseek/reset_player
+execute unless score @s park.uuid matches 1.. run function minecraft:team/lib/ensure_uuid
+function hideseek/during/aniitem
+function hideseek/config/ani_spawn
 function hideseek/defaultanimal
-
-tellraw @s ["\n§b   你的身份是：躲藏者。\n§6温馨提示：§b潜行时可以让方块对其。"]
-
+tellraw @s [{"text":"\n[躲猫猫] 你的身份是：",color:"aqua"},{"text":"躲藏者",color:"green"},{"text":"\n点亮全部节点，或坚持到时间结束。潜行+静止可让伪装完全对齐。\n",color:"gray"}]

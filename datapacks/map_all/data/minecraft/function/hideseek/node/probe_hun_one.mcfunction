@@ -1,0 +1,1 @@
+$execute if score hide.e$(id) board matches 1 positioned $(x) $(y) $(z) if entity @a[team=hide.play.hun,gamemode=adventure,distance=..2,limit=1] run function hideseek/node/dismantle {id:$(id),x:$(x),y:$(y),z:$(z)}

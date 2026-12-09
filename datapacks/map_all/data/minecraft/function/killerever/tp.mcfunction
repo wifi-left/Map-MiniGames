@@ -18,5 +18,5 @@ tag @a remove killer.tobeassained
 schedule clear minecraft:killerever/maps/cleanup
 forceload remove -382 -407 -284 -309
 forceload remove -281 -394 -209 -303
-forceload remove 180 -620 256 -478
+forceload remove -422 -581 -334 -432
 bossbar set killerever:timer players

@@ -1,0 +1,1 @@
+$title @s actionbar [{"text":"正在点亮：","color":"gold"},{"score":{"name":"hide.n$(id)","objective":"board"},"color":"yellow"},{"text":" / ","color":"dark_gray"},{"score":{"name":"hide.need","objective":"board"},"color":"yellow"}]

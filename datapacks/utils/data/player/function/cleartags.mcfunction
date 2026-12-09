@@ -169,5 +169,23 @@ scoreboard players reset @s bw.tmp.gd
 scoreboard players reset @s killer.cd
 scoreboard players reset @s killer.points
 
+# 躲猫猫
+scoreboard players reset @s hide.cp
+scoreboard players reset @s hide.surv
+scoreboard players reset @s hide.survtime
+scoreboard players reset @s hide.down
+scoreboard players reset @s hide.rescue
+scoreboard players reset @s hide.sup
+scoreboard players reset @s hide.taunt
+scoreboard players reset @s hide.tauntwin
+scoreboard players reset @s hide.breath
+scoreboard players reset @s hide.once
+scoreboard players reset @s hide.smoke
+scoreboard players reset @s hide.ray
+scoreboard players reset @s hide.cd.disguise
+scoreboard players reset @s hide.cd.decoy
+scoreboard players reset @s hide.cd.fly
+scoreboard players reset @s hide.cd.gun
+
 # 密室杀手：中途退出会残留的半持久标签（加完当 tick 就删的临时标签不在这里）
 tag @s remove killer.keykill

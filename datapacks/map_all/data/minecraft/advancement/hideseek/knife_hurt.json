@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "damage": {
+          "source_entity": {
+            "entity_type": "player",
+            "team": "hide.play.hun",
+            "nbt": "{SelectedItem:{components:{\"minecraft:custom_data\":{hide_knife:1}}}}"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "a"
+    ]
+  ],
+  "rewards": {
+    "function": "hideseek/down/hurt"
+  }
+}

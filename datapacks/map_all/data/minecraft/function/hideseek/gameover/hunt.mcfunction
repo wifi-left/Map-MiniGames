@@ -1,13 +1,9 @@
 ##
-## Datapack Upgrader v1.0.2 by wifi_left
-## If you encounter a problem, make an issue on https://github.com/wifi-left/Datapack-Upgrader
-## 
-title @a[team=hide.play.hun] title ["\u00a76游戏结束!"]
-tellraw @a[team=hide.play.hun] ["\n§c   猎人获胜！\n"]
-tellraw @a[team=hide.play.ani] ["\n§c   猎人获胜！\n"]
-tellraw @a[team=hide.wait] ["\n§c   猎人获胜！\n"]
-execute as @a[team=hide.play.hun,gamemode=adventure,tag=play.total] run function minecraft:small_games/total/win_score {score:1}
-
+## 躲猫猫：所有动物都被转化 → 猎人获胜
+##
+title @a[team=hide.play.hun] title {"text":"你赢了！","color":"green","bold":true}
+title @a[team=hide.play.ani] title {"text":"你输了！","color":"red","bold":true}
+tellraw @a [{"text":"\n[躲猫猫] ",color:"gold"},{"text":"所有躲避者被转化，猎人获胜！\n",color:"red"}]
+scoreboard players set hide.winner board 2
+function hideseek/gameover/settle_all
 function hideseek/gameover/over
-
-

@@ -36,10 +36,10 @@ execute if score killer.map.now board matches 3 run tellraw @a[team=play.killer]
 schedule clear minecraft:killerever/maps/cleanup
 execute if score killer.map.now board matches 1 run forceload remove -281 -394 -209 -303
 execute if score killer.map.now board matches 2 run forceload remove -382 -407 -284 -309
-execute if score killer.map.now board matches 3 run forceload remove 180 -620 256 -478
+execute if score killer.map.now board matches 3 run forceload remove -422 -581 -334 -432
 execute if score killer.map.now board matches 1 run forceload add -281 -394 -209 -303
 execute if score killer.map.now board matches 2 run forceload add -382 -407 -284 -309
-execute if score killer.map.now board matches 3 run forceload add 180 -620 256 -478
+execute if score killer.map.now board matches 3 run forceload add -422 -581 -334 -432
 function minecraft:killerever/maps/cleanup
 
 spawnpoint @a[team=play.killer] -232 -60 -308

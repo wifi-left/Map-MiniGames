@@ -19,9 +19,9 @@ effect give @a[team=wait.battle] regeneration 5 25 true
 effect give @a[team=wait.tntwars] resistance 5 25 true
 effect give @a[team=play.tntwars] resistance 5 25 true
 
-effect give @a[team=hide.wait] resistance 9999 25 true
-effect give @a[team=hide.wait2] resistance 9999 25 true
-effect give @a[team=hide.killer] resistance 9999 25 true
+effect give @a[team=hide.wait] resistance 5 25 true
+effect give @a[team=hide.wait2] resistance 5 25 true
+effect give @a[team=hide.killer] resistance 5 25 true
 effect give @a[team=hide.killer] strength 2 20 true
 effect give @a[team=hide.killer] glowing 2 2 true
 
