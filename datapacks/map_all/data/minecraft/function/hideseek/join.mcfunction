@@ -10,7 +10,7 @@ title @s subtitle {"text":"猜猜我是谁？","color":"green"}
 playsound minecraft:entity.player.levelup player @s ~ ~ ~ 1 1 1
 clear @s
 effect clear @s
-function hideseek/guide/give
+# function hideseek/guide/give
 tellraw @s [{"text":"[躲猫猫] ","color":"gold"},{"text":"右键《躲猫猫指南》查看规则。","color":"gray"}]
 xp set @s 0 levels
 xp set @s 0 points
