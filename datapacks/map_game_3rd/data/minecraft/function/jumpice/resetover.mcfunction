@@ -1,0 +1,15 @@
+
+title @a[team=jumpice] title {bold:true,color:"aqua",text:"踩踩冰大作战"}
+title @a[team=jumpice] subtitle {text:"游戏即将开始！"}
+
+tellraw @s ["\n ",{bold:true,color:"aqua",text:"踩踩冰大作战"},{text:"：",color:gold},{text:"在冰上跳跃以踩碎冰！让敌人全部掉下去！按下潜行时跳跃造成更重的破坏效果！",color:white},"\n"]
+gamemode adventure @a[gamemode=spectator,team=jumpice,tag=!GLOBAL.SPEC]
+
+execute in minecraft:overworld run tp @a[gamemode=spectator,team=jumpice] 5 29 -147 0 90
+execute in minecraft:overworld as @a[gamemode=adventure,team=jumpice] run spreadplayers 5 -147 0 20 under 24 false @s
+
+execute as @a[gamemode=adventure,team=jumpice] run function player:full_health
+
+# 开始逻辑
+
+scoreboard players set jumpice.state state 2

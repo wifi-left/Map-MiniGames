@@ -24,6 +24,7 @@ function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"一掘
 function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"钓鱼达人",color:b,join:"function fishing/join"}
 function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"挖矿达人",color:b,join:"function mining/join"}
 function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"雪崩类游戏",color:b,join:"function snow/join"}
+function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"踩踩冰大作战",color:b,join:"function jumpice/join"}
 function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"TNT Wars",color:b,join:"function tntwars/join"}
 function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"密室杀手",color:b,join:"function killerever/join"}
 function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"一箭毙命",color:b,join:"function one_arrow/join"}

@@ -19,4 +19,4 @@ execute if score hideseek.settings.map state matches 1 run data modify block ~ ~
 execute if score hideseek.settings.map state matches 2 run data modify block ~ ~ ~ front_text.messages[1] set value [{text:"洞窟之家",color:"yellow",bold:true}]
 execute if score hideseek.settings.map state matches 3 run data modify block ~ ~ ~ front_text.messages[1] set value [{text:"雪山",color:"white",bold:true}]
 data merge block ~ ~ ~ {allow_op_features:1b}
-tellraw @s ["§b[躲猫猫] §f地图：",{"score":{"objective":"state","name":"hideseek.settings.map"},"color":"gold"}," §7(0=随机 1=庄园 2=洞窟 3=雪山)"]
+# tellraw @s ["§b[躲猫猫] §f地图：",{"score":{"objective":"state","name":"hideseek.settings.map"},"color":"gold"}," §7(0=随机 1=庄园 2=洞窟 3=雪山)"]

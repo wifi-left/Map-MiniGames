@@ -35,3 +35,4 @@ execute if score chair.state state matches 1.. in overworld run function chair/s
 execute if score build_parkour.state state matches 1.. in parkourworld run function minecraft:build_parkour/second
 execute if score finder.state state matches 1.. in overworld run function minecraft:finder/second
 execute if score build_guess.state state matches 1.. in parkourworld run function minecraft:build_guess/second
+execute if score jumpice.state state matches 1.. in overworld run function minecraft:jumpice/second

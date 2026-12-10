@@ -7,7 +7,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:paper",
-          "weight": 28,
+          "weight": 21,
           "modifier": {
             "type": "minecraft:set_components",
             "components": {
@@ -29,7 +29,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:paper",
-          "weight": 20,
+          "weight": 16,
           "modifier": {
             "type": "minecraft:set_components",
             "components": {
@@ -90,7 +90,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:paper",
-          "weight": 13,
+          "weight": 11,
           "modifier": {
             "type": "minecraft:set_components",
             "components": {
@@ -112,7 +112,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:paper",
-          "weight": 10,
+          "weight": 9,
           "modifier": {
             "type": "minecraft:set_components",
             "components": {
@@ -134,7 +134,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:paper",
-          "weight": 8,
+          "weight": 7,
           "modifier": {
             "type": "minecraft:set_components",
             "components": {
@@ -187,6 +187,28 @@
               "minecraft:custom_name": "\u00a7d全图高亮\u00a77 - 右键使用",
               "minecraft:item_model": "minecraft:ender_eye",
               "minecraft:lore": [{"text": "高亮敌方全队 2 秒", "color": "gray", "italic": false}]
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:paper",
+          "weight": 15,
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:max_stack_size": 1,
+              "minecraft:consumable": {
+                "consume_seconds": 0.0,
+                "animation": "none",
+                "sound": "minecraft:item.brush.brushing.gravel",
+                "has_consume_particles": false,
+                "on_consume_effects": []
+              },
+              "minecraft:custom_data": {"hide_use": "nodecompass"},
+              "minecraft:custom_name": "\u00a76节点指南针\u00a77 - 右键使用",
+              "minecraft:item_model": "minecraft:recovery_compass",
+              "minecraft:lore": [{"text": "指向最近的未点亮节点", "color": "gray", "italic": false}]
             }
           }
         }

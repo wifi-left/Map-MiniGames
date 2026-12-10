@@ -1,0 +1,9 @@
+execute positioned ~ ~-1 ~ if block ~ ~ ~ #ice if function minecraft:jumpice/action/change_block_per run return 1
+execute positioned ~0.5 ~-1 ~ if block ~ ~ ~ #ice if function minecraft:jumpice/action/change_block_per run return 1
+execute positioned ~ ~-1 ~0.5 if block ~ ~ ~ #ice if function minecraft:jumpice/action/change_block_per run return 1
+execute positioned ~-0.5 ~-1 ~ if block ~ ~ ~ #ice if function minecraft:jumpice/action/change_block_per run return 1
+execute positioned ~ ~-1 ~-0.5 if block ~ ~ ~ #ice if function minecraft:jumpice/action/change_block_per run return 1
+execute positioned ~0.5 ~-1 ~-0.5 if block ~ ~ ~ #ice if function minecraft:jumpice/action/change_block_per run return 1
+execute positioned ~-0.5 ~-1 ~-0.5 if block ~ ~ ~ #ice if function minecraft:jumpice/action/change_block_per run return 1
+execute positioned ~-0.5 ~-1 ~0.5 if block ~ ~ ~ #ice if function minecraft:jumpice/action/change_block_per run return 1
+execute positioned ~0.5 ~-1 ~0.5 if block ~ ~ ~ #ice if function minecraft:jumpice/action/change_block_per run return 1
