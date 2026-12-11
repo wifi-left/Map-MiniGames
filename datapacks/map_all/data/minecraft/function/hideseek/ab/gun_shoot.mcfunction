@@ -18,3 +18,5 @@ execute at @s run playsound minecraft:entity.generic.explode player @a ~ ~ ~ 0.7
 execute at @s run particle minecraft:flame ~ ~1.4 ~ 0.1 0.1 0.1 0.02 5 normal
 execute as @e[tag=hide.ray] at @s run function hideseek/ab/gun_step
 scoreboard players set @s hide.cd.gun 8
+# 成功反馈音效（仅自己可听）
+playsound minecraft:entity.experience_orb.pickup player @s ~ ~ ~ 0.5 1 0

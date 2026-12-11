@@ -10,3 +10,5 @@ scoreboard players set @s hide.taunt 3
 scoreboard players set @s hide.tauntwin 3
 scoreboard players set @s hide.cd.gun 30
 tellraw @a[team=hide.play.ani] [{"text":"\n[躲猫猫] ",color:"gold"},{"selector":"@s"},{"text":" 开始嘲讽！活过 3 秒即可 +3 贡献。",color:"yellow"}]
+# 成功反馈音效（仅自己可听）
+playsound minecraft:entity.experience_orb.pickup player @s ~ ~ ~ 0.5 1 0

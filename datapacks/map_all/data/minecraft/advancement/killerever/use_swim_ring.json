@@ -1,0 +1,22 @@
+{
+    "criteria": {
+        "a": {
+            "trigger": "minecraft:consume_item",
+            "conditions": {
+                "item": {
+                    "predicates": {
+                        "minecraft:custom_data": "{killer:1,killer_item:\"swim_ring\"}"
+                    }
+                }
+            }
+        }
+    },
+    "requirements": [
+        [
+            "a"
+        ]
+    ],
+    "rewards": {
+        "function": "killerever/item/use_swim_ring"
+    }
+}

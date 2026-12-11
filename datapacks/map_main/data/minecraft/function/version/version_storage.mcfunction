@@ -1,0 +1,1 @@
+data modify storage statics:settings version_info set value {mc_version:"", map_version:""}

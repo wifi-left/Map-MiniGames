@@ -1,0 +1,22 @@
+{
+    "criteria": {
+        "a": {
+            "trigger": "minecraft:consume_item",
+            "conditions": {
+                "item": {
+                    "predicates": {
+                        "minecraft:custom_data": "{killer:1,killer_item:\"drink\",drink:\"coffee\"}"
+                    }
+                }
+            }
+        }
+    },
+    "requirements": [
+        [
+            "a"
+        ]
+    ],
+    "rewards": {
+        "function": "killerever/item/drink_coffee"
+    }
+}

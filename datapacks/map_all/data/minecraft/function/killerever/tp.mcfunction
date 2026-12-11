@@ -19,4 +19,5 @@ schedule clear minecraft:killerever/maps/cleanup
 forceload remove -382 -407 -284 -309
 forceload remove -281 -394 -209 -303
 forceload remove -422 -581 -334 -432
+forceload remove -504 -297 -386 -407
 bossbar set killerever:timer players

@@ -16,3 +16,5 @@ function hideseek/fly_arrow
 execute if entity @s[team=hide.play.ani] run scoreboard players set @s hide.cd.fly 30
 execute if entity @s[team=hide.play.hun] run scoreboard players set @s hide.cd.fly 18
 tellraw @s [{"text":"[躲猫猫] 冲刺飞行！","color":"aqua"}]
+# 成功反馈音效（仅自己可听）
+playsound minecraft:entity.experience_orb.pickup player @s ~ ~ ~ 0.5 1 0

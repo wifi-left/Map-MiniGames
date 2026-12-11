@@ -7,7 +7,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:paper",
-          "weight": 21,
+          "weight": 24,
           "modifier": {
             "type": "minecraft:set_components",
             "components": {
@@ -193,7 +193,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:paper",
-          "weight": 15,
+          "weight": 12,
           "modifier": {
             "type": "minecraft:set_components",
             "components": {
@@ -208,7 +208,7 @@
               "minecraft:custom_data": {"hide_use": "nodecompass"},
               "minecraft:custom_name": "\u00a76节点指南针\u00a77 - 右键使用",
               "minecraft:item_model": "minecraft:recovery_compass",
-              "minecraft:lore": [{"text": "指向最近的未点亮节点", "color": "gray", "italic": false}]
+              "minecraft:lore": [{"text": "指向最近的节点", "color": "gray", "italic": false}]
             }
           }
         }

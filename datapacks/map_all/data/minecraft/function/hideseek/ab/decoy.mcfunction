@@ -10,3 +10,5 @@ execute as @e[tag=neww] run function hideseek/during/fake_mimic
 tag @e[tag=neww] remove neww
 execute if entity @e[tag=hide.wtf,tag=hide.animals,distance=..3] run tellraw @s [{"text":"[躲猫猫] 已放置一个诱饵方块。","color":"gray"}]
 scoreboard players set @s hide.cd.decoy 20
+# 成功反馈音效（仅自己可听）
+playsound minecraft:entity.experience_orb.pickup player @s ~ ~ ~ 0.5 1 0

@@ -16,6 +16,8 @@ tag @a[team=play.killer,gamemode=adventure] add killer.tobeassained
 title @a[team=play.killer] title ["\u00a7c\u00a7l密室杀手"]
 title @a[team=play.killer] subtitle ["\u00a7e身份公布！"]
 tellraw @a[team=play.killer] ["\n§b§l密室杀手 ＞ §a身份公布，游戏开始！\n"]
+# 雪山村庄：寒冷机制提醒
+execute if score killer.map.now board matches 3 run title @a[team=play.killer] actionbar ["§b寒冷机制 §7· §6靠近营火§7回温，§b饮品§7可解寒"]
 
 function minecraft:killerever/assain_job
 tellraw @a[team=play.killer,tag=killer.killer] ["\n\u00a7c你的杀手队友（头顶红色粒子）：\n",{selector:"@a[team=play.killer,tag=killer.killer,gamemode=adventure]"},"\n"]

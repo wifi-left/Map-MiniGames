@@ -91,13 +91,15 @@ scoreboard players reset @s bw.bridge.count.wool
 recipe take @s *
 
 title @s reset
+
 bossbar set minecraft:golf players @a[team=golf]
+bossbar set stronghold players @a[team=stronghold]
+bossbar set stronghold.boss players @a[team=stronghold]
+
 scoreboard players reset @s player.board
 
 attribute @s safe_fall_distance modifier remove parkour_safe_fall
 # attribute @s  modifier remove parkour_safe_fall
-bossbar set stronghold players @a[team=stronghold]
-bossbar set stronghold.boss players @a[team=stronghold]
 
 attribute @s minecraft:max_health base reset
 attribute @s gravity modifier remove pvp
@@ -149,6 +151,9 @@ tag @s remove bw.jump
 tag @s remove bw.fasti
 tag @s remove bw.fastii
 tag @s remove bw.shears
+tag @s remove killer.cold.near
+tag @s remove killer.cold.warm
+tag @s remove killer.keykill
 
 execute as @s run function player:empty_enderchest
 
@@ -168,6 +173,7 @@ scoreboard players reset @s bw.tmp.gd
 # 密室杀手：临时计分状态（冷却 / 本局得分）
 scoreboard players reset @s killer.cd
 scoreboard players reset @s killer.points
+scoreboard players reset @s killer.cold
 
 # 躲猫猫
 scoreboard players reset @s hide.cp

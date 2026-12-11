@@ -30,13 +30,17 @@ execute if score killer.state state matches 2 if score play.killer.player tick m
 execute if score killer.state state matches 1 if score killer.time tick matches 1.. run function minecraft:killerever/step/wait_start
 execute if score killer.state state matches 2 if score killer.time tick matches 1.. run function minecraft:killerever/step/playing
 
-# 金锭生成（每 4 秒）
-scoreboard players add killer.2second tick 1
-execute if score killer.2second tick matches 4 run function minecraft:killerever/2second
+# 金锭刷新已移到 game/gold_tick（按人数动态间隔）
 
 # 老地图：药水兑换用的炼药锅自动回满（仅旧图有这两个兑换点）
 execute if score killer.map.now board matches 1 positioned -264 -48 -361 run function minecraft:killerever/special/cauldron_cooldown
 execute if score killer.map.now board matches 1 positioned -238 -31 -383 run function minecraft:killerever/special/cauldron_cooldown
+
+# 巨树度假村：卷帘门方块兜底（非运行状态清空）
+execute if score killer.map.now board matches 2 run function minecraft:killerever/special/doors_repair
+
+# 雪山村庄：寒冷机制（暖炉 / 雪地加速 / 饮品保温）
+execute if score killer.map.now board matches 3 if score killer.state state matches 2 as @a[team=play.killer,gamemode=adventure] at @s run function minecraft:killerever/special/cold_tick
 
 # 手枪冷却
 tag @a[team=play.killer,scores={killer.cd=1}] add killer.cd.ending
@@ -52,5 +56,8 @@ tag @a remove killer.cd.ending
 # 10 金锭自动兑换
 execute if score killer.state state matches 2 as @a[team=play.killer,gamemode=adventure] run function minecraft:killerever/game/exchange
 
-# 织布机弹跳（仅 1 号地图 Trial Chambers：站在织布机上方获得漂浮）
+# 织布机弹跳（1 号地图 Trial Chambers）
 execute if score killer.map.now board matches 1 as @a[team=play.killer,gamemode=!spectator] at @s if block ~ ~-2 ~ loom run effect give @s levitation 1 15 true
+
+# 碑谷：飞行背包（按住潜行时每秒漂浮 II 2 秒并消耗 1 点耐久）
+execute if score killer.map.now board matches 4 as @a[team=play.killer,gamemode=adventure] at @s run function minecraft:killerever/special/jetpack_tick

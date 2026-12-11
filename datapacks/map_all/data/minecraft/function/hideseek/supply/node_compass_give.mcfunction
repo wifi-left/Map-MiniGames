@@ -11,6 +11,6 @@ execute store result storage hideseek:track pos.z int 1 run scoreboard players g
 data modify storage hideseek:track pos.dim set from entity @s Dimension
 clear @s compass[custom_data~{hide_use:"nodecompass"}]
 function hideseek/supply/node_compass_give_item with storage hideseek:track pos
-tellraw @s [{"text":"[躲猫猫] 节点指南针已生成：指针指向最近的未点亮节点。","color":"gold"}]
+tellraw @s [{"text":"[躲猫猫] 节点指南针已生成：指针指向最近的节点。","color":"gold"}]
 playsound minecraft:block.note_block.pling player @s ~ ~ ~ 1 1.2 1
 kill @e[tag=hide.nodemark]

@@ -138,6 +138,18 @@ scoreboard objectives add killer.by dummy "密室杀手击杀者"
 # 密室杀手：小游戏派对本局得分（杀手 获胜3+存活1；平民 获胜2+存活1+击杀过杀手1，上限 4）
 scoreboard objectives remove killer.points
 scoreboard objectives add killer.points dummy "密室杀手本局得分"
+# 旧版自动兑换计分板清理（现改为按背包武器数量限制）
+scoreboard objectives remove killer.exchange
+# 密室杀手：巨树度假村机关状态已改用 board，清理旧 objective
+scoreboard objectives remove killer.door
+# 密室杀手：一次性道具计时
+scoreboard objectives remove killer.util
+scoreboard objectives add killer.util dummy "密室杀手道具计时"
+# 密室杀手：雪山村庄寒冷机制
+scoreboard objectives remove killer.cold
+scoreboard objectives add killer.cold dummy "密室杀手寒冷值"
+scoreboard objectives remove killer.cold.cd
+scoreboard objectives add killer.cold.cd dummy "密室杀手冻僵冷却"
 
 scoreboard objectives remove globle.game
 scoreboard players set globle globle.game 1

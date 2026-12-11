@@ -4,9 +4,9 @@ data modify storage statics:settings hub_msg set value {}
 data modify storage statics:settings hub_msg.oneword set value {}
 # 进入游戏
 
-data modify storage statics:settings entry_msg.subtitle set value "\u00a76请查看聊天栏获取提示消息"
+data modify storage statics:settings entry_msg.subtitle set value "\u00a7a欢迎您的游玩！~"
 data modify storage statics:settings entry_msg.title set value "\u00a7a\u00a7lMini\u00a7e\u00a7lGames"
-data modify storage statics:settings entry_msg.actionbar set value "\u00a76请查看聊天栏获取提示消息"
+data modify storage statics:settings entry_msg.actionbar set value "\u00a76Main Author: wifi_left"
 data modify storage statics:settings entry_msg.tellraw set value ""
 # 返回大厅
 

@@ -12,6 +12,10 @@ kill @e[tag=killer.swap.pb]
 kill @e[type=arrow,tag=killer.arrow]
 kill @e[type=armor_stand,tag=killer.bow]
 kill @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{killer:1}}}}]
+# 巨树度假村：游戏结束立即复位卷帘门 / 断桥
+execute if score killer.map.now board matches 2 run function minecraft:killerever/special/mechanisms_reset
+# 雪山村庄：游戏结束清理寒冷机制
+execute if score killer.map.now board matches 3 run function minecraft:killerever/special/cold_cleanup
 tellraw @a ["§a[I] ",{"text":"密室杀手","color":"red","bold":true}," §a: §b游戏结束！"]
 tellraw @a[team=play.killer] ["\n§c    杀手：",{"selector":"@a[tag=killer.killer]"},"\n\n    §b侦探：",{"selector":"@a[tag=killer.saver]"},"\n"]
 tellraw @a[team=wait.killer] ["\n§c    杀手：",{"selector":"@a[tag=killer.killer]"},"\n\n    §b侦探：",{"selector":"@a[tag=killer.saver]"},"\n"]
