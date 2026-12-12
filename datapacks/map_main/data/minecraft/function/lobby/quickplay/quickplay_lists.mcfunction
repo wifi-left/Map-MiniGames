@@ -41,6 +41,7 @@ function minecraft:lobby/quickplay_info {category:"灾难类游戏",name:"灾难
 
 function minecraft:lobby/quickplay_info {category:"PVP类游戏",name:"绵羊突击队",color:d,join:"function sheepwars/join"}
 function minecraft:lobby/quickplay_info {category:"PVP类游戏",name:"战桥",color:d,join:"function duel/join"}
+function minecraft:lobby/quickplay_info {category:"PVP类游戏",name:"骑兵大作战",color:d,join:"function pigfight/join"}
 function minecraft:lobby/quickplay_info {category:"PVP类游戏",name:"Battle Box",color:d,join:"function battle/join"}
 function minecraft:lobby/quickplay_info {category:"PVP类游戏",name:"吸血鬼之夜",color:d,join:"function endless_wolf/join"}
 

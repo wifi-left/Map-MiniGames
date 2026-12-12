@@ -14,6 +14,10 @@ bossbar set boom color green
 bossbar set boom max 420
 bossbar set boom value 420
 
+scoreboard objectives add board dummy "常态计分板"
+scoreboard objectives add tick dummy "时间计分板"
+scoreboard objectives add state dummy "状态计分板"
+
 scoreboard objectives remove bw.bridge.place.wool
 scoreboard objectives remove bw.bridge.count.wool
 scoreboard objectives add bw.bridge.place.wool minecraft.used:minecraft.white_wool

@@ -242,6 +242,7 @@ execute if score disaster.snow.state state matches 1.. in airworld run function 
 execute if score blockrace.state state matches 1.. in airworld run function minecraft:blockrace/tick
 execute if score firstoutwins.state state matches 1.. in airworld run function minecraft:firstoutwins/tick
 execute if score jumpice.state state matches 1.. in overworld run function minecraft:jumpice/tick
+execute if score pigfight.state state matches 1.. in overworld run function minecraft:pigfight/tick
 
 execute as @e[type=ender_dragon,tag=!dragon.flagged] run function minecraft:lock_dragon
 

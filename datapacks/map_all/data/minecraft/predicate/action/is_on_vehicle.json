@@ -1,0 +1,11 @@
+{
+    "type": "entity_properties",
+    "entity": "this",
+    "predicate": {
+        "minecraft:vehicle": {
+            "minecraft:passenger": {
+                "entity_type": "player"
+            }
+        }
+    }
+}

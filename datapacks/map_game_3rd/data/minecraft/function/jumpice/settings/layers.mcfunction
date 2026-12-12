@@ -9,5 +9,5 @@ execute if score tmp.canset board matches 0 run return 0
 scoreboard players add jumpice.settings.layers state 1
 execute if score jumpice.settings.layers state matches 4.. run scoreboard players set jumpice.settings.layers state 1
 
-execute if score jumpice.settings.layers state matches 1 run data modify block ~ ~ ~ front_text.messages[2] set value {text:"[ BUG ]",color:red}
+execute if score jumpice.settings.layers state matches 0 run data modify block ~ ~ ~ front_text.messages[2] set value {text:"[ BUG ]",color:red}
 execute if score jumpice.settings.layers state matches 1.. run data modify block ~ ~ ~ front_text.messages[2] set value [{translate:"[ %s 层 ]",color:green,with:[{score:{objective:"state",name:"jumpice.settings.layers"},color:aqua}]}]

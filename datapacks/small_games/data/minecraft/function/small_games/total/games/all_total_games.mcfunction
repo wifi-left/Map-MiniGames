@@ -54,6 +54,7 @@ data modify storage minecraft:temp random_games_all.games append value {id:47,na
 
 
 data modify storage minecraft:temp random_games_all.games append value {id:8,name:"\u00a75战桥",prefix:"[PVP游戏]",desc:"进入对方守护的得分区，夺得胜利！",state_var:"duel.state state",start_func:["execute as @a[team=play.total] run function duel/join","function duel/teststart"]}
+data modify storage minecraft:temp random_games_all.games append value {id:8,name:"\u00a7c骑兵大作战",prefix:"[PVP游戏]",desc:"击败你的对手！",state_var:"pigfight.state state",start_func:["execute as @a[team=play.total] run function pigfight/join","function pigfight/trystart"]}
 data modify storage minecraft:temp random_games_all.games append value {id:22,name:"\u00a76幸运之柱",prefix:"[PVP游戏]",desc:"你的运气怎么样呢？",state_var:"pillar.state state",start_func:["execute as @a[team=play.total] run function pillar/join","execute in airworld run function pillar/trystart"]}
 
 data modify storage minecraft:temp random_games_all.games append value {id:16,name:"\u00a7dBATTLE BOX",prefix:"[PVP游戏]",desc:"选择道具，占领中心羊毛，让其变为你的队伍颜色！\n该游戏需要人数均匀。\n若不均匀多余玩家将旁观。",state_var:"battle.state state",start_func:["execute as @a[team=play.total] run function battle/join","function battle/teststart_total"]}

@@ -1,0 +1,2 @@
+execute if score pigfight.settings.vehicle board matches 1 run summon pig ~ ~ ~ {Invulnerable:true,NoAI:false,Silent:true,DeathLootTable:"empty",Tags:["pigfight.pig"],equipment:{saddle:{id:"saddle",components:{custom_data:{pigfight:true}}}}}
+execute if score pigfight.settings.vehicle board matches 2 run summon horse ~ ~ ~ {Invulnerable:true,NoAI:true,Silent:true,DeathLootTable:"empty",Tags:["pigfight.pig"],equipment:{saddle:{id:"saddle",components:{custom_data:{pigfight:true}}}},Tame:true,attributes:[{base:0.3,id:"movement_speed"},{base:0.7,id:"jump_strength"}]}
