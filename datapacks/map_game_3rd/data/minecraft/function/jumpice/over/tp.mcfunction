@@ -3,3 +3,4 @@ execute if entity @a[team=jumpice,tag=play.total] run function minecraft:small_g
 execute as @a[team=jumpice,gamemode=survival] run gamemode spectator @s
 execute as @a[team=jumpice,gamemode=adventure] run gamemode spectator @s
 execute as @a[team=jumpice,gamemode=!creative] run function minecraft:jumpice/join
+team modify jumpice friendlyFire false

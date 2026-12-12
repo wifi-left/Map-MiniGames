@@ -6,3 +6,4 @@ tellraw @a ["§a§l[MESSAGE]§r ",{bold:true,color:"aqua",text:"踩踩冰大作�
 tellraw @a[team=jumpice] ["\u00a7e你将在 \u00a7c5s \u00a7e后传送。"]
 execute as @a[team=jumpice,gamemode=adventure] run gamemode spectator @s
 schedule clear minecraft:jumpice/try_reset
+team modify jumpice friendlyFire false
