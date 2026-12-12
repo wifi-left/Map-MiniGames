@@ -16,4 +16,6 @@ scoreboard players set pigfight.state state 2
 scoreboard players set pigfight.time tick 6
 
 execute as @a[gamemode=adventure,team=pigfight] at @s run function minecraft:pigfight/back_vehicle
+execute as @a[gamemode=adventure,team=pigfight] at @s run function minecraft:pigfight/give_weapon
+execute as @a[gamemode=adventure,team=pigfight] at @s run function player:full_health
 execute as @a[gamemode=adventure,team=pigfight] run give @s golden_apple 1

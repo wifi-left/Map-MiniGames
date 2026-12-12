@@ -7,7 +7,7 @@ execute if score tmp.canset board matches 0 run playsound block.anvil.land playe
 execute if score tmp.canset board matches 0 run return 0
 
 scoreboard players add pigfight.settings.weapon state 1
-execute if score pigfight.settings.weapon state matches 6.. run scoreboard players set pigfight.settings.weapon state 0
+execute if score pigfight.settings.weapon state matches 7.. run scoreboard players set pigfight.settings.weapon state 0
 
 execute if score pigfight.settings.weapon state matches 0 run data modify block ~ ~ ~ front_text.messages[2] set value {text:"[ 随机 ]",color:red}
 execute if score pigfight.settings.weapon state matches 1 run data modify block ~ ~ ~ front_text.messages[2] set value [{translate:"[ %s ]",color:green,with:[{text:"钻石矛",color:aqua}]}]
@@ -15,3 +15,4 @@ execute if score pigfight.settings.weapon state matches 2 run data modify block 
 execute if score pigfight.settings.weapon state matches 3 run data modify block ~ ~ ~ front_text.messages[2] set value [{translate:"[ %s ]",color:green,with:[{text:"铁斧",color:aqua}]}]
 execute if score pigfight.settings.weapon state matches 4 run data modify block ~ ~ ~ front_text.messages[2] set value [{translate:"[ %s ]",color:green,with:[{text:"铁镐",color:aqua}]}]
 execute if score pigfight.settings.weapon state matches 5 run data modify block ~ ~ ~ front_text.messages[2] set value [{translate:"[ %s ]",color:green,with:[{text:"弓",color:aqua}]}]
+execute if score pigfight.settings.weapon state matches 6 run data modify block ~ ~ ~ front_text.messages[2] set value [{translate:"[ %s ]",color:green,with:[{text:"重锤",color:aqua}]}]
