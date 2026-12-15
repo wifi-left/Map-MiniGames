@@ -1,0 +1,73 @@
+{
+  "type": "minecraft:sub",
+  "left": {
+    "type": "minecraft:mul",
+    "inputs": [
+      {
+        "type": "minecraft:cos",
+        "input": {
+          "type": "minecraft:mul",
+          "inputs": [
+            {
+              "type": "minecraft:storage",
+              "storage": "minecraft:killerever_radar",
+              "path": "yaw"
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 0.017453292519943295
+            }
+          ]
+        }
+      },
+      {
+        "type": "minecraft:sub",
+        "left": {
+          "type": "minecraft:storage",
+          "storage": "minecraft:killerever_radar",
+          "path": "target[2]"
+        },
+        "right": {
+          "type": "minecraft:storage",
+          "storage": "minecraft:killerever_radar",
+          "path": "self[2]"
+        }
+      }
+    ]
+  },
+  "right": {
+    "type": "minecraft:mul",
+    "inputs": [
+      {
+        "type": "minecraft:sin",
+        "input": {
+          "type": "minecraft:mul",
+          "inputs": [
+            {
+              "type": "minecraft:storage",
+              "storage": "minecraft:killerever_radar",
+              "path": "yaw"
+            },
+            {
+              "type": "minecraft:constant",
+              "value": 0.017453292519943295
+            }
+          ]
+        }
+      },
+      {
+        "type": "minecraft:sub",
+        "left": {
+          "type": "minecraft:storage",
+          "storage": "minecraft:killerever_radar",
+          "path": "target[0]"
+        },
+        "right": {
+          "type": "minecraft:storage",
+          "storage": "minecraft:killerever_radar",
+          "path": "self[0]"
+        }
+      }
+    ]
+  }
+}

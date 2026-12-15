@@ -8,6 +8,8 @@ tellraw @a[team=hide.play.ani] [{"text":"\n[躲猫猫] ",color:"gold"},{"selecto
 tellraw @a[team=hide.play.hun] [{"text":"[躲猫猫] ",color:"gold"},{"selector":"@s"},{"text":" 转化成了猎人。",color:"red"}]
 team join hide.play.hun @s
 tag @s add hide.converted
+advancement grant @s only games/hide_animal_died
+
 scoreboard players set @s hide.cd.gun 0
 clear @s
 function hideseek/during/hunitem

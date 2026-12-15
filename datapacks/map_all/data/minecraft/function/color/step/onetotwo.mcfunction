@@ -14,4 +14,7 @@ scoreboard players operation color.tick tick = color.tt tick
 # playsound minecraft:entity.experience_orb.pickup player @s ~ ~ ~ 2 0.1 1
 execute as @a[team=play.color] at @s run playsound minecraft:block.note_block.pling player @s ~ ~ ~ 2 2 1
 execute if score color.tick tick matches ..2 run scoreboard players set color.tick tick 2
-
+## 时间减少预算用完（tre=0）：从这一轮开始累计极限轮数
+execute if score color.tre tick matches ..0 run scoreboard players add color.pvp.count state 1
+## 极限时间下再过 color.pvp.after 轮（默认 3）开启 PvP，只触发一次
+execute unless score color.pvp.on state matches 1 if score color.pvp.after state matches 1.. if score color.pvp.count state > color.pvp.after state run function minecraft:color/pvp_on

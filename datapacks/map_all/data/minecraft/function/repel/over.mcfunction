@@ -9,7 +9,7 @@ tellraw @a ["§6§l[GAMEOVER] §eRepeling War§a 结束了。胜利者: ",{"sele
 function repel/list_death_sort
 title @a[team=play.repel,gamemode=adventure] title ["\u00a76你赢了！"]
 title @a[team=play.repel,gamemode=spectator] title ["\u00a7c\u00a7l游戏结束!"]
-execute as @a[team=play.repel,gamemode=adventure,tag=play.total] run function minecraft:small_games/total/win_score {score:3}
+execute as @a[team=play.repel,gamemode=adventure,tag=play.total] run function minecraft:small_games/total/win_score {score:5}
 execute if entity @a[team=play.repel,tag=play.total] run function minecraft:small_games/total/next_game_trigger
 execute as @a[team=play.repel,gamemode=!creative] run function repel/join
 schedule clear minecraft:repel/givethings

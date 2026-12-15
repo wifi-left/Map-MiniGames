@@ -17,21 +17,33 @@ execute if entity @a[tag=t_says.win] run tellraw @a ["§e获胜者：",{"selecto
 tag @a[tag=t_says.win] remove t_says.tobecalc
 execute if entity @a[tag=t_says.win] run tellraw @a[team=t_says] ["\u00a76 - 第一名：",{"selector":"@a[team=t_says,tag=t_says.win]"},{text:" (",color:green,extra:["",{score:{name:"t_says.max",objective:board},color:"light_purple"},"分)"]}]
 execute as @a[tag=t_says.win] run title @s title ["\u00a7a你获得了第一名！"]
-execute as @a[tag=t_says.win] run function minecraft:small_games/total/win_score {score:3}
+execute as @a[tag=t_says.win] run function minecraft:small_games/total/win_score {score:5}
 tag @a[tag=t_says.win] remove t_says.win
 # 第二
 function minecraft:t_says/calc/highest
 execute if entity @a[tag=t_says.win] run tellraw @a[team=t_says] ["\u00a76 - 第二名：",{"selector":"@a[team=t_says,tag=t_says.win]"},{text:" (",color:green,extra:["",{score:{name:"t_says.max",objective:board},color:"light_purple"},"分)"]}]
 tag @a[tag=t_says.win] remove t_says.tobecalc
-execute as @a[tag=t_says.win] run function minecraft:small_games/total/win_score {score:2}
+execute as @a[tag=t_says.win] run function minecraft:small_games/total/win_score {score:4}
 execute as @a[tag=t_says.win] run title @s title ["\u00a7b你获得了第二名！"]
 tag @a[tag=t_says.win] remove t_says.win
 # 第三
 function minecraft:t_says/calc/highest
 execute if entity @a[tag=t_says.win] run tellraw @a[team=t_says] ["\u00a76 - 第三名：",{"selector":"@a[team=t_says,tag=t_says.win]"},{text:" (",color:green,extra:["",{score:{name:"t_says.max",objective:board},color:"light_purple"},"分)"]}]
 tag @a[tag=t_says.win] remove t_says.tobecalc
-execute as @a[tag=t_says.win] run function minecraft:small_games/total/win_score {score:1}
+execute as @a[tag=t_says.win] run function minecraft:small_games/total/win_score {score:3}
 execute as @a[tag=t_says.win] run title @s title ["\u00a7d你获得了第三名！"]
+tag @a[tag=t_says.win] remove t_says.win
+function minecraft:t_says/calc/highest
+execute if entity @a[tag=t_says.win] run tellraw @a[team=t_says] ["\u00a76 - 第四名：",{"selector":"@a[team=t_says,tag=t_says.win]"},{text:" (",color:green,extra:["",{score:{name:"t_says.max",objective:board},color:"light_purple"},"分)"]}]
+tag @a[tag=t_says.win] remove t_says.tobecalc
+execute as @a[tag=t_says.win] run function minecraft:small_games/total/win_score {score:2}
+execute as @a[tag=t_says.win] run title @s title ["\u00a7f你获得了第四名！"]
+tag @a[tag=t_says.win] remove t_says.win
+function minecraft:t_says/calc/highest
+execute if entity @a[tag=t_says.win] run tellraw @a[team=t_says] ["\u00a76 - 第五名：",{"selector":"@a[team=t_says,tag=t_says.win]"},{text:" (",color:green,extra:["",{score:{name:"t_says.max",objective:board},color:"light_purple"},"分)"]}]
+tag @a[tag=t_says.win] remove t_says.tobecalc
+execute as @a[tag=t_says.win] run function minecraft:small_games/total/win_score {score:1}
+execute as @a[tag=t_says.win] run title @s title ["\u00a77你获得了第五名！"]
 tag @a[tag=t_says.win] remove t_says.win
 
 

@@ -16,6 +16,12 @@ team join play.color @a[team=wait.color]
 scoreboard players set color.state state 1
 # 新的一局：轮数计数器清零（第一回合的 summon 里会 +1）
 scoreboard players set color.round tick 0
+
+## PVP：新开一局先关闭；减少预算用完后，再等 color.pvp.after 轮（默认 3）开启
+team modify play.color friendlyFire false
+scoreboard players set color.pvp.on state 0
+scoreboard players set color.pvp.count state 0
+execute unless score color.pvp.after state matches 1.. run scoreboard players set color.pvp.after state 3
 schedule clear minecraft:color/summon
 schedule function minecraft:color/summon 3s
 scoreboard players operation color.tt tick = color.time state

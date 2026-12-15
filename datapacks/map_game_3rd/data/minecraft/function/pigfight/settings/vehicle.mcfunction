@@ -7,9 +7,10 @@ execute if score tmp.canset board matches 0 run playsound block.anvil.land playe
 execute if score tmp.canset board matches 0 run return 0
 
 scoreboard players add pigfight.settings.vehicle state 1
-execute if score pigfight.settings.vehicle state matches 4.. run scoreboard players set pigfight.settings.vehicle state 0
+execute if score pigfight.settings.vehicle state matches 5.. run scoreboard players set pigfight.settings.vehicle state 0
 
 execute if score pigfight.settings.vehicle state matches 0 run data modify block ~ ~ ~ front_text.messages[2] set value {text:"[ 随机 ]",color:red}
 execute if score pigfight.settings.vehicle state matches 1 run data modify block ~ ~ ~ front_text.messages[2] set value [{translate:"[ %s ]",color:green,with:[{text:"猪",color:aqua}]}]
 execute if score pigfight.settings.vehicle state matches 2 run data modify block ~ ~ ~ front_text.messages[2] set value [{translate:"[ %s ]",color:green,with:[{text:"马",color:aqua}]}]
 execute if score pigfight.settings.vehicle state matches 3 run data modify block ~ ~ ~ front_text.messages[2] set value [{translate:"[ %s ]",color:green,with:[{text:"无",color:aqua}]}]
+execute if score pigfight.settings.vehicle state matches 4 run data modify block ~ ~ ~ front_text.messages[2] set value [{translate:"[ %s ]",color:green,with:[{text:"骆驼",color:aqua}]}]

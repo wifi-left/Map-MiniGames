@@ -23,5 +23,6 @@
 /mcdoc
 /wiki_cache
 
-*/.zcode/*
+**/.zcode/*
 **/.zcodeignore
+/.scratch

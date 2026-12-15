@@ -1,148 +1,167 @@
-额外协议：
-以下行为是不被允许的：
-1. 售卖本地图
-2. 售卖本地图中任何部分
-3. 删除许可证
-4. 冒充原作者
+# MiniGames 地图许可证 1.0
 
-您可以自由地进行以下行为：
-1. 使用、修改本地图
-2. 将本地图放在服务器上，免费给玩家游玩
-3. 免费分享本地图
-4. 分享自己修改后的地图
-5. 标注自己对修改后地图的贡献
+> MiniGames Map License 1.0 · 适用于 wifi_left 制作的 Minecraft Java 版综合小游戏地图「MiniGames」
 
-您的义务：
-1. 传播时保留这份许可证
-2. 对于修改过的地图，请标明
+使用、修改、分享或游玩本地图，即表示您已阅读并同意本许可证。本许可证取代此前适用于本地图的所有旧版许可证与额外协议。
 
-许可证：
+## 简洁版（中文）
 
-## Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
+**您可以：**
+- 免费使用、修改、分享本地图及修改版
+- 将本地图放在服务器上免费给玩家游玩
+- 服务器接受仅用于维护服务器的非盈利开服赞助
+- 服务器运营商（包括商业服务器、出租/售卖的服务器及开服服务）将本地图预装、搭载于服务器中运营，向服务器使用者提供下载、预装与分发，并就服务器服务收费
+- 录制视频、直播、剪辑、解说、截图等创作，并获取平台广告、创作激励、打赏、会员专属、商业合作等收益
 
-By exercising the Licensed Rights (defined below), You accept and agree to be bound by the terms and conditions of this Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International Public License ("Public License"). To the extent this Public License may be interpreted as a contract, You are granted the Licensed Rights in consideration of Your acceptance of these terms and conditions, and the Licensor grants You such rights in consideration of benefits the Licensor receives from making the Licensed Material available under these terms and conditions.
+**您不可以：**
+- 将本地图文件本体、资源包或原始素材作为独立商品售卖（服务器运营商随服务器下载、预装、分发本地图不受此限）
+- 在修改版地图中加入付费 VIP、SVIP、称号、付费职业、付费购买地图、付费购买击杀数等付费内购元素以实现商业目的
+- 删除许可证或冒充原作者
+- 对修改版追加额外限制
 
-### Section 1 – Definitions.
+**您需要：**
+- 传播本地图或修改版时保留本许可证
+- 修改地图时明确标明修改内容；修改版必须以本许可证分享
+- 发布视频或直播时，以合理方式注明原作者（wifi_left）或地图名称（MiniGames）即可（无需强制附链接）
 
-1. Adapted Material means material subject to Copyright and Similar Rights that is derived from or based upon the Licensed Material and in which the Licensed Material is translated, altered, arranged, transformed, or otherwise modified in a manner requiring permission under the Copyright and Similar Rights held by the Licensor. For purposes of this Public License, where the Licensed Material is a musical work, performance, or sound recording, Adapted Material is always produced where the Licensed Material is synched in timed relation with a moving image.
-2. Adapter's License means the license You apply to Your Copyright and Similar Rights in Your contributions to Adapted Material in accordance with the terms and conditions of this Public License.
-3. BY-NC-SA Compatible License means a license listed at [creativecommons.org/compatiblelicenses ](https://creativecommons.org/compatiblelicenses), approved by Creative Commons as essentially the equivalent of this Public License.
-4. Copyright and Similar Rights means copyright and/or similar rights closely related to copyright including, without limitation, performance, broadcast, sound recording, and Sui Generis Database Rights, without regard to how the rights are labeled or categorized. For purposes of this Public License, the rights specified in Section [2(b)(1)-(2) ](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en#s2b)are not Copyright and Similar Rights.
-5. Effective Technological Measures means those measures that, in the absence of proper authority, may not be circumvented under laws fulfilling obligations under Article 11 of the WIPO Copyright Treaty adopted on December 20, 1996, and/or similar international agreements.
-6. Exceptions and Limitations means fair use, fair dealing, and/or any other exception or limitation to Copyright and Similar Rights that applies to Your use of the Licensed Material.
-7. License Elements means the license attributes listed in the name of a Creative Commons Public License. The License Elements of this Public License are Attribution, NonCommercial, and ShareAlike.
-8. Licensed Material means the artistic or literary work, database, or other material to which the Licensor applied this Public License.
-9. Licensed Rights means the rights granted to You subject to the terms and conditions of this Public License, which are limited to all Copyright and Similar Rights that apply to Your use of the Licensed Material and that the Licensor has authority to license.
-10. Licensor means the individual(s) or entity(ies) granting rights under this Public License.
-11. NonCommercial means not primarily intended for or directed towards commercial advantage or monetary compensation. For purposes of this Public License, the exchange of the Licensed Material for other material subject to Copyright and Similar Rights by digital file-sharing or similar means is NonCommercial provided there is no payment of monetary compensation in connection with the exchange.
-12. Share means to provide material to the public by any means or process that requires permission under the Licensed Rights, such as reproduction, public display, public performance, distribution, dissemination, communication, or importation, and to make material available to the public including in ways that members of the public may access the material from a place and at a time individually chosen by them.
-13. Sui Generis Database Rights means rights other than copyright resulting from Directive 96/9/EC of the European Parliament and of the Council of 11 March 1996 on the legal protection of databases, as amended and/or succeeded, as well as other essentially equivalent rights anywhere in the world.
-14. You means the individual or entity exercising the Licensed Rights under this Public License. **Your** has a corresponding meaning.
+## Quick Summary (English)
 
-### Section 2 – Scope.
+**You may:**
+- Use, modify, and share the map and modified versions for free
+- Host the map on a server and let players play for free
+- Servers may accept non-profit sponsorship/donations solely for server maintenance
+- Server operators (including commercial servers, rented or sold servers, and hosting services) may preinstall or include the map on their servers, provide download, preinstallation, and distribution to server users, and charge fees for server services
+- Record, stream, edit, commentate, take screenshots, and otherwise create videos and live streams, and earn revenue through platform ads, creator funds, tips/donations, members-only content, commercial collaborations, etc.
 
-1. License grant 
+**You may not:**
+- Sell the map files themselves, the resource pack, or original assets as a standalone product (server operators downloading, preinstalling, or distributing the map with their servers are not restricted by this)
+- Add paid purchase elements (VIP/SVIP, titles, paid jobs/classes, paid map purchases, paid kill counts, etc.) to a modified map for commercial purposes
+- Remove this license or impersonate the original author
+- Impose additional restrictions on modified versions
 
-   .
+**You must:**
+- Keep this license when redistributing the map or modified versions
+- Clearly mark modifications; modified maps must be shared under this license
+- When publishing videos or streams, reasonably credit the original author (wifi_left) or the map name (MiniGames); a link is not mandatory
 
-   1. Subject to the terms and conditions of this Public License, the Licensor hereby grants You a worldwide, royalty-free, non-sublicensable, non-exclusive, irrevocable license to exercise the Licensed Rights in the Licensed Material to:
+## 详尽条款（中文）
 
-      1. reproduce and Share the Licensed Material, in whole or in part, for NonCommercial purposes only; and
-      2. produce, reproduce, and Share Adapted Material for NonCommercial purposes only.
+### 一、定义
+1. **本地图**：指由 wifi_left 制作的 Minecraft Java 版综合小游戏地图「MiniGames」，以及其附带的资源包、数据包、建筑、音乐、文本、截图、文档等全部相关内容，包括原版与任何修改版。
+2. **修改版**：指对本地图进行修改、增删、重制、合并、移植或改编后形成的作品，包括但不限于地图结构、数据包、资源包、文本、音乐与视听素材的改动。
+3. **许可人**：指本地图的原作者 wifi_left（作者署名亦包括 wifi_right、Bamboo丶Gamom）。
+4. **您**：指行使本许可证所授予权利的个人或组织。
+5. **视频与直播内容**：指通过录制、直播、剪辑、解说、截图等方式使用本地图制作的视频、直播、截图及其他视听作品。
 
-   2. **Exceptions and Limitations** . For the avoidance of doubt, where Exceptions and Limitations apply to Your use, this Public License does not apply, and You do not need to comply with its terms and conditions.
+### 二、许可授予
+1. 在遵守本许可证的前提下，许可人授予您全球范围内、免费、非独占、不可再许可、可撤销的许可，允许您依照本许可证使用本地图。
+2. 除本许可证另有规定外，本地图不适用任何其他许可证；本许可证优先于此前发布的任何旧版许可证、额外协议或类似声明。
+3. 本地图按“现状”提供，本许可证不附带任何明示或暗示的保证。
 
-   3. **Term** . The term of this Public License is specified in Section [6(a) ](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en#s6a).
+### 三、允许的行为
+1. 使用、修改本地图，或在本地图基础上创作修改版。
+2. 免费分享本地图原版或修改版。
+3. 将本地图放在服务器上供玩家免费游玩。
+4. 服务器可以接受仅用于覆盖服务器维护成本的赞助或捐赠，前提是不以盈利为目的。
+5. 录制、直播、剪辑、解说、截图或以其他方式将本地图用于视频与直播创作。
+6. 通过平台广告分成、创作激励、打赏、会员专属内容、商业合作、赞助等方式从视频与直播内容中获取收益；此类收益不属于本许可证禁止的“商业使用本地图”。
+7. 在修改版中标注自己作为修改者或贡献者的署名。
+8. 服务器运营商（包括商业服务器、出租或售卖的服务器及开服服务）可以将本地图预装或搭载于其服务器中运营，向服务器使用者提供本地图的下载、预装与分发，并就服务器服务收取费用；但不得将本地图文件本体、资源包或原始素材作为独立商品售卖，也不得在修改版地图中加入本许可证禁止的付费内购元素。
 
-   4. **Media and formats; technical modifications allowed** . The Licensor authorizes You to exercise the Licensed Rights in all media and formats whether now known or hereafter created, and to make technical modifications necessary to do so. The Licensor waives and/or agrees not to assert any right or authority to forbid You from making technical modifications necessary to exercise the Licensed Rights, including technical modifications necessary to circumvent Effective Technological Measures. For purposes of this Public License, simply making modifications authorized by this Section [2(a)(4) ](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en#s2a4)never produces Adapted Material.
+### 四、禁止的行为
+1. 将本地图文件本体、资源包、数据包或原始素材作为独立商品售卖，包括直接转售下载文件、网盘售卖、素材包售卖等；服务器运营商依本许可证随其服务器提供下载、预装与分发的除外。
+2. 在修改版地图中加入付费购买元素（包括但不限于付费 VIP、SVIP、称号、付费职业、付费购买地图、付费购买击杀数等）以实现商业目的。
+3. 删除、篡改本许可证或原作者署名信息。
+4. 冒充原作者，或暗示与原作者存在官方合作、委托、背书关系。
+5. 对本地图或修改版施加额外的法律条款或技术限制，妨碍他人行使本许可证授予的权利。
+6. 未经许可使用原作者名义进行商业宣传。
 
-   5. Downstream recipients 
+### 五、署名与修改标注
+1. 分享本地图原版或修改版时，须保留原作者署名（wifi_left / wifi_right）以及本许可证全文或有效链接。
+2. 对本地图进行修改时，须以适当方式明确标明已作修改及主要修改内容。
+3. 发布视频、直播或截图时，以合理方式注明原作者（wifi_left）或地图名称（MiniGames）即可（例如视频简介、置顶评论或画面角落）；不强制附带链接。
+4. 视频剪辑、配音、字幕、调速等创作性处理无需另行标注修改细节。
 
-      .
+### 六、修改版与相同许可共享
+1. 修改版必须以本许可证（或作者明确指定的后续版本）分享，不得改用其他许可证，也不得闭源发布。
+2. 修改版须保留原作者署名，可添加修改者署名，但不得删除或淡化原作者信息。
+3. 修改版不得附加额外条款或限制，妨碍他人依本许可证使用修改版。
 
-      1. Offer from the Licensor – Licensed Material . Every recipient of the Licensed Material automatically receives an offer from the Licensor to exercise the Licensed Rights under the terms and conditions of this Public License.
-      2. Additional offer from the Licensor – Adapted Material . Every recipient of Adapted Material from You automatically receives an offer from the Licensor to exercise the Licensed Rights in the Adapted Material under the conditions of the Adapter’s License You apply.
-      3. No downstream restrictions . You may not offer or impose any additional or different terms or conditions on, or apply any Effective Technological Measures to, the Licensed Material if doing so restricts exercise of the Licensed Rights by any recipient of the Licensed Material.
+### 七、许可终止
+1. 若您违反本许可证任何条款，本许可证授予您的权利自违约之日起自动终止。
+2. 违约行为纠正后，许可人可自行决定恢复您的授权；许可人保留就违约行为追究责任的权利。
+3. 许可终止后，您须立即停止使用与分发本地图及修改版，但法律强制允许的情形除外。
 
-   6. No endorsement . Nothing in this Public License constitutes or may be construed as permission to assert or imply that You are, or that Your use of the Licensed Material is, connected with, or sponsored, endorsed, or granted official status by, the Licensor or others designated to receive attribution as provided in Section [3(a)(1)(A)(i) ](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en#s3a1Ai).
+### 八、免责声明与责任限制
+1. 本地图按“现状”提供，许可人不作任何明示或暗示的保证，包括但不限于适销性、特定用途适用性、不侵权、无错误或持续可用。
+2. 因使用或无法使用本地图、修改版或视频直播内容而产生的任何直接、间接、附带、特殊或后果性损失，许可人均不承担责任。
+3. 您应自行承担使用、修改、分享本地图及制作视频直播内容的风险。
 
-2. Other rights 
+### 九、其他
+1. 本许可证版本为 1.0。许可人可发布后续版本；除非另有说明，您可选择继续适用 1.0 版或适用新版本。
+2. 本许可证的中文与英文版本如有不一致，以中文版本为准。
+3. 本许可证不授予 Minecraft、Mojang、Microsoft 或任何第三方商标、著作权等权利。
+4. 本许可证不得被解释为限制法律强制赋予您的权利或合理使用等例外。
 
-   .
+## Detailed Terms (English)
 
-   1. Moral rights, such as the right of integrity, are not licensed under this Public License, nor are publicity, privacy, and/or other similar personality rights; however, to the extent possible, the Licensor waives and/or agrees not to assert any such rights held by the Licensor to the limited extent necessary to allow You to exercise the Licensed Rights, but not otherwise.
-   2. Patent and trademark rights are not licensed under this Public License.
-   3. To the extent possible, the Licensor waives any right to collect royalties from You for the exercise of the Licensed Rights, whether directly or through a collecting society under any voluntary or waivable statutory or compulsory licensing scheme. In all other cases the Licensor expressly reserves any right to collect such royalties, including when the Licensed Material is used other than for NonCommercial purposes.
+### 1. Definitions
+1. **“Map”** means the Minecraft Java Edition minigame map “MiniGames” created by wifi_left, together with its resource pack, datapacks, builds, music, text, screenshots, documentation and all related content, including the original and any modified version.
+2. **“Modified Map”** means any work created by modifying, adding to, deleting from, remaking, merging, porting, or adapting the Map, including changes to map structures, datapacks, resource packs, text, music, and audiovisual assets.
+3. **“Licensor”** means the original author of the Map, wifi_left (author credits also include wifi_right and Bamboo丶Gamom).
+4. **“You”** means the individual or entity exercising rights under this License.
+5. **“Video & Livestream Content”** means videos, live streams, screenshots and other audiovisual works produced using the Map by recording, streaming, editing, commentating, screenshotting, or similar means.
 
-### Section 3 – License Conditions.
+### 2. License Grant
+1. Subject to this License, the Licensor grants You a worldwide, royalty-free, non-exclusive, non-sublicensable, revocable license to use the Map under the terms of this License.
+2. Except as otherwise provided in this License, no other license applies to the Map. This License supersedes any prior license, additional agreement, or similar statement.
+3. The Map is provided “as is” and this License comes with no warranties, express or implied.
 
-Your exercise of the Licensed Rights is expressly made subject to the following conditions.
+### 3. Permitted Uses
+1. Use and modify the Map, and create Modified Maps based on it.
+2. Share the original Map or Modified Maps for free.
+3. Host the Map on a server and let players play it for free.
+4. Servers may accept sponsorship or donations solely to cover server maintenance costs, provided this is non-profit.
+5. Record, stream, edit, commentate, take screenshots, or otherwise use the Map to create videos and live streams.
+6. Earn revenue from Video & Livestream Content through platform ad revenue sharing, creator funds, tips/donations, members-only content, commercial collaborations, sponsorship, etc. Such revenue does not constitute the “commercial use of the Map” prohibited by this License.
+7. Credit yourself as the modifier or contributor in a Modified Map.
+8. Server operators (including commercial servers, rented or sold servers, and hosting services) may preinstall or include the Map on their servers for operation, provide download, preinstallation, and distribution of the Map to server users, and charge fees for server services; however, they may not sell the Map files, resource pack, or original assets as a standalone product, or add paid in-game purchase elements prohibited by this License to a Modified Map.
 
-1. Attribution 
+### 4. Prohibited Uses
+1. Selling the Map files themselves, the resource pack, datapacks, or original assets as a standalone product, including reselling download files, selling via cloud storage, or selling asset packs; provided that server operators downloading, preinstalling, or distributing the Map with their servers under this License are not restricted by this item.
+2. Adding paid purchase elements to a Modified Map for commercial purposes, including but not limited to paid VIP/SVIP, titles, paid jobs/classes, paid map purchases, or paid kill counts.
+3. Removing or tampering with this License or the original author’s attribution.
+4. Impersonating the original author, or implying official cooperation, commission, or endorsement by the original author.
+5. Imposing additional legal terms or technical restrictions on the Map or Modified Map that prevent others from exercising rights granted by this License.
+6. Using the original author’s name for commercial promotion without permission.
 
-   .
+### 5. Attribution and Modification Notice
+1. When sharing the original Map or a Modified Map, You must retain the original author’s attribution (wifi_left / wifi_right) and the full text or a valid link of this License.
+2. When modifying the Map, You must clearly indicate that modifications were made and summarize the main changes in an appropriate manner.
+3. When publishing videos, live streams, or screenshots, reasonable attribution is sufficient: credit the original author (wifi_left) or the map name (MiniGames) (e.g., in the video description, pinned comment, or corner of the frame). A link is not mandatory.
+4. Creative edits such as cuts, voiceovers, subtitles, and speed changes do not require separate modification notices.
 
-   1. If You Share the Licensed Material (including in modified form), You must:
-      1. retain the following if it is supplied by the Licensor with the Licensed Material:
-         1. identification of the creator(s) of the Licensed Material and any others designated to receive attribution, in any reasonable manner requested by the Licensor (including by pseudonym if designated);
-         2. a copyright notice;
-         3. a notice that refers to this Public License;
-         4. a notice that refers to the disclaimer of warranties;
-         5. a URI or hyperlink to the Licensed Material to the extent reasonably practicable;
-      2. indicate if You modified the Licensed Material and retain an indication of any previous modifications; and
-      3. indicate the Licensed Material is licensed under this Public License, and include the text of, or the URI or hyperlink to, this Public License.
-   2. You may satisfy the conditions in Section [3(a)(1) ](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en#s3a1)in any reasonable manner based on the medium, means, and context in which You Share the Licensed Material. For example, it may be reasonable to satisfy the conditions by providing a URI or hyperlink to a resource that includes the required information.
-   3. If requested by the Licensor, You must remove any of the information required by Section [3(a)(1)(A) ](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en#s3a1A)to the extent reasonably practicable.
+### 6. Modified Maps and ShareAlike
+1. Modified Maps must be shared under this License (or a later version explicitly designated by the author); they may not be relicensed under other terms or released closed-source.
+2. Modified Maps must retain the original author’s attribution. You may add your own modifier attribution, but must not remove or obscure the original author’s information.
+3. Modified Maps must not be subject to additional terms or restrictions that prevent others from using them under this License.
 
-2. ShareAlike 
+### 7. Termination
+1. If You violate any term of this License, Your rights under this License terminate automatically from the date of the violation.
+2. After the violation is cured, the Licensor may, at its sole discretion, reinstate Your rights; the Licensor reserves the right to pursue remedies for the violation.
+3. Upon termination, You must immediately stop using and distributing the Map and Modified Maps, except where mandatory law permits otherwise.
 
-   .
+### 8. Disclaimer and Limitation of Liability
+1. The Map is provided “as is”, without warranties of any kind, express or implied, including but not limited to merchantability, fitness for a particular purpose, non-infringement, freedom from errors, or continued availability.
+2. The Licensor shall not be liable for any direct, indirect, incidental, special, or consequential losses arising from the use of or inability to use the Map, Modified Maps, or Video & Livestream Content.
+3. You assume all risks of using, modifying, or sharing the Map and creating videos or live streams.
 
-   In addition to the conditions in Section [3(a) ](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en#s3a), if You Share Adapted Material You produce, the following conditions also apply.
+### 9. Miscellaneous
+1. This License is version 1.0. The Licensor may publish later versions; unless otherwise stated, You may choose to continue under version 1.0 or use a later version.
+2. In case of any inconsistency between the Chinese and English versions of this License, the Chinese version prevails.
+3. This License does not grant any rights to trademarks or copyrights of Minecraft, Mojang, Microsoft, or any third party.
+4. This License shall not be construed to limit rights mandatorily granted to You by law or exceptions such as fair use.
 
-   1. The Adapter’s License You apply must be a Creative Commons license with the same License Elements, this version or later, or a BY-NC-SA Compatible License.
-   2. You must include the text of, or the URI or hyperlink to, the Adapter's License You apply. You may satisfy this condition in any reasonable manner based on the medium, means, and context in which You Share Adapted Material.
-   3. You may not offer or impose any additional or different terms or conditions on, or apply any Effective Technological Measures to, Adapted Material that restrict exercise of the rights granted under the Adapter's License You apply.
+---
 
-### Section 4 – Sui Generis Database Rights.
-
-Where the Licensed Rights include Sui Generis Database Rights that apply to Your use of the Licensed Material:
-
-1. for the avoidance of doubt, Section [2(a)(1) ](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en#s2a1)grants You the right to extract, reuse, reproduce, and Share all or a substantial portion of the contents of the database for NonCommercial purposes only;
-2. if You include all or a substantial portion of the database contents in a database in which You have Sui Generis Database Rights, then the database in which You have Sui Generis Database Rights (but not its individual contents) is Adapted Material, including for purposes of Section [3(b) ](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en#s3b); and
-3. You must comply with the conditions in Section [3(a) ](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en#s3a)if You Share all or a substantial portion of the contents of the database.
-
-For the avoidance of doubt, this Section [4 ](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en#s4)supplements and does not replace Your obligations under this Public License where the Licensed Rights include other Copyright and Similar Rights.
-
-### Section 5 – Disclaimer of Warranties and Limitation of Liability.
-
-1. **Unless otherwise separately undertaken by the Licensor, to the extent possible, the Licensor offers the Licensed Material as-is and as-available, and makes no representations or warranties of any kind concerning the Licensed Material, whether express, implied, statutory, or other. This includes, without limitation, warranties of title, merchantability, fitness for a particular purpose, non-infringement, absence of latent or other defects, accuracy, or the presence or absence of errors, whether or not known or discoverable. Where disclaimers of warranties are not allowed in full or in part, this disclaimer may not apply to You.**
-2. **To the extent possible, in no event will the Licensor be liable to You on any legal theory (including, without limitation, negligence) or otherwise for any direct, special, indirect, incidental, consequential, punitive, exemplary, or other losses, costs, expenses, or damages arising out of this Public License or use of the Licensed Material, even if the Licensor has been advised of the possibility of such losses, costs, expenses, or damages. Where a limitation of liability is not allowed in full or in part, this limitation may not apply to You.**
-3. The disclaimer of warranties and limitation of liability provided above shall be interpreted in a manner that, to the extent possible, most closely approximates an absolute disclaimer and waiver of all liability.
-
-### Section 6 – Term and Termination.
-
-1. This Public License applies for the term of the Copyright and Similar Rights licensed here. However, if You fail to comply with this Public License, then Your rights under this Public License terminate automatically.
-
-2. Where Your right to use the Licensed Material has terminated under Section 6(a), it reinstates:
-
-   1. automatically as of the date the violation is cured, provided it is cured within 30 days of Your discovery of the violation; or
-   2. upon express reinstatement by the Licensor.
-
-   For the avoidance of doubt, this Section [6(b) ](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en#s6b)does not affect any right the Licensor may have to seek remedies for Your violations of this Public License.
-
-3. For the avoidance of doubt, the Licensor may also offer the Licensed Material under separate terms or conditions or stop distributing the Licensed Material at any time; however, doing so will not terminate this Public License.
-
-4. Sections [1 ](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en#s1), [5 ](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en#s5), [6 ](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en#s6), [7 ](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en#s7), and [8 ](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en#s8)survive termination of this Public License.
-
-### Section 7 – Other Terms and Conditions.
-
-1. The Licensor shall not be bound by any additional or different terms or conditions communicated by You unless expressly agreed.
-2. Any arrangements, understandings, or agreements regarding the Licensed Material not stated herein are separate from and independent of the terms and conditions of this Public License.
-
-### Section 8 – Interpretation.
-
-1. For the avoidance of doubt, this Public License does not, and shall not be interpreted to, reduce, limit, restrict, or impose conditions on any use of the Licensed Material that could lawfully be made without permission under this Public License.
-2. To the extent possible, if any provision of this Public License is deemed unenforceable, it shall be automatically reformed to the minimum extent necessary to make it enforceable. If the provision cannot be reformed, it shall be severed from this Public License without affecting the enforceability of the remaining terms and conditions.
-3. No term or condition of this Public License will be waived and no failure to comply consented to unless expressly agreed to by the Licensor.
-4. Nothing in this Public License constitutes or may be interpreted as a limitation upon, or waiver of, any privileges and immunities that apply to the Licensor or You, including from the legal processes of any jurisdiction or authority.
+**语言版本 / Language versions：** 本许可证的中文与英文版本如有不一致，以中文版本为准。In case of any inconsistency between the Chinese and English versions of this License, the Chinese version prevails.

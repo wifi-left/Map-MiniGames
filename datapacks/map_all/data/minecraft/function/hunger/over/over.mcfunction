@@ -6,7 +6,7 @@ bossbar set minecraft:hungergame name "\u00a74饥饿游戏 \u00a78| \u00a7c游�
 bossbar set minecraft:hungergame max 1
 bossbar set minecraft:hungergame value 1
 schedule function hunger/over/tp 6s
-execute as @a[team=hunger,gamemode=adventure,tag=play.total] run function minecraft:small_games/total/win_score {score:3}
+execute as @a[team=hunger,gamemode=adventure,tag=play.total] run function minecraft:small_games/total/win_score {score:5}
 
 execute in airworld as @e[type=minecraft:marker,tag=hunger.chest] at @s run data merge block ~ ~ ~ {LootTable:"empty"}
 execute in airworld as @e[type=minecraft:marker,tag=hunger.chest] at @s run setblock ~ ~ ~ air replace

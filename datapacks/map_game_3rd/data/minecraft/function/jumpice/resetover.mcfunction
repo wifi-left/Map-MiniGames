@@ -14,4 +14,8 @@ execute as @a[gamemode=adventure,team=jumpice] run function player:full_health
 
 scoreboard players set jumpice.state state 2
 
+## 缩圈：180s 后开始，每 3s 缩一圈（51x51 -> 7x7）
+scoreboard players set jumpice.shrink state 0
+scoreboard players set jumpice.shrink_time state 180
+
 team modify jumpice friendlyFire true

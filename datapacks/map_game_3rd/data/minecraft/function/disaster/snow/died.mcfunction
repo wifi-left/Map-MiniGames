@@ -7,6 +7,8 @@ function player:full_health
 scoreboard players set disaster.snow.player tick 0
 execute as @a[team=disaster.snow,gamemode=adventure] run scoreboard players add disaster.snow.player tick 1
 clear @s
-execute if score disaster.snow.player tick matches 0 run function minecraft:small_games/total/win_score {score:3}
-execute if score disaster.snow.player tick matches 1 run function minecraft:small_games/total/win_score {score:2}
-execute if score disaster.snow.player tick matches 2 run function minecraft:small_games/total/win_score {score:1}
+execute if score disaster.snow.player tick matches 0 run function minecraft:small_games/total/win_score {score:5}
+execute if score disaster.snow.player tick matches 1 run function minecraft:small_games/total/win_score {score:4}
+execute if score disaster.snow.player tick matches 2 run function minecraft:small_games/total/win_score {score:3}
+execute if score disaster.snow.player tick matches 3 run function minecraft:small_games/total/win_score {score:2}
+execute if score disaster.snow.player tick matches 4 run function minecraft:small_games/total/win_score {score:1}

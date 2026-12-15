@@ -18,21 +18,33 @@ execute if entity @a[tag=live.win] run tellraw @a ["§e获胜者：",{"selector"
 tag @a[tag=live.win] remove live.tobecalc
 execute if entity @a[tag=live.win] run tellraw @a[team=live] ["\u00a76 - 第一名：",{"selector":"@a[team=live,tag=live.win]"},{text:" (",color:green,extra:["",{score:{name:"live.max",objective:board},color:"light_purple"},"分)"]}]
 execute as @a[tag=live.win] run title @s title ["\u00a7a你获得了第一名！"]
-execute as @a[tag=live.win] run function minecraft:small_games/total/win_score {score:3}
+execute as @a[tag=live.win] run function minecraft:small_games/total/win_score {score:5}
 tag @a[tag=live.win] remove live.win
 # 第二
 function minecraft:live/calc/highest
 execute if entity @a[tag=live.win] run tellraw @a[team=live] ["\u00a76 - 第二名：",{"selector":"@a[team=live,tag=live.win]"},{text:" (",color:green,extra:["",{score:{name:"live.max",objective:board},color:"light_purple"},"分)"]}]
 tag @a[tag=live.win] remove live.tobecalc
-execute as @a[tag=live.win] run function minecraft:small_games/total/win_score {score:2}
+execute as @a[tag=live.win] run function minecraft:small_games/total/win_score {score:4}
 execute as @a[tag=live.win] run title @s title ["\u00a7b你获得了第二名！"]
 tag @a[tag=live.win] remove live.win
 # 第三
 function minecraft:live/calc/highest
 execute if entity @a[tag=live.win] run tellraw @a[team=live] ["\u00a76 - 第三名：",{"selector":"@a[team=live,tag=live.win]"},{text:" (",color:green,extra:["",{score:{name:"live.max",objective:board},color:"light_purple"},"分)"]}]
 tag @a[tag=live.win] remove live.tobecalc
-execute as @a[tag=live.win] run function minecraft:small_games/total/win_score {score:1}
+execute as @a[tag=live.win] run function minecraft:small_games/total/win_score {score:3}
 execute as @a[tag=live.win] run title @s title ["\u00a7d你获得了第三名！"]
+tag @a[tag=live.win] remove live.win
+function minecraft:live/calc/highest
+execute if entity @a[tag=live.win] run tellraw @a[team=live] ["\u00a76 - 第四名：",{"selector":"@a[team=live,tag=live.win]"},{text:" (",color:green,extra:["",{score:{name:"live.max",objective:board},color:"light_purple"},"分)"]}]
+tag @a[tag=live.win] remove live.tobecalc
+execute as @a[tag=live.win] run function minecraft:small_games/total/win_score {score:2}
+execute as @a[tag=live.win] run title @s title ["\u00a7f你获得了第四名！"]
+tag @a[tag=live.win] remove live.win
+function minecraft:live/calc/highest
+execute if entity @a[tag=live.win] run tellraw @a[team=live] ["\u00a76 - 第五名：",{"selector":"@a[team=live,tag=live.win]"},{text:" (",color:green,extra:["",{score:{name:"live.max",objective:board},color:"light_purple"},"分)"]}]
+tag @a[tag=live.win] remove live.tobecalc
+execute as @a[tag=live.win] run function minecraft:small_games/total/win_score {score:1}
+execute as @a[tag=live.win] run title @s title ["\u00a77你获得了第五名！"]
 tag @a[tag=live.win] remove live.win
 
 

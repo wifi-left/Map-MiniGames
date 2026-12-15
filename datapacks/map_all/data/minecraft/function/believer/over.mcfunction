@@ -9,7 +9,7 @@ tellraw @a ["§a[I] ",{"text":"Block Believer","color":"#a7d3ff","bold":true}," 
 title @a[gamemode=adventure,team=play.beli] title ["\u00a76你赢了！"]
 title @a[gamemode=spectator,team=play.beli] title ["\u00a7c\u00a7l游戏结束!"]
 
-execute as @a[gamemode=adventure,team=play.beli,tag=play.total] run function minecraft:small_games/total/win_score {score:3}
+execute as @a[gamemode=adventure,team=play.beli,tag=play.total] run function minecraft:small_games/total/win_score {score:5}
 execute if entity @a[team=play.beli,tag=play.total] run function minecraft:small_games/total/next_game_trigger
 
 gamemode adventure @a[gamemode=spectator,team=play.beli]
