@@ -23,6 +23,10 @@ tag @a remove killer.keykill
 # 15 秒身份公布倒计时 bossbar
 clear @a[team=play.killer]
 effect clear @a[team=play.killer]
+# 每局重置飞刀空剑机会（初始 1 次，击杀最多补回 1 次）
+scoreboard players set @a[team=play.killer] killer.knife.charge 1
+# 开局给每位参与者发放游玩说明
+execute as @a[team=play.killer,gamemode=adventure] run function minecraft:killerever/guide/give
 bossbar set killerever:timer players @a[team=play.killer]
 bossbar set killerever:timer name "§c§l密室杀手 §r§7· §e身份公布倒计时"
 bossbar set killerever:timer color yellow

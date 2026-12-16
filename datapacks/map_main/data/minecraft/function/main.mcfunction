@@ -243,6 +243,8 @@ execute if score blockrace.state state matches 1.. in airworld run function mine
 execute if score firstoutwins.state state matches 1.. in airworld run function minecraft:firstoutwins/tick
 execute if score jumpice.state state matches 1.. in overworld run function minecraft:jumpice/tick
 execute if score pigfight.state state matches 1.. in overworld run function minecraft:pigfight/tick
+execute if score colorstorm.state state matches 1.. in overworld run function minecraft:colorstorm/tick
+execute if score gemheist.state state matches 1.. in overworld run function minecraft:gemheist/tick
 
 execute as @e[type=ender_dragon,tag=!dragon.flagged] run function minecraft:lock_dragon
 

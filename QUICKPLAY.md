@@ -21,6 +21,7 @@
 |~~冰船~~|boat|
 |~~赛车~~|car_race|
 |色盲大战|color|
+|宝石大劫案|gemheist|
 |星跳水立方|dropper|
 |战桥|duel|
 |~~高尔夫~~|golf|

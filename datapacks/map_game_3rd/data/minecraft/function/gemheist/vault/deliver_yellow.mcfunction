@@ -1,0 +1,9 @@
+execute unless entity @e[type=interaction,tag=gemheist.slot.18] run return run function minecraft:gemheist/vault/deliver_ok {code:18}
+execute unless entity @e[type=interaction,tag=gemheist.slot.19] run return run function minecraft:gemheist/vault/deliver_ok {code:19}
+execute unless entity @e[type=interaction,tag=gemheist.slot.20] run return run function minecraft:gemheist/vault/deliver_ok {code:20}
+execute unless entity @e[type=interaction,tag=gemheist.slot.21] run return run function minecraft:gemheist/vault/deliver_ok {code:21}
+execute unless entity @e[type=interaction,tag=gemheist.slot.22] run return run function minecraft:gemheist/vault/deliver_ok {code:22}
+execute unless entity @e[type=interaction,tag=gemheist.slot.23] run return run function minecraft:gemheist/vault/deliver_ok {code:23}
+execute unless entity @e[type=interaction,tag=gemheist.slot.24] run return run function minecraft:gemheist/vault/deliver_ok {code:24}
+execute unless entity @e[type=interaction,tag=gemheist.slot.25] run return run function minecraft:gemheist/vault/deliver_ok {code:25}
+execute unless entity @e[type=interaction,tag=gemheist.slot.26] run return run function minecraft:gemheist/vault/deliver_ok {code:26}

@@ -10,4 +10,7 @@ execute as @s[tag=bw.play] run scoreboard players reset @s fireball
 execute if entity @e[distance=0..3,type=snowball,sort=nearest,limit=1,nbt={Item:{components:{"minecraft:custom_data":{bw_bug:1}}}}] run scoreboard players reset @s fireball
 
 execute as @s[tag=bw.player] at @s run function bedwars/item/playersnowball
+
+# 色彩风暴：禁止雪球变火球（雪球染色改在 tick 里按 origin 识别）
+execute as @s[team=colorstorm] run scoreboard players reset @s fireball
 scoreboard players reset @s use.snowball

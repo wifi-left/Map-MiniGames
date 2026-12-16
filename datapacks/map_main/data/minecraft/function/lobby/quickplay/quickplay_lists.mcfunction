@@ -14,6 +14,7 @@ function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"抢板
 function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"信仰方块",color:b,join:"function believer/join"}
 function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"色盲大战",color:b,join:"function color/join"}
 function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"方块躲猫猫",color:b,join:"function hideseek/join"}
+function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"色彩风暴",color:b,join:"function colorstorm/join"}
 function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"烫手的山芋",color:b,join:"function hotpotever/join"}
 function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"冬泳怪鸽",color:b,join:"function poolwar/join"}
 function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"棋类游戏",color:b,join:"function small_games/chess/join"}
@@ -39,6 +40,7 @@ function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"谢幕
 
 function minecraft:lobby/quickplay_info {category:"灾难类游戏",name:"灾难：雪灾",color:b,join:"function disaster/snow/join"}
 
+function minecraft:lobby/quickplay_info {category:"PVP类游戏",name:"宝石大劫案",color:d,join:"function gemheist/join"}
 function minecraft:lobby/quickplay_info {category:"PVP类游戏",name:"绵羊突击队",color:d,join:"function sheepwars/join"}
 function minecraft:lobby/quickplay_info {category:"PVP类游戏",name:"战桥",color:d,join:"function duel/join"}
 function minecraft:lobby/quickplay_info {category:"PVP类游戏",name:"骑兵大作战",color:d,join:"function pigfight/join"}

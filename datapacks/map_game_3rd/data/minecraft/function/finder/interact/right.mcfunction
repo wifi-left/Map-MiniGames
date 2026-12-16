@@ -7,4 +7,4 @@ execute store result score UUID.target.3 temp run data get entity @s interaction
 execute as @a[team=finder] run function minecraft:ballgame/actions/football/kick_ball_is_my_uuid
 
 
-data remove entity @s interaction.player
+data remove entity @s interaction

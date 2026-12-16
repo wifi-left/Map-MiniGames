@@ -80,6 +80,7 @@ execute in overworld run spawnpoint @s 188 120 26 0 0
 attribute @s minecraft:attack_speed base reset
 attribute @s minecraft:max_health base reset
 attribute @s minecraft:movement_speed base reset
+attribute @s minecraft:attack_damage base reset
 
 advancement grant @s only minigames
 advancement grant @s only egg
@@ -195,3 +196,28 @@ scoreboard players reset @s hide.cd.gun
 
 # 密室杀手：中途退出会残留的半持久标签（加完当 tick 就删的临时标签不在这里）
 tag @s remove killer.keykill
+
+# 色彩风暴：阵营标签
+tag @s remove colorstorm.red
+tag @s remove colorstorm.blue
+tag @s remove colorstorm.yellow
+tag @s remove colorstorm.green
+
+# 宝石大劫案：玩家状态标签与计分项
+# 中途离开（回大厅等）且仍携带赃物时，先按掉线归还被偷方，再清理标签与计分项
+execute if entity @s[tag=gemheist.carry.stolen] if score gemheist.state state matches 3..99 run function minecraft:gemheist/gem/recover_logout
+tag @s remove gemheist.play
+tag @s remove gemheist.carry
+tag @s remove gemheist.carry.stolen
+tag @s remove gemheist.channel
+tag @s remove gemheist.stealcd
+tag @s remove gemheist.dead
+tag @s remove gemheist.protect
+tag @s remove gemheist.clicker
+tag @s remove gemheist.pick.ok
+tag @s remove gemheist.steal.ok
+tag @s remove gemheist.hit.atk
+tag @s remove gemheist.hit.vic
+tag @s remove gemheist.hit.choose
+scoreboard players reset @s gemheist.t
+scoreboard players reset @s gemheist.code

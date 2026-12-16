@@ -10,6 +10,8 @@ scoreboard players reset @a killer.by
 scoreboard players set @a killer.points 0
 tag @a remove killer.keykill
 tag @a remove killer.tobeassained
+# 每局重置飞刀空剑机会（初始 1 次，击杀最多补回 1 次）
+scoreboard players set @a[team=play.killer] killer.knife.charge 1
 tag @a[team=play.killer,gamemode=adventure] add killer.tobeassained
 
 # 全局提示先发，随后 getjob 的身份标题会覆盖为各自身份

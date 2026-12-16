@@ -4,3 +4,4 @@
 function minecraft:killerever/game/item_knife
 function minecraft:killerever/game/item_radar
 function minecraft:killerever/game/item_swap
+function minecraft:killerever/game/item_adrenaline

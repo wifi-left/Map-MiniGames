@@ -1,0 +1,41 @@
+{
+    "criteria": {
+        "hurt": {
+            "trigger": "minecraft:entity_hurt_player",
+            "conditions": {
+                "damage": {
+                    "dealt": {
+                        "min": 9
+                    },
+                    "type": {
+                        "tags": [
+                            {
+                                "expected": false,
+                                "id": "gemheist_melee"
+                            }
+                        ]
+                    }
+                },
+                "player": {
+                    "type": "entity_properties",
+                    "entity": "this",
+                    "predicate": {
+                        "entity_tags": {
+                            "any_of": [
+                                "gemheist.play"
+                            ]
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "requirements": [
+        [
+            "hurt"
+        ]
+    ],
+    "rewards": {
+        "function": "gemheist/adv/hurt_player"
+    }
+}

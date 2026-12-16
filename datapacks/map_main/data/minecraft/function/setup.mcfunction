@@ -154,6 +154,16 @@ scoreboard objectives remove killer.cold
 scoreboard objectives add killer.cold dummy "密室杀手寒冷值"
 scoreboard objectives remove killer.cold.cd
 scoreboard objectives add killer.cold.cd dummy "密室杀手冻僵冷却"
+# 密室杀手：飞刀上一 tick 坐标（按飞刀箭实体存储，用于线段命中判定）
+scoreboard objectives remove killer.knife.x
+scoreboard objectives add killer.knife.x dummy "密室杀手飞刀上一tick X"
+scoreboard objectives remove killer.knife.y
+scoreboard objectives add killer.knife.y dummy "密室杀手飞刀上一tick Y"
+scoreboard objectives remove killer.knife.z
+scoreboard objectives add killer.knife.z dummy "密室杀手飞刀上一tick Z"
+# 密室杀手：空剑可用次数（0/1，击杀平民/侦探可补回，最多 1 次）
+scoreboard objectives remove killer.knife.charge
+scoreboard objectives add killer.knife.charge dummy "密室杀手空剑可用次数"
 
 scoreboard objectives remove globle.game
 scoreboard players set globle globle.game 1
@@ -241,6 +251,15 @@ execute in overworld run forceload add -1 -1 0 0
 
 # 注册快捷开始游戏的自动ID与加入命令，并一次性构建对话框缓存（供 /trigger quickplay set <id> 使用）
 function minecraft:lobby/quickplay/build
+# 色彩风暴状态初始化（只建分不覆盖已有值）
+scoreboard players add colorstorm.state state 0
+# 宝石大劫案：状态、玩家计时/槽位计分项与坐标配置
+scoreboard players add gemheist.state state 0
+scoreboard objectives remove gemheist.t
+scoreboard objectives remove gemheist.code
+scoreboard objectives add gemheist.t dummy "宝石大劫案|计时"
+scoreboard objectives add gemheist.code dummy "宝石大劫案|槽位"
+function minecraft:gemheist/setup
 # 密室杀手设置默认值
 function minecraft:killerever/settings/init
 function minecraft:killerever/timer/init

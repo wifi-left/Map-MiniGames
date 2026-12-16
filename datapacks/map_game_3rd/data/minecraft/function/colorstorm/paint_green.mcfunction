@@ -1,0 +1,13 @@
+function minecraft:colorstorm/paint_cell {dx:0,dz:0,color:"green",wool:"lime_wool"}
+function minecraft:colorstorm/paint_cell {dx:-1,dz:0,color:"green",wool:"lime_wool"}
+function minecraft:colorstorm/paint_cell {dx:1,dz:0,color:"green",wool:"lime_wool"}
+function minecraft:colorstorm/paint_cell {dx:0,dz:-1,color:"green",wool:"lime_wool"}
+function minecraft:colorstorm/paint_cell {dx:0,dz:1,color:"green",wool:"lime_wool"}
+function minecraft:colorstorm/paint_cell {dx:-1,dz:-1,color:"green",wool:"lime_wool"}
+function minecraft:colorstorm/paint_cell {dx:-1,dz:1,color:"green",wool:"lime_wool"}
+function minecraft:colorstorm/paint_cell {dx:1,dz:-1,color:"green",wool:"lime_wool"}
+function minecraft:colorstorm/paint_cell {dx:1,dz:1,color:"green",wool:"lime_wool"}
+function minecraft:colorstorm/paint_cell {dx:-2,dz:0,color:"green",wool:"lime_wool"}
+function minecraft:colorstorm/paint_cell {dx:2,dz:0,color:"green",wool:"lime_wool"}
+function minecraft:colorstorm/paint_cell {dx:0,dz:-2,color:"green",wool:"lime_wool"}
+function minecraft:colorstorm/paint_cell {dx:0,dz:2,color:"green",wool:"lime_wool"}

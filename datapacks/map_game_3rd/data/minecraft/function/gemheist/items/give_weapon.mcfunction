@@ -1,0 +1,2 @@
+## 发放统一无耐久近战武器到快捷栏第一格：攻击伤害压到 0.01（由命中进度补固定 5 点），攻速约 1.0，附魔击退 II
+item replace entity @s hotbar.0 with minecraft:wooden_sword[unbreakable={},item_name="劫匪短刀",enchantments={knockback:2},custom_data={gemheist_weapon:1},attribute_modifiers=[{id:"gemheist.dmg",type:"attack_damage",amount:10d,operation:"add_value",slot:"mainhand",display:{type:"override",value:{text:"5 攻击伤害",color:"dark_green"}}},{id:"gemheist.spd",type:"attack_speed",amount:-3.0d,operation:"add_value",slot:"mainhand"}]] 1

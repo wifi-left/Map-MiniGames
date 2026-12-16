@@ -2,7 +2,7 @@
 
 1. 本项目比较大，阅读时请优先仅阅读相关文件。
 
-2. **本项目版本对应的mc版本写在** `../mcversion.txt` 中（以此为**唯一**标准）。
+2. **本项目版本对应的mc版本写在** `./mcversion.txt` 中（以此为**唯一**标准）。
 
 3. 若不清楚命令相关，请参考其他文件以及Minecraft Wiki页面。
    
@@ -14,7 +14,7 @@
 
 4. 有不确定的请一定询问用户而不是自己抉择。
 
-5. 文档缓存可以保存在`../wiki_cache`，在访问前先看看是否存在缓存。如果没有，可以访问后写入缓存方便以后使用。
+5. 文档缓存可以保存在`./wiki_cache`，在访问前先看看是否存在缓存。如果没有，可以访问后写入缓存方便以后使用。
 
 6. 以上文件路径均以当前`agent.md`位置作为参考。
 
@@ -96,10 +96,14 @@
     If the function is called by a `/[function](https://minecraft.wiki/w/Commands/function "Commands/function")` command, its return value and successfulness is returned to the `/[function](https://minecraft.wiki/w/Commands/function "Commands/function")` command. See also `/[function](https://minecraft.wiki/w/Commands/function "Commands/function")` article for the details.
     
     If the function is called by a `/[execute](https://minecraft.wiki/w/Commands/execute "Commands/execute") if function` command, its return value is checked whether it is not `0`.
-16. 实用工具脚本写入 `../debug/scripts/`; 工具存放在 `../debug/tools/`
-17. 一些提示信息（包括一些通用API代码）：`../note.md`
+16. 实用工具脚本写入 `./debug/scripts/`; 工具存放在 `./debug/tools/`
+17. 一些提示信息（包括一些通用API代码）：`./note.md`
 18. `scoreboard players operation <name> <objective> <op> <name> <objective>` 必须有objective，**不支持**纯数字。解决方法：使用临时计分板，例如：
     ```mcfunction
     scoreboard players set 20 temp 20
     scoreboard players operation bw.em.second board /= 20 temp
     ```
+
+19. MC 队伍（team）**不由 setup 或游戏函数自动创建/删除**（不要执行 `team add` / `team remove`），所需队伍由用户手动在游戏内创建；**允许修改队伍属性**（如 `team modify <队伍> friendlyFire false/true` 等）。游戏函数只使用已存在的队伍（如 `team join`）与标签区分阵营。新游戏所需队伍名需在 spec / 实现说明中列明。
+20. 命令 `/compute` 可以计算 sin/cos 等，详情：`https://zh.minecraft.wiki/w/%E5%91%BD%E4%BB%A4/compute` 和 `https://zh.minecraft.wiki/w/%E6%95%B0%E5%80%BC%E6%8F%90%E4%BE%9B%E5%99%A8`
+21. 文件编码 `UTF-8 without BOM`，Windows 下默认使用 `CRLF`。

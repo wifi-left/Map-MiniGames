@@ -1,0 +1,49 @@
+{
+    "criteria": {
+        "hit": {
+            "trigger": "minecraft:player_hurt_entity",
+            "conditions": {
+                "entity": {
+                    "type": "entity_properties",
+                    "entity": "this",
+                    "predicate": {
+                        "entity_type": "player"
+                    }
+                },
+                "damage": {
+                    "dealt": {
+                        "min": 0,
+                        "max": 8.9
+                    },
+                    "type": {
+                        "tags": [
+                            {
+                                "expected": false,
+                                "id": "gemheist_melee"
+                            }
+                        ]
+                    }
+                },
+                "player": {
+                    "type": "entity_properties",
+                    "entity": "this",
+                    "predicate": {
+                        "entity_tags": {
+                            "any_of": [
+                                "gemheist.play"
+                            ]
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "requirements": [
+        [
+            "hit"
+        ]
+    ],
+    "rewards": {
+        "function": "gemheist/adv/melee_bad_hit"
+    }
+}

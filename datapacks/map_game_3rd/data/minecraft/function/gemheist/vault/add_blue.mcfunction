@@ -1,0 +1,9 @@
+execute unless entity @e[type=interaction,tag=gemheist.slot.9] run return run function minecraft:gemheist/vault/add_slot {code:9}
+execute unless entity @e[type=interaction,tag=gemheist.slot.10] run return run function minecraft:gemheist/vault/add_slot {code:10}
+execute unless entity @e[type=interaction,tag=gemheist.slot.11] run return run function minecraft:gemheist/vault/add_slot {code:11}
+execute unless entity @e[type=interaction,tag=gemheist.slot.12] run return run function minecraft:gemheist/vault/add_slot {code:12}
+execute unless entity @e[type=interaction,tag=gemheist.slot.13] run return run function minecraft:gemheist/vault/add_slot {code:13}
+execute unless entity @e[type=interaction,tag=gemheist.slot.14] run return run function minecraft:gemheist/vault/add_slot {code:14}
+execute unless entity @e[type=interaction,tag=gemheist.slot.15] run return run function minecraft:gemheist/vault/add_slot {code:15}
+execute unless entity @e[type=interaction,tag=gemheist.slot.16] run return run function minecraft:gemheist/vault/add_slot {code:16}
+execute unless entity @e[type=interaction,tag=gemheist.slot.17] run return run function minecraft:gemheist/vault/add_slot {code:17}

@@ -8,4 +8,4 @@ execute store result score UUID.target.3 temp run data get entity @s attack.play
 
 execute as @a[team=finder] run function minecraft:ballgame/actions/football/kick_ball_is_my_uuid
 
-data remove entity @s attack.player
+data remove entity @s attack

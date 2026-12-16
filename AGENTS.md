@@ -15,3 +15,7 @@
 ### Domain docs
 
 单上下文（single-context）：仓库根目录 `GLOSSARY.md` + `docs/adr/`。见 `docs/agents/domain.md`。
+
+## 游戏模板
+
+如果游戏有通用模板，则会放置在`.\debug\sample`。
