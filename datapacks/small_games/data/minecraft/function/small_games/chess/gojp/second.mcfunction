@@ -16,7 +16,7 @@ execute if score chess.state state matches 1..1 if score chess.players board mat
 execute if score chess.state state matches 1..1 if score chess.players.black board matches ..0 run tellraw @a[team=chestgame] ["§c黑队目前无人。"]
 execute if score chess.state state matches 1..1 if score chess.players.black board matches ..0 run function small_games/chess/gojp/win/white
 execute if score chess.state state matches 1..1 if score chess.players.white board matches ..0 run tellraw @a[team=chestgame] ["§c白队目前无人。"]
-execute if score chess.state state matches 1..1 if score chess.players.white board matches ..0 run function small_games/chess/five/win/black
+execute if score chess.state state matches 1..1 if score chess.players.white board matches ..0 run function small_games/chess/gojp/win/black
 
 execute if score chess.countdown board matches 1.. if score chess.state state matches 1 run scoreboard players remove chess.countdown board 1
 execute if score chess.countdown board matches ..0 run function small_games/chess/gojp/turn/timeout

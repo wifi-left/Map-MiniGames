@@ -6,6 +6,8 @@
 
 3. 若不清楚命令相关，请参考其他文件以及Minecraft Wiki页面。
    
+   - **MCP 工具**：若当前环境提供 `mc-java-command-query` 的 MCP 工具（仅在工具可用时使用，不可用就按下面的方式直接查 wiki），可用它查询命令语法和 wiki 条目；其数据同样来自 zh.minecraft.wiki，但只保证最新 Java 版，需以 `./mcversion.txt` 的版本为准，查到结果后按第 5 条写入 `./wiki_cache` 缓存。
+   
    - 命令：`https://minecraft.wiki/w/Commands/<命令名称>` 例如：`https://minecraft.wiki/w/Commands/item`
    
    - 物品/方块/实体/进度/战利品/...：`https://minecraft.wiki/w/<条目>` 比如：`https://minecraft.wiki/w/Villager`
@@ -38,7 +40,7 @@
     execute store result score temp.x temp run data get entity @s Pos[0]
     ```
 
-15. 支持Macros，Macros调用详见命令`/function`：
+15. 支持Macros，但在一般情况下尽可能不要使用Macros，优先寻找更优、更快的替代方案。尽可能不使用macros，除非实在无法实现时再考虑macros。Macros调用详见命令`/function`：
     
     ### Macros
     
@@ -106,4 +108,18 @@
 
 19. MC 队伍（team）**不由 setup 或游戏函数自动创建/删除**（不要执行 `team add` / `team remove`），所需队伍由用户手动在游戏内创建；**允许修改队伍属性**（如 `team modify <队伍> friendlyFire false/true` 等）。游戏函数只使用已存在的队伍（如 `team join`）与标签区分阵营。新游戏所需队伍名需在 spec / 实现说明中列明。
 20. 命令 `/compute` 可以计算 sin/cos 等，详情：`https://zh.minecraft.wiki/w/%E5%91%BD%E4%BB%A4/compute` 和 `https://zh.minecraft.wiki/w/%E6%95%B0%E5%80%BC%E6%8F%90%E4%BE%9B%E5%99%A8`
-21. 文件编码 `UTF-8 without BOM`，Windows 下默认使用 `CRLF`。
+21. **队伍只在实际实施某款游戏时创建，不在规划/spec 阶段提前创建，也不要维护一个提前创建所有规划游戏队伍的全局函数**（并非所有规划游戏都会被实施）。各游戏 spec 必须写明本游戏所需队伍名，并提醒“实施时创建属于本游戏的队伍”：届时在 `./datapacks/develop/data/minecraft/function/dev/temp/` 下新建**本游戏自己的**队伍创建函数（函数名/文件不固定，可按游戏命名），由用户手动执行该函数命令创建；setup / 游戏函数中仍不得执行 `team add` / `team remove`。队伍属性约定：
+    - `friendlyFire false`（除非玩法明确要求友伤）；
+    - `collisionRule never`（除非玩法明确要求碰撞）；
+    - 颜色默认从 `aqua`、`gold`、`gray` 中选择（特殊玩法要求如红/蓝阵营可用对应颜色），**不得与现有 `sidebar.team.<颜色>` 使用的颜色相撞**（当前已使用 `dark_gray`、`dark_red`、`dark_purple`）；
+    - 前缀模板：`[{text:"[G] ",color:gold},{text:"游戏名",color:<合适颜色>},{text:" | ",color:dark_gray}]`，其中 `[G]` 固定代表 Game；前缀与属性统一在创建函数中维护。
+    - 新增或修改队伍后，必须在交付说明中告知用户执行对应的队伍创建函数命令。
+22. 新游戏模板：通用模板放置在`.\debug\sample`。`tick.mcfunction`和`second.mcfunction` 需要从 `main.mcfunction` 和 `seconds/x.tick`(x可以为1-4) 调用，仅在游戏活跃时才调用（参考这几个文件里判断游戏状态调用对应函数的代码）
+23. 进度/物品谓词中匹配 `minecraft:custom_data` 时，**JSON 中的数值与 NBT 中的数值不对等**（直接写 JSON 数字可能匹配不到物品上的 NBT 数值）；因此可以改用带引号的 NBT 字符串来匹配，例如：
+    ```json
+    "minecraft:custom_data": "{auction_bid: 10}"
+    ```
+    - JSON 的 `true` / `false` 能正确对等 NBT 的 `1b` / `0b`；
+    - 字符串字段也没问题（如 `{"hide_use":"repair"}`与`"{hide_use:\"repair\"}"`均可）；
+    - 需要同时匹配多个字段时，把字段全部写进同一个带引号的 NBT 字符串中。
+24. 展示实体问题：物品展示实体一般是中心对齐（但y坐标可能不是中心，取决于Item Display类型）。方块展示实体是角落对齐，推荐 `transform` 增加 `-0.5 -0.5 -0.5`(变成了中心位置) 或者坐标 `align xyz`。文本展示实体一般也是中心对齐（文本条中心位置）。

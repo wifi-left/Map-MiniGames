@@ -1,0 +1,31 @@
+{
+  "criteria": {
+    "use": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "player": {
+          "type": "entity_properties",
+          "entity": "this",
+          "predicate": {
+            "team": "quizzer"
+          }
+        },
+        "item": {
+          "items": "minecraft:yellow_dye",
+          "predicates": {
+            "minecraft:custom_data": "{quizzer_ans: 2}"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "use"
+    ]
+  ],
+  "rewards": {
+    "function": "minecraft:quizzer/answer/b"
+  },
+  "sends_telemetry_event": false
+}

@@ -1,0 +1,31 @@
+##
+## 节奏回响：整场结算（清理临时状态、计算排名并展示最终成绩，5 秒后回大厅/派对下一局）
+##
+execute if score rhythm.state state matches 100 run return 0
+scoreboard players set rhythm.state state 100
+schedule clear minecraft:rhythm/over/tp
+
+# 清理本轮临时状态、物品与掉落物
+tag @a remove rhythm.alive
+tag @a remove rhythm.passed
+tag @a remove rhythm.ordered
+tag @a remove rhythm.ranked
+tag @a remove rhythm.rank.new
+function minecraft:rhythm/item/kill_drops
+function minecraft:rhythm/item/clear_team
+function minecraft:rhythm/item/clear_all
+
+# 同步在线参与者档案（含刚淘汰/通关者；离线/离场者保留此前档案）
+execute as @a[tag=rhythm.play] run function minecraft:rhythm/state/entry_snapshot
+
+# 结算排名（对全部档案含离线/离场计算竞争名次）
+function minecraft:rhythm/rank/calc
+
+# 展示最终排名前 5 名与每位在线参与者自己的成绩
+gamemode spectator @a[team=rhythm,gamemode=adventure]
+title @a[team=rhythm] clear
+title @a[team=rhythm] title {text:"游戏结束!",color:"gold"}
+title @a[team=rhythm] subtitle {text:"节奏回响",color:"gold"}
+function minecraft:rhythm/over/display
+tellraw @a[team=rhythm] ["§e你将在 §c5s §e后返回等候大厅。"]
+schedule function minecraft:rhythm/over/tp 5s replace

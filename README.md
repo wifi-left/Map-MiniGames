@@ -77,6 +77,10 @@ GitHub 的 URL 为：[https://github.com/wifi-left/Map-MiniGames/raw/master/reso
 
 请参考上述教程。
 
+# 正确性与免责声明
+
+详见 [docs/DISCLAIMER.md](docs/DISCLAIMER.md)。
+
 # 感谢列表
 排名不分先后
 

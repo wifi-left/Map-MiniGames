@@ -22,6 +22,10 @@
 |~~赛车~~|car_race|
 |色盲大战|color|
 |宝石大劫案|gemheist|
+|盲盒拍卖会|auction|
+|节奏回响|rhythm|
+|方块扫雷|sweeper|
+|方块问答王|quizzer|
 |星跳水立方|dropper|
 |战桥|duel|
 |~~高尔夫~~|golf|

@@ -260,6 +260,45 @@ scoreboard objectives remove gemheist.code
 scoreboard objectives add gemheist.t dummy "宝石大劫案|计时"
 scoreboard objectives add gemheist.code dummy "宝石大劫案|槽位"
 function minecraft:gemheist/setup
+# 盲盒拍卖会：状态、玩家金币/收藏/排名计分项与配置
+# 注意：不要 remove/re-add，/reload 时必须保留进行中对局的玩家计分
+scoreboard players add auction.state state 0
+scoreboard objectives add auction.gold dummy "盲盒拍卖会|金币"
+scoreboard objectives add auction.rank dummy "盲盒拍卖会|名次"
+scoreboard objectives add auction.idx dummy "盲盒拍卖会|轮转顺序"
+scoreboard objectives add auction.rnd dummy "盲盒拍卖会|随机"
+scoreboard objectives add auction.wins dummy "盲盒拍卖会|拍得件数"
+function minecraft:auction/setup
+# 节奏回响：状态、玩家计分项与配置
+# 注意：只 add 不 remove/re-add，/reload 时保留进行中对局的玩家计分
+scoreboard players add rhythm.state state 0
+scoreboard objectives add rhythm.reached dummy "节奏回响|到达轮次"
+scoreboard objectives add rhythm.progress dummy "节奏回响|输入进度"
+scoreboard objectives add rhythm.expect dummy "节奏回响|待输入音符"
+scoreboard objectives add rhythm.finish dummy "节奏回响|通关用时"
+scoreboard objectives add rhythm.rank dummy "节奏回响|名次"
+scoreboard objectives add rhythm.idx dummy "节奏回响|档案下标"
+function minecraft:rhythm/setup
+# 方块扫雷：状态、玩家/雷区档案计分项与配置
+# 注意：只 add 不 remove/re-add，/reload 时保留进行中对局的计分
+scoreboard players add sweeper.state state 0
+scoreboard objectives add sweeper.idx dummy "方块扫雷|档案编号"
+scoreboard objectives add sweeper.rank dummy "方块扫雷|名次"
+scoreboard objectives add sweeper.total dummy "方块扫雷|累计得分"
+scoreboard objectives add sweeper.time dummy "方块扫雷|用时"
+scoreboard objectives add sweeper.left dummy "方块扫雷|剩余回合"
+scoreboard objectives add sweeper.order dummy "方块扫雷|轮转顺序"
+scoreboard objectives add sweeper.adj dummy "方块扫雷|周围雷数"
+function minecraft:sweeper/setup
+# 方块问答王：状态、玩家档案计分项与配置
+# 注意：只 add 不 remove/re-add，/reload 时保留进行中对局的玩家计分
+scoreboard players add quizzer.state state 0
+scoreboard objectives add quizzer.idx dummy "方块问答王|档案编号"
+scoreboard objectives add quizzer.total dummy "方块问答王|总分"
+scoreboard objectives add quizzer.ans dummy "方块问答王|本题选择"
+scoreboard objectives add quizzer.qscore dummy "方块问答王|本题得分"
+scoreboard objectives add quizzer.rank dummy "方块问答王|名次"
+function minecraft:quizzer/setup
 # 密室杀手设置默认值
 function minecraft:killerever/settings/init
 function minecraft:killerever/timer/init

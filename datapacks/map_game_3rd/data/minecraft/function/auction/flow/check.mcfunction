@@ -1,0 +1,20 @@
+##
+## 盲盒拍卖会：自由竞价兜底
+## - 最高出价者离线则重新起拍
+## - 其他玩家全部放弃/无法出价且已有人出价：立即定音成交
+## - 所有参与玩家都放弃且无人出价：流拍
+##
+execute unless score auction.state state matches 3 run return 0
+
+# 当前价为 0 时不应存在最高出价者
+execute if score auction.price board matches 0 run tag @a[tag=auction.high] remove auction.high
+# 最高出价者离线/离开：重新起拍
+execute if score auction.price board matches 1.. unless entity @a[tag=auction.high,tag=auction.in] run function minecraft:auction/flow/clear_high
+
+scoreboard players set auction.active board 0
+execute as @a[tag=auction.in] run scoreboard players add auction.active board 1
+
+# 只剩最高出价者：其他玩家已全部放弃/无法出价，立即成交
+execute if score auction.active board matches 1 if score auction.price board matches 1.. if entity @a[tag=auction.high,tag=auction.in] run return run function minecraft:auction/flow/deal
+# 所有参与玩家都放弃且无人出价：流拍
+execute if score auction.active board matches 0 run return run function minecraft:auction/flow/void

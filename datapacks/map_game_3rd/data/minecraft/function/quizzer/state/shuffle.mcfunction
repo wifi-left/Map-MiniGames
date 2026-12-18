@@ -1,0 +1,26 @@
+## 方块问答王：按 quizzer.perm（0..23）选择选项随机排列（由 debug/scripts/gen_quizzer_bank.py 生成）
+execute if score quizzer.perm board matches 0 run function minecraft:quizzer/state/shuffle_0
+execute if score quizzer.perm board matches 1 run function minecraft:quizzer/state/shuffle_1
+execute if score quizzer.perm board matches 2 run function minecraft:quizzer/state/shuffle_2
+execute if score quizzer.perm board matches 3 run function minecraft:quizzer/state/shuffle_3
+execute if score quizzer.perm board matches 4 run function minecraft:quizzer/state/shuffle_4
+execute if score quizzer.perm board matches 5 run function minecraft:quizzer/state/shuffle_5
+execute if score quizzer.perm board matches 6 run function minecraft:quizzer/state/shuffle_6
+execute if score quizzer.perm board matches 7 run function minecraft:quizzer/state/shuffle_7
+execute if score quizzer.perm board matches 8 run function minecraft:quizzer/state/shuffle_8
+execute if score quizzer.perm board matches 9 run function minecraft:quizzer/state/shuffle_9
+execute if score quizzer.perm board matches 10 run function minecraft:quizzer/state/shuffle_10
+execute if score quizzer.perm board matches 11 run function minecraft:quizzer/state/shuffle_11
+execute if score quizzer.perm board matches 12 run function minecraft:quizzer/state/shuffle_12
+execute if score quizzer.perm board matches 13 run function minecraft:quizzer/state/shuffle_13
+execute if score quizzer.perm board matches 14 run function minecraft:quizzer/state/shuffle_14
+execute if score quizzer.perm board matches 15 run function minecraft:quizzer/state/shuffle_15
+execute if score quizzer.perm board matches 16 run function minecraft:quizzer/state/shuffle_16
+execute if score quizzer.perm board matches 17 run function minecraft:quizzer/state/shuffle_17
+execute if score quizzer.perm board matches 18 run function minecraft:quizzer/state/shuffle_18
+execute if score quizzer.perm board matches 19 run function minecraft:quizzer/state/shuffle_19
+execute if score quizzer.perm board matches 20 run function minecraft:quizzer/state/shuffle_20
+execute if score quizzer.perm board matches 21 run function minecraft:quizzer/state/shuffle_21
+execute if score quizzer.perm board matches 22 run function minecraft:quizzer/state/shuffle_22
+execute if score quizzer.perm board matches 23 run function minecraft:quizzer/state/shuffle_23
+execute unless score quizzer.perm board matches 0..23 run function minecraft:quizzer/state/shuffle_0

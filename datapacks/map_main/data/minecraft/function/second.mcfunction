@@ -44,6 +44,15 @@ execute as @e[type=area_effect_cloud,tag=lobby] at @s run data merge entity @s {
 function foodparty:second
 
 function dev/second
+
+# 盲盒拍卖会：每秒逻辑（含等待区安全效果）
+execute in overworld run function minecraft:auction/second
+# 节奏回响：每秒逻辑（准备倒计时 HUD / 旁观提示 / 安全保护）
+execute if score rhythm.state state matches 1.. in overworld run function minecraft:rhythm/second
+# 方块扫雷：每秒逻辑（准备/过渡/回合倒计时 HUD 与安全保护）
+execute if score sweeper.state state matches 1.. in overworld run function minecraft:sweeper/second
+# 方块问答王：每秒逻辑（准备/答题/结算 HUD 与安全保护）
+execute if score quizzer.state state matches 1.. in overworld run function minecraft:quizzer/second
 # 组队（/trigger team）：邀请有效期用的秒表，每秒 +1（不要重置，跨重载持续）
 scoreboard players add team.clock board 1
 

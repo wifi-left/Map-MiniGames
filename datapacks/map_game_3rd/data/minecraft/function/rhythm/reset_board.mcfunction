@@ -1,0 +1,60 @@
+##
+## 节奏回响：重置共享板值（保留 rhythm.cfg.* 配置与 rhythm.state 状态）
+##
+scoreboard players set rhythm.round_no board 0
+scoreboard players set rhythm.len board 0
+scoreboard players set rhythm.beat board 0
+scoreboard players set rhythm.playidx board 0
+scoreboard players set rhythm.next board 0
+scoreboard players set rhythm.phase board 0
+scoreboard players set rhythm.pcount board 0
+scoreboard players set rhythm.alloc board 0
+scoreboard players set rhythm.limit board 0
+scoreboard players set rhythm.unfinished board 0
+scoreboard players set rhythm.fin_count board 0
+scoreboard players set rhythm.gen.i board 0
+scoreboard players set rhythm.gen.mode_roll board 0
+scoreboard players set rhythm.gen.melody_mode board 0
+scoreboard players set rhythm.gen.mcount board 0
+scoreboard players set rhythm.gen.mmax board 0
+scoreboard players set rhythm.gen.mpick board 0
+scoreboard players set rhythm.gen.pos board 0
+scoreboard players set rhythm.gen.8 board 0
+scoreboard players set rhythm.note.id board 0
+scoreboard players set rhythm.hud.sec board 0
+scoreboard players set rhythm.rank.i board 0
+scoreboard players set rhythm.rank.n board 0
+scoreboard players set rhythm.rank.pos board 0
+scoreboard players set rhythm.rank.left board 0
+scoreboard players set rhythm.rank.has_best board 0
+scoreboard players set rhythm.rank.best_fin board 0
+scoreboard players set rhythm.rank.best_time board 0
+scoreboard players set rhythm.rank.best_reached board 0
+scoreboard players set rhythm.rank.cur_rank board 0
+scoreboard players set rhythm.rank.cur_fin board 0
+scoreboard players set rhythm.rank.cur_time board 0
+scoreboard players set rhythm.rank.cur_reached board 0
+scoreboard players set rhythm.rank.take board 0
+scoreboard players set rhythm.rank.new board 0
+scoreboard players set rhythm.rank.match board 0
+scoreboard players set rhythm.disp.i board 0
+scoreboard players set rhythm.disp.n board 0
+scoreboard players set rhythm.disp.r board 0
+scoreboard players set rhythm.disp.t board 0
+scoreboard players set rhythm.disp.sec board 0
+scoreboard players set rhythm.disp.rem board 0
+scoreboard players set rhythm.disp.5 board 0
+scoreboard players set rhythm.disp.100 board 0
+scoreboard players reset rhythm.drop.note temp
+scoreboard players reset rhythm.tmp.20 temp
+# 调试入口使用的共享板值
+scoreboard players set rhythm.dbg.len board 0
+scoreboard players set rhythm.dbg.seqlen board 0
+scoreboard players set rhythm.dbg.i board 0
+scoreboard players set rhythm.dbg.note board 0
+scoreboard players set rhythm.dbg.bad board 0
+scoreboard players set rhythm.dbg.found board 0
+scoreboard players set rhythm.dbg.alive board 0
+scoreboard players set rhythm.dbg.play board 0
+scoreboard players set rhythm.dbg.preview.i board 0
+scoreboard players set rhythm.dbg.noteid board 0

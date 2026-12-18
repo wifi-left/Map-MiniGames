@@ -10,6 +10,8 @@ tag @a remove chess.black
 tag @a remove chess.white
 kill @e[tag=chess.put.white]
 kill @e[tag=chess.put.black]
+kill @e[tag=chess.go.pass.black]
+kill @e[tag=chess.go.pass.white]
 kill @e[tag=chess.put.a]
 kill @e[tag=chess.put.b]
 kill @e[tag=chess.put.c]

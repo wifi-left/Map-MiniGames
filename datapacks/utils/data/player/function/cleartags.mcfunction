@@ -221,3 +221,45 @@ tag @s remove gemheist.hit.vic
 tag @s remove gemheist.hit.choose
 scoreboard players reset @s gemheist.t
 scoreboard players reset @s gemheist.code
+
+# 盲盒拍卖会：中途离场先归档并退出当前轮，再清理标签与计分项
+execute if score auction.state state matches 2..99 if entity @s[tag=auction.play] run function minecraft:auction/leave
+tag @s remove auction.play
+tag @s remove auction.in
+tag @s remove auction.high
+tag @s remove auction.turn
+tag @s remove auction.ordered
+tag @s remove auction.ranked
+tag @s remove auction.rank.new
+scoreboard players reset @s auction.gold
+scoreboard players reset @s auction.rank
+scoreboard players reset @s auction.idx
+scoreboard players reset @s auction.rnd
+scoreboard players reset @s auction.wins
+
+# 方块扫雷：玩家状态标签、计分项与操作物品
+clear @s *[custom_data~{sweeper_tool:1}]
+clear @s *[custom_data~{sweeper_tool:2}]
+clear @s *[custom_data~{sweeper_guide:1}]
+tag @s remove sweeper.play
+tag @s remove sweeper.current
+tag @s remove sweeper.self
+scoreboard players reset @s sweeper.idx
+scoreboard players reset @s sweeper.rank
+scoreboard players reset @s sweeper.total
+scoreboard players reset @s sweeper.time
+
+# 方块问答王：中途离场先归档总分并退出当前对局，再清理回答物品、标签与计分项
+execute if score quizzer.state state matches 2..99 if entity @s[tag=quizzer.play] run function minecraft:quizzer/leave
+clear @s *[custom_data~{quizzer_ans:1}]
+clear @s *[custom_data~{quizzer_ans:2}]
+clear @s *[custom_data~{quizzer_ans:3}]
+clear @s *[custom_data~{quizzer_ans:4}]
+tag @s remove quizzer.play
+tag @s remove quizzer.answered
+tag @s remove quizzer.dbg.viewer
+scoreboard players reset @s quizzer.idx
+scoreboard players reset @s quizzer.total
+scoreboard players reset @s quizzer.ans
+scoreboard players reset @s quizzer.qscore
+scoreboard players reset @s quizzer.rank

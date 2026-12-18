@@ -61,4 +61,4 @@ kill @e[tag=chess.put.black]
 kill @e[tag=chess.put.white]
 scoreboard players set blackcount board 1
 scoreboard players set whitecount board 1
-
+scoreboard players set chess.tmp.flag board 0
