@@ -1,0 +1,9 @@
+##
+## 蓝图筑造：调试——查看当前状态、档案与玩家
+##
+tellraw @s ["§6[蓝图筑造调试] §7state=",{"score":{"name":"blueprint.state","objective":"state"}}," §7wave=",{"score":{"name":"blueprint.wave","objective":"board"}}," §7limit=",{"score":{"name":"blueprint.limit","objective":"board"}},"s §7time=",{"score":{"name":"blueprint.time","objective":"board"}}," §7elapsed=",{"score":{"name":"blueprint.elapsed","objective":"board"}}," §7phase=",{"score":{"name":"blueprint.phase","objective":"board"}}," §7qhead=",{"score":{"name":"blueprint.qhead","objective":"board"}}," §7qtail=",{"score":{"name":"blueprint.qtail","objective":"board"}}," §7samples=",{"score":{"name":"blueprint.sample.count","objective":"board"}}]
+tag @a remove blueprint.dbg.viewer
+tag @s add blueprint.dbg.viewer
+execute as @e[tag=blueprint.archive] run tellraw @a[tag=blueprint.dbg.viewer] [{"nbt":"data.name","entity":"@s","color":"yellow","interpret":true}," §7idx=",{"score":{"name":"@s","objective":"blueprint.idx"}}," §7slot=",{"score":{"name":"@s","objective":"blueprint.slot"}}," §7done=",{"score":{"name":"@s","objective":"blueprint.done"}}," §7time=",{"score":{"name":"@s","objective":"blueprint.time"}}," §7rank=",{"score":{"name":"@s","objective":"blueprint.rank"}}," §7active=",{"score":{"name":"@s","objective":"blueprint.active"}}]
+execute as @a[team=blueprint] run tellraw @a[tag=blueprint.dbg.viewer] [{"selector":"@s","color":"green"}," §7idx=",{"score":{"name":"@s","objective":"blueprint.idx"}}," §7slot=",{"score":{"name":"@s","objective":"blueprint.slot"}}," §7done=",{"score":{"name":"@s","objective":"blueprint.done"}}," §7time=",{"score":{"name":"@s","objective":"blueprint.time"}}," §7sample=",{"score":{"name":"@s","objective":"blueprint.sample"}}," §7q=",{"score":{"name":"@s","objective":"blueprint.q"}}]
+tag @a remove blueprint.dbg.viewer

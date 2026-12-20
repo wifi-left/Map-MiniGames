@@ -1,1 +1,1 @@
-damage @s 5 minecraft:gemheist_melee
+damage @s 5 minecraft:force_damage

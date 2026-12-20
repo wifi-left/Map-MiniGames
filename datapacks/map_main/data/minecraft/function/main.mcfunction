@@ -5,7 +5,7 @@
 
 function minecraft:lobby/tick
 execute if block 123 121 59 oak_button[powered=true] run function lobby/car
-function foodparty:tick
+# function foodparty:tick
 execute if entity @a[team=bw.bridge] run function bridge_practice/tick
 execute as @a[scores={bw.bridge.place.wool=1..}] run scoreboard players reset @s bw.bridge.place.wool
 execute as @a[team=lobby] at @s in overworld run function lobby/quickplay
@@ -249,6 +249,9 @@ execute if score auction.state state matches 1.. in overworld run function minec
 execute if score rhythm.state state matches 1.. in overworld run function minecraft:rhythm/tick
 execute if score sweeper.state state matches 1.. in overworld run function minecraft:sweeper/tick
 execute if score quizzer.state state matches 1.. in overworld run function minecraft:quizzer/tick
+execute if score blueprint.state state matches 1.. in overworld run function minecraft:blueprint/tick
+execute if score workshop.state state matches 1.. in overworld run function minecraft:workshop/tick
+execute if score ranch.state state matches 1.. in overworld run function minecraft:ranch/tick
 
 execute as @e[type=ender_dragon,tag=!dragon.flagged] run function minecraft:lock_dragon
 

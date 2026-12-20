@@ -1,0 +1,39 @@
+##
+## 工坊大师：重置共享板运行时值（保留 workshop.limit / cfg.* / 订单库）
+##
+scoreboard players set workshop.phase board 0
+scoreboard players set workshop.time board 0
+scoreboard players set workshop.elapsed board 0
+scoreboard players set workshop.wave board 0
+scoreboard players set workshop.alloc board 1
+scoreboard players set workshop.qhead board 1
+scoreboard players set workshop.qtail board 0
+scoreboard players set workshop.assign.slot board 0
+scoreboard players set workshop.pcount board 0
+scoreboard players set workshop.hud.sec board 0
+scoreboard players set workshop.hud.raw board 0
+scoreboard players set workshop.dc.idx board 0
+scoreboard players set workshop.dc.found board 0
+scoreboard players set workshop.rank.pos board 0
+scoreboard players set workshop.rank.a board 0
+scoreboard players set workshop.rank.b board 0
+scoreboard players set workshop.rank.cnt board 0
+scoreboard players set workshop.disp.pos board 0
+scoreboard players set workshop.disp.sec board 0
+scoreboard players set workshop.disp.tenth board 0
+scoreboard players set workshop.disp.s10 board 0
+scoreboard players set workshop.find.idx board 0
+scoreboard players set workshop.setting.tmp board 0
+scoreboard players set workshop.setting.valid board 0
+scoreboard players set workshop.sync.idx board 0
+scoreboard players set workshop.sync.done board 0
+scoreboard players set workshop.sync.time board 0
+scoreboard players set workshop.sync.slot board 0
+scoreboard players set workshop.sync.score board 0
+scoreboard players set workshop.shuffle.take board 0
+scoreboard players set workshop.shuffle.tierleft board 0
+scoreboard players set workshop.complete.idx board 0
+scoreboard players set workshop.complete.ok board 0
+scoreboard players set workshop.deliver.ok board 0
+scoreboard players set workshop.shuffle.left board 0
+scoreboard players set workshop.shuffle.roll board 0

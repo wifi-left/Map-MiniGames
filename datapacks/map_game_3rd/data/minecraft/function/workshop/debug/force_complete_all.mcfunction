@@ -1,0 +1,6 @@
+##
+## 工坊大师：调试——强制所有当前波次上场玩家完成各自当前订单
+##
+execute unless score workshop.state state matches 3 run return run tellraw @a ["§c[工坊大师调试] 仅波次进行中（state=3）可强制完成。"]
+tellraw @a ["§e[工坊大师调试] 强制完成全部上场玩家的当前订单。"]
+execute as @a[tag=workshop.wave] if score @s workshop.done < workshop.order.count board run function workshop/order/complete

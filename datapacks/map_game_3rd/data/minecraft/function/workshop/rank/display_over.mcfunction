@@ -1,0 +1,9 @@
+##
+## 工坊大师：整场结束时展示最终统一排名（前 5 名 + 每位在线玩家自己的名次/成绩）
+##
+function workshop/rank/calc
+tellraw @a[team=workshop] ["\n\n§6§l════ 工坊大师 · 最终排名（前 5 名） ════\n"]
+scoreboard players set workshop.disp.pos board 1
+function workshop/rank/show
+tellraw @a[team=workshop] ["§7（仅展示前 5 名；你的名次与成绩见下方）"]
+execute as @a[team=workshop] run function workshop/rank/self_show

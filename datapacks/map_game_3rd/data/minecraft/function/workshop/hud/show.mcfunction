@@ -1,0 +1,4 @@
+##
+## 工坊大师：上场玩家 Actionbar（宏，参数来自 cur.name / cur.next / cur.tier_name）
+##
+$title @s actionbar [{"text":"第 ","color":"gray"},{"score":{"name":"workshop.wave","objective":"board"},"color":"gold"},{"text":" 波 | 剩余 ","color":"gray"},{"score":{"name":"workshop.hud.sec","objective":"board"},"color":"red"},{"text":"s | 积分 ","color":"gray"},{"score":{"name":"@s","objective":"workshop.score"},"color":"gold"},{"text":" | 完成 ","color":"gray"},{"score":{"name":"@s","objective":"workshop.done"},"color":"green"},{"text":"/","color":"gray"},{"score":{"name":"workshop.order.count","objective":"board"},"color":"green"},{"text":" | 【","color":"gray"},{"text":"$(tier_name)","color":"aqua"},{"text":"】","color":"gray"},{"text":"$(name)","color":"yellow"},{"text":" | 下一单：","color":"gray"},{"text":"$(next)","color":"light_purple"}]

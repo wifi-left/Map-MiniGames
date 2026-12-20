@@ -62,6 +62,8 @@ tag @s remove no_health
 tag @s remove parkouring
 tag @s remove stronghold.alive
 tag @s remove bw.show.target
+# 商贾传奇：中途离场先按退出处理并清理 NPC/回合，再清理标签与计分项
+execute if score desk.state state matches 1..99 if score desk.type board matches 3 if entity @s[tag=merchant.player] run function minecraft:merchant/leave
 tag @s remove merchant.alive
 
 tag @s remove firstoutwins.win
@@ -119,6 +121,7 @@ scoreboard players reset @s order
 tag @s remove pacman.nokiller
 tag @s remove pacman.tobecalc
 tag @s remove merchant.win
+tag @s remove merchant.no_mini
 
 tag @s remove pacman.win
 tag @s remove job_pvp.died
@@ -263,3 +266,51 @@ scoreboard players reset @s quizzer.total
 scoreboard players reset @s quizzer.ans
 scoreboard players reset @s quizzer.qscore
 scoreboard players reset @s quizzer.rank
+
+# 蓝图筑造：中途离场先归档并退出当前波次/队列，再清理标签、计分项与材料
+execute if score blueprint.state state matches 1..99 if entity @s[tag=blueprint.session] run function minecraft:blueprint/leave
+clear @s *[custom_data~{blueprint_block:1}]
+tag @s remove blueprint.session
+tag @s remove blueprint.wave
+tag @s remove blueprint.queued
+tag @s remove blueprint.played
+tag @s remove blueprint.pick
+tag @s remove blueprint.dc.found
+tag @s remove blueprint.selftag
+scoreboard players reset @s blueprint.idx
+scoreboard players reset @s blueprint.slot
+scoreboard players reset @s blueprint.done
+scoreboard players reset @s blueprint.time
+scoreboard players reset @s blueprint.sample
+scoreboard players reset @s blueprint.rank
+scoreboard players reset @s blueprint.q
+
+# 工坊大师：中途离场先归档并退出当前波次/队列，再清理标签与计分项
+execute if score workshop.state state matches 1..99 if entity @s[tag=workshop.session] run function minecraft:workshop/leave
+tag @s remove workshop.session
+tag @s remove workshop.wave
+tag @s remove workshop.queued
+tag @s remove workshop.played
+tag @s remove workshop.pick
+tag @s remove workshop.clicker
+tag @s remove workshop.selftag
+tag @s remove workshop.currank
+tag @s remove workshop.dbg.viewer
+scoreboard players reset @s workshop.idx
+scoreboard players reset @s workshop.slot
+scoreboard players reset @s workshop.done
+scoreboard players reset @s workshop.score
+scoreboard players reset @s workshop.time
+scoreboard players reset @s workshop.rank
+scoreboard players reset @s workshop.q
+scoreboard players reset @s workshop.cd
+
+# 兽圈争霸：中途离场清理玩家标签、计分项、武器与进度
+clear @s *[custom_data~{ranch_weapon:1}]
+clear @s *[custom_data~{ranch_peace:1}]
+clear @s *[custom_data~{ranch_stealth:1}]
+tag @s remove ranch.play
+tag @s remove ranch.dead
+tag @s remove ranch.protect
+scoreboard players reset @s ranch.t
+advancement revoke @s only ranch/player_hurt_by_mob

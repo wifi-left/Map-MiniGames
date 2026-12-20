@@ -1,0 +1,9 @@
+##
+## 工坊大师：调试——查看当前状态、配置、档案与玩家
+##
+tellraw @s ["§6[工坊大师调试] §7state=",{"score":{"name":"workshop.state","objective":"state"}}," §7wave=",{"score":{"name":"workshop.wave","objective":"board"}}," §7limit=",{"score":{"name":"workshop.limit","objective":"board"}},"s §7time=",{"score":{"name":"workshop.time","objective":"board"}}," §7elapsed=",{"score":{"name":"workshop.elapsed","objective":"board"}}," §7phase=",{"score":{"name":"workshop.phase","objective":"board"}}," §7qhead=",{"score":{"name":"workshop.qhead","objective":"board"}}," §7qtail=",{"score":{"name":"workshop.qtail","objective":"board"}}," §7orders=",{"score":{"name":"workshop.order.count","objective":"board"}}]
+tag @a remove workshop.dbg.viewer
+tag @s add workshop.dbg.viewer
+execute in minecraft:overworld as @e[tag=workshop.archive] run tellraw @a[tag=workshop.dbg.viewer] [{"nbt":"data.name","entity":"@s","color":"yellow","interpret":true}," §7idx=",{"score":{"name":"@s","objective":"workshop.idx"}}," §7slot=",{"score":{"name":"@s","objective":"workshop.slot"}}," §7done=",{"score":{"name":"@s","objective":"workshop.done"}}," §7score=",{"score":{"name":"@s","objective":"workshop.score"}}," §7time=",{"score":{"name":"@s","objective":"workshop.time"}}," §7rank=",{"score":{"name":"@s","objective":"workshop.rank"}}," §7active=",{"score":{"name":"@s","objective":"workshop.active"}}]
+execute as @a[team=workshop] run tellraw @a[tag=workshop.dbg.viewer] [{"selector":"@s","color":"green"}," §7idx=",{"score":{"name":"@s","objective":"workshop.idx"}}," §7slot=",{"score":{"name":"@s","objective":"workshop.slot"}}," §7done=",{"score":{"name":"@s","objective":"workshop.done"}}," §7score=",{"score":{"name":"@s","objective":"workshop.score"}}," §7time=",{"score":{"name":"@s","objective":"workshop.time"}}," §7cd=",{"score":{"name":"@s","objective":"workshop.cd"}}," §7q=",{"score":{"name":"@s","objective":"workshop.q"}}]
+tag @a remove workshop.dbg.viewer

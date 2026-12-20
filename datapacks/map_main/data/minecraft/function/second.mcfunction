@@ -41,7 +41,7 @@ effect give @a[team=boat] resistance 3 25 true
 
 execute as @e[type=area_effect_cloud,tag=lobby] at @s run data merge entity @s {Duration:2147483647,Age:0}
 
-function foodparty:second
+# function foodparty:second
 
 function dev/second
 
@@ -53,6 +53,11 @@ execute if score rhythm.state state matches 1.. in overworld run function minecr
 execute if score sweeper.state state matches 1.. in overworld run function minecraft:sweeper/second
 # 方块问答王：每秒逻辑（准备/答题/结算 HUD 与安全保护）
 execute if score quizzer.state state matches 1.. in overworld run function minecraft:quizzer/second
+# 蓝图筑造：每秒逻辑（准备/过渡/波次倒计时 HUD、急迫 IV 与安全保护）
+execute if score blueprint.state state matches 1.. in overworld run function minecraft:blueprint/second
+execute if score workshop.state state matches 1.. in overworld run function minecraft:workshop/second
+# 兽圈争霸：每秒逻辑（准备倒计时、阶段倒计时 HUD、抗性保护与结算）
+execute if score ranch.state state matches 1.. in overworld run function minecraft:ranch/second
 # 组队（/trigger team）：邀请有效期用的秒表，每秒 +1（不要重置，跨重载持续）
 scoreboard players add team.clock board 1
 

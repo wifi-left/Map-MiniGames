@@ -1,0 +1,43 @@
+##
+## 兽圈争霸：按生成点索引直接枚举 40 个生成点刷新怪物（不使用 macros）
+##
+execute if score ranch.rnd board matches 0 in minecraft:overworld positioned -538 -58 609 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 1 in minecraft:overworld positioned -538 -58 605 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 2 in minecraft:overworld positioned -538 -58 600 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 3 in minecraft:overworld positioned -540 -58 606 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 4 in minecraft:overworld positioned -540 -58 613 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 5 in minecraft:overworld positioned -540 -58 618 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 6 in minecraft:overworld positioned -539 -58 624 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 7 in minecraft:overworld positioned -540 -58 629 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 8 in minecraft:overworld positioned -547 -58 631 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 9 in minecraft:overworld positioned -553 -58 631 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 10 in minecraft:overworld positioned -556 -58 631 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 11 in minecraft:overworld positioned -563 -58 630 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 12 in minecraft:overworld positioned -569 -58 625 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 13 in minecraft:overworld positioned -572 -58 621 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 14 in minecraft:overworld positioned -572 -58 615 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 15 in minecraft:overworld positioned -572 -58 610 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 16 in minecraft:overworld positioned -572 -58 605 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 17 in minecraft:overworld positioned -570 -58 601 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 18 in minecraft:overworld positioned -564 -58 600 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 19 in minecraft:overworld positioned -559 -58 600 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 20 in minecraft:overworld positioned -552 -58 600 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 21 in minecraft:overworld positioned -546 -58 600 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 22 in minecraft:overworld positioned -540 -58 600 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 23 in minecraft:overworld positioned -533 -58 600 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 24 in minecraft:overworld positioned -527 -58 600 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 25 in minecraft:overworld positioned -521 -58 599 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 26 in minecraft:overworld positioned -515 -58 600 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 27 in minecraft:overworld positioned -510 -58 600 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 28 in minecraft:overworld positioned -505 -58 604 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 29 in minecraft:overworld positioned -505 -58 610 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 30 in minecraft:overworld positioned -505 -58 616 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 31 in minecraft:overworld positioned -505 -58 622 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 32 in minecraft:overworld positioned -505 -58 627 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 33 in minecraft:overworld positioned -510 -58 629 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 34 in minecraft:overworld positioned -515 -58 630 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 35 in minecraft:overworld positioned -522 -58 630 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 36 in minecraft:overworld positioned -527 -58 629 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 37 in minecraft:overworld positioned -532 -58 629 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 38 in minecraft:overworld positioned -538 -58 629 run function minecraft:ranch/spawn/summon_here
+execute if score ranch.rnd board matches 39 in minecraft:overworld positioned -541 -58 629 run function minecraft:ranch/spawn/summon_here

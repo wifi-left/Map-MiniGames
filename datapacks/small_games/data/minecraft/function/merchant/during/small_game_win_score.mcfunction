@@ -11,4 +11,5 @@ execute if score merchant.coin temp matches ..-1 run tellraw @a[tag=merchant.pla
 team join deskgame @s
 
 scoreboard players operation @s merchant.coin += merchant.coin temp
+function minecraft:merchant/player/clamp_coin
 scoreboard players reset @s score

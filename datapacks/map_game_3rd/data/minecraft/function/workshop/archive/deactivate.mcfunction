@@ -1,0 +1,6 @@
+##
+## 工坊大师：把执行者玩家对应档案 marker 标记为不在场
+##
+execute unless score @s workshop.idx matches 1.. run return 0
+scoreboard players operation workshop.sync.idx board = @s workshop.idx
+execute in minecraft:overworld as @e[tag=workshop.archive] if score @s workshop.idx = workshop.sync.idx board run scoreboard players set @s workshop.active 0

@@ -38,6 +38,7 @@ function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"你建
 function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"方块竞速",color:b,join:"function blockrace/join"}
 function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"谢幕者胜",color:b,join:"function firstoutwins/join"}
 function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"盲盒拍卖会",color:b,join:"function auction/join"}
+function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"兽圈争霸",color:b,join:"function ranch/join"}
 
 function minecraft:lobby/quickplay_info {category:"灾难类游戏",name:"灾难：雪灾",color:b,join:"function disaster/snow/join"}
 
@@ -66,6 +67,8 @@ function minecraft:lobby/quickplay_info {category:"单多人休闲类游戏",nam
 function minecraft:lobby/quickplay_info {category:"单多人休闲类游戏",name:"节奏回响",color:3,join:"function rhythm/join"}
 function minecraft:lobby/quickplay_info {category:"单多人休闲类游戏",name:"方块扫雷",color:3,join:"function sweeper/join"}
 function minecraft:lobby/quickplay_info {category:"单多人休闲类游戏",name:"方块问答王",color:3,join:"function quizzer/join"}
+function minecraft:lobby/quickplay_info {category:"单多人休闲类游戏",name:"蓝图筑造",color:3,join:"function blueprint/join"}
+function minecraft:lobby/quickplay_info {category:"单多人休闲类游戏",name:"工坊大师",color:3,join:"function workshop/join"}
 
 function minecraft:lobby/quickplay_info {category:"PVE类游戏",name:"Zombie Days (PVE)",color:2,join:"function zombieever/join"}
 function minecraft:lobby/quickplay_info {category:"PVE类游戏",name:"蚀界行者 (PVE)",color:2,join:"function stronghold/join"}

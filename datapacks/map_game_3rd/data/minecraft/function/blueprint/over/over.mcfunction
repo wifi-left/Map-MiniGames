@@ -1,0 +1,33 @@
+##
+## 蓝图筑造：整场最终结算（清场、归档、排名展示，5 秒后返回大厅/派对下一局）
+##
+execute if score blueprint.state state matches 100 run return 0
+scoreboard players set blueprint.state state 100
+schedule clear minecraft:blueprint/over/tp
+
+# 若强制结算时仍有波次玩家：归档并清物品
+execute as @a[tag=blueprint.wave] run function blueprint/over/archive_wave
+
+# 同时清空全部 16 个建造台的建筑区与参考区
+function blueprint/station/clear_all
+function blueprint/item/kill_drops
+function blueprint/item/clear_all
+
+# 同步在线已上场玩家档案（离线/离场档案保留此前成绩）
+execute as @a[tag=blueprint.played] run function blueprint/archive/sync_self
+
+# 所有在场玩家转为旁观并移动到旁观矩阵中心
+tag @a remove blueprint.wave
+tag @a remove blueprint.queued
+scoreboard players reset @a blueprint.slot
+scoreboard players reset @a blueprint.sample
+scoreboard players reset @a blueprint.q
+gamemode spectator @a[team=blueprint,gamemode=adventure]
+execute in minecraft:overworld run tp @a[team=blueprint] -627.5 -30 344.5 0 45
+
+# 最终排名（前 5 名 + 每位玩家自己的名次/完成数/用时）
+function blueprint/rank/display_over
+title @a[team=blueprint] title {"text":"游戏结束!","color":"gold"}
+title @a[team=blueprint] subtitle {"text":"蓝图筑造","color":"gold"}
+tellraw @a[team=blueprint] ["§e你将在 §c5s §e后返回等候大厅。"]
+schedule function minecraft:blueprint/over/tp 5s replace

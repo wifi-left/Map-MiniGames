@@ -15,6 +15,7 @@ execute if score random temp matches 5 run scoreboard players add @s merchant.co
 execute if score random temp matches 6 run tellraw @a[team=deskgame] [{selector:"@s"},"\u00a7d 抽中了\u00a7c[-100金币]"]
 execute if score random temp matches 6 run scoreboard players remove @s merchant.coin 100
 execute if score random temp matches 7 run tellraw @a[team=deskgame] [{selector:"@s"},"\u00a7c 是非酋，没抽中。"]
+function minecraft:merchant/player/clamp_coin
 
 execute at @s run function merchant/player/action/setpoint
 function minecraft:merchant/player/over_turn

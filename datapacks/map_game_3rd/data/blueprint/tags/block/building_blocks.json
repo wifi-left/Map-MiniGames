@@ -1,0 +1,14 @@
+{
+    "replace": false,
+    "values": [
+        "minecraft:white_concrete",
+        "minecraft:black_concrete",
+        "minecraft:red_concrete",
+        "minecraft:lime_concrete",
+        "minecraft:yellow_concrete",
+        "minecraft:green_concrete",
+        "minecraft:light_blue_concrete",
+        "minecraft:purple_concrete",
+        "minecraft:brown_concrete"
+    ]
+}

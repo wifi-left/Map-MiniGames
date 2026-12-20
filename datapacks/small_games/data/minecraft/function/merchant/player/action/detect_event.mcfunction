@@ -4,6 +4,6 @@ execute if block ~ ~-2 ~ lime_wool run tellraw @a[team=deskgame] [{selector:"@s"
 execute if block ~ ~-2 ~ lime_wool run scoreboard players add @s merchant.coin 100
 execute if block ~ ~-2 ~ red_wool run tellraw @a[team=deskgame] [{selector:"@s"},"\u00a7c -100 金币"]
 execute if block ~ ~-2 ~ red_wool run scoreboard players remove @s merchant.coin 100
-execute if score @s merchant.coin matches ..-1 run function minecraft:merchant/player/action/out
+function minecraft:merchant/player/clamp_coin
 
 function minecraft:merchant/player/over_turn

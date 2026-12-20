@@ -19,11 +19,12 @@ tag @a[team=deskgame] add merchant.player
 
 
 scoreboard players set merchant.target board 4000
+scoreboard players set desk.merchant.skip board 0
 
 # 重置人数统计
 scoreboard players set desk.player tick 0
 # 计算人数
-execute as @a[team=deskgame,gamemode=adventure] run scoreboard players add desk.player tick 1
+execute as @a[team=deskgame,gamemode=adventure,tag=!GLOBAL.SPEC] run scoreboard players add desk.player tick 1
 execute if score desk.player tick matches 5.. run scoreboard players set merchant.target board 3000
 
 execute as @a[team=deskgame] run function minecraft:merchant/tips
@@ -33,15 +34,15 @@ execute as @e[tag=merchant.npc,type=armor_stand] run function minecraft:merchant
 scoreboard players reset @a[team=deskgame] park.x
 scoreboard players reset @a[team=deskgame] park.y
 scoreboard players reset @a[team=deskgame] park.z
-tag @a[team=deskgame,gamemode=adventure] add merchant.alive
-scoreboard players set @a[team=deskgame,gamemode=adventure] order -1
+tag @a[team=deskgame,gamemode=adventure,tag=!GLOBAL.SPEC] add merchant.alive
+scoreboard players set @a[team=deskgame,gamemode=adventure,tag=!GLOBAL.SPEC] order -1
 scoreboard players set desk.merchant.order order 0
-execute as @a[team=deskgame,gamemode=adventure] run function minecraft:merchant/give_order
+execute as @a[team=deskgame,gamemode=adventure,tag=!GLOBAL.SPEC] run function minecraft:merchant/give_order
 
-scoreboard players set @a[team=deskgame,gamemode=adventure] merchant.coin 1500
+scoreboard players set @a[team=deskgame,gamemode=adventure,tag=!GLOBAL.SPEC] merchant.coin 1500
 
-execute as @a[team=deskgame,gamemode=adventure] run tellraw @s ["\u00a77你的游戏顺序是 [",{score:{name:"@s",objective:"order"},color:aqua},"\u00a77]"]
-execute as @a[team=deskgame,gamemode=adventure] run gamemode spectator
+execute as @a[team=deskgame,gamemode=adventure,tag=!GLOBAL.SPEC] run tellraw @s ["\u00a77你的游戏顺序是 [",{score:{name:"@s",objective:"order"},color:aqua},"\u00a77]"]
+execute as @a[team=deskgame,gamemode=adventure,tag=!GLOBAL.SPEC] run gamemode spectator
 scoreboard players set desk.state state 1
 scoreboard players set desk.time board 6
 function minecraft:small_games/total/reset

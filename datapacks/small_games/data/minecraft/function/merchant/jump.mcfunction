@@ -13,6 +13,10 @@ function minecraft:merchant/player/action/jump_special_detect
 tag @e[type=marker,tag=merchant.tojump] remove merchant.tojump
 execute as @e[type=marker,tag=merchant.point] if score marchant.now temp = @s board run tag @s add merchant.tojump
 execute as @s positioned as @e[tag=merchant.tojump,type=marker,limit=1] run tp @s ~ ~1 ~
+# 记录走过的格子位置，供断线重连/恢复使用
+execute store result score @s park.x run data get entity @s Pos[0]
+execute store result score @s park.y run data get entity @s Pos[1]
+execute store result score @s park.z run data get entity @s Pos[2]
 playsound ui.button.click player @s ~ ~ ~ 1 2 1
 tag @e[type=marker,tag=merchant.tojump] remove merchant.tojump
 

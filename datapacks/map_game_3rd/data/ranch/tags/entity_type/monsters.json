@@ -1,0 +1,32 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:zombie",
+    "minecraft:skeleton",
+    "minecraft:spider",
+    "minecraft:creeper",
+    "minecraft:witch",
+    "minecraft:hoglin",
+    "minecraft:drowned",
+    "minecraft:stray",
+    "minecraft:wolf",
+    "minecraft:polar_bear",
+    "minecraft:wither_skeleton",
+    "minecraft:zombified_piglin",
+    "minecraft:husk",
+    "minecraft:bogged",
+    "minecraft:cave_spider",
+    "minecraft:zoglin",
+    "minecraft:ravager",
+    "minecraft:pillager",
+    "minecraft:vindicator",
+    "minecraft:iron_golem",
+    "minecraft:llama",
+    "minecraft:goat",
+    "minecraft:zombie_villager",
+    "minecraft:parched",
+    "minecraft:frostbite",
+    "minecraft:endermite",
+    "minecraft:illusioner"
+  ]
+}

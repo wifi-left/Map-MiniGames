@@ -299,6 +299,36 @@ scoreboard objectives add quizzer.ans dummy "方块问答王|本题选择"
 scoreboard objectives add quizzer.qscore dummy "方块问答王|本题得分"
 scoreboard objectives add quizzer.rank dummy "方块问答王|名次"
 function minecraft:quizzer/setup
+# 蓝图筑造：状态、玩家/档案计分项与配置
+# 注意：只 add 不 remove/re-add，/reload 时保留进行中对局的玩家计分
+scoreboard players add blueprint.state state 0
+scoreboard objectives add blueprint.idx dummy "蓝图筑造|档案编号"
+scoreboard objectives add blueprint.slot dummy "蓝图筑造|建造台编号"
+scoreboard objectives add blueprint.done dummy "蓝图筑造|完成数"
+scoreboard objectives add blueprint.time dummy "蓝图筑造|完成用时"
+scoreboard objectives add blueprint.sample dummy "蓝图筑造|当前样板编号"
+scoreboard objectives add blueprint.rank dummy "蓝图筑造|名次"
+scoreboard objectives add blueprint.q dummy "蓝图筑造|排队顺序"
+scoreboard objectives add blueprint.active dummy "蓝图筑造|档案在场"
+function minecraft:blueprint/setup
+# 工坊大师：状态、玩家/档案计分项与配置
+# 注意：只 add 不 remove/re-add，/reload 时保留进行中对局的计分
+scoreboard players add workshop.state state 0
+scoreboard objectives add workshop.idx dummy "工坊大师|档案编号"
+scoreboard objectives add workshop.slot dummy "工坊大师|工坊编号"
+scoreboard objectives add workshop.done dummy "工坊大师|完成数"
+scoreboard objectives add workshop.score dummy "工坊大师|积分"
+scoreboard objectives add workshop.time dummy "工坊大师|完成用时"
+scoreboard objectives add workshop.rank dummy "工坊大师|名次"
+scoreboard objectives add workshop.q dummy "工坊大师|排队顺序"
+scoreboard objectives add workshop.active dummy "工坊大师|档案在场"
+scoreboard objectives add workshop.cd dummy "工坊大师|交付冷却"
+function minecraft:workshop/setup
+# 兽圈争霸：状态、玩家计时计分项与配置
+# 注意：只 add 不 remove/re-add，/reload 时保留进行中对局的玩家计分
+scoreboard players add ranch.state state 0
+scoreboard objectives add ranch.t dummy "兽圈争霸|计时"
+function minecraft:ranch/setup
 # 密室杀手设置默认值
 function minecraft:killerever/settings/init
 function minecraft:killerever/timer/init
