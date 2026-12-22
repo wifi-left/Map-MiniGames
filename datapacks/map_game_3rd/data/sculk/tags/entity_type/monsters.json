@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:skeleton",
+    "minecraft:zombie",
+    "minecraft:spider",
+    "minecraft:creeper"
+  ]
+}

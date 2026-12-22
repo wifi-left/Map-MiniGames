@@ -58,6 +58,9 @@ execute if score blueprint.state state matches 1.. in overworld run function min
 execute if score workshop.state state matches 1.. in overworld run function minecraft:workshop/second
 # 兽圈争霸：每秒逻辑（准备倒计时、阶段倒计时 HUD、抗性保护与结算）
 execute if score ranch.state state matches 1.. in overworld run function minecraft:ranch/second
+execute if score sculk.state state matches 1.. in overworld run function minecraft:sculk/second
+# 掉落：每秒逻辑（准备倒计时、对局 HUD、抗性保护与水池计时）
+execute if score platform_drop.state state matches 1.. in overworld run function minecraft:platform_drop/second
 # 组队（/trigger team）：邀请有效期用的秒表，每秒 +1（不要重置，跨重载持续）
 scoreboard players add team.clock board 1
 

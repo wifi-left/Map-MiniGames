@@ -35,7 +35,6 @@ tag @s remove gemheist.hit.vic
 tag @s remove gemheist.hit.choose
 scoreboard players reset @s gemheist.t
 scoreboard players reset @s gemheist.code
-scoreboard players reset @s fireball
 advancement revoke @s only gemheist/melee_hit
 advancement revoke @s only gemheist/hurt_player
 function player:full_health

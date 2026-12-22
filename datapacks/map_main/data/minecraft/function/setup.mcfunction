@@ -29,6 +29,18 @@ scoreboard objectives remove bw.tmp.ir
 scoreboard objectives remove bw.tmp.gd
 scoreboard objectives remove blaze.trigger
 scoreboard objectives add blaze.trigger trigger
+scoreboard objectives add blaze.job dummy
+scoreboard objectives add blaze.pb dummy
+scoreboard objectives add blaze.pt dummy
+scoreboard objectives add blaze.dm.uid dummy
+scoreboard objectives add blaze.dm.owner dummy
+scoreboard objectives add blaze.dm.life dummy
+scoreboard objectives add blaze.dm.fuse dummy
+scoreboard objectives add blaze.dm.job dummy
+scoreboard objectives add blaze.dm.auto dummy
+scoreboard objectives add blaze.dm.cd.ring dummy
+scoreboard objectives add blaze.dm.cd.spear dummy
+scoreboard objectives add blaze.dm.count dummy
 scoreboard objectives remove bw.tmp.dm
 scoreboard objectives remove bw.tmp.em
 scoreboard objectives add bw.tmp.ir dummy
@@ -73,6 +85,8 @@ scoreboard objectives add bw.tower.use minecraft.used:minecraft.zombie_spawn_egg
 # 铁傀儡守卫：同样用「放下生物蛋」的统计认放置者（兜底见 item/golem_owner）
 scoreboard objectives remove bw.golem.use
 scoreboard objectives add bw.golem.use minecraft.used:minecraft.iron_golem_spawn_egg
+# 旧全局「雪球 -> 火球」机制已移除，清理历史遗留的 fireball 计分项
+scoreboard objectives remove fireball
 # 蠹虫雪球：投掷雪球时触发（照搭桥蛋的 use.egg）
 scoreboard objectives remove use.snowball
 scoreboard objectives add use.snowball used:minecraft.snowball
@@ -329,6 +343,14 @@ function minecraft:workshop/setup
 scoreboard players add ranch.state state 0
 scoreboard objectives add ranch.t dummy "兽圈争霸|计时"
 function minecraft:ranch/setup
+# 幽匿潜行：状态、玩家宝石/逃离顺序/名次/死亡计数与配置
+scoreboard players add sculk.state state 0
+scoreboard objectives add sculk.gems dummy "幽匿潜行|宝石"
+scoreboard objectives add sculk.order dummy "幽匿潜行|逃离顺序"
+scoreboard objectives add sculk.rank dummy "幽匿潜行|名次"
+scoreboard objectives add sculk.respawn dummy "幽匿潜行|复活倒计时"
+scoreboard objectives add sculk.death deathCount "幽匿潜行|死亡次数"
+function minecraft:sculk/setup
 # 密室杀手设置默认值
 function minecraft:killerever/settings/init
 function minecraft:killerever/timer/init
@@ -376,3 +398,18 @@ bossbar set minecraft:hideseek color blue
 bossbar set minecraft:hideseek max 300
 # 躲猫猫设置默认值（地图 / 猎人数量 / 节点数量）
 function minecraft:hideseek/settings/init
+# 掉落：状态、玩家得分/名次/颜色/出生点与配置
+# 注意：只 add 不 remove/re-add，/reload 时保留进行中对局的玩家计分
+scoreboard players add platform_drop.state state 0
+scoreboard objectives add platform_drop.score dummy "掉落|得分"
+scoreboard objectives add platform_drop.rank dummy "掉落|名次"
+scoreboard objectives add platform_drop.color dummy "掉落|颜色"
+scoreboard objectives add platform_drop.spawn dummy "掉落|出生点"
+function minecraft:platform_drop/setup
+# 室内滚球：玩家得分/编号/击球顺序/最近距离与球归属
+# 注意：只 add 不 remove/re-add，/reload 时保留进行中对局的玩家计分
+scoreboard objectives add bowl.score dummy "室内滚球|得分"
+scoreboard objectives add bowl.pid dummy "室内滚球|编号"
+scoreboard objectives add bowl.order dummy "室内滚球|顺序"
+scoreboard objectives add bowl.dist dummy "室内滚球|距离"
+scoreboard objectives add bowl.owner dummy "室内滚球|球归属"

@@ -1,0 +1,11 @@
+# 蹴鞠调试：入口列表
+tellraw @s ["\u00a76蹴鞠调试入口："]
+tellraw @s ["\u00a7e/function minecraft:ballgame/cuju/debug/status\u00a77 - 查看状态"]
+tellraw @s ["\u00a7e/execute as <玩家> run function minecraft:ballgame/cuju/debug/set_holder\u00a77 - 设为持球者"]
+tellraw @s ["\u00a7e/function minecraft:ballgame/cuju/debug/spawn_ball\u00a77 - 初始点生成自由球"]
+tellraw @s ["\u00a7e/function minecraft:ballgame/cuju/debug/clear_ball\u00a77 - 清除自由球与箭矢"]
+tellraw @s ["\u00a7e/function minecraft:ballgame/cuju/debug/set_tackle_1|2|3\u00a77 - 设置抢断计数"]
+tellraw @s ["\u00a7e/function minecraft:ballgame/cuju/debug/force_score_a|b\u00a77 - 强制得分"]
+tellraw @s ["\u00a7e/function minecraft:ballgame/cuju/debug/force_reset\u00a77 - 重置当前球"]
+tellraw @s ["\u00a7e/function minecraft:ballgame/cuju/debug/force_over\u00a77 - 强制结算"]
+tellraw @s ["\u00a7e/function minecraft:ballgame/cuju/debug/reset\u00a77 - 清理并返回大厅"]

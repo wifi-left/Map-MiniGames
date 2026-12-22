@@ -14,6 +14,7 @@ execute if score blaze.buy.success board matches 0 run return 0
 
 # 前置条件
 clear @s *[custom_data~{blaze:"job"}]
+scoreboard players set @s blaze.job 7
 
 # 购买的物品
 item replace entity @s armor.head with player_head[enchantments={binding_curse:1},profile={texture:"entity/player/slim/baka"},item_name={text:"BAKA的头"},lore=[{text:"需要加载资源包才能可见"}],dyed_color=630738,unbreakable={},custom_data={blaze:"job"}] 1

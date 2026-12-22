@@ -1,0 +1,4 @@
+# 蹴鞠：查看当前状态
+tellraw @s ["\u00a76蹴鞠状态：",{"score":{"name":"ballgame.state","objective":"state"},"color":"aqua"},"\u00a76 比赛计时=",{"score":{"name":"ball.time","objective":"board"},"color":"aqua"},"\u00a76 倒计时=",{"score":{"name":"cuju.countdown","objective":"board"},"color":"aqua"},"\u00a76 抢断=",{"score":{"name":"cuju.tackle","objective":"board"},"color":"aqua"},"\u00a76 最后触球方=",{"score":{"name":"cuju.lastteam","objective":"board"},"color":"aqua"}]
+tellraw @s ["\u00a79[A/蓝] ",{"score":{"name":"ball.score.a","objective":"board"},"color":"yellow"},"\u00a7e : ",{"score":{"name":"ball.score.b","objective":"board"},"color":"yellow"},"\u00a7c[B/红]"]
+tellraw @s ["\u00a77持球者：",{"selector":"@a[tag=cuju.holder]"},"\u00a77 自由球：",{"selector":"@e[type=armor_stand,tag=cuju.ball]"},"\u00a77 球门数：",{"selector":"@e[type=iron_golem,tag=cuju.goal]"} ]

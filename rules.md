@@ -40,7 +40,7 @@
     execute store result score temp.x temp run data get entity @s Pos[0]
     ```
 
-15. 支持Macros，但在一般情况下尽可能不要使用Macros，优先寻找更优、更快的替代方案。尽可能不使用macros，除非实在无法实现时再考虑macros。Macros调用详见命令`/function`：
+15. **Macros 使用约束**：少用/不用 Macros，优先枚举展开；仅当枚举项目超过 20 项或无法实现时才使用 Macros。Macros调用详见命令`/function`：
     
     ### Macros
     
@@ -123,3 +123,4 @@
     - 字符串字段也没问题（如 `{"hide_use":"repair"}`与`"{hide_use:\"repair\"}"`均可）；
     - 需要同时匹配多个字段时，把字段全部写进同一个带引号的 NBT 字符串中。
 24. 展示实体问题：物品展示实体一般是中心对齐（但y坐标可能不是中心，取决于Item Display类型）。方块展示实体是角落对齐，推荐 `transform` 增加 `-0.5 -0.5 -0.5`(变成了中心位置) 或者坐标 `align xyz`。文本展示实体一般也是中心对齐（文本条中心位置）。
+25. 高版本的文本组件均使用SNBT。不再需要外加引号。例如：{CustomName:{text:"你好"}}

@@ -22,3 +22,12 @@ execute if score blaze.state state matches 2..10 run scoreboard players add @a[t
 execute if score blaze.state state matches 2..10 run scoreboard players add @a[team=blaze.team.b,gamemode=adventure] blaze.coin 1
 
 execute if score blaze.state state matches 2..10 as @a[tag=blaze.player,gamemode=adventure] at @s run function minecraft:blaze/check_stucked
+
+execute if score blaze.special state matches 3 if score blaze.state state matches 1..10 run function minecraft:blaze/dm/second
+# 放置物方块若已被破坏则移除对应 marker
+execute as @e[type=marker,tag=blaze.place.barricade] at @s unless block ~ ~ ~ oak_planks run kill @s
+execute as @e[type=marker,tag=blaze.place.trap] at @s unless block ~ ~ ~ cobweb run kill @s
+# 减速陷阱：对范围内敌方玩家施加减速
+execute if score blaze.state state matches 2..10 as @e[type=marker,tag=blaze.place.trap,tag=blaze.place.a] at @s run effect give @a[team=blaze.team.b,distance=..2,gamemode=adventure] slowness 3 1 true
+execute if score blaze.state state matches 2..10 as @e[type=marker,tag=blaze.place.trap,tag=blaze.place.b] at @s run effect give @a[team=blaze.team.a,distance=..2,gamemode=adventure] slowness 3 1 true
+execute if score blaze.state state matches 2..10 as @e[type=marker,tag=blaze.place.trap] at @s run particle minecraft:smoke ~ ~0.4 ~ 0.2 0.2 0.2 0.01 2 normal

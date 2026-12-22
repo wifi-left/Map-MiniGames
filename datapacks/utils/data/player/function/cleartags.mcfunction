@@ -313,4 +313,75 @@ tag @s remove ranch.play
 tag @s remove ranch.dead
 tag @s remove ranch.protect
 scoreboard players reset @s ranch.t
-advancement revoke @s only ranch/player_hurt_by_mob
+advancement revoke @s only ranch/player_hurt_by_mob_light
+advancement revoke @s only ranch/player_hurt_by_mob_heavy
+
+
+# 幽匿潜行：中途离场清理玩家标签、计分项与进度
+execute if score sculk.state state matches 1..99 if entity @s[tag=sculk.play] run function minecraft:sculk/leave
+tag @s remove sculk.play
+tag @s remove sculk.escaped
+tag @s remove sculk.dead
+tag @s remove sculk.gem.owner
+tag @s remove sculk.rank.cur
+tag @s remove sculk.disp.done
+tag @s remove sculk.disp.pick
+scoreboard players reset @s sculk.gems
+scoreboard players reset @s sculk.order
+scoreboard players reset @s sculk.rank
+scoreboard players reset @s sculk.respawn
+scoreboard players reset @s sculk.death
+advancement revoke @s only sculk/warden_melee
+advancement revoke @s only sculk/warden_sonic
+advancement revoke @s only sculk/mob_hit_heavy
+advancement revoke @s only sculk/mob_hit_light
+advancement revoke @s only sculk/use_fire_charge
+clear @s *[custom_data~{sculk_fire_charge:1b}]
+clear @s *[custom_data~{sculk_weapon:1b}]
+
+# 烽火燎原：中途离场清理职业物品、状态与放置物 marker
+execute if entity @s[tag=blaze.player] run function minecraft:blaze/place/cleanup
+execute if score blaze.special state matches 3 if entity @s[tag=blaze.player] run function minecraft:blaze/dm/cleanup
+execute if score @s blaze.dm.job matches 1.. run function minecraft:blaze/dm/reset_player
+execute if entity @s[tag=blaze.player] run function minecraft:blaze/leave
+tag @s remove blaze.player
+tag @s remove blaze.place.ok
+scoreboard players reset @s blaze.job
+scoreboard players reset @s blaze.pb
+scoreboard players reset @s blaze.pt
+tag @s remove dm.victim
+tag @s remove dm.victim.cur
+tag @s remove dm.owner.cur
+scoreboard players set @s blaze.dm.job 0
+scoreboard players set @s blaze.dm.auto 0
+scoreboard players set @s blaze.dm.cd.ring 0
+scoreboard players set @s blaze.dm.cd.spear 0
+scoreboard players reset @s blaze.dm.uid
+
+# 掉落：中途离场清理玩家标签、计分、头饰与状态
+execute if entity @s[tag=platform_drop.play] run item replace entity @s armor.head with air
+execute if entity @s[tag=platform_drop.play] run function minecraft:platform_drop/leave
+execute if entity @s[team=platform_drop] run item replace entity @s armor.head with air
+tag @s remove platform_drop.play
+tag @s remove platform_drop.rank.cur
+tag @s remove platform_drop.disp.done
+tag @s remove platform_drop.disp.pick
+scoreboard players reset @s platform_drop.score
+scoreboard players reset @s platform_drop.rank
+scoreboard players reset @s platform_drop.color
+scoreboard players reset @s platform_drop.spawn
+
+
+# 蹴鞠：玩家状态标签与持弓物品
+execute if score ballgame.type board matches 3 if score ballgame.state state matches 1..99 if entity @s[tag=cuju.holder] run function minecraft:ballgame/cuju/leave
+tag @s remove cuju.player
+tag @s remove cuju.holder
+tag @s remove cuju.hit.atk
+tag @s remove cuju.hit.vic
+tag @s remove cuju.attack.target
+tag @s remove cuju.shooter
+tag @s remove cuju.tackle.last
+tag @s remove cuju.tackle.victim
+tag @s remove cuju.pass.target
+clear @s *[custom_data~{cuju_bow:1}]
+clear @s *[custom_data~{cuju_arrow:1}]

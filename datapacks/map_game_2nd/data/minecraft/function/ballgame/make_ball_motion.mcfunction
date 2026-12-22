@@ -1,7 +1,7 @@
 execute unless items entity @s armor.feet leather_boots unless items entity @s weapon.mainhand leather_boots run return fail
-# execute store result score ball.motion0 temp run data get entity @e[distance=..10,tag=ballgame.ball,type=armor_stand,limit=1,sort=nearest] Motion[0] 10
-# execute store result score ball.motion1 temp run data get entity @e[distance=..10,tag=ballgame.ball,type=armor_stand,limit=1,sort=nearest] Motion[1] 10
-# execute store result score ball.motion2 temp run data get entity @e[distance=..10,tag=ballgame.ball,type=armor_stand,limit=1,sort=nearest] Motion[2] 10
+# execute store result score ball.motion0 temp run data get entity @e[distance=..10,tag=ballgame.ball,limit=1,sort=nearest] Motion[0] 10
+# execute store result score ball.motion1 temp run data get entity @e[distance=..10,tag=ballgame.ball,limit=1,sort=nearest] Motion[1] 10
+# execute store result score ball.motion2 temp run data get entity @e[distance=..10,tag=ballgame.ball,limit=1,sort=nearest] Motion[2] 10
 scoreboard players set ball.force temp 3
 execute if items entity @s armor.feet leather_boots[custom_data~{ball.force:1}] run scoreboard players set ball.force temp 1
 execute if items entity @s armor.feet leather_boots[custom_data~{ball.force:2}] run scoreboard players set ball.force temp 2
@@ -56,12 +56,13 @@ execute if score ball.force temp matches 8 at @s run scoreboard players set ball
 scoreboard players operation ball.newM.2 temp = ball.Z temp
 scoreboard players operation ball.newM.2 temp -= ball.p.Z temp
 
-execute store result entity @e[distance=..10,tag=ballgame.ball,type=armor_stand,limit=1,sort=nearest] Motion[0] double 0.04 run scoreboard players get ball.newM.0 temp
-execute store result entity @e[distance=..10,tag=ballgame.ball,type=armor_stand,limit=1,sort=nearest] Motion[1] double 0.1 run scoreboard players get ball.newM.1 temp
-execute store result entity @e[distance=..10,tag=ballgame.ball,type=armor_stand,limit=1,sort=nearest] Motion[2] double 0.04 run scoreboard players get ball.newM.2 temp
+execute store result entity @e[distance=..10,tag=ballgame.ball,limit=1,sort=nearest] Motion[0] double 0.04 run scoreboard players get ball.newM.0 temp
+execute store result entity @e[distance=..10,tag=ballgame.ball,limit=1,sort=nearest] Motion[1] double 0.1 run scoreboard players get ball.newM.1 temp
+execute store result entity @e[distance=..10,tag=ballgame.ball,limit=1,sort=nearest] Motion[2] double 0.04 run scoreboard players get ball.newM.2 temp
 execute at @s run playsound entity.wind_charge.wind_burst player @s ~ ~ ~ 1 1 1 
-execute as @s[tag=ball.teama] run data modify entity @e[distance=..10,tag=ballgame.ball,type=armor_stand,limit=1,sort=nearest] data.lasttouched set value "teama"
-execute as @s[tag=ball.teamb] run data modify entity @e[distance=..10,tag=ballgame.ball,type=armor_stand,limit=1,sort=nearest] data.lasttouched set value "teamb"
-execute unless entity @s[tag=ball.teama] unless entity @s[tag=ball.teamb] run data modify entity @e[distance=..10,tag=ballgame.ball,type=armor_stand,limit=1,sort=nearest] data.lasttouched set value "unknown"
+execute as @s[tag=ball.teama] run data modify entity @e[distance=..10,tag=ballgame.ball,limit=1,sort=nearest] data.lasttouched set value "teama"
+execute as @s[tag=ball.teamb] run data modify entity @e[distance=..10,tag=ballgame.ball,limit=1,sort=nearest] data.lasttouched set value "teamb"
+execute unless entity @s[tag=ball.teama] unless entity @s[tag=ball.teamb] run data modify entity @e[distance=..10,tag=ballgame.ball,limit=1,sort=nearest] data.lasttouched set value "unknown"
 
-execute if score ballgame.state state matches 2 run function minecraft:ballgame/actions/football/have_started_ball
+execute if score ballgame.state state matches 2 if score ballgame.type board matches 4 run function minecraft:ballgame/actions/football_old/have_started_ball
+execute if score ballgame.state state matches 2 unless score ballgame.type board matches 4 run function minecraft:ballgame/actions/football/have_started_ball

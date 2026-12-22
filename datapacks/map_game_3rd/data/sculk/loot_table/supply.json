@@ -1,0 +1,107 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:snowball",
+          "weight": 4,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": 4
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:ice_ball",
+          "weight": 4,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": 4
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:paper",
+          "weight": 1,
+          "modifier": {
+            "type": "minecraft:sequence",
+            "functions": [
+              {
+                "type": "minecraft:set_count",
+                "count": 1
+              },
+              {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:item_model": "minecraft:fire_charge",
+                  "minecraft:item_name": "§6火焰弹",
+                  "minecraft:lore": [
+                    "§7右键投掷：仅击退与制造声源"
+                  ],
+                  "minecraft:max_stack_size": 16,
+                  "minecraft:consumable": {
+                    "consume_seconds": 0.1,
+                    "animation": "spear",
+                    "has_consume_particles": false,
+                    "sound": "item.firecharge.use",
+                    "on_consume_effects": []
+                  },
+                  "minecraft:use_cooldown": {
+                    "seconds": 1,
+                    "cooldown_group": "sculk:fire_charge"
+                  },
+                  "minecraft:custom_data": {
+                    "sculk_fire_charge": true
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:wind_charge",
+          "weight": 1,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": 1
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_sword",
+          "weight": 2,
+          "modifier": {
+            "type": "minecraft:sequence",
+            "functions": [
+              {
+                "type": "minecraft:set_count",
+                "count": 1
+              },
+              {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:item_name": "§c反击铁剑",
+                  "minecraft:lore": [
+                    "§7可用于反击僵尸与监守者"
+                  ],
+                  "minecraft:unbreakable": {},
+                  "minecraft:enchantments": {
+                    "minecraft:sharpness": 2
+                  },
+                  "minecraft:custom_data": {
+                    "sculk_weapon": true
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "random_sequence": "sculk:supply"
+}

@@ -16,6 +16,21 @@ tellraw @a [{"selector":"@s"},"§a 加入了§c燎原烽火§a。"]
 title @s title ["\u00a7d燎原烽火"]
 title @s subtitle ["Blaze Fields"]
 tellraw @s ["\n§d§lBlaze Fields §6| §a团队战争游戏。\n"]
+scoreboard players reset @s blaze.job
+scoreboard players reset @s blaze.pb
+scoreboard players reset @s blaze.pt
+scoreboard players set @s blaze.dm.job 0
+scoreboard players set @s blaze.dm.auto 0
+scoreboard players set @s blaze.dm.cd.ring 0
+scoreboard players set @s blaze.dm.cd.spear 0
+scoreboard players reset @s blaze.dm.uid
+tag @s remove dm.victim
+tag @s remove dm.victim.cur
+tag @s remove dm.owner.cur
+attribute @s minecraft:max_health base reset
+attribute @s minecraft:armor base reset
+attribute @s minecraft:movement_speed base reset
+tag @s remove blaze.place.ok
 execute in killerworld run tp @s 61 80 369 0 0
 
 execute at @s run playsound entity.player.levelup player @s ~ ~ ~ 10 1 1

@@ -1,0 +1,1 @@
+give @s paper[item_model="fire_charge",item_name={text:"火焰弹",color:"gold"},lore=[{text:"右键投掷：造成范围伤害与击退，不破坏方块",color:"gray",italic:false}],consumable={animation:"spear",consume_seconds:0.1,has_consume_particles:false,sound:"item.firecharge.use"},use_cooldown={seconds:1,cooldown_group:"blaze.fire_charge"},custom_data={blaze_item:"fire_charge"}] 4

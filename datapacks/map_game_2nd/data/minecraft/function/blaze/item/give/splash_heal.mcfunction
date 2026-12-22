@@ -1,0 +1,1 @@
+give @s splash_potion[potion_contents={custom_effects:[{id:"instant_health",amplifier:1,duration:1}],custom_color:16260771},item_name={text:"喷溅治疗药水",color:"light_purple"},lore=[{text:"按原版喷溅治疗使用",color:"gray",italic:false}]] 1

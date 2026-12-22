@@ -1,0 +1,4 @@
+##
+## 幽匿潜行：调试入口说明
+##
+tellraw @s ["\n§6§l幽匿潜行 调试入口\n§e/function sculk/debug/status §7- 查看状态/时间/人数/宝石/物资点/尖啸体/怪物数量\n§e/function sculk/debug/set_time {seconds:10} §7- 设置剩余秒数\n§e/function sculk/debug/set_phase {seconds:5} §7- 设置准备阶段秒数\n§e以玩家执行：/execute as <玩家> run function sculk/debug/set_gems {count:3} §7- 设置携带宝石数\n§e/function sculk/debug/set_gem_cd {seconds:15} §7- 设置宝石补充倒计时\n§e/function sculk/debug/set_chest_cd {seconds:15} §7- 设置全部物资点冷却\n§e/function sculk/debug/warden_spawn {point:0} §7- 触发指定检测点监守者（0..8）\n§e/function sculk/debug/warden_clear {point:0} §7- 清除指定检测点监守者（0..8）\n§e以玩家执行：/execute as <玩家> run function sculk/debug/give_items §7- 给予全部补给道具\n§e以玩家执行：/execute as <玩家> run function sculk/debug/force_escape §7- 强制该玩家逃离\n§e/function sculk/debug/force_over §7- 强制结算\n§e/function sculk/debug/reset §7- 清场重置并返回等候大厅\n"]

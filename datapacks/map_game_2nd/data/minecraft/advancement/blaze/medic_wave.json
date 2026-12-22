@@ -1,0 +1,21 @@
+{
+    "parent": "minecraft:blaze/root",
+    "criteria": {
+        "requirement": {
+            "trigger": "minecraft:consume_item",
+            "conditions": {
+                "item": {
+                    "items": "minecraft:golden_apple",
+                    "predicates": {
+                        "custom_data": {
+                            "blaze_skill": "medic_wave"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "minecraft:blaze/item_effect/medic_wave"
+    }
+}

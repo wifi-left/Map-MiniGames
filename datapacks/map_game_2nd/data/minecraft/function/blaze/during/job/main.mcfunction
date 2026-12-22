@@ -4,6 +4,7 @@ execute if score blaze.special state matches 2 run tellraw @s ["\n\u00a7b 目前
 execute if score blaze.special state matches 2 run dialog clear @s
 execute if score blaze.special state matches 2 run scoreboard players reset @s blaze.trigger
 execute if score blaze.special state matches 2 run return 0
+execute if score blaze.special state matches 3 run return run function minecraft:blaze/dm/job/main
 
 # 准备阶段
 execute if score blaze.state state matches 1 run tag @s add blaze.shop.ok
@@ -34,6 +35,12 @@ execute if score @s blaze.trigger matches -8 run function minecraft:blaze/during
 execute if score @s blaze.trigger matches -9 run function minecraft:blaze/during/job/f9_blacksmith
 execute if score @s blaze.trigger matches -10 run function minecraft:blaze/during/job/f10_sniper
 execute if score @s blaze.trigger matches -11 run function minecraft:blaze/during/job/f11_fishingman
+execute if score @s blaze.trigger matches -12 run function minecraft:blaze/during/job/f12_medic
+execute if score @s blaze.trigger matches -13 run function minecraft:blaze/during/job/f13_engineer
+execute if score @s blaze.trigger matches -14 run function minecraft:blaze/during/job/f14_trapper
+execute if score @s blaze.trigger matches -15 run function minecraft:blaze/during/job/f15_spearman
+execute if score @s blaze.trigger matches -16 run function minecraft:blaze/during/job/f16_demolisher
+execute if score @s blaze.trigger matches -17 run function minecraft:blaze/during/job/f17_scout
 
 # 职业，关闭dialog
 dialog clear @s

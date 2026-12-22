@@ -139,7 +139,6 @@ execute if score gametotal state matches 1.. run function minecraft:small_games/
 # execute if score @a[team=wait.total] run function minecraft:small_games/total/tick
 execute as @a[scores={use.egg=1..}] at @s run function playeruseegg
 execute as @a[scores={use.snowball=1..}] at @s run function playerusesnowball
-execute as @a[scores={fireball=1..}] at @s run function snowtofire
 
 tag @a[tag=sneaking] remove sneaking
 tag @a[scores={zombie.sneak=1..}] add sneaking
@@ -252,6 +251,8 @@ execute if score quizzer.state state matches 1.. in overworld run function minec
 execute if score blueprint.state state matches 1.. in overworld run function minecraft:blueprint/tick
 execute if score workshop.state state matches 1.. in overworld run function minecraft:workshop/tick
 execute if score ranch.state state matches 1.. in overworld run function minecraft:ranch/tick
+execute if score sculk.state state matches 1.. in overworld run function minecraft:sculk/tick
+execute if score platform_drop.state state matches 1.. in overworld run function minecraft:platform_drop/tick
 
 execute as @e[type=ender_dragon,tag=!dragon.flagged] run function minecraft:lock_dragon
 

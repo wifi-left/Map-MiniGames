@@ -1,0 +1,1 @@
+give @s paper[item_model="creeper_spawn_egg",item_name={text:"苦力怕",color:"green"},lore=[{text:"右键召唤一只优先追击最近敌人的苦力怕（不破坏方块）",color:"gray",italic:false}],consumable={animation:"block",consume_seconds:0.5,has_consume_particles:false,sound:"entity.creeper.primed"},use_cooldown={seconds:1,cooldown_group:"blaze.dm.creeper"},custom_data={blaze_item:"creeper"}] 1

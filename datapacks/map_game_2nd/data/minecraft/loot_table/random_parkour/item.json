@@ -43,7 +43,7 @@
         },
         {
           "type": "item",
-          "name": "snowball",
+          "name": "paper",
           "weight": 20,
           "quality": 1,
           "modifier": {
@@ -51,6 +51,20 @@
             "components": {
               "item_model": "fire_charge",
               "item_name": "火球 - 右键发射",
+              "lore": [
+                "§7右键使用发射火球"
+              ],
+              "max_stack_size": 16,
+              "consumable": {
+                "consume_seconds": 0.0,
+                "animation": "none",
+                "has_consume_particles": false,
+                "on_consume_effects": [],
+                "sound": "item.firecharge.use"
+              },
+              "custom_data": {
+                "fireball_item": true
+              },
               "use_cooldown": {
                 "seconds": 5,
                 "cooldown_group": "random_parkour"

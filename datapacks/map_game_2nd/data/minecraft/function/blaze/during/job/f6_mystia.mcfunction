@@ -14,6 +14,7 @@ execute if score blaze.buy.success board matches 0 run return 0
 
 # 前置条件
 clear @s *[custom_data~{blaze:"job"}]
+scoreboard players set @s blaze.job 6
 
 # 购买的物品
 item replace entity @s armor.head with player_head[enchantments={binding_curse:1},profile={texture:"entity/player/slim/mystia"},item_name={text:"小碎骨的头"},lore=[{text:"需要加载资源包才能可见"}],dyed_color=16462271,unbreakable={},custom_data={blaze:"job"},attribute_modifiers=[{id:"safe",amount:10,operation:"add_value",type:"safe_fall_distance",slot:"any",display:{type:"override",value:{text:"可防止摔伤 +10格",color:"light_purple"}}}]] 1

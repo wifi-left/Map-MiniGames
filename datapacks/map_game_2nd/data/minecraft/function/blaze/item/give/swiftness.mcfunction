@@ -1,0 +1,1 @@
+give @s potion[potion_contents={custom_effects:[{id:"speed",amplifier:1,duration:1200}],custom_color:8257535},item_name={text:"迅捷药水 (60 秒)",color:"aqua"},lore=[{text:"饮用后 60 秒内移动速度提升",color:"gray",italic:false}]] 1

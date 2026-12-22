@@ -1,0 +1,50 @@
+{
+    "type": "minecraft:multi_action",
+    "title": "§e※ §b§l武器防具 §e※",
+    "actions": [
+        {
+            "label": "弓 (500)",
+            "tooltip": "附魔：经验修补、冲击。",
+            "action": {
+                "type": "run_command",
+                "command": "trigger blaze.trigger set 4"
+            }
+        },
+        {
+            "label": "石剑 (500)",
+            "tooltip": "附魔：经验修补。",
+            "action": {
+                "type": "run_command",
+                "command": "trigger blaze.trigger set 5"
+            }
+        },
+        {
+            "label": "石斧 (600)",
+            "tooltip": "附魔：经验修补。",
+            "action": {
+                "type": "run_command",
+                "command": "trigger blaze.trigger set 6"
+            }
+        },
+        {
+            "label": "盾牌 (300)",
+            "tooltip": "稳定防御装备，无耐久消耗。",
+            "action": {
+                "type": "run_command",
+                "command": "trigger blaze.trigger set 17"
+            }
+        },
+        {
+            "label": "返回商店",
+            "action": {
+                "type": "run_command",
+                "command": "trigger blaze.trigger set 101"
+            }
+        }
+    ],
+    "exit_action": {
+        "label": "关闭"
+    },
+    "pause": false,
+    "after_action": "none"
+}

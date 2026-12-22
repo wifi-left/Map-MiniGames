@@ -8,4 +8,5 @@ tag @a remove ranch.play
 tag @a remove ranch.dead
 tag @a remove ranch.protect
 scoreboard players reset @a ranch.t
-advancement revoke @a only ranch/player_hurt_by_mob
+advancement revoke @a only ranch/player_hurt_by_mob_light
+advancement revoke @a only ranch/player_hurt_by_mob_heavy

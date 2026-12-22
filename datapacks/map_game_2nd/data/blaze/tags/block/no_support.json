@@ -1,0 +1,14 @@
+{
+    "values": [
+        "minecraft:glass",
+        "minecraft:red_stained_glass",
+        "minecraft:blue_stained_glass",
+        "minecraft:gray_wool",
+        "minecraft:beacon",
+        "minecraft:barrel",
+        "minecraft:chest",
+        "minecraft:trapped_chest",
+        "minecraft:waxed_oxidized_copper_bars",
+        "minecraft:lever"
+    ]
+}

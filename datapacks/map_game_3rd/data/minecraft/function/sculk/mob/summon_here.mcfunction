@@ -1,0 +1,12 @@
+##
+## 幽匿潜行：在当前生成点刷新 1 只随机怪物（1 骷髅 / 2 僵尸 / 3 蜘蛛 / 4 苦力怕）
+## 生成点为空气时直接生成；生成点被物资箱/尖啸体等占用时生成在其上方一格。
+##
+execute if block ~ ~ ~ #minecraft:replaceable if score sculk.mob.type board matches 1 run summon minecraft:skeleton ~ ~ ~ {Tags:["sculk.mob"],PersistenceRequired:1b,DeathLootTable:"minecraft:empty",equipment:{mainhand:{id:"minecraft:bow",count:1}},drop_chances:{mainhand:0f,offhand:0f,head:0f,chest:0f,legs:0f,feet:0f}}
+execute if block ~ ~ ~ #minecraft:replaceable if score sculk.mob.type board matches 2 run summon minecraft:zombie ~ ~ ~ {Tags:["sculk.mob"],PersistenceRequired:1b,DeathLootTable:"minecraft:empty",drop_chances:{mainhand:0f,offhand:0f,head:0f,chest:0f,legs:0f,feet:0f},CanBreakDoors:0b}
+execute if block ~ ~ ~ #minecraft:replaceable if score sculk.mob.type board matches 3 run summon minecraft:spider ~ ~ ~ {Tags:["sculk.mob"],PersistenceRequired:1b,DeathLootTable:"minecraft:empty",drop_chances:{mainhand:0f,offhand:0f,head:0f,chest:0f,legs:0f,feet:0f}}
+execute if block ~ ~ ~ #minecraft:replaceable if score sculk.mob.type board matches 4 run summon minecraft:creeper ~ ~ ~ {Tags:["sculk.mob"],PersistenceRequired:1b,DeathLootTable:"minecraft:empty",drop_chances:{mainhand:0f,offhand:0f,head:0f,chest:0f,legs:0f,feet:0f}}
+execute unless block ~ ~ ~ #minecraft:replaceable if score sculk.mob.type board matches 1 run summon minecraft:skeleton ~ ~1 ~ {Tags:["sculk.mob"],PersistenceRequired:1b,DeathLootTable:"minecraft:empty",equipment:{mainhand:{id:"minecraft:bow",count:1}},drop_chances:{mainhand:0f,offhand:0f,head:0f,chest:0f,legs:0f,feet:0f}}
+execute unless block ~ ~ ~ #minecraft:replaceable if score sculk.mob.type board matches 2 run summon minecraft:zombie ~ ~1 ~ {Tags:["sculk.mob"],PersistenceRequired:1b,DeathLootTable:"minecraft:empty",drop_chances:{mainhand:0f,offhand:0f,head:0f,chest:0f,legs:0f,feet:0f},CanBreakDoors:0b}
+execute unless block ~ ~ ~ #minecraft:replaceable if score sculk.mob.type board matches 3 run summon minecraft:spider ~ ~1 ~ {Tags:["sculk.mob"],PersistenceRequired:1b,DeathLootTable:"minecraft:empty",drop_chances:{mainhand:0f,offhand:0f,head:0f,chest:0f,legs:0f,feet:0f}}
+execute unless block ~ ~ ~ #minecraft:replaceable if score sculk.mob.type board matches 4 run summon minecraft:creeper ~ ~1 ~ {Tags:["sculk.mob"],PersistenceRequired:1b,DeathLootTable:"minecraft:empty",drop_chances:{mainhand:0f,offhand:0f,head:0f,chest:0f,legs:0f,feet:0f}}

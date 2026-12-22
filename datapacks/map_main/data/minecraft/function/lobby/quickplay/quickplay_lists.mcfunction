@@ -39,6 +39,8 @@ function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"方块
 function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"谢幕者胜",color:b,join:"function firstoutwins/join"}
 function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"盲盒拍卖会",color:b,join:"function auction/join"}
 function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"兽圈争霸",color:b,join:"function ranch/join"}
+function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"幽匿潜行",color:b,join:"function sculk/join"}
+function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"掉落",color:b,join:"function platform_drop/join"}
 
 function minecraft:lobby/quickplay_info {category:"灾难类游戏",name:"灾难：雪灾",color:b,join:"function disaster/snow/join"}
 

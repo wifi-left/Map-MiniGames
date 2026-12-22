@@ -1,85 +1,150 @@
 {
     "type": "minecraft:multi_action",
-    "title": "\u00a7e※ \u00a7e\u00a7l烽火燎原 职业选择 \u00a7e※",
+    "title": "§e※ §e§l烽火燎原 职业选择 §e※",
     "body": [
         {
             "type": "minecraft:plain_message",
             "contents": {
-                "text": "温馨提示：每次切换职业都需要花费50金币。",
+                "text": "温馨提示：每次切换职业都需要花费 50 金币；不限制同队重复职业。",
                 "bold": true,
                 "color": "gold"
+            }
+        },
+        {
+            "type": "minecraft:plain_message",
+            "contents": {
+                "text": "定位分组：\n【前排】战士、坦克  【远程】弓箭手、狙击手\n【游击/机动】刺客、渔夫、小碎骨\n【控场】大BAKA  【工程】矿工  【重击】铁匠\n【功能】医疗兵、工程兵、陷阱师\n【战斗】矛兵、爆破手、斥候",
+                "color": "gray"
             }
         }
     ],
     "actions": [
         {
-            "label": "战士",
+            "label": "战士 §7- §f前排 §8(50)",
+            "tooltip": "前排近战：铁甲 + 石剑。适用于占点/团战/警匪。",
             "action": {
                 "type": "minecraft:run_command",
                 "command": "trigger blaze.trigger set -2"
             }
         },
         {
-            "label": "弓箭手",
+            "label": "弓箭手 §7- §f远程 §8(50)",
+            "tooltip": "远程输出：皮甲/锁甲 + 弓与箭 x32，附带击退。适用于占点/团战/警匪。",
             "action": {
                 "type": "minecraft:run_command",
                 "command": "trigger blaze.trigger set -3"
             }
         },
         {
-            "label": "主坦克",
+            "label": "主坦克 §7- §f前排 §8(50)",
+            "tooltip": "前排抗伤：铁/钻石重甲 + 盾牌，击退抗性高。适用于占点/团战/警匪。",
             "action": {
                 "type": "minecraft:run_command",
                 "command": "trigger blaze.trigger set -4"
             }
         },
         {
-            "label": "刺客",
+            "label": "刺客 §7- §f游击/机动 §8(50)",
+            "tooltip": "游击刺杀：轻甲高机动 + 刺杀斧与飞行雪球。适用于占点/团战/警匪。",
             "action": {
                 "type": "minecraft:run_command",
                 "command": "trigger blaze.trigger set -5"
             }
         },
         {
-            "label": "矿工",
+            "label": "矿工 §7- §f工程 §8(50)",
+            "tooltip": "工程破障：铜甲 + 矿工镐，快速挖掘玻璃与大门。适用于占点/团战/警匪。",
             "action": {
                 "type": "minecraft:run_command",
                 "command": "trigger blaze.trigger set -8"
             }
         },
         {
-            "label": "铁匠",
+            "label": "铁匠 §7- §f重击 §8(50)",
+            "tooltip": "重击：皮甲 + 重锤，单体爆发。适用于占点/团战/警匪。",
             "action": {
                 "type": "minecraft:run_command",
                 "command": "trigger blaze.trigger set -9"
             }
         },
         {
-            "label": "狙击手",
+            "label": "狙击手 §7- §f远程 §8(50)",
+            "tooltip": "远程点射：轻甲 + 弩与光灵箭 x32。适用于占点/团战/警匪。",
             "action": {
                 "type": "minecraft:run_command",
                 "command": "trigger blaze.trigger set -10"
             }
         },
         {
-            "label": "渔夫",
+            "label": "渔夫 §7- §f游击/机动 §8(50)",
+            "tooltip": "游击控制：皮甲 + 三叉戟（近战强化）。适用于占点/团战/警匪。",
             "action": {
                 "type": "minecraft:run_command",
                 "command": "trigger blaze.trigger set -11"
             }
         },
         {
-            "label": "小碎骨",
+            "label": "小碎骨 §7- §f游击/机动 §8(50)",
+            "tooltip": "机动辅助（Mystia）：防摔头饰 + 飞行弓/鸟目/歌唱。适用于占点/团战/警匪。",
             "action": {
                 "type": "minecraft:run_command",
                 "command": "trigger blaze.trigger set -6"
             }
         },
         {
-            "label": "大BAKA",
+            "label": "大BAKA §7- §f控场 §8(50)",
+            "tooltip": "控场：皮甲 + 冰与冻结技能。适用于占点/团战/警匪。",
             "action": {
                 "type": "minecraft:run_command",
                 "command": "trigger blaze.trigger set -7"
+            }
+        },
+        {
+            "label": "医疗兵 §7- §f功能/支援 §8(50)",
+            "tooltip": "功能支援：轻甲 + 石剑 + 治疗波（15 秒冷却，回复附近队友生命并清除部分负面效果）。适用于占点/团战/警匪。",
+            "action": {
+                "type": "minecraft:run_command",
+                "command": "trigger blaze.trigger set -12"
+            }
+        },
+        {
+            "label": "工程兵 §7- §f功能/破障 §8(50)",
+            "tooltip": "功能破障：轻甲 + 石剑 + 工程镐 + 路障 x2（每回合限放 2 个，可被玻璃/工程镐破坏）。适用于占点/团战/警匪。",
+            "action": {
+                "type": "minecraft:run_command",
+                "command": "trigger blaze.trigger set -13"
+            }
+        },
+        {
+            "label": "陷阱师 §7- §f功能/控场 §8(50)",
+            "tooltip": "功能控场：轻甲 + 石剑 + 减速陷阱 x2（每回合限放 2 个，触发范围内的敌人被减速）。适用于占点/团战/警匪。",
+            "action": {
+                "type": "minecraft:run_command",
+                "command": "trigger blaze.trigger set -14"
+            }
+        },
+        {
+            "label": "矛兵 §7- §f战斗/控制 §8(50)",
+            "tooltip": "战斗控制：铁/锁链甲 + 长矛（戳刺/冲锋，可击退并击落坐骑）。适用于占点/团战/警匪。",
+            "action": {
+                "type": "minecraft:run_command",
+                "command": "trigger blaze.trigger set -15"
+            }
+        },
+        {
+            "label": "爆破手 §7- §f战斗/爆发 §8(50)",
+            "tooltip": "战斗爆发：锁链甲 + 石剑 + 火焰弹 x2（非破坏性范围伤害与击退）。适用于占点/团战/警匪。",
+            "action": {
+                "type": "minecraft:run_command",
+                "command": "trigger blaze.trigger set -16"
+            }
+        },
+        {
+            "label": "斥候 §7- §f战斗/机动 §8(50)",
+            "tooltip": "战斗机动：轻甲（移速/跳跃加成）+ 石剑 + 冲刺珍珠（末影珍珠）。适用于占点/团战/警匪。",
+            "action": {
+                "type": "minecraft:run_command",
+                "command": "trigger blaze.trigger set -17"
             }
         }
     ],

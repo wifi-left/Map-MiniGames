@@ -1,0 +1,49 @@
+{
+    "type": "minecraft:multi_action",
+    "title": "§e※ §b§l消耗品 §e※",
+    "actions": [
+        {
+            "label": "金苹果 (100)",
+            "action": {
+                "type": "run_command",
+                "command": "trigger blaze.trigger set 2"
+            }
+        },
+        {
+            "label": "喷溅治疗药水 (100)",
+            "tooltip": "按原版喷溅治疗使用。",
+            "action": {
+                "type": "run_command",
+                "command": "trigger blaze.trigger set 15"
+            }
+        },
+        {
+            "label": "迅捷药水 (100)",
+            "tooltip": "饮用后 60 秒内移动速度提升。",
+            "action": {
+                "type": "run_command",
+                "command": "trigger blaze.trigger set 16"
+            }
+        },
+        {
+            "label": "一瓶牛奶 (100)",
+            "tooltip": "饮用后清除所有状态效果。",
+            "action": {
+                "type": "run_command",
+                "command": "trigger blaze.trigger set 11"
+            }
+        },
+        {
+            "label": "返回商店",
+            "action": {
+                "type": "run_command",
+                "command": "trigger blaze.trigger set 101"
+            }
+        }
+    ],
+    "exit_action": {
+        "label": "关闭"
+    },
+    "pause": false,
+    "after_action": "none"
+}

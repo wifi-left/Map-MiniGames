@@ -1,0 +1,55 @@
+{
+    "type": "minecraft:multi_action",
+    "title": "§e※ §b§l投掷物 §e※",
+    "actions": [
+        {
+            "label": "箭 x16 (100)",
+            "action": {
+                "type": "run_command",
+                "command": "trigger blaze.trigger set 3"
+            }
+        },
+        {
+            "label": "光灵箭 x8 (100)",
+            "action": {
+                "type": "run_command",
+                "command": "trigger blaze.trigger set 8"
+            }
+        },
+        {
+            "label": "风弹 (100)",
+            "action": {
+                "type": "run_command",
+                "command": "trigger blaze.trigger set 7"
+            }
+        },
+        {
+            "label": "火焰弹 x4 (100)",
+            "tooltip": "右键投掷：造成非破坏性范围伤害与击退。",
+            "action": {
+                "type": "run_command",
+                "command": "trigger blaze.trigger set 12"
+            }
+        },
+        {
+            "label": "末影珍珠 (200)",
+            "tooltip": "按原版末影珍珠传送使用。",
+            "action": {
+                "type": "run_command",
+                "command": "trigger blaze.trigger set 13"
+            }
+        },
+        {
+            "label": "返回商店",
+            "action": {
+                "type": "run_command",
+                "command": "trigger blaze.trigger set 101"
+            }
+        }
+    ],
+    "exit_action": {
+        "label": "关闭"
+    },
+    "pause": false,
+    "after_action": "none"
+}

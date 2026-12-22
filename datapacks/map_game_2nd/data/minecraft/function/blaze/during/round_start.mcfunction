@@ -1,4 +1,5 @@
 scoreboard players set blaze.state state 2
+execute if score blaze.special state matches 3 run function minecraft:blaze/dm/cleanup
 
 execute as @a[team=blaze.team.a] in killerworld run function minecraft:blaze/during/tp/a
 execute as @a[team=blaze.team.b] in killerworld run function minecraft:blaze/during/tp/b

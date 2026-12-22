@@ -17,8 +17,6 @@ execute unless score ranch.cfg.spawn_interval board matches 1.. run scoreboard p
 execute unless score ranch.cfg.provoke_interval board matches 1.. run scoreboard players set ranch.cfg.provoke_interval board 40
 execute unless score ranch.cfg.knockdown_ticks board matches 1.. run scoreboard players set ranch.cfg.knockdown_ticks board 60
 execute unless score ranch.cfg.protect_ticks board matches 0.. run scoreboard players set ranch.cfg.protect_ticks board 20
-# 玩家被怪物命中固定扣 2 点（1 颗心）：Health 按 ×100 存入临时计分，200 = 2.0 点；Health ≤ 2.0 时先转击倒避免真死
-execute unless score ranch.cfg.hit_hp board matches 1.. run scoreboard players set ranch.cfg.hit_hp board 200
 
 # 坐标集中配置（overworld）
 data modify storage ranch:config lobby set value {x:-503,y:-45,z:541,yaw:0,pitch:0}

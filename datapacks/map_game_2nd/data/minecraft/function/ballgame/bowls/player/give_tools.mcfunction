@@ -1,0 +1,10 @@
+# 为当前玩家发放 9 种不同材质与附魔的矛（快捷栏 1-9 任选）
+item replace entity @s hotbar.0 with minecraft:wooden_spear[unbreakable={},custom_data={bowl:1},item_name={text:"木矛 · 轻触",color:"white"},lore=[{text:"伤害 1、攻速最快；适合轻推与短距离控球",color:"gray",italic:false}]]
+item replace entity @s hotbar.1 with minecraft:copper_spear[unbreakable={},custom_data={bowl:1},item_name={text:"铜矛 · 标准",color:"aqua"},lore=[{text:"均衡的基础矛",color:"gray",italic:false}]]
+item replace entity @s hotbar.2 with minecraft:stone_spear[unbreakable={},enchantments={"minecraft:sharpness":1},custom_data={bowl:1},item_name={text:"石矛 · 锋利 I",color:"gray"},lore=[{text:"锋利 I：少量提高伤害与初始冲速",color:"gray",italic:false}]]
+item replace entity @s hotbar.3 with minecraft:iron_spear[unbreakable={},enchantments={"minecraft:knockback":1},custom_data={bowl:1},item_name={text:"铁矛 · 击退 I",color:"yellow"},lore=[{text:"击退 I：戳刺击退更远",color:"gray",italic:false}]]
+item replace entity @s hotbar.4 with minecraft:golden_spear[unbreakable={},enchantments={"minecraft:lunge":1},custom_data={bowl:1},item_name={text:"金矛 · 突进 I",color:"gold"},lore=[{text:"突进 I：戳刺时向前突进，可调整出杆位置",color:"gray",italic:false}]]
+item replace entity @s hotbar.5 with minecraft:diamond_spear[unbreakable={},enchantments={"minecraft:knockback":2},custom_data={bowl:1},item_name={text:"钻石矛 · 击退 II",color:"aqua"},lore=[{text:"击退 II：大幅延长滚动距离",color:"gray",italic:false}]]
+item replace entity @s hotbar.6 with minecraft:diamond_spear[unbreakable={},enchantments={"minecraft:sharpness":5},custom_data={bowl:1},item_name={text:"钻石矛 · 锋利 V",color:"aqua"},lore=[{text:"锋利 V：高伤害转化为更强初始冲速",color:"gray",italic:false}]]
+item replace entity @s hotbar.7 with minecraft:netherite_spear[unbreakable={},enchantments={"minecraft:sharpness":5},custom_data={bowl:1},item_name={text:"下界合金矛 · 锋利 V",color:"dark_purple"},lore=[{text:"最高基础伤害，适合重击",color:"gray",italic:false}]]
+item replace entity @s hotbar.8 with minecraft:netherite_spear[unbreakable={},enchantments={"minecraft:knockback":2},custom_data={bowl:1},item_name={text:"下界合金矛 · 击退 II",color:"dark_purple"},lore=[{text:"极限击退，适合长距离冲刺",color:"gray",italic:false}]]

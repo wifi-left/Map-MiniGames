@@ -12,7 +12,8 @@ function minecraft:ranch/cleanup/all_entities
 tag @a remove ranch.dead
 tag @a remove ranch.protect
 scoreboard players reset @a ranch.t
-advancement revoke @a only ranch/player_hurt_by_mob
+advancement revoke @a only ranch/player_hurt_by_mob_heavy
+advancement revoke @a only ranch/player_hurt_by_mob_light
 clear @a *[custom_data~{ranch_weapon:1}]
 clear @a *[custom_data~{ranch_peace:1}]
 clear @a *[custom_data~{ranch_stealth:1}]

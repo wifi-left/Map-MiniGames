@@ -19,6 +19,9 @@ scoreboard players set ball.turn temp 0
 execute if data entity @s {data:{lasttouched:"teama"}} run scoreboard players set ball.turn temp 1
 # A来：
 execute if data entity @s {data:{lasttouched:"teamb"}} run scoreboard players set ball.turn temp 2
+data modify entity @s Motion[0] set value 0d
+data modify entity @s Motion[1] set value 0d
+data modify entity @s Motion[2] set value 0d
 scoreboard players set ballgame.state state 2
 
 execute if score ball.turn temp matches 2 run function minecraft:ballgame/actions/football/start_ball/a

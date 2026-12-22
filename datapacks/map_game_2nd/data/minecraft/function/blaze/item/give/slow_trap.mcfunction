@@ -1,0 +1,1 @@
+give @s paper[item_model="cobweb",item_name={text:"减速陷阱",color:"aqua"},lore=[{text:"右键地面放置；触发范围内的敌人会被减速",color:"gray",italic:false}],consumable={animation:"block",consume_seconds:0.2,has_consume_particles:false,sound:"block.slime_block.place"},custom_data={blaze_place:"trap"}] 2

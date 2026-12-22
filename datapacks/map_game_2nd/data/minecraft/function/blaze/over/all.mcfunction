@@ -1,3 +1,6 @@
+function minecraft:blaze/place/cleanup
+execute if score blaze.special state matches 3 run function minecraft:blaze/dm/cleanup
+execute if score blaze.special state matches 3 in killerworld as @a run function minecraft:blaze/dm/reset_player
 execute in killerworld positioned 202 -48 240 run kill @e[type=item,distance=..200]
 execute in killerworld positioned 61 -18 369 run kill @e[type=item,distance=..200]
 execute in killerworld positioned 80 -39 450 run kill @e[type=item,distance=..200]
@@ -21,3 +24,7 @@ scoreboard players set blaze.state state 100
 schedule function minecraft:blaze/over/tp 5s
 scoreboard players reset * blaze.coin
 scoreboard players reset * blaze.trigger
+scoreboard players reset * blaze.job
+scoreboard players reset * blaze.pb
+scoreboard players reset * blaze.pt
+scoreboard players reset * blaze.dm.uid

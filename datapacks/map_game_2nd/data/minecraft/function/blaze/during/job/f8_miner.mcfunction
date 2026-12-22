@@ -13,6 +13,7 @@ execute if score blaze.buy.success board matches 0 run return 0
 
 # 前置条件
 clear @s *[custom_data~{blaze:"job"}]
+scoreboard players set @s blaze.job 8
 
 # 购买的物品
 item replace entity @s armor.head with copper_helmet[dyed_color=16232706,unbreakable={},custom_data={blaze:"job"}] 1

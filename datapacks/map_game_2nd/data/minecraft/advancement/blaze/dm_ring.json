@@ -1,0 +1,21 @@
+{
+    "parent": "minecraft:blaze/root",
+    "criteria": {
+        "requirement": {
+            "trigger": "minecraft:consume_item",
+            "conditions": {
+                "item": {
+                    "items": "minecraft:firework_star",
+                    "predicates": {
+                        "custom_data": {
+                            "blaze_dm_skill": "ring"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "minecraft:blaze/dm/item_effect/ring"
+    }
+}

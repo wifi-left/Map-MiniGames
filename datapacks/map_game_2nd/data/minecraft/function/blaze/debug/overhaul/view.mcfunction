@@ -1,0 +1,20 @@
+# 查看当前模式、特殊模式、玩家职业、金币与放置物 marker 数量
+scoreboard players set blaze.dbg board 0
+execute as @e[tag=blaze.place] run scoreboard players add blaze.dbg board 1
+tellraw @s [{"text":"[烽火调试] ","color":"gold","bold":true},{"text":"主模式=","color":"gray"},{"score":{"name":"blaze.mode","objective":"board"},"color":"yellow"},{"text":" 特殊模式=","color":"gray"},{"score":{"name":"blaze.special","objective":"state"},"color":"yellow"},{"text":" 职业ID=","color":"gray"},{"score":{"name":"@s","objective":"blaze.job"},"color":"yellow"},{"text":" 金币=","color":"gray"},{"score":{"name":"@s","objective":"blaze.coin"},"color":"yellow"},{"text":" 路障数=","color":"gray"},{"score":{"name":"@s","objective":"blaze.pb"},"color":"yellow"},{"text":" 陷阱数=","color":"gray"},{"score":{"name":"@s","objective":"blaze.pt"},"color":"yellow"},{"text":" marker总数=","color":"gray"},{"score":{"name":"blaze.dbg","objective":"board"},"color":"yellow"}]
+execute if score @s blaze.job matches 2 run tellraw @s ["§7当前职业：战士"]
+execute if score @s blaze.job matches 3 run tellraw @s ["§7当前职业：弓箭手"]
+execute if score @s blaze.job matches 4 run tellraw @s ["§7当前职业：主坦克"]
+execute if score @s blaze.job matches 5 run tellraw @s ["§7当前职业：刺客"]
+execute if score @s blaze.job matches 6 run tellraw @s ["§7当前职业：小碎骨"]
+execute if score @s blaze.job matches 7 run tellraw @s ["§7当前职业：大BAKA"]
+execute if score @s blaze.job matches 8 run tellraw @s ["§7当前职业：矿工"]
+execute if score @s blaze.job matches 9 run tellraw @s ["§7当前职业：铁匠"]
+execute if score @s blaze.job matches 10 run tellraw @s ["§7当前职业：狙击手"]
+execute if score @s blaze.job matches 11 run tellraw @s ["§7当前职业：渔夫"]
+execute if score @s blaze.job matches 12 run tellraw @s ["§7当前职业：医疗兵"]
+execute if score @s blaze.job matches 13 run tellraw @s ["§7当前职业：工程兵"]
+execute if score @s blaze.job matches 14 run tellraw @s ["§7当前职业：陷阱师"]
+execute if score @s blaze.job matches 15 run tellraw @s ["§7当前职业：矛兵"]
+execute if score @s blaze.job matches 16 run tellraw @s ["§7当前职业：爆破手"]
+execute if score @s blaze.job matches 17 run tellraw @s ["§7当前职业：斥候"]

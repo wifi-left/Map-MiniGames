@@ -1,4 +1,4 @@
-give @s wooden_pickaxe[can_break={blocks:["glass","red_stained_glass","blue_stained_glass"]},tooltip_display={hidden_components:["can_break"]},item_name='玻璃镐',lore=[{text:'仅用于挖掘玻璃',color:yellow,underlined:false,italic:false}],tool={rules:[{"blocks":["glass","red_stained_glass","blue_stained_glass"],correct_for_drops:false,speed:0.15}]},unbreakable={},custom_data={blaze:true}]
+give @s wooden_pickaxe[can_break={blocks:["glass","red_stained_glass","blue_stained_glass","oak_planks"]},tooltip_display={hidden_components:["can_break"]},item_name='玻璃镐',lore=[{text:'仅用于挖掘玻璃与路障',color:yellow,underlined:false,italic:false}],tool={rules:[{"blocks":["glass","red_stained_glass","blue_stained_glass"],correct_for_drops:false,speed:0.15},{"blocks":["oak_planks"],correct_for_drops:false,speed:4.0}]},unbreakable={},custom_data={blaze:true}]
 
 ## 警匪模式
 # A警

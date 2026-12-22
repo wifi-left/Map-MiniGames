@@ -237,7 +237,7 @@
         },
         {
           "type": "item",
-          "name": "snowball",
+          "name": "minecraft:paper",
           "weight": 5,
           "quality": 1,
           "modifier": {
@@ -247,7 +247,21 @@
                 "type": "set_components",
                 "components": {
                   "item_name": "火球(右键发射)",
-                  "item_model": "fire_charge"
+                  "item_model": "fire_charge",
+                  "lore": [
+                    "§7右键使用发射火球"
+                  ],
+                  "max_stack_size": 16,
+                  "consumable": {
+                    "consume_seconds": 0.0,
+                    "animation": "none",
+                    "has_consume_particles": false,
+                    "on_consume_effects": [],
+                    "sound": "item.firecharge.use"
+                  },
+                  "custom_data": {
+                    "fireball_item": true
+                  }
                 }
               },
               {

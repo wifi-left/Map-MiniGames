@@ -1,0 +1,37 @@
+{
+    "criteria": {
+        "hurt_by_monster": {
+            "trigger": "minecraft:entity_hurt_player",
+            "conditions": {
+                "damage": {
+                    "source_entity": {
+                        "entity_type": "#ranch:monsters"
+                    },
+                    "dealt": {
+                        "min": 1.5,
+                        "max": 6.9999
+                    }
+                },
+                "player": {
+                    "type": "entity_properties",
+                    "entity": "this",
+                    "predicate": {
+                        "entity_tags": {
+                            "any_of": [
+                                "ranch.play"
+                            ]
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "requirements": [
+        [
+            "hurt_by_monster"
+        ]
+    ],
+    "rewards": {
+        "function": "ranch/adv/hurt_player_light"
+    }
+}

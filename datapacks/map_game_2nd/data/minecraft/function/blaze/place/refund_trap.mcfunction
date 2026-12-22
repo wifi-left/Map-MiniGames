@@ -1,0 +1,3 @@
+# 放置失败时返还已消耗的减速陷阱（陷阱师返还职业技能物品，其余返还商店物品）
+execute if score @s blaze.job matches 14 run give @s paper[item_model="cobweb",item_name={text:"减速陷阱",color:"aqua"},lore=[{text:"右键地面放置；每回合最多 2 个，触发范围内的敌人会被减速",color:"gray",italic:false}],custom_model_data={floats:[1f]},consumable={animation:"block",consume_seconds:0.2,has_consume_particles:false,sound:"block.slime_block.place"},custom_data={blaze:"job",blaze_place:"trap"}] 1
+execute unless score @s blaze.job matches 14 run give @s paper[item_model="cobweb",item_name={text:"减速陷阱",color:"aqua"},lore=[{text:"右键地面放置；触发范围内的敌人会被减速",color:"gray",italic:false}],consumable={animation:"block",consume_seconds:0.2,has_consume_particles:false,sound:"block.slime_block.place"},custom_data={blaze_place:"trap"}] 1

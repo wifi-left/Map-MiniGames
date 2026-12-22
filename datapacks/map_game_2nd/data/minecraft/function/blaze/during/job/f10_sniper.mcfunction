@@ -14,6 +14,7 @@ execute if score blaze.buy.success board matches 0 run return 0
 
 # 前置条件
 clear @s *[custom_data~{blaze:"job"}]
+scoreboard players set @s blaze.job 10
 
 # 购买的物品
 item replace entity @s armor.head with leather_helmet[dyed_color=1141815,unbreakable={},custom_data={blaze:"job"}] 1

@@ -1,0 +1,51 @@
+{
+    "type": "minecraft:multi_action",
+    "title": "§e※ §b§l烽火燎原 弹幕职业选择 §e※",
+    "body": [
+        {
+            "type": "minecraft:plain_message",
+            "contents": {
+                "text": "温馨提示：每次切换职业都需要花费 50 金币；自动弹幕只沿当前视线方向发射，可被实体方块阻挡。",
+                "bold": true,
+                "color": "gold"
+            }
+        },
+        {
+            "type": "minecraft:plain_message",
+            "contents": {
+                "text": "所有弹幕职业共享手动技能：扩散环（24 发环形慢速弹）与贯穿矛（高速直线贯穿弹，可被方块阻挡）。",
+                "color": "gray"
+            }
+        }
+    ],
+    "actions": [
+        {
+            "label": "散射兵 (50)",
+            "tooltip": "生命24 / 护甲4 / 移速-10%\n自动弹幕：每0.6秒发射8发环形弹，每发5伤害。",
+            "action": {
+                "type": "minecraft:run_command",
+                "command": "trigger blaze.trigger set -22"
+            }
+        },
+        {
+            "label": "速射兵 (50)",
+            "tooltip": "生命20 / 护甲2 / 移速+5%\n自动弹幕：每0.3秒发射4发十字弹，每发5伤害。",
+            "action": {
+                "type": "minecraft:run_command",
+                "command": "trigger blaze.trigger set -23"
+            }
+        },
+        {
+            "label": "狙击兵 (50)",
+            "tooltip": "生命18 / 护甲0 / 移速-5%\n自动弹幕：每0.8秒发射5发扇形高速弹，每发5伤害。",
+            "action": {
+                "type": "minecraft:run_command",
+                "command": "trigger blaze.trigger set -24"
+            }
+        }
+    ],
+    "exit_action": {
+        "label": "关闭"
+    },
+    "pause": false
+}

@@ -1,0 +1,42 @@
+{
+    "type": "minecraft:multi_action",
+    "title": "§e※ §b§l功能道具 §e※",
+    "actions": [
+        {
+            "label": "回城卷轴 (300)",
+            "tooltip": "长按右键 3 秒传送回基地。",
+            "action": {
+                "type": "run_command",
+                "command": "trigger blaze.trigger set 9"
+            }
+        },
+        {
+            "label": "飞行雪球 (200)",
+            "tooltip": "长按右键骑乘雪球飞行。",
+            "action": {
+                "type": "run_command",
+                "command": "trigger blaze.trigger set 10"
+            }
+        },
+        {
+            "label": "减速陷阱 x2 (100)",
+            "tooltip": "右键地面放置；触发范围内的敌人会被减速。",
+            "action": {
+                "type": "run_command",
+                "command": "trigger blaze.trigger set 14"
+            }
+        },
+        {
+            "label": "返回商店",
+            "action": {
+                "type": "run_command",
+                "command": "trigger blaze.trigger set 101"
+            }
+        }
+    ],
+    "exit_action": {
+        "label": "关闭"
+    },
+    "pause": false,
+    "after_action": "none"
+}

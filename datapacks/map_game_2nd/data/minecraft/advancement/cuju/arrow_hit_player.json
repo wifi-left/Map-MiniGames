@@ -1,0 +1,34 @@
+{
+    "criteria": {
+        "hit": {
+            "trigger": "minecraft:entity_hurt_player",
+            "conditions": {
+                "damage": {
+                    "source_entity": {
+                        "entity_type": "player",
+                        "entity_tags": {
+                            "any_of": [
+                                "cuju.holder"
+                            ]
+                        }
+                    }
+                },
+                "player": {
+                    "type": "entity_properties",
+                    "entity": "this",
+                    "predicate": {
+                        "team": "ballgame"
+                    }
+                }
+            }
+        }
+    },
+    "requirements": [
+        [
+            "hit"
+        ]
+    ],
+    "rewards": {
+        "function": "minecraft:ballgame/cuju/adv/hit_by_arrow"
+    }
+}

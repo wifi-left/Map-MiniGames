@@ -5,19 +5,28 @@
 execute store result score tmp.team.canjoin board run function minecraft:team/api/can_join {game:"ballgame",join:"function ballgame/join",pull:1b}
 execute if score tmp.team.canjoin board matches 0 run return 0
 team join ballgame @s
+tag @s remove ball.teama
+tag @s remove ball.teamb
+# 蹴鞠：中途加入者清除参赛/持球/抢断标签
+tag @s remove cuju.player
+tag @s remove cuju.holder
+tag @s remove cuju.hit.atk
+tag @s remove cuju.shooter
+tag @s remove cuju.tackle.last
+tag @s remove cuju.tackle.victim
+tag @s remove cuju.pass.target
+xp set @s 0 levels
+xp set @s 0 points
+clear @s
+effect clear @s
+# 游戏已开始：直接进入旁观，不再执行等待大厅传送与发标题
+execute if score ballgame.state state matches 1.. run return run function minecraft:ballgame/spec
 gamemode adventure @s[gamemode=spectator]
 tellraw @a [{"selector":"@s"}," 加入了 \u00a76球类游戏"]
 title @s title ["\u00a7e球类游戏"]
 title @s subtitle ["Ball Games"]
 execute in overworld run tp @s 783 -31 -173 0 0
-tag @s remove ball.teama
-tag @s remove ball.teamb
 execute at @s run playsound entity.player.levelup player @s ~ ~ ~ 10 1 1
-xp set @s 0 levels
-xp set @s 0 points
-clear @s
-effect clear @s
-execute if score ballgame.state state matches 1.. run function minecraft:ballgame/spec
 effect give @s instant_health 2 25 true
 
 execute as @s[tag=GLOBAL.SPEC] run function player:spec_mode/tip

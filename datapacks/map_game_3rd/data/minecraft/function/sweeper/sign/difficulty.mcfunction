@@ -16,7 +16,7 @@ execute if score sweeper.setting.tmp board matches 2 run scoreboard players set 
 execute if score sweeper.setting.tmp board matches 3 run scoreboard players set sweeper.level board 1
 execute unless score sweeper.setting.tmp board matches 1..3 run scoreboard players set sweeper.level board 2
 
-execute if score sweeper.level board matches 1 run data modify block ~ ~ ~ front_text.messages[1] set value [{text:"小 5×5/3雷/30秒",color:"green",bold:true}]
-execute if score sweeper.level board matches 2 run data modify block ~ ~ ~ front_text.messages[1] set value [{text:"中 9×9/10雷/60秒",color:"yellow",bold:true}]
-execute if score sweeper.level board matches 3 run data modify block ~ ~ ~ front_text.messages[1] set value [{text:"大 15×15/28雷/120秒",color:"red",bold:true}]
+execute if score sweeper.level board matches 1 run data modify block ~ ~ ~ front_text.messages[1] set value [{text:"小 5×5",color:"green",bold:true}]
+execute if score sweeper.level board matches 2 run data modify block ~ ~ ~ front_text.messages[1] set value [{text:"中 9×9",color:"yellow",bold:true}]
+execute if score sweeper.level board matches 3 run data modify block ~ ~ ~ front_text.messages[1] set value [{text:"大 15×15",color:"red",bold:true}]
 data merge block ~ ~ ~ {allow_op_features:1b}

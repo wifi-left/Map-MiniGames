@@ -1,0 +1,73 @@
+{
+    "type": "minecraft:multi_action",
+    "title": "§e※ §b§l弹幕专属商店 §e※",
+    "body": [
+        {
+            "type": "minecraft:plain_message",
+            "contents": {
+                "text": "括号内为金币售价。可切换到完整商店购买其他原版商品。",
+                "color": "gold"
+            }
+        }
+    ],
+    "actions": [
+        {
+            "label": "火焰弹 x4 (100)",
+            "tooltip": "右键投掷：造成非破坏性范围伤害与击退。",
+            "action": {
+                "type": "run_command",
+                "command": "trigger blaze.trigger set 12"
+            }
+        },
+        {
+            "label": "苦力怕 (200)",
+            "tooltip": "右键召唤苦力怕：优先追击最近敌方玩家，爆炸伤害不破坏方块。",
+            "action": {
+                "type": "run_command",
+                "command": "trigger blaze.trigger set 18"
+            }
+        },
+        {
+            "label": "金苹果 (100)",
+            "action": {
+                "type": "run_command",
+                "command": "trigger blaze.trigger set 2"
+            }
+        },
+        {
+            "label": "一瓶牛奶 (100)",
+            "tooltip": "饮用后清除所有状态效果。",
+            "action": {
+                "type": "run_command",
+                "command": "trigger blaze.trigger set 11"
+            }
+        },
+        {
+            "label": "回城卷轴 (300)",
+            "tooltip": "长按右键 3 秒传送回基地。",
+            "action": {
+                "type": "run_command",
+                "command": "trigger blaze.trigger set 9"
+            }
+        },
+        {
+            "label": "切换职业",
+            "action": {
+                "type": "run_command",
+                "command": "trigger blaze.trigger set 102"
+            }
+        },
+        {
+            "label": "切换到完整商店",
+            "action": {
+                "type": "run_command",
+                "command": "trigger blaze.trigger set 101"
+            }
+        }
+    ],
+    "exit_action": {
+        "label": "关闭"
+    },
+    "pause": false,
+    "after_action": "none"
+}

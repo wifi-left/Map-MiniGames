@@ -8,4 +8,4 @@ scoreboard players operation random_parkour.temp temp = random_parkour.time tick
 scoreboard players set 10 board 10
 scoreboard players operation random_parkour.temp temp %= 10 board
 execute if score random_parkour.state state matches 3 if score random_parkour.temp temp matches 0 as @a[team=random_parkour,gamemode=adventure] at @s run loot give @s loot random_parkour/item
-# snowball[item_model=fire_charge,item_name='火球 - 右键发射',use_cooldown={seconds:5,cooldown_group:"random_parkour"}] 1
+# 火球道具由 loot_table/random_parkour/item.json 发放：paper + consumable + custom_data{fireball_item:1b}，由全局进度检测发射；5 秒冷却

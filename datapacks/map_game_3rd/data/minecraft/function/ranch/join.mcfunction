@@ -31,7 +31,8 @@ tag @s remove ranch.play
 tag @s remove ranch.dead
 tag @s remove ranch.protect
 scoreboard players reset @s ranch.t
-advancement revoke @s only ranch/player_hurt_by_mob
+advancement revoke @s only ranch/player_hurt_by_mob_heavy
+advancement revoke @s only ranch/player_hurt_by_mob_light
 
 # 游戏进行中加入：自动旁观当前阶段位置，等本场结束后参加下一场
 execute if score ranch.state state matches 1..99 run function minecraft:ranch/spec

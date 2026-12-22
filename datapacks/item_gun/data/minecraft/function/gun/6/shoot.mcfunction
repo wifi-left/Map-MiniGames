@@ -11,8 +11,6 @@ execute as @e[tag=f.new] run data modify entity @s Owner set from entity @a[limi
 # execute as @e[tag=f.new] run data modify entity @s Motion set from entity @e[limit=1,sort=nearest,tag=f.tmp] Pos
 execute as @e[tag=f.new] run data modify entity @s Motion set from entity @e[limit=1,tag=f.tmp] Pos
 tag @e[tag=f.new] remove f.new
-# # kill @e[type=snowball,distance=0..5,sort=nearest]
-# # scoreboard players reset @s fireball
 kill @e[tag=f.tmp]
 # tag @a remove sel
 playsound minecraft:block.piston.contract player @s ~ ~ ~ 1 2 1

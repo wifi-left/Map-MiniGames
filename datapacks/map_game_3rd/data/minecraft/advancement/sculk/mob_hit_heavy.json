@@ -1,0 +1,37 @@
+{
+  "criteria": {
+    "hurt": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "damage": {
+          "source_entity": {
+            "entity_type": "#sculk:monsters"
+          },
+          "dealt": {
+            "min": 7
+          }
+        },
+        "player": {
+          "type": "entity_properties",
+          "entity": "this",
+          "predicate": {
+            "entity_tags": {
+              "any_of": [
+                "sculk.play"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hurt"
+    ]
+  ],
+  "rewards": {
+    "function": "sculk/adv/mob_hit_heavy"
+  },
+  "sends_telemetry_event": false
+}
