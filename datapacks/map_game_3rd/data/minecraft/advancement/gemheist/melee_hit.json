@@ -12,7 +12,7 @@
                 },
                 "damage": {
                     "dealt": {
-                        "min": 9
+                        "min": 6
                     },
                     "type": {
                         "tags": [

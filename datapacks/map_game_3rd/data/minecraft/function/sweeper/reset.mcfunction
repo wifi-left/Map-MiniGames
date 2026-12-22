@@ -17,4 +17,3 @@ scoreboard players reset @a sweeper.time
 function minecraft:sweeper/board/clear
 execute in minecraft:overworld run kill @e[tag=sweeper.player]
 function minecraft:sweeper/cleanup/reset_board
-function minecraft:sweeper/resetover

@@ -28,5 +28,3 @@ data modify storage rhythm:state players set value []
 data modify storage rhythm:state seq set value []
 function minecraft:rhythm/clean_temp
 function minecraft:rhythm/reset_board
-
-function minecraft:rhythm/resetover

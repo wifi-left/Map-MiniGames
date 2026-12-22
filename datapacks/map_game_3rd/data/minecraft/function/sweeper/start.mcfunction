@@ -10,4 +10,6 @@ execute as @a[tag=sweeper.play] run function player:clear_effect_and_item
 
 title @a[team=sweeper] title "\u00a7a游戏准备中..."
 title @a[team=sweeper] subtitle "\u00a7e请坐和放宽..."
+# 强制加载棋盘、档案 marker 与观战/传送区域所在区块；由 tick 状态 1 等待区块就绪后再初始化
+execute in minecraft:overworld run forceload add -459 281 -445 295
 function minecraft:sweeper/reset

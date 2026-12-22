@@ -3,6 +3,12 @@
 ##
 execute unless score rhythm.state state matches 1..6 run return 0
 
+# 状态 1：等待强制加载区域区块就绪后再建立档案与开局（避免传送当 tick 区块未加载导致名字/档案失败）
+execute if score rhythm.state state matches 1 unless loaded -452 -60 340 run return 0
+execute if score rhythm.state state matches 1 unless loaded -448 -58 345 run return 0
+execute if score rhythm.state state matches 1 unless loaded -456 -58 345 run return 0
+execute if score rhythm.state state matches 1 run return run function minecraft:rhythm/resetover
+
 # 仅监听当前是否有玩家存活：有存活才继续游戏，无存活立即结束整场
 execute if score rhythm.state state matches 2..6 unless entity @a[team=rhythm,tag=rhythm.alive] run return run function minecraft:rhythm/over/over
 

@@ -27,5 +27,12 @@ title @a[team=rhythm] clear
 title @a[team=rhythm] title {text:"游戏结束!",color:"gold"}
 title @a[team=rhythm] subtitle {text:"节奏回响",color:"gold"}
 function minecraft:rhythm/over/display
+
+# 小游戏派对积分：按最终名次发放（前 5 名依次 5/4/3/2/1，并列同名次）
+execute as @a[tag=rhythm.play,tag=play.total,scores={rhythm.rank=1}] run function minecraft:small_games/total/win_score {score:5}
+execute as @a[tag=rhythm.play,tag=play.total,scores={rhythm.rank=2}] run function minecraft:small_games/total/win_score {score:4}
+execute as @a[tag=rhythm.play,tag=play.total,scores={rhythm.rank=3}] run function minecraft:small_games/total/win_score {score:3}
+execute as @a[tag=rhythm.play,tag=play.total,scores={rhythm.rank=4}] run function minecraft:small_games/total/win_score {score:2}
+execute as @a[tag=rhythm.play,tag=play.total,scores={rhythm.rank=5}] run function minecraft:small_games/total/win_score {score:1}
 tellraw @a[team=rhythm] ["§e你将在 §c5s §e后返回等候大厅。"]
 schedule function minecraft:rhythm/over/tp 5s replace

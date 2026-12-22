@@ -10,4 +10,6 @@ execute as @a[tag=quizzer.play] run function player:clear_effect_and_item
 
 title @a[team=quizzer] title "§a游戏准备中..."
 title @a[team=quizzer] subtitle "§e请坐和放宽..."
+# 强制加载答题区、档案 marker 与展示区所在区块；由 tick 状态 1 等待区块就绪后再初始化
+execute in minecraft:overworld run forceload add -452 419 -451 433
 function minecraft:quizzer/reset

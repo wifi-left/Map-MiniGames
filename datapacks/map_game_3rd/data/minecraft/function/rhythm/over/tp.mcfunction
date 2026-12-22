@@ -40,3 +40,4 @@ function minecraft:rhythm/clean_temp
 function minecraft:rhythm/reset_board
 team modify rhythm friendlyFire false
 team modify rhythm collisionRule never
+execute in minecraft:overworld run forceload remove -456 332 -448 345

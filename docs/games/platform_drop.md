@@ -40,6 +40,7 @@
 - 加入时按顺序分配 1..16 循环颜色，头戴绑定诅咒的对应颜色羊毛；羊毛颜色顺序：白、橙、品红、淡蓝、黄、黄绿、粉红、灰、淡灰、青、紫、蓝、棕、绿、红、黑。
 - 转化水格使用与头饰相同的颜色羊毛。
 - 个人得分计入 `platform_drop.score`，名次计入 `platform_drop.rank`，颜色计入 `platform_drop.color`，出生点轮换索引计入 `platform_drop.spawn`（0..7）。
+- 派对模式下按最终名次发放小游戏积分：第 1~5 名依次 `+5/+4/+3/+2/+1`（并列同名次；仅前 5 名得分）。
 - 全局状态：`platform_drop.state`（0 空闲 / 1 加载 / 2 准备 / 100 结算展示）、`platform_drop.limit`（每局秒数）、`platform_drop.converted`（已转化水格数）。
 
 ## 告示牌

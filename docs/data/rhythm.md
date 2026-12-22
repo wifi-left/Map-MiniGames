@@ -75,7 +75,7 @@
 | `rhythm.state state` | 含义 |
 |---|---|
 | `0` | 空闲 / 等候区（等待大厅 `(-452, -45, 332)`） |
-| `1` | 开局清理过渡（短暂） |
+| `1` | 开局清理过渡（短暂；`forceload` 加载游戏区，tick 等待区块就绪后再初始化档案与准备倒计时） |
 | `2` | 开局 5 秒准备倒计时（`rhythm.cfg.prepare` tick） |
 | `3` | 播放回响序列（每 `rhythm.beat` tick 播放 1 音；`rhythm.beat = beat + max(0, len-min_len) × beat_step`，先等待 `title_wait` 后首音） |
 | `4` | 播放后准备（`rhythm.cfg.prep` tick，不判定丢弃） |

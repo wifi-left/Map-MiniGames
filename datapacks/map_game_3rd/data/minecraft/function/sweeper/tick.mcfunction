@@ -4,6 +4,12 @@
 ##
 execute unless score sweeper.state state matches 1..4 run return 0
 
+# 状态 1：等待强制加载区域区块就绪后再建立档案与开局（避免传送当 tick 区块未加载导致名字/计分写入失败）
+execute if score sweeper.state state matches 1 unless loaded -459 -62 281 run return 0
+execute if score sweeper.state state matches 1 unless loaded -445 -62 295 run return 0
+execute if score sweeper.state state matches 1 unless loaded -452 -44 288 run return 0
+execute if score sweeper.state state matches 1 run return run function minecraft:sweeper/resetover
+
 # 状态 2/3 期间若已无在线参与者则提前收尾
 execute if score sweeper.state state matches 2..3 unless entity @a[team=sweeper,tag=sweeper.play] run return run function minecraft:sweeper/over/over
 

@@ -15,6 +15,13 @@ execute as @a[tag=quizzer.play] run function minecraft:quizzer/state/archive_sel
 function minecraft:quizzer/display/over
 function minecraft:quizzer/rank/calc
 
+# 小游戏派对积分：按最终名次发放（前 5 名依次 5/4/3/2/1，并列同名次）
+execute as @a[tag=quizzer.play,tag=play.total,scores={quizzer.rank=1}] run function minecraft:small_games/total/win_score {score:5}
+execute as @a[tag=quizzer.play,tag=play.total,scores={quizzer.rank=2}] run function minecraft:small_games/total/win_score {score:4}
+execute as @a[tag=quizzer.play,tag=play.total,scores={quizzer.rank=3}] run function minecraft:small_games/total/win_score {score:3}
+execute as @a[tag=quizzer.play,tag=play.total,scores={quizzer.rank=4}] run function minecraft:small_games/total/win_score {score:2}
+execute as @a[tag=quizzer.play,tag=play.total,scores={quizzer.rank=5}] run function minecraft:small_games/total/win_score {score:1}
+
 title @a[team=quizzer] title {text:"游戏结束",color:"gold",bold:true}
 title @a[team=quizzer] subtitle {text:"方块问答王",color:"gold"}
 tellraw @a[team=quizzer] ["§e你将在 §c5s §e后返回等候大厅。"]

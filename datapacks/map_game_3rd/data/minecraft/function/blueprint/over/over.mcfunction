@@ -27,6 +27,13 @@ execute in minecraft:overworld run tp @a[team=blueprint] -627.5 -30 344.5 0 45
 
 # 最终排名（前 5 名 + 每位玩家自己的名次/完成数/用时）
 function blueprint/rank/display_over
+
+# 小游戏派对积分：按最终名次发放（前 5 名依次 5/4/3/2/1，并列同名次）
+execute as @a[tag=blueprint.played,tag=play.total,scores={blueprint.rank=1}] run function minecraft:small_games/total/win_score {score:5}
+execute as @a[tag=blueprint.played,tag=play.total,scores={blueprint.rank=2}] run function minecraft:small_games/total/win_score {score:4}
+execute as @a[tag=blueprint.played,tag=play.total,scores={blueprint.rank=3}] run function minecraft:small_games/total/win_score {score:3}
+execute as @a[tag=blueprint.played,tag=play.total,scores={blueprint.rank=4}] run function minecraft:small_games/total/win_score {score:2}
+execute as @a[tag=blueprint.played,tag=play.total,scores={blueprint.rank=5}] run function minecraft:small_games/total/win_score {score:1}
 title @a[team=blueprint] title {"text":"游戏结束!","color":"gold"}
 title @a[team=blueprint] subtitle {"text":"蓝图筑造","color":"gold"}
 tellraw @a[team=blueprint] ["§e你将在 §c5s §e后返回等候大厅。"]

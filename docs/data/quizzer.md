@@ -1321,7 +1321,7 @@
 | `quizzer.state state` | 含义 |
 |---|---|
 | `0` | 空闲 / 等候区 |
-| `1` | 开局初始化（由 `start` 设置，`resetover` 后立即进入状态 2） |
+| `1` | 开局初始化（由 `start` 设置并 `forceload` 加载区域，tick 等待区块就绪后 `resetover` 进入状态 2） |
 | `2` | 5 秒准备倒计时（`quizzer.cfg.prepare`，默认 100 tick） |
 | `3` | 出题/计时/收集作答（`quizzer.time` 默认 300 tick = 15 秒） |
 | `4` | 本题结算展示（`quizzer.cfg.settle`，默认 100 tick = 5 秒） |

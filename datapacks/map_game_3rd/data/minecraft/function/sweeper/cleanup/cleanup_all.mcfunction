@@ -20,3 +20,4 @@ function minecraft:sweeper/cleanup/reset_board
 scoreboard players set sweeper.pcount board 0
 team modify sweeper friendlyFire false
 team modify sweeper collisionRule never
+execute in minecraft:overworld run forceload remove -459 281 -445 295

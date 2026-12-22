@@ -28,3 +28,4 @@ function minecraft:quizzer/reset_board
 
 team modify quizzer friendlyFire false
 team modify quizzer collisionRule never
+execute in minecraft:overworld run forceload remove -452 419 -451 433

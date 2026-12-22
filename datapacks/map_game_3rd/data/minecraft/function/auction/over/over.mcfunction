@@ -23,6 +23,13 @@ function minecraft:auction/display/over
 function minecraft:auction/display/dynamic
 function minecraft:auction/rank/calc
 
+# 小游戏派对积分：按最终名次发放（前 5 名依次 5/4/3/2/1，并列同名次）
+execute as @a[tag=auction.play,tag=play.total,scores={auction.rank=1}] run function minecraft:small_games/total/win_score {score:5}
+execute as @a[tag=auction.play,tag=play.total,scores={auction.rank=2}] run function minecraft:small_games/total/win_score {score:4}
+execute as @a[tag=auction.play,tag=play.total,scores={auction.rank=3}] run function minecraft:small_games/total/win_score {score:3}
+execute as @a[tag=auction.play,tag=play.total,scores={auction.rank=4}] run function minecraft:small_games/total/win_score {score:2}
+execute as @a[tag=auction.play,tag=play.total,scores={auction.rank=5}] run function minecraft:small_games/total/win_score {score:1}
+
 # 先给 3 秒观看排名，再进入拍卖师结束语
 execute as @a[tag=auction.play,gamemode=adventure] run gamemode spectator @s
 scoreboard players set auction.end_stage board 0

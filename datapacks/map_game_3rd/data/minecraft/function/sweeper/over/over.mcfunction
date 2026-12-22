@@ -26,5 +26,12 @@ title @a[team=sweeper] clear
 title @a[team=sweeper] title {text:"游戏结束!",color:"gold"}
 title @a[team=sweeper] subtitle {text:"方块扫雷",color:"gold"}
 function minecraft:sweeper/over/display
+
+# 小游戏派对积分：按最终名次发放（前 5 名依次 5/4/3/2/1，并列同名次）
+execute as @a[tag=sweeper.play,tag=play.total,scores={sweeper.rank=1}] run function minecraft:small_games/total/win_score {score:5}
+execute as @a[tag=sweeper.play,tag=play.total,scores={sweeper.rank=2}] run function minecraft:small_games/total/win_score {score:4}
+execute as @a[tag=sweeper.play,tag=play.total,scores={sweeper.rank=3}] run function minecraft:small_games/total/win_score {score:3}
+execute as @a[tag=sweeper.play,tag=play.total,scores={sweeper.rank=4}] run function minecraft:small_games/total/win_score {score:2}
+execute as @a[tag=sweeper.play,tag=play.total,scores={sweeper.rank=5}] run function minecraft:small_games/total/win_score {score:1}
 tellraw @a[team=sweeper] ["\u00a7e你将在 \u00a7c5s \u00a7e后返回等候大厅。"]
 schedule function minecraft:sweeper/over/tp 5s replace

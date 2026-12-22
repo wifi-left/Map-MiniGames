@@ -26,5 +26,3 @@ data remove storage quizzer:cur ans_letter
 data remove storage quizzer:cur ans_opt
 function minecraft:quizzer/clean_temp
 function minecraft:quizzer/reset_board
-
-function minecraft:quizzer/resetover

@@ -18,6 +18,13 @@ execute in minecraft:overworld run tp @a[tag=platform_drop.play] -367 10 365 0 9
 
 # 计算并展示排名（同分并列）
 function minecraft:platform_drop/rank/calc
+
+# 小游戏派对积分：按最终名次发放（前 5 名依次 5/4/3/2/1，并列同名次）
+execute as @a[tag=platform_drop.play,tag=play.total,scores={platform_drop.rank=1}] run function minecraft:small_games/total/win_score {score:5}
+execute as @a[tag=platform_drop.play,tag=play.total,scores={platform_drop.rank=2}] run function minecraft:small_games/total/win_score {score:4}
+execute as @a[tag=platform_drop.play,tag=play.total,scores={platform_drop.rank=3}] run function minecraft:small_games/total/win_score {score:3}
+execute as @a[tag=platform_drop.play,tag=play.total,scores={platform_drop.rank=4}] run function minecraft:small_games/total/win_score {score:2}
+execute as @a[tag=platform_drop.play,tag=play.total,scores={platform_drop.rank=5}] run function minecraft:small_games/total/win_score {score:1}
 function minecraft:platform_drop/rank/show_all
 
 title @a[team=platform_drop] title {"text":"游戏结束!","color":"gold","bold":true}
