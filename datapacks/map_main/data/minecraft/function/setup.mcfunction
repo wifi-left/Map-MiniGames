@@ -4,6 +4,7 @@
 ## 
 
 tellraw @a ["§b§l[Gamom Datapacks] §aReloaded successfully ! §e[Language: 简体中文]"]
+function version/version_storage
 function minecraft:bedwars/setup
 function minecraft:team/setup
 function minecraft:t_says/setup

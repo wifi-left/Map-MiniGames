@@ -7,6 +7,7 @@ execute in overworld run kill @e[type=marker,tag=cuju.arrow.trail]
 # 清理掉落中的蹴鞠物品
 execute in overworld run kill @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{cuju_bow:1}}}}]
 execute in overworld run kill @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{cuju_arrow:1}}}}]
+execute as @a[tag=cuju.holder] run effect clear @s glowing
 tag @a remove cuju.holder
 tag @a remove cuju.hit.atk
 tag @a remove cuju.shooter

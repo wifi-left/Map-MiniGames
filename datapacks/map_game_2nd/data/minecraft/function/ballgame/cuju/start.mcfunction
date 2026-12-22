@@ -17,6 +17,8 @@ scoreboard players set cuju.lastteam board 0
 scoreboard players set ballgame.state state 3
 # 回各自出生点准备
 function minecraft:ballgame/cuju/teleport_spawns
+# 发放队伍衣服（队伍A蓝、队伍B红）
+execute as @a[team=ballgame,gamemode=adventure,tag=cuju.player] run function minecraft:ballgame/actions/football/give_team_clothes
 # 准备倒计时期间旁观，开始后恢复冒险
 gamemode spectator @a[team=ballgame,tag=cuju.player,gamemode=!creative]
 # 规则提示

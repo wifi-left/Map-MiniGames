@@ -3,6 +3,10 @@
 ##
 execute unless score platform_drop.state state matches 2 run return 0
 execute unless entity @a[tag=platform_drop.play] run return run function minecraft:platform_drop/over/over
+
+# 分配颜色与头饰
+execute as @a[tag=platform_drop.play] run function minecraft:platform_drop/color/assign_join
+
 scoreboard players set platform_drop.state state 3
 scoreboard players operation platform_drop.time board = platform_drop.limit board
 gamemode adventure @a[tag=platform_drop.play]

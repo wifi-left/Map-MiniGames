@@ -1,6 +1,8 @@
 # 蹴鞠：每 tick 逻辑（仅比赛中）
 execute unless score ballgame.type board matches 3 run return 0
 execute unless score ballgame.state state matches 1 run return 0
+# 确保参赛者穿着队伍衣服
+execute as @a[team=ballgame,gamemode=adventure,tag=cuju.player] unless items entity @s armor.chest leather_chestplate run function minecraft:ballgame/actions/football/give_team_clothes
 # 球在场上时同步交互实体位置
 execute as @e[type=interaction,tag=cuju.ball.interact] at @s run tp @s @e[type=armor_stand,tag=cuju.ball,limit=1,sort=nearest]
 # 新射出的箭矢：标记并让持弓者失去持弓

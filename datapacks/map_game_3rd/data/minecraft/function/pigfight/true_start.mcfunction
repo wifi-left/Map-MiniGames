@@ -1,4 +1,5 @@
 scoreboard players set pigfight.time tick -1
+scoreboard players set pigfight.time board 360
 scoreboard players set pigfight.state state 3
 
 team modify pigfight friendlyFire true

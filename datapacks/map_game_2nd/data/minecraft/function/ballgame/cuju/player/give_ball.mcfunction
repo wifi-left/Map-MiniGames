@@ -1,6 +1,7 @@
 # 蹴鞠：把球权交给执行者（获得持弓与箭）
 execute as @a[tag=cuju.holder] run function minecraft:ballgame/cuju/player/take_ball
 tag @s add cuju.holder
+effect give @s glowing infinite 0 true
 tag @a remove cuju.shooter
 function minecraft:ballgame/cuju/bow/give
 scoreboard players set cuju.tackle board 0
