@@ -2,8 +2,6 @@
 ## Datapack Upgrader v1.0.2 by wifi_left
 ## If you encounter a problem, make an issue on https://github.com/wifi-left/Datapack-Upgrader
 ## 
-execute as @e[tag=boat.gun.line] at @s run function boatgun:gun/main
-
 execute in airworld as @a[x=553,y=6,z=32,distance=..1,gamemode=adventure] at @s run function boatwars/died
 execute if score btw.state state matches 1 as @a[team=btw.play.a,gamemode=adventure] run function boatwars/detectboat
 execute if score btw.state state matches 1 as @a[team=btw.play.b,gamemode=adventure] run function boatwars/detectboat

@@ -3,6 +3,8 @@
 ## If you encounter a problem, make an issue on https://github.com/wifi-left/Datapack-Upgrader
 ## 
 
+# 外层合集正在跑商贾且非嵌套小游戏：沿用商贾原中途加入规则（存活/旁观由商贾 spec 判定）
+execute unless entity @s[tag=GLOBAL.SPEC] unless entity @s[tag=merchant.rejoin] unless score merchant.minigame state matches 1 if score merchant.state state matches 1..99 run return run function minecraft:merchant/spec
 gamemode spectator @s
 
 team join play.total @s

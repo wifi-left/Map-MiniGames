@@ -14,5 +14,5 @@ scoreboard players reset * btw.gunspeed
 schedule function boatwars/over/tp 5s
 schedule clear boatwars/startround
 kill @e[tag=btw.boat]
-kill @e[tag=boat.gun.line]
+function gun:cleanup/all
 

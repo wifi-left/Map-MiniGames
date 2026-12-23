@@ -1,19 +1,19 @@
-tag @a[tag=merchant.player] remove play.total
-
-# scoreboard players operation total.game_mode state = total.game_mode.tmp state
-
-scoreboard players set gametotal state 0
-team join deskgame @a[tag=merchant.player]
-tellraw @a[tag=merchant.player] ["\n\u00a7e\u00a7l本轮金币奖励情况\n"]
-execute unless entity @a[tag=merchant.alive,tag=!merchant.no_mini] run tellraw @a[tag=merchant.player] ["\u00a77无人得分"]
-execute as @a[tag=merchant.alive,tag=!merchant.no_mini] at @s run function minecraft:merchant/during/small_game_win_score
-# 新加入未参与本次小游戏的玩家不参与结算，清理其临时分数与标记
-scoreboard players reset @a[tag=merchant.no_mini] score
+## 商贾传奇：嵌套随机小游戏结束并返回商贾
+# 统计已玩完的嵌套小游戏数量（无可用游戏时 minigame 不为 1，不计数）
+execute if score merchant.minigame state matches 1 run scoreboard players add merchant.cycle.played state 1
+tellraw @a[tag=merchant.player] ["\n§e§l本轮随机小游戏结束，即将返回商贾传奇\n"]
 tag @a remove merchant.no_mini
-tellraw @a[tag=merchant.player] [""]
-execute in lobby run tp @a[tag=merchant.player] 60 50 -65 0 90
-
-execute as @a[tag=merchant.player] run scoreboard players operation @s globle.game = game.merchant globle.game
-
-scoreboard players set desk.state state 7
-scoreboard players set desk.time board 4
+# 返回棋盘：恢复队伍标签/游戏ID/旁观模式/位置与侧边栏
+team join play.total @a[tag=merchant.player]
+tag @a[tag=merchant.player] add play.total
+scoreboard players operation @a[tag=merchant.player] globle.game = game.merchant globle.game
+gamemode spectator @a[tag=merchant.player]
+execute as @a[tag=merchant.player] at @s run function minecraft:merchant/player/restore_pos
+scoreboard objectives setdisplay sidebar.team.black merchant.coin
+# 恢复商贾等待阶段并解除嵌套上下文
+scoreboard players set merchant.state state 7
+scoreboard players set merchant.time board 4
+scoreboard players set merchant.minigame state 2
+# 返回商贾过渡粒子与音效
+execute as @a[tag=play.total] at @s run particle minecraft:portal ~ ~1 ~ 0.4 0.5 0.4 0.05 20 normal
+execute as @a[tag=play.total] at @s run playsound minecraft:entity.enderman.teleport player @s ~ ~ ~ 0.8 1.2 1

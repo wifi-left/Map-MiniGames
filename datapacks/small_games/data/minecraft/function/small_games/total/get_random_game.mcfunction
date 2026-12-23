@@ -2,12 +2,15 @@
 ## Datapack Upgrader v1.0.2 by wifi_left
 ## If you encounter a problem, make an issue on https://github.com/wifi-left/Datapack-Upgrader
 ## 
+execute if score merchant.minigame state matches 2 run return 0
 gamemode spectator @a[team=play.total]
 
 scoreboard players set gametotal state 1
 
 execute store result score count.1 board run data get storage minecraft:temp random_games.total
 execute store result score count.2 board run data get storage minecraft:temp random_games.games
+# 商贾嵌套小游戏：显示当前随机池总游戏数（不受派对总场次设置/旧值影响）
+execute if score merchant.minigame state matches 1 run scoreboard players operation total.gamecount board = count.1 board
 
 # total.gamecount state
 
@@ -25,7 +28,7 @@ scoreboard players operation count.3 board = count.1 board
 scoreboard players operation count.3 board -= count.2 board
 scoreboard players add count.3 board 1
 
-execute unless entity @a[tag=merchant.player] if score count.3 board > total.gamecount board run return run function small_games/total/over
+execute unless score merchant.minigame state matches 1 if score count.3 board > total.gamecount board run return run function small_games/total/over
 
 function utils:get_arr_idx_and_del with storage minecraft:temp arr_idx
 # count.3 当前已经玩游戏数量
@@ -38,8 +41,6 @@ tellraw @a[team=play.total] ["\n    §a§l下一局游戏 §e(",{"score":{"name"
 title @a[team=play.total] title ["\u00a7b下一轮游戏"]
 title @a[tag=play.total] subtitle [{"nbt":"total_game.name",storage:"minecraft:temp","color":"light_purple","bold":true,interpret:true}]
 
-tellraw @a[team=deskgame,tag=play.total] ["\n    §a§l随机游戏§a§l：",{"nbt":"total_game.name",storage:"minecraft:temp","color":"light_purple","bold":true,interpret:true},"\n\n    §e游戏将会在 §c5 §e秒后开始。\n",{text:"\n游戏介绍：\n",color:gold,bold:true},{nbt:"total_game.prefix",color:green,storage:"minecraft:temp",interpret:true}," ",{nbt:"total_game.desc",color:gray,storage:"minecraft:temp",interpret:true},"\n"]
-title @a[team=deskgame,tag=play.total] title ["\u00a7b随机游戏"]
 
 team join play.total @a[tag=play.total]
 

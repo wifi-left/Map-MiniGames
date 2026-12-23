@@ -4,6 +4,7 @@
 ## 
 execute as @s[team=play.killer] at @s run function minecraft:killerever/item_used
 execute as @s[team=deskgame] at @s run function minecraft:desk/skill_handle
+execute as @s[team=play.total,tag=merchant.turn.now,gamemode=adventure] at @s run function minecraft:merchant/skill_handle
 execute as @s[team=ballgame] at @s run function minecraft:ballgame/skill_handle
 execute as @s[team=btw.play.a] at @s run function minecraft:boatwars/usegun
 execute as @s[team=btw.play.b] at @s run function minecraft:boatwars/usegun
@@ -18,7 +19,7 @@ execute as @s[level=..0,team=hide.play.hun] at @s run function minecraft:hidesee
 execute as @s[level=..0,team=hide.play.ani] at @s run function minecraft:hideseek/skillss
 
 execute as @s[team=play.zombie] at @s run scoreboard players add @s cooldowntime 0
-execute as @s[scores={cooldowntime=..0},team=play.zombie] at @s run function minecraft:gun/guns
+execute as @s[scores={cooldowntime=..0},team=play.zombie] at @s run function zombieever/wand/main
 execute as @s[level=1..,team=hide.play.hun] at @s run title @s actionbar ["\u00a7c\u00a7l技能还在冷却。"]
 execute as @s[level=1..,team=hide.play.ani] at @s run title @s actionbar ["\u00a7c\u00a7l变身冷却中。"]
 execute as @s[scores={use.skill=1..},level=1..,team=hide.play.hun] at @s run playsound entity.enderman.teleport player @s

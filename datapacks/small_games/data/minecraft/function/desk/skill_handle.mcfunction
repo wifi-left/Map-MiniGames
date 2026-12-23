@@ -4,7 +4,6 @@
 ## 
 execute if score desk.type board matches 1 run function minecraft:desk/touzi/skill_handle
 execute if score desk.type board matches 2 run function minecraft:desk/russia/skill_handle
-execute if score desk.type board matches 3 run function minecraft:merchant/skill_handle
 
 scoreboard players reset @s use.skill
 

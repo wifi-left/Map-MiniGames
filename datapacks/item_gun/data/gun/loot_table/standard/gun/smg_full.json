@@ -1,0 +1,17 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "gun:standard/gun/smg",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": 10
+          }
+        }
+      ]
+    }
+  ]
+}

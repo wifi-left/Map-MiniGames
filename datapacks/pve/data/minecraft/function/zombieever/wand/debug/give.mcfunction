@@ -1,0 +1,16 @@
+# 调试：发放 pve 僵尸模式全部魔法棒并在前方生成 pve.zombie 靶子
+give @s minecraft:carrot_on_a_stick[custom_data={hp:2,gun:1,bullet:999,cdtime:10,speed:1},custom_name="\u00a7a基础魔法棒",lore=["\u00a7b可使用次数：\u00a7e999","\u00a7bCD: \u00a7e10tick","\u00a7b伤害：\u00a7e3.0 HP","\u00a7b消耗能量：\u00a7e2"],custom_model_data={floats:[9f]}]
+give @s minecraft:carrot_on_a_stick[custom_data={hp:1,gun:2,bullet:999,cdtime:1,speed:2},custom_name="\u00a7c火属性魔法棒",lore=["\u00a7b可使用次数：\u00a7e999","\u00a7bCD: \u00a7e3tick","\u00a7b伤害：\u00a7e3.0 HP","\u00a7b消耗能量：\u00a7e1"],custom_model_data={floats:[7f]}]
+give @s minecraft:carrot_on_a_stick[custom_data={hp:3,gun:3,bullet:999,cdtime:3,speed:2},custom_name="\u00a7b反重力魔法棒",lore=["\u00a7b可使用次数：\u00a7e999","\u00a7bCD: \u00a7e10tick","\u00a7b伤害：\u00a7e3.0 HP","\u00a7b消耗能量：\u00a7e3"],custom_model_data={floats:[8f]}]
+give @s minecraft:carrot_on_a_stick[custom_data={hp:10,gun:4,bullet:999,cdtime:3},custom_name="\u00a7c火焰弹魔法棒",lore=["\u00a7b可使用次数：\u00a7e999","\u00a7bCD: \u00a7e30tick","\u00a7b伤害：\u00a77未知","\u00a7b技能: \u00a7a召唤火球","\u00a7b消耗能量：\u00a7e10"],custom_model_data={floats:[11f]}]
+give @s minecraft:carrot_on_a_stick[custom_data={hp:10,gun:6,bullet:999,cdtime:10},custom_name="\u00a76潜影贝枪",lore=["\u00a7b子弹数量：\u00a7e999","\u00a7bCD: \u00a7e10tick","\u00a7b伤害：\u00a7e视情况而定"],custom_model_data={floats:[10f]}]
+give @s minecraft:carrot_on_a_stick[custom_data={gun:7,bullet:999,cdtime:20,distance:30,speed:3},custom_name="\u00a7b霰弹枪",lore=["\u00a7b子弹数量：\u00a7e999","\u00a7bCD: \u00a7e80tick","\u00a7b伤害：\u00a7e3.0 HP","\u00a7b距离：\u00a7e30 \u00a7bblocks"],custom_model_data={floats:[8f]}]
+give @s minecraft:carrot_on_a_stick[custom_data={gun:"aoe",bullet:999,cdtime:10},custom_name="\u00a7dAOE魔法棒",lore=["\u00a7b可使用次数：\u00a7e999","\u00a7bCD: \u00a7e10tick","\u00a7b伤害：\u00a7e10\u00a7b/zombie","\u00a7b技能: \u00a7aAOE 范围伤害 (10 Blocks)"],custom_model_data={floats:[12f]}]
+give @s minecraft:carrot_on_a_stick[custom_data={hp:5,gun:"custom",damage:30,bullet:999,cdtime:4,distance:40,speed:2},custom_name="\u00a7b自定义魔法棒",lore=["\u00a7b可使用次数：\u00a7e999","\u00a7bCD: \u00a7e4tick","\u00a7b伤害：\u00a7e3.0 HP","\u00a7b距离：\u00a7e40 \u00a7bblocks","\u00a7b消耗能量：\u00a7e5"],custom_model_data={floats:[9f]}]
+give @s minecraft:carrot_on_a_stick[custom_data={hp:30,gun:"pao",damage:300,bullet:999,cdtime:10,distance:80,speed:4},custom_name="\u00a7b李他娘的意大利魔法棒",lore=["\u00a7b可使用次数：\u00a7e999","\u00a7bCD: \u00a7e80tick","\u00a7b伤害：\u00a7e30.0 HP","\u00a7b距离：\u00a7e80 \u00a7bblocks","\u00a7b消耗能量：\u00a7e30"],custom_model_data={floats:[9f]}]
+give @s minecraft:carrot_on_a_stick[custom_data={hp:30,gun:"pao",damage:500,bullet:999,cdtime:20,distance:80,speed:6},custom_name="\u00a7a\u00a7l电磁炮",lore=["\u00a7b可使用次数：\u00a7e999","\u00a7bCD: \u00a7e80tick","\u00a7b伤害：\u00a7e50.0 HP","\u00a7b距离：\u00a7e80 \u00a7bblocks","\u00a7b消耗能量：\u00a7e30"],custom_model_data={floats:[9f]}]
+execute at @s positioned ^ ^ ^5 run summon zombie ~ ~ ~ {Tags:["pve.zombie","pve.wand.debug"],NoAI:1b,PersistenceRequired:1b,Silent:1b}
+execute at @s positioned ^ ^1 ^6 run summon zombie ~ ~ ~ {Tags:["pve.zombie","pve.wand.debug"],NoAI:1b,PersistenceRequired:1b,Silent:1b}
+execute at @s positioned ^-1 ^ ^7 run summon zombie ~ ~ ~ {Tags:["pve.zombie","pve.wand.debug"],NoAI:1b,PersistenceRequired:1b,Silent:1b}
+tellraw @s [{text:"[pve 魔法棒调试] 已发放全部魔法棒，并在前方生成 3 只 pve.zombie 靶子。",color:"green"}]
+return 1

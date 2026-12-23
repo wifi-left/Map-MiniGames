@@ -98,8 +98,6 @@ effect give @a[team=chestgame] resistance 1 25 true
 
 execute if score chess.state state matches 1.. run function small_games/chess/tick
 
-execute as @e[tag=gun.line] at @s run function gun/main
-
 
 effect give @a[team=wait.sw] resistance 2 25 true
 
@@ -119,6 +117,8 @@ tag @a[tag=action.sneaking] remove action.sneaking
 execute as @a[scores={sneaking=1..}] run tag @s add action.sneaking
 execute as @a[scores={sneaking=1..}] run scoreboard players reset @s sneaking
 execute if score desk.state state matches 1.. run function minecraft:desk/tick
+# 商贾传奇：每 tick 动画/回合推进（棋盘在 lobby，仅活跃时执行）
+execute in lobby if score merchant.state state matches 1..99 run function minecraft:merchant/tick
 execute if score repel state matches 1..1 run function minecraft:repel/main
 execute in killerworld if score twolf.state state matches 1.. run function minecraft:twolf/tick
 scoreboard players add tick tick 1

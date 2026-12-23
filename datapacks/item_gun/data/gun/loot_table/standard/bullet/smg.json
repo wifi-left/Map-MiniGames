@@ -1,0 +1,30 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:birch_button",
+          "modifier": {
+            "type": "minecraft:sequence",
+            "functions": [
+              {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": "{gun_data:{is_bullet:1b,type:3}}",
+                  "minecraft:max_stack_size": 99,
+                  "minecraft:item_name": "冲锋枪子弹"
+                }
+              },
+              {
+                "type": "minecraft:set_count",
+                "count": 99
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

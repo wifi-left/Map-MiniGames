@@ -1,0 +1,15 @@
+{
+    "requirements": [
+        [
+            "trigger"
+        ]
+    ],
+    "criteria": {
+        "trigger": {
+            "trigger": "minecraft:using_item"
+        }
+    },
+    "rewards": {
+        "function": "gun:adv/hold"
+    }
+}

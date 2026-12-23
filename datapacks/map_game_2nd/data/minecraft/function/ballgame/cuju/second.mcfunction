@@ -6,3 +6,4 @@ execute if score ballgame.state state matches 1 run function minecraft:ballgame/
 execute unless score ballgame.state state matches 1..99 run return 0
 execute if score ballgame.state state matches 3 run function minecraft:ballgame/cuju/second_countdown
 execute if score ballgame.state state matches 1 run function minecraft:ballgame/cuju/second_playing
+effect give @a[tag=cuju.holder,gamemode=adventure] glowing 1 0 true

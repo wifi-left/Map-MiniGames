@@ -20,5 +20,4 @@ execute unless entity @a[tag=wolf.pointed] run playsound block.chest.locked play
 scoreboard players operation @s LRS_CS = @a[tag=wolf.pointed,limit=1] park.uuid
 tag @a[tag=wolf.pointed] remove wolf.pointed
 kill @e[tag=wolf.pointer,type=marker]
-# item modify entity @s weapon.mainhand usegun
 

@@ -32,8 +32,8 @@ scoreboard players set @s hide.once 1
 function hideseek/lib/kill_disguise
 ride @s dismount
 effect clear @s
-effect give @s minecraft:resistance infinite 25 true
-effect give @s minecraft:glowing infinite 0 true
+effect give @s minecraft:resistance 50 25 true
+effect give @s minecraft:glowing 50 0 true
 # 模拟死亡：先回满血，再进入倒地（濒死）状态；位置固定，队友可以救援
 effect give @s minecraft:instant_health 1 6 true
 # 禁足装备：移速归零、击退抗性拉满、跳跃归零；被救起后移除

@@ -2,6 +2,7 @@
 ## Datapack Upgrader v1.0.2 by wifi_left
 ## If you encounter a problem, make an issue on https://github.com/wifi-left/Datapack-Upgrader
 ## 
+function gun:cleanup/all
 scoreboard players reset * btw.coin
 scoreboard players reset * btw.score
 scoreboard players set btw.state state 2

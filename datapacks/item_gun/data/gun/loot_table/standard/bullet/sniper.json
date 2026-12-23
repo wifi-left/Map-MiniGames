@@ -1,0 +1,30 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stone_button",
+          "modifier": {
+            "type": "minecraft:sequence",
+            "functions": [
+              {
+                "type": "minecraft:set_components",
+                "components": {
+                  "minecraft:custom_data": "{gun_data:{is_bullet:1b,type:2}}",
+                  "minecraft:max_stack_size": 99,
+                  "minecraft:item_name": "狙击枪子弹"
+                }
+              },
+              {
+                "type": "minecraft:set_count",
+                "count": 99
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

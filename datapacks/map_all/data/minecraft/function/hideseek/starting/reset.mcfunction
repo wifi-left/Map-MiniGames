@@ -8,6 +8,7 @@ function hideseek/config/forceload_on
 function hideseek/node/reset_blocks
 kill @e[tag=hide.animals,type=!player]
 kill @e[tag=hide.ray]
+execute as @a[team=hide.play.hun] run function gun:cleanup/owner
 kill @e[tag=hide.node_glow]
 function hideseek/config/cleanup_items
 function hideseek/supply/clear_all

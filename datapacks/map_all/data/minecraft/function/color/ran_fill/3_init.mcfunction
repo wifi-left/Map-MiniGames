@@ -2,121 +2,255 @@
 ## Datapack Upgrader v1.0.2 by wifi_left
 ## If you encounter a problem, make an issue on https://github.com/wifi-left/Datapack-Upgrader
 ## 
+# 3: 星射线 star rays | a=掩码相位0 b=掩码相位1
+# 由 ../tools/color_floor_gen.py 生成，勿手改
+# R0: 判定前必须是完整平面 —— 先铺满底色，图案只覆盖不挖空，收尾再 ensure_full 兜底
+# 形状（变体）由 reroll 每回合掷一次，同一回合内不变；只有颜色每秒重掷
+# 难度阶段：轮数 color.round >= 10 允许同族换尺寸；>= 15 允许形状变化
 fill -7 17 75 32 17 114 air
-# start from 30 17 77
-kill @e[tag=color.test]
 
-function color/rancolor
-clone -52 35 61 -52 35 61 -52 35 64 strict
-# start from -5 17 112 30 17 77
-# to 13 18 94 12 18 95
-# function color/rancolor
-execute store result score color.ran.targetcount board run random value 1..18
-function color/rancolor
-execute if score color.ran.targetcount board matches 1 run clone -52 35 64 -52 35 64 -52 35 61 strict
-execute positioned -52 35 61 run function minecraft:color/ran_fill/3_whichblock
+function color/ran_fill/pick
+data modify storage minecraft:temp c1 set from storage minecraft:temp block
+# 此刻刚清空，replace air 等价于把底色铺满整个 36x36
+function color/ran_fill/ensure_full with storage minecraft:temp
 
-data merge storage minecraft:temp {x1:-5,x2:30,y1:17,y2:17,z1:112,z2:77}
-function color/ran_fill/3_place with storage minecraft:temp
-function color/rancolor
-execute if score color.ran.targetcount board matches 2 run clone -52 35 64 -52 35 64 -52 35 61 strict
-execute positioned -52 35 61 run function minecraft:color/ran_fill/3_whichblock
+function color/ran_fill/pick
+data modify storage minecraft:temp c2 set from storage minecraft:temp block
 
-data merge storage minecraft:temp {x1:-4,x2:29,y1:17,y2:17,z1:111,z2:78}
-function color/ran_fill/3_place with storage minecraft:temp
-function color/rancolor
-execute if score color.ran.targetcount board matches 3 run clone -52 35 64 -52 35 64 -52 35 61 strict
-execute positioned -52 35 61 run function minecraft:color/ran_fill/3_whichblock
+function color/ran_fill/pick
+data modify storage minecraft:temp c3 set from storage minecraft:temp block
 
-data merge storage minecraft:temp {x1:-3,x2:28,y1:17,y2:17,z1:110,z2:79}
-function color/ran_fill/3_place with storage minecraft:temp
-function color/rancolor
-execute if score color.ran.targetcount board matches 4 run clone -52 35 64 -52 35 64 -52 35 61 strict
-execute positioned -52 35 61 run function minecraft:color/ran_fill/3_whichblock
+function color/ran_fill/pick
+data modify storage minecraft:temp c4 set from storage minecraft:temp block
 
-data merge storage minecraft:temp {x1:-2,x2:27,y1:17,y2:17,z1:109,z2:80}
-function color/ran_fill/3_place with storage minecraft:temp
-function color/rancolor
-execute if score color.ran.targetcount board matches 5 run clone -52 35 64 -52 35 64 -52 35 61 strict
-execute positioned -52 35 61 run function minecraft:color/ran_fill/3_whichblock
+function color/ran_fill/pick
+data modify storage minecraft:temp c5 set from storage minecraft:temp block
 
-data merge storage minecraft:temp {x1:-1,x2:26,y1:17,y2:17,z1:108,z2:81}
-function color/ran_fill/3_place with storage minecraft:temp
-function color/rancolor
-execute if score color.ran.targetcount board matches 6 run clone -52 35 64 -52 35 64 -52 35 61 strict
-execute positioned -52 35 61 run function minecraft:color/ran_fill/3_whichblock
+function color/ran_fill/pick
+data modify storage minecraft:temp c6 set from storage minecraft:temp block
 
-data merge storage minecraft:temp {x1:0,x2:25,y1:17,y2:17,z1:107,z2:82}
-function color/ran_fill/3_place with storage minecraft:temp
-function color/rancolor
-execute if score color.ran.targetcount board matches 7 run clone -52 35 64 -52 35 64 -52 35 61 strict
-execute positioned -52 35 61 run function minecraft:color/ran_fill/3_whichblock
+function color/ran_fill/pick
+data modify storage minecraft:temp c7 set from storage minecraft:temp block
 
-data merge storage minecraft:temp {x1:1,x2:24,y1:17,y2:17,z1:106,z2:83}
-function color/ran_fill/3_place with storage minecraft:temp
-function color/rancolor
-execute if score color.ran.targetcount board matches 8 run clone -52 35 64 -52 35 64 -52 35 61 strict
-execute positioned -52 35 61 run function minecraft:color/ran_fill/3_whichblock
+function color/ran_fill/pick
+data modify storage minecraft:temp c8 set from storage minecraft:temp block
 
-data merge storage minecraft:temp {x1:2,x2:23,y1:17,y2:17,z1:105,z2:84}
-function color/ran_fill/3_place with storage minecraft:temp
-function color/rancolor
-execute if score color.ran.targetcount board matches 9 run clone -52 35 64 -52 35 64 -52 35 61 strict
-execute positioned -52 35 61 run function minecraft:color/ran_fill/3_whichblock
+function color/ran_fill/pick
+data modify storage minecraft:temp c9 set from storage minecraft:temp block
 
-data merge storage minecraft:temp {x1:3,x2:22,y1:17,y2:17,z1:104,z2:85}
-function color/ran_fill/3_place with storage minecraft:temp
-function color/rancolor
-execute if score color.ran.targetcount board matches 10 run clone -52 35 64 -52 35 64 -52 35 61 strict
-execute positioned -52 35 61 run function minecraft:color/ran_fill/3_whichblock
+function color/ran_fill/pick
+data modify storage minecraft:temp c10 set from storage minecraft:temp block
 
-data merge storage minecraft:temp {x1:4,x2:21,y1:17,y2:17,z1:103,z2:86}
-function color/ran_fill/3_place with storage minecraft:temp
-function color/rancolor
-execute if score color.ran.targetcount board matches 11 run clone -52 35 64 -52 35 64 -52 35 61 strict
-execute positioned -52 35 61 run function minecraft:color/ran_fill/3_whichblock
+function color/ran_fill/pick
+data modify storage minecraft:temp c11 set from storage minecraft:temp block
 
-data merge storage minecraft:temp {x1:5,x2:20,y1:17,y2:17,z1:102,z2:87}
-function color/ran_fill/3_place with storage minecraft:temp
-function color/rancolor
-execute if score color.ran.targetcount board matches 12 run clone -52 35 64 -52 35 64 -52 35 61 strict
-execute positioned -52 35 61 run function minecraft:color/ran_fill/3_whichblock
+function color/ran_fill/pick
+data modify storage minecraft:temp c12 set from storage minecraft:temp block
 
-data merge storage minecraft:temp {x1:6,x2:19,y1:17,y2:17,z1:101,z2:88}
-function color/ran_fill/3_place with storage minecraft:temp
-function color/rancolor
-execute if score color.ran.targetcount board matches 13 run clone -52 35 64 -52 35 64 -52 35 61 strict
-execute positioned -52 35 61 run function minecraft:color/ran_fill/3_whichblock
+function color/ran_fill/pick
+data modify storage minecraft:temp c13 set from storage minecraft:temp block
 
-data merge storage minecraft:temp {x1:7,x2:18,y1:17,y2:17,z1:100,z2:89}
-function color/ran_fill/3_place with storage minecraft:temp
-function color/rancolor
-execute if score color.ran.targetcount board matches 14 run clone -52 35 64 -52 35 64 -52 35 61 strict
-execute positioned -52 35 61 run function minecraft:color/ran_fill/3_whichblock
+function color/ran_fill/pick
+data modify storage minecraft:temp c14 set from storage minecraft:temp block
 
-data merge storage minecraft:temp {x1:8,x2:17,y1:17,y2:17,z1:99,z2:90}
-function color/ran_fill/3_place with storage minecraft:temp
-function color/rancolor
-execute if score color.ran.targetcount board matches 15 run clone -52 35 64 -52 35 64 -52 35 61 strict
-execute positioned -52 35 61 run function minecraft:color/ran_fill/3_whichblock
+function color/ran_fill/pick
+data modify storage minecraft:temp c15 set from storage minecraft:temp block
 
-data merge storage minecraft:temp {x1:9,x2:16,y1:17,y2:17,z1:98,z2:91}
-function color/ran_fill/3_place with storage minecraft:temp
-function color/rancolor
-execute if score color.ran.targetcount board matches 16 run clone -52 35 64 -52 35 64 -52 35 61 strict
-execute positioned -52 35 61 run function minecraft:color/ran_fill/3_whichblock
+function color/ran_fill/pick
+data modify storage minecraft:temp c16 set from storage minecraft:temp block
 
-data merge storage minecraft:temp {x1:10,x2:15,y1:17,y2:17,z1:97,z2:92}
-function color/ran_fill/3_place with storage minecraft:temp
-function color/rancolor
-execute if score color.ran.targetcount board matches 17 run clone -52 35 64 -52 35 64 -52 35 61 strict
-execute positioned -52 35 61 run function minecraft:color/ran_fill/3_whichblock
+function color/ran_fill/pick
+data modify storage minecraft:temp c17 set from storage minecraft:temp block
 
-data merge storage minecraft:temp {x1:11,x2:14,y1:17,y2:17,z1:96,z2:93}
-function color/ran_fill/3_place with storage minecraft:temp
-function color/rancolor
-execute if score color.ran.targetcount board matches 18 run clone -52 35 64 -52 35 64 -52 35 61 strict
-execute positioned -52 35 61 run function minecraft:color/ran_fill/3_whichblock
+function color/ran_fill/pick
+data modify storage minecraft:temp c18 set from storage minecraft:temp block
 
-data merge storage minecraft:temp {x1:12,x2:13,y1:17,y2:17,z1:95,z2:94}
-function color/ran_fill/3_place with storage minecraft:temp
+function color/ran_fill/pick
+data modify storage minecraft:temp c19 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c20 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c21 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c22 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c23 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c24 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c25 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c26 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c27 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c28 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c29 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c30 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c31 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c32 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c33 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c34 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c35 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c36 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c37 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c38 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c39 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c40 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c41 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c42 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c43 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c44 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c45 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c46 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c47 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c48 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c49 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c50 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c51 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c52 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c53 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c54 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c55 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c56 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c57 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c58 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c59 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c60 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c61 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c62 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c63 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c64 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c65 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c66 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c67 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c68 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c69 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c70 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c71 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c72 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c73 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c74 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c75 set from storage minecraft:temp block
+
+function color/ran_fill/pick
+data modify storage minecraft:temp c76 set from storage minecraft:temp block
+
+# 变体只做范围兜底（正常由 reroll 掷出），保证任何入口下都有图案
+execute unless score color.ran.variant board matches 1..2 run scoreboard players set color.ran.variant board 1
+# 难度阶段①轮数 >= 10：形状锁定，只允许在同族变体内换尺寸
+execute if score color.round tick matches 10..14 if score color.ran.variant board matches 1..2 store result score color.ran.variant board run random value 1..2
+execute if score color.ran.variant board matches 1 run function minecraft:color/ran_fill/3_a with storage minecraft:temp
+execute if score color.ran.variant board matches 2 run function minecraft:color/ran_fill/3_b with storage minecraft:temp
+
+# 兜底：任何残留 air 都补成底色（正常情况下是空操作）
+function color/ran_fill/ensure_full with storage minecraft:temp
+
+# 目标色：随机采样一个真实地板格（范围 17 保证落在已铺满区内）
+summon marker 13.00 18 95.00 {Tags:["color.tmp"]}
+spreadplayers 12.50 94.50 0 17 under 20 false @e[tag=color.tmp]
+execute as @e[tag=color.tmp] at @s run clone ~ ~-1 ~ ~ ~-1 ~ -52 35 64 strict
+kill @e[tag=color.tmp]

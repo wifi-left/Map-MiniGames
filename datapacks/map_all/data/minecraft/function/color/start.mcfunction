@@ -22,6 +22,17 @@ team modify play.color friendlyFire false
 scoreboard players set color.pvp.on state 0
 scoreboard players set color.pvp.count state 0
 execute unless score color.pvp.after state matches 1.. run scoreboard players set color.pvp.after state 3
+# 校验并补齐颜色设置（未设置时避免 tt/tre 为 0）
+execute unless score color.time state matches 4..18 run scoreboard players set color.time state 10
+execute if score color.maxtime state matches ..0 run scoreboard players set color.maxtime state 5
+execute if score color.maxtime state >= color.time state run scoreboard players operation color.maxtime state = color.time state
+execute if score color.maxtime state >= color.time state run scoreboard players remove color.maxtime state 1
+execute unless score color.dec state matches 1..30 run scoreboard players set color.dec state 2
+# 清理旧预测临时计分（预测逻辑已移除）
+scoreboard players reset #color.pred.tt board
+scoreboard players reset #color.pred.tre board
+scoreboard players reset #color.pred.dec board
+scoreboard players reset #color.pred.mod board
 schedule clear minecraft:color/summon
 schedule function minecraft:color/summon 3s
 scoreboard players operation color.tt tick = color.time state

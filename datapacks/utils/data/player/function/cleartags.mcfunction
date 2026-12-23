@@ -1,5 +1,4 @@
 title @s reset
-
 tag @s remove bw.fhing
 tag @s remove bw.scrolling
 tag @s remove total.sel.a
@@ -63,7 +62,7 @@ tag @s remove parkouring
 tag @s remove stronghold.alive
 tag @s remove bw.show.target
 # 商贾传奇：中途离场先按退出处理并清理 NPC/回合，再清理标签与计分项
-execute if score desk.state state matches 1..99 if score desk.type board matches 3 if entity @s[tag=merchant.player] run function minecraft:merchant/leave
+execute if score merchant.state state matches 1..99 if entity @s[tag=merchant.player] run function minecraft:merchant/leave
 tag @s remove merchant.alive
 
 tag @s remove firstoutwins.win
@@ -127,6 +126,8 @@ tag @s remove pacman.win
 tag @s remove job_pvp.died
 tag @s remove bw.triggeredtrap
 tag @s remove merchant.turn.now
+scoreboard players reset @s merchant.coin
+tag @s remove merchant.pick
 tag @s remove build_parkour.builder
 tag @s remove build_guess.guesser
 tag @s remove build_guess.builder

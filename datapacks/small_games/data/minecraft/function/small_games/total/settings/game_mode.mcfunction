@@ -11,4 +11,4 @@ execute if score total.game_mode state matches 3.. run scoreboard players set to
 
 execute if score total.game_mode state matches 0 run data modify block ~ ~ ~ front_text.messages[2] set value {text:"[ 普通模式 ]",color:white}
 execute if score total.game_mode state matches 1 run data modify block ~ ~ ~ front_text.messages[2] set value {text:"[ 你宁愿模式 ]",color:green}
-execute if score total.game_mode state matches 2 run data modify block ~ ~ ~ front_text.messages[2] set value {text:"[ 桌游模式 ]",color:aqua}
+execute if score total.game_mode state matches 2 run data modify block ~ ~ ~ front_text.messages[2] set value {text:"[ 商贾模式(大富翁) ]",color:gold}

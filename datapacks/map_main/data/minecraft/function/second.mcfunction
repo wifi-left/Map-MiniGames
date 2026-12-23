@@ -47,6 +47,8 @@ function dev/second
 
 # 盲盒拍卖会：每秒逻辑（含等待区安全效果）
 execute in overworld run function minecraft:auction/second
+# 商贾传奇：每秒逻辑（棋盘在 lobby，仅活跃时执行）
+execute in lobby if score merchant.state state matches 1..99 run function minecraft:merchant/second
 # 节奏回响：每秒逻辑（准备倒计时 HUD / 旁观提示 / 安全保护）
 execute if score rhythm.state state matches 1.. in overworld run function minecraft:rhythm/second
 # 方块扫雷：每秒逻辑（准备/过渡/回合倒计时 HUD 与安全保护）

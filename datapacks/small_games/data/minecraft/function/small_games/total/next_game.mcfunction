@@ -1,3 +1,4 @@
+execute if score merchant.minigame state matches 2 run return 0
 tag @a remove total.sel.a
 tag @a remove total.sel.b
 
@@ -22,7 +23,7 @@ effect give @a[tag=play.total] instant_health 2 25 true
 
 gamemode spectator @a[tag=play.total]
 
-execute if entity @a[tag=merchant.player] run return run function merchant/during/small_game_over
+execute if score merchant.minigame state matches 1 run return run function merchant/during/small_game_over
 
 # title @a[tag=play.total] title ["\u00a7b\u00a7lGame Total"]
 # title @a[tag=play.total] title ["\u00a7a\u00a7lGame Total"]

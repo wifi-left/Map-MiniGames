@@ -16,12 +16,11 @@ execute if entity @s[nbt={SelectedItem:{components:{"minecraft:custom_data":{job
 execute if entity @s[nbt={SelectedItem:{components:{"minecraft:custom_data":{job:6}}}}] run tag @s add skill.6
 execute if entity @s[nbt={SelectedItem:{components:{"minecraft:custom_data":{job:9}}}}] run tag @s add skill.9
 
-execute as @s[tag=skill.7] at @s run function gun/job_1/shoot
-execute as @s[tag=skill.6] at @s run function gun/job_2/shoot
+execute as @s[tag=skill.7] at @s run function skills/gun/freeze_shoot
+execute as @s[tag=skill.6] at @s run function skills/gun/swap_shoot
 execute as @s[tag=skill.9] at @s run function skills/haerkala
 
 playsound minecraft:entity.ender_dragon.flap player @s[tag=skill.5] ~ ~ ~ 0.5 1 0.5
-# execute if entity @s[nbt={SelectedItem:{tag:{gun:1}}}] run tag @s add gun.1
 effect give @s[tag=skill.5] levitation 4 10 true
 effect give @s[tag=skill.5] slow_falling 10 1 true
 #custom model data: 18
@@ -57,7 +56,6 @@ xp set @s[tag=skill.creeper] 20 levels
 xp set @s[tag=skill.6] 20 levels
 xp set @s[tag=skill.9] 45 levels
 xp set @s[tag=skill.5] 30 levels
-# execute as @s[tag=gun.1] run function gun/1/shoot
 
 tag @s remove skill.old
 tag @s remove skill.7
@@ -66,7 +64,6 @@ tag @s remove skill.5
 tag @s remove skill.scientist
 tag @s remove skill.tp
 tag @s remove skill.creeper
-tag @s remove gun.1
 tag @s remove skill.9
 
 

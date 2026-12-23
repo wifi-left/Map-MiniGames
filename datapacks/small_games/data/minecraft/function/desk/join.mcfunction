@@ -9,7 +9,6 @@ tellraw @a[team=!wait.total] ["§a§l[MESSAGE] ",{"selector":"@s"},"§7 已加�
 
 title @s subtitle ["\u00a77Good Luck and Have Fun!"]
 execute at @s run playsound entity.player.levelup player @s ~ ~ ~ 10 2 1
-tag @s remove merchant.alive
 team join deskgame
 
 execute as @s[tag=GLOBAL.SPEC] run function player:spec_mode/tip

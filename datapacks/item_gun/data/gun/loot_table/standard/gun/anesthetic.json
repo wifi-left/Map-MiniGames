@@ -1,0 +1,91 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_hoe",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "!minecraft:attribute_modifiers": {},
+              "minecraft:consumable": {
+                "sound": "minecraft:item.brush.brushing.gravel",
+                "has_consume_particles": false,
+                "animation": "spear",
+                "consume_seconds": 0.1,
+                "on_consume_effects": []
+              },
+              "minecraft:custom_data": "{gun_data:{status:\"ok\",is_gun:1b,cooldown:100,cooldown_shoot:0.1,bullet_type:4,max_stack_size:2,damage:4,speed:160,distance:16,fire_mode:\"semi\",fire_rate:6,profile:\"line\",block_tag:\"#minecraft:gunblock\",ignore_walls:0b,basic_damage:1b,hit_effect:\"anesthetic\",hit_hook:\"\",damage_type:\"minecraft:freeze\",projectile_type:\"fireball\",scatter_count:1,scatter_angle:0,aoe_radius:4}}",
+              "!minecraft:damage": {},
+              "!minecraft:max_damage": {},
+              "minecraft:max_stack_size": 2,
+              "minecraft:unbreakable": {},
+              "minecraft:use_cooldown": {
+                "seconds": 1,
+                "cooldown_group": "gun:4"
+              },
+              "minecraft:item_name": "麻醉枪",
+              "minecraft:lore": [
+                [
+                  {
+                    "text": "伤害：",
+                    "italic": false,
+                    "color": "gray"
+                  },
+                  {
+                    "text": "4",
+                    "italic": false,
+                    "color": "red"
+                  }
+                ],
+                [
+                  {
+                    "text": "弹夹大小：",
+                    "italic": false,
+                    "color": "gray"
+                  },
+                  {
+                    "text": "2",
+                    "italic": false,
+                    "color": "green"
+                  }
+                ],
+                [
+                  {
+                    "text": "冷却：",
+                    "italic": false,
+                    "color": "gray"
+                  },
+                  {
+                    "text": "1s",
+                    "italic": false,
+                    "color": "aqua"
+                  }
+                ],
+                [
+                  {
+                    "text": "上弹时长：",
+                    "italic": false,
+                    "color": "gray"
+                  },
+                  {
+                    "text": "5s",
+                    "italic": false,
+                    "color": "yellow"
+                  }
+                ]
+              ],
+              "minecraft:custom_model_data": {
+                "floats": [
+                  1
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

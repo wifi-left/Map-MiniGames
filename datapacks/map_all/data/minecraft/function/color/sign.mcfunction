@@ -8,8 +8,8 @@ execute if score color.time state matches 19.. run scoreboard players set color.
 execute if score color.maxtime state matches ..-1 run scoreboard players set color.maxtime state 0
 execute if score color.maxtime state >= color.time state run scoreboard players operation color.maxtime state = color.time state
 execute if score color.maxtime state >= color.time state run scoreboard players remove color.maxtime state 1
-# 每 x 局减 1s：范围 1..30（下界防 %= 除零；上界只为显示整齐），缺省 1 = 每局都减
-execute if score color.dec state matches ..0 run scoreboard players set color.dec state 1
+# 每 x 局减 1s：范围 1..30（下界防 %= 除零；上界只为显示整齐），缺省 2 = 每 2 局减 1s
+execute if score color.dec state matches ..0 run scoreboard players set color.dec state 2
 execute if score color.dec state matches 31.. run scoreboard players set color.dec state 30
 
 

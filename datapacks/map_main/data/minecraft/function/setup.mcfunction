@@ -120,6 +120,15 @@ scoreboard objectives remove music_trigger
 
 scoreboard objectives add ingameid dummy "游戏内ID"
 scoreboard objectives add merchant.coin dummy "\u00a7b\u00a7l商贾传奇 \u00a7e金钱"
+# 商贾传奇：状态/动画/嵌套隔离计分项（只 add，/reload 保留进行中对局）
+scoreboard players add merchant.state state 0
+scoreboard players add merchant.minigame state 0
+scoreboard players add merchant.cycle state 0
+scoreboard players add merchant.cycle.started state 0
+scoreboard players add merchant.cycle.played state 0
+scoreboard objectives add merchant.npc.age dummy "\u00a7b\u00a7l商贾传奇 \u00a7eNPC动画"
+scoreboard objectives add merchant.npc.pt dummy "\u00a7b\u00a7l商贾传奇 \u00a7eNPC粒子"
+scoreboard objectives add merchant.fx.age dummy "\u00a7b\u00a7l商贾传奇 \u00a7e飘字"
 scoreboard objectives add use.egg used:minecraft.egg
 # 动作
 scoreboard objectives remove action.jump
@@ -414,3 +423,26 @@ scoreboard objectives add bowl.pid dummy "室内滚球|编号"
 scoreboard objectives add bowl.order dummy "室内滚球|顺序"
 scoreboard objectives add bowl.dist dummy "室内滚球|距离"
 scoreboard objectives add bowl.owner dummy "室内滚球|球归属"
+
+# 枪械引擎（gun）：补弹状态与弹丸参数计分项
+scoreboard objectives add gun.reload.left dummy "枪械|补弹剩余刻"
+scoreboard objectives add gun.reload.total dummy "枪械|补弹总刻"
+scoreboard objectives add gun.reload.slot dummy "枪械|补弹槽位"
+scoreboard objectives add gun.reload.ammo dummy "枪械|补弹前余弹"
+scoreboard objectives add gun.reload.need dummy "枪械|补弹计划数量"
+scoreboard objectives add gun.cooldown dummy "枪械|开火冷却"
+scoreboard objectives add gun.id dummy "枪械|弹丸编号"
+scoreboard objectives add gun.hitid dummy "枪械|上次命中弹丸"
+scoreboard objectives add gun.slot dummy "枪械|队伍标记槽位"
+scoreboard objectives add gun.owner0 dummy "枪械|枪手UUID0"
+scoreboard objectives add gun.owner1 dummy "枪械|枪手UUID1"
+scoreboard objectives add gun.owner2 dummy "枪械|枪手UUID2"
+scoreboard objectives add gun.owner3 dummy "枪械|枪手UUID3"
+scoreboard players set #slot1 gun.slot 0
+scoreboard players set #slot2 gun.slot 0
+scoreboard players set #slot3 gun.slot 0
+scoreboard players set #slot4 gun.slot 0
+scoreboard players set #slot5 gun.slot 0
+scoreboard players set #slot6 gun.slot 0
+scoreboard players set #slot7 gun.slot 0
+scoreboard players set #slot8 gun.slot 0

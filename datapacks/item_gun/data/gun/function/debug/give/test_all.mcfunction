@@ -1,0 +1,13 @@
+# 发放全部行为档测试枪械
+function gun:debug/give/test_auto
+function gun:debug/give/test_scatter
+function gun:debug/give/test_pierce
+function gun:debug/give/test_instant
+function gun:debug/give/test_aoe
+function gun:debug/give/test_fireball
+function gun:debug/give/test_arrow
+function gun:debug/give/test_nowall
+function gun:debug/give/test_blocktag
+function gun:debug/give/test_hook
+function gun:debug/give/anesthetic
+return 1

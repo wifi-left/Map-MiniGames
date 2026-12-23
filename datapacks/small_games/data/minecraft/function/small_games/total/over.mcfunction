@@ -3,16 +3,17 @@
 ## If you encounter a problem, make an issue on https://github.com/wifi-left/Datapack-Upgrader
 ## 
 
+execute if score merchant.minigame state matches 2 run return 0
 schedule clear minecraft:small_games/total/next_game
 schedule clear minecraft:small_games/total/get_random_game
 schedule clear small_games/total/wur/startgame/a
 schedule clear small_games/total/wur/startgame/b
 
-execute if entity @a[tag=merchant.player] run return run function minecraft:merchant/during/no_small_games
+execute if score merchant.minigame state matches 1 run return run function minecraft:merchant/during/no_small_games
 
 tellraw @a ["§b§l小游戏派对 §2游戏结束！"]
 
-# 结算前五名（total.rank.1 ~ total.rank.5）
+# 结算前五名（total.rank.1 ~ total.rank.5）：商贾模式按 merchant.coin，其余模式按 score
 scoreboard players set gametotal state 2000
 function small_games/total/rank/calc
 
