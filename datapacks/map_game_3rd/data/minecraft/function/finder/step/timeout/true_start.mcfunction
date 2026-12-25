@@ -1,4 +1,5 @@
-scoreboard players set finder.time tick 91
+scoreboard players operation finder.time tick = finder.limit board
+scoreboard players add finder.time tick 1
 
 scoreboard players set finder.player tick 0
 execute as @a[team=finder,gamemode=adventure] run scoreboard players add finder.player tick 1

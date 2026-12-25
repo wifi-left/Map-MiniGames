@@ -19,6 +19,6 @@ clear @s
 effect clear @s
 execute if score pillar.state state matches 1.. run function minecraft:pillar/spec
 effect give @s instant_health 2 25 true
-
 execute as @s[tag=GLOBAL.SPEC] run function player:spec_mode/tip
 # tellraw @s ["\n\u00a7c仍在制作，敬请期待。\n"]
+function player:empty_enderchest

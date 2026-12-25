@@ -31,7 +31,7 @@ function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"密室
 function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"一箭毙命",color:b,join:"function one_arrow/join"}
 function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"狼人杀",color:b,join:"function twolf/join"}
 function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"球类游戏",color:b,join:"function ballgame/join"}
-function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"彩蛋猎人",color:b,join:"function finder/join"}
+function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"收集类游戏",color:b,join:"function finder/join"}
 function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"建筑猜猜乐",color:b,join:"function build_guess/join"}
 function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"不要相信T氏的话",color:b,join:"function t_says/join"}
 function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"你建我跑",color:b,join:"function build_parkour/join"}

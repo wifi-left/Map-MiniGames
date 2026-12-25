@@ -224,7 +224,8 @@ say 建议您安装 https://modrinth.com/mod/speech-manager-by-command-scoreboar
 function minecraft:version/version1
 function minecraft:version/gamev
 # say §b§l若您是第一次使用此地图，请管理员（或者控制台）先运行 §6/function selfcheck/check §b§l查看兼容情况。
-defaultgamemode survival
+# 狗屎ojang，改机制，新版defaultgamemode会同步改所有玩家游戏模式
+# defaultgamemode survival
 # function inits/reset_random
 # function inits/resetuuid
 kill @e[tag=lobby.car,type=minecart]
@@ -361,6 +362,14 @@ scoreboard objectives add sculk.rank dummy "幽匿潜行|名次"
 scoreboard objectives add sculk.respawn dummy "幽匿潜行|复活倒计时"
 scoreboard objectives add sculk.death deathCount "幽匿潜行|死亡次数"
 function minecraft:sculk/setup
+
+# 收集类游戏（finder）：模式/时长配置与采蜜计分项
+# 注意：只 add 不 remove/re-add，/reload 时保留进行中的状态与告示牌设置
+scoreboard objectives add finder.score dummy "收集类游戏|得分"
+scoreboard objectives add finder.rank dummy "收集类游戏|名次"
+scoreboard objectives add finder.respawn dummy "收集类游戏|复活倒计时"
+scoreboard objectives add finder.node dummy "收集类游戏|蜂巢节点"
+function minecraft:finder/setup
 # 密室杀手设置默认值
 function minecraft:killerever/settings/init
 function minecraft:killerever/timer/init

@@ -1,0 +1,42 @@
+{
+    "criteria": {
+        "sting": {
+            "trigger": "minecraft:entity_hurt_player",
+            "conditions": {
+                "damage": {
+                    "source_entity": {
+                        "entity_type": "minecraft:bee"
+                    },
+                    "type": {
+                        "tags": [
+                            {
+                                "expected": false,
+                                "id": "force_damage"
+                            }
+                        ]
+                    }
+                },
+                "player": {
+                    "type": "entity_properties",
+                    "entity": "this",
+                    "predicate": {
+                        "entity_tags": {
+                            "any_of": [
+                                "finder.play"
+                            ]
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "requirements": [
+        [
+            "sting"
+        ]
+    ],
+    "rewards": {
+        "function": "finder/collect/adv/bee_sting"
+    },
+    "sends_telemetry_event": false
+}

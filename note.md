@@ -289,6 +289,8 @@ execute if score tmp.canset board matches 0 run return 0
 
 也许很久都完成不了哈哈
 
+- 抗性提升 25 状态下使用 `/damage ... minecraft:force_damage` 仍然可以扣血；需要保护玩家但又要模拟扣血时无需移除抗性 25。
+
 # 道具竞速
 IDEA BY 物骨
 

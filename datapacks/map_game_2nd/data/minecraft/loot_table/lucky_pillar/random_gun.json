@@ -1,0 +1,33 @@
+{
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:loot_table",
+                    "value": "lucky_pillar/random_gun/pistol",
+                    "weight": 1,
+                    "quality": 1
+                },
+                {
+                    "type": "minecraft:loot_table",
+                    "value": "lucky_pillar/random_gun/smg",
+                    "weight": 1,
+                    "quality": 1
+                },
+                {
+                    "type": "minecraft:loot_table",
+                    "value": "lucky_pillar/random_gun/sniper",
+                    "weight": 1,
+                    "quality": 1
+                },
+                {
+                    "type": "minecraft:loot_table",
+                    "value": "lucky_pillar/random_gun/anesthetic",
+                    "weight": 1,
+                    "quality": 1
+                }
+            ]
+        }
+    ]
+}

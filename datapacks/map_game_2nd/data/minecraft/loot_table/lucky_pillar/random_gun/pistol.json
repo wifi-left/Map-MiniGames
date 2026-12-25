@@ -1,0 +1,38 @@
+{
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:sequence",
+                    "children": [
+                        {
+                            "type": "minecraft:loot_table",
+                            "value": "gun:standard/gun/pistol",
+                            "modifier": {
+                                "type": "minecraft:set_count",
+                                "count": {
+                                    "type": "minecraft:uniform",
+                                    "min": 1,
+                                    "max": 10
+                                }
+                            }
+                        },
+                        {
+                            "type": "minecraft:loot_table",
+                            "value": "gun:standard/bullet/pistol",
+                            "modifier": {
+                                "type": "minecraft:set_count",
+                                "count": {
+                                    "type": "minecraft:uniform",
+                                    "min": 0,
+                                    "max": 20
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

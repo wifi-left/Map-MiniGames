@@ -4,7 +4,7 @@ execute as @a[team=mutouren,gamemode=spectator,tag=mutouren.win_true] run scoreb
 execute if score mutouren.player.win tick matches ..0 run function minecraft:small_games/total/win_score {score:5}
 execute if score mutouren.player.win tick matches 1 run function minecraft:small_games/total/win_score {score:4}
 execute if score mutouren.player.win tick matches 2 run function minecraft:small_games/total/win_score {score:3}
-execute if score mutouren.player.win tick matches 3.. run function minecraft:small_games/total/win_score {score:2}
+execute if score mutouren.player.win tick matches 3 run function minecraft:small_games/total/win_score {score:2}
 execute if score mutouren.player.win tick matches 4.. run function minecraft:small_games/total/win_score {score:1}
 execute if score mutouren.player.win tick matches 3.. run function minecraft:mutouren/step/full_so_remove_time
 

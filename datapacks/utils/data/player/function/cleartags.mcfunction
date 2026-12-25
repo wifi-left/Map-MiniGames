@@ -386,3 +386,28 @@ tag @s remove cuju.tackle.victim
 tag @s remove cuju.pass.target
 clear @s *[custom_data~{cuju_bow:1}]
 clear @s *[custom_data~{cuju_arrow:1}]
+
+# 收集类游戏（finder）：中途离场清理玩家标签、计分、物品与进度
+clear @s *[custom_data~{finder_tool:1}]
+clear @s minecraft:honey_bottle
+clear @s minecraft:honeycomb
+tag @s remove finder.play
+tag @s remove finder.dead
+tag @s remove finder.clicker
+tag @s remove finder.click.ok
+tag @s remove finder.hit.atk
+tag @s remove finder.hit.vic
+tag @s remove finder.hit.choose
+tag @s remove finder.rank.cur
+tag @s remove finder.disp.done
+tag @s remove finder.disp.pick
+tag @s remove finder.win
+tag @s remove finder.tobecalc
+scoreboard players reset @s finder.score
+scoreboard players reset @s finder.rank
+scoreboard players reset @s finder.respawn
+advancement revoke @s only finder/collect/harvest_bottle
+advancement revoke @s only finder/collect/harvest_shears
+advancement revoke @s only finder/collect/bee_sting
+advancement revoke @s only finder/collect/pvp_hit
+advancement revoke @s only finder/collect/pvp_hurt

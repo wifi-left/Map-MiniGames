@@ -14,7 +14,7 @@ clear @s
 execute if score game.leftplayer temp matches 0 run function minecraft:small_games/total/win_score {score:5}
 execute if score game.leftplayer temp matches 1 run function minecraft:small_games/total/win_score {score:4}
 execute if score game.leftplayer temp matches 2 run function minecraft:small_games/total/win_score {score:3}
-execute if score game.leftplayer temp matches 3.. run function minecraft:small_games/total/win_score {score:2}
+execute if score game.leftplayer temp matches 3 run function minecraft:small_games/total/win_score {score:2}
 execute if score game.leftplayer temp matches 4.. run function minecraft:small_games/total/win_score {score:1}
 execute if score game.leftplayer temp matches 3.. if score firstoutwins.time board matches 15.. run function minecraft:firstoutwins/speedup
 tp @s 206 -22 116 0 90

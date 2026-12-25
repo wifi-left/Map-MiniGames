@@ -4,7 +4,7 @@
 ## 
 execute store result score tmp.team.canjoin board run function minecraft:team/api/can_join {game:"total",join:"function small_games/total/join",pull:1b}
 execute if score tmp.team.canjoin board matches 0 run return 0
-execute if score merchant.minigame state matches 1 run return run function minecraft:small_games/total/spec_failed
+# execute if score merchant.minigame state matches 1 run return run function minecraft:small_games/total/spec_failed
 # 商贾模式外层进行中：按商贾中途加入规则处理
 execute unless score merchant.minigame state matches 1 if score merchant.state state matches 1..99 run return run function minecraft:merchant/spec
 

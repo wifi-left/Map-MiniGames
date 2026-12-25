@@ -11,8 +11,8 @@ playsound entity.player.levelup player @s ~ ~ ~ 1 2 1
 execute if score game.leftplayer temp matches 0 run function minecraft:small_games/total/win_score {score:5}
 execute if score game.leftplayer temp matches 1 run function minecraft:small_games/total/win_score {score:4}
 execute if score game.leftplayer temp matches 2 run function minecraft:small_games/total/win_score {score:3}
-execute if score game.leftplayer temp matches 3.. run function minecraft:small_games/total/win_score {score:2}
+execute if score game.leftplayer temp matches 3 run function minecraft:small_games/total/win_score {score:2}
 execute if score game.leftplayer temp matches 4.. run function minecraft:small_games/total/win_score {score:1}
 tag @s add blockrace.win
 
-execute if score blockrace.state state matches 3 if score blockrace.time board matches 30.. if score game.leftplayer temp matches 3.. run function minecraft:blockrace/removetime
+execute if score blockrace.state state matches 3 if score blockrace.time board matches 30.. if score game.leftplayer temp matches 4.. run function minecraft:blockrace/removetime

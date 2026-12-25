@@ -1,14 +1,16 @@
 ##
-## Datapack Upgrader v1.0.2 by wifi_left
-## If you encounter a problem, make an issue on https://github.com/wifi-left/Datapack-Upgrader
-## 
+## 收集类游戏：尝试开始（开始告示牌点击 / 小游戏派对调用）
+## 统一入口；彩蛋猎人 / 采蜜大作战的细分流程在 finder/start 按 finder.mode 区分
+##
 playsound ui.button.click player @s ~ ~ ~ 1 1 1
-# playsound ui.button.click player @s
+
+# 对局进行中：参与者提示并返回；非参与者转为旁观
+execute if score finder.state state matches 1..99 if entity @s[tag=finder.play] run return run tellraw @s ["§c对局正在进行中，你已在本场对局中。"]
+execute if score finder.state state matches 100 run return run tellraw @s ["§c上一场正在结算，请稍候再开始。"]
+execute if score finder.state state matches 1..99 run return run function minecraft:finder/spec
+
 scoreboard players set wait.player tick 0
 execute as @a[team=finder,gamemode=adventure] run scoreboard players add wait.player tick 1
-
-
-execute if score finder.state state matches 1.. run return run function minecraft:finder/spec
 
 ## 检测是否禁止启动
 scoreboard players set tmp.canplay board 0
@@ -20,4 +22,3 @@ execute if score tmp.canplay board matches 0 run return 0
 execute if score wait.player tick matches ..1 run tellraw @s ["§c人数不够！请等待至少2人！"]
 execute if score wait.player tick matches ..1 run playsound entity.enderman.teleport player @s ~ ~ ~ 1 0 1
 execute if score wait.player tick matches 2.. run function minecraft:finder/start
-

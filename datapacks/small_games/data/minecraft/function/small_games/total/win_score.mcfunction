@@ -1,3 +1,4 @@
+execute unless entity @s[tag=play.total] if score GENERAL.dev_mode board matches 1 run tellraw @a ["\n",{text:"[调试]",color:gold,bold:true}," ",{selector:"@s",color:yellow,bold:false},{text:" 在这一局游戏中获得 ",color:aqua},{text:"$(score)",color:yellow},{text:" 积分",color:aqua},"\n"]
 execute unless entity @s[tag=play.total] run return fail
 
 ## 商贾嵌套小游戏：得分按 100 金币/分兑换为商贾金币，不写入 score

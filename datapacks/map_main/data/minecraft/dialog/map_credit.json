@@ -4,6 +4,7 @@
     "body": [
         {
             "type": "minecraft:plain_message",
+            "width": 300,
             "contents": [
                 {
                     "text": ""
@@ -38,6 +39,7 @@
         },
         {
             "type": "minecraft:plain_message",
+            "width": 300,
             "contents": [
                 {
                     "text": "【主创作者】\n",
@@ -61,11 +63,19 @@
                     "color": "aqua"
                 },
                 {
-                    "text": "西电MC社、北航MC社\n",
+                    "text": "西电MC社\n",
                     "color": "aqua"
                 },
                 {
-                    "text": "2. 个人\n",
+                    "text": "北航MC社\n",
+                    "color": "aqua"
+                },
+                {
+                    "text": "南航MC社\n",
+                    "color": "aqua"
+                },
+                {
+                    "text": "\n2. 个人",
                     "color": "light_purple"
                 },
                 {
@@ -78,17 +88,17 @@
                     "color": "gold"
                 },
                 {
-                    "text": "616789\nDomnick_JYH\nBudingTrack\nlawyer112 \u00a7e(协助烫手的山芋地图#1)\u00a7b\nBadt_i_m_e \u00a77(早期)\n\u00a7bmelon_444 \u00a77(早期)\u00a7b\nCreatorLizard \u00a77(早期)\u00a7b\nSR_AJ67 \u00a77(早期)\u00a7b\nthework \u00a77(早期)\u00a7b\n毒岛渡鸦丶 \u00a77(有偿)\u00a7b\n\u00a77... ...",
+                    "text": "616789\nDomnick_JYH\nBudingTrack\nlawyer112 \u00a7e(协助烫手的山芋地图#1)\u00a7b\nBadt_i_m_e \u00a77(早期)\n\u00a7bmelon_444 \u00a77(早期)\u00a7b\nCreatorLizard \u00a77(早期)\u00a7b\nSR_AJ67 \u00a77(早期)\u00a7b\nthework \u00a77(早期)\u00a7b\n毒岛渡鸦丶 \u00a77(有偿)",
                     "color": "aqua"
                 },
-                "\n\n",
+                "\n",
                 {
-                    "text": "【鸣谢：其他帮助】\n",
-                    "color": "gold"
+                    "text": "\u00a7bGinreny \u00a7e(Battle Box)\n\u00a7bAvoIex_M、y26y \u00a7e(起床战争建筑)\n\u00a7b_Otith_、haiman233 \u00a7e(密室杀手、躲猫猫“雪乡”)\n\u00a7bBackVoice0 \u00a7e(密室杀手“碑谷”)",
+                    "color": "aqua"
                 },
                 {
-                    "text": "\u00a7bAvoIex_M、y26y \u00a7e(起床战争建筑)\n\u00a7b_Otith_、haiman233 \u00a7e(密室杀手、躲猫猫“雪乡”)\n\u00a7bBackVoice0 \u00a7e(密室杀手“碑谷”)",
-                    "color": "aqua"
+                    "text": "\n... ...",
+                    "color": "gray"
                 },
                 "\n\n",
                 {
@@ -96,7 +106,7 @@
                     "color": "gold"
                 },
                 {
-                    "text": "wifi_left (wifi_right)\n616789\nlawyer112\nDomnick_JYH\n\u00a77...\n\u00a7a以及支持 MiniGames 的小伙伴们！~",
+                    "text": "wifi_left (wifi_right)\n616789\nlawyer112\nDomnick_JYH\nadvance123\n\u00a77...\n\u00a7a以及支持 MiniGames 的小伙伴们！~",
                     "color": "aqua"
                 }
             ]
