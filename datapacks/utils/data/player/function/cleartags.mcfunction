@@ -1,4 +1,6 @@
-title @s reset
+# attributes 清理
+function player:reset_attributes
+# 标签清理
 tag @s remove bw.fhing
 tag @s remove bw.scrolling
 tag @s remove total.sel.a
@@ -61,27 +63,23 @@ tag @s remove no_health
 tag @s remove parkouring
 tag @s remove stronghold.alive
 tag @s remove bw.show.target
-# 商贾传奇：中途离场先按退出处理并清理 NPC/回合，再清理标签与计分项
-execute if score merchant.state state matches 1..99 if entity @s[tag=merchant.player] run function minecraft:merchant/leave
 tag @s remove merchant.alive
-
 tag @s remove firstoutwins.win
 
+# title 清理
+title @s reset
+# 末影珍珠清理
 execute store result score temp.ender.p.0 temp run data get entity @s UUID[0]
 execute store result score temp.ender.p.1 temp run data get entity @s UUID[1]
 execute store result score temp.ender.p.2 temp run data get entity @s UUID[2]
 execute store result score temp.ender.p.3 temp run data get entity @s UUID[3]
 
 execute as @e[type=ender_pearl] if function player:checkenderpearl run kill @s
-#
+# 其他清理
 xp set @s 0 levels
 xp set @s 0 points
 
 execute in overworld run spawnpoint @s 188 120 26 0 0
-attribute @s minecraft:attack_speed base reset
-attribute @s minecraft:max_health base reset
-attribute @s minecraft:movement_speed base reset
-attribute @s minecraft:attack_damage base reset
 
 advancement grant @s only minigames
 advancement grant @s only egg
@@ -99,19 +97,6 @@ bossbar set stronghold players @a[team=stronghold]
 bossbar set stronghold.boss players @a[team=stronghold]
 
 scoreboard players reset @s player.board
-
-attribute @s safe_fall_distance modifier remove parkour_safe_fall
-# attribute @s  modifier remove parkour_safe_fall
-
-attribute @s minecraft:max_health base reset
-attribute @s gravity modifier remove pvp
-attribute @s armor modifier remove pvp
-attribute @s safe_fall_distance modifier remove pvp
-attribute @s armor_toughness modifier remove pvp
-attribute @s max_health modifier remove pvp
-attribute @s movement_efficiency modifier remove pvp
-attribute @s movement_speed modifier remove pvp
-attribute @s max_health modifier remove desk
 tag @s remove merchant.player
 tag @s remove desk.russia.lock
 tag @s remove desk.russia.hitted
@@ -411,3 +396,18 @@ advancement revoke @s only finder/collect/harvest_shears
 advancement revoke @s only finder/collect/bee_sting
 advancement revoke @s only finder/collect/pvp_hit
 advancement revoke @s only finder/collect/pvp_hurt
+
+# 阳光守卫战：中途离场先退出当前对局并清理玩家物品、标签、计分、属性、经验
+execute if score sunward.state state matches 1..99 if entity @s[tag=sunward.play] run function minecraft:sunward/leave
+tag @s remove sunward.play
+tag @s remove sunward.red
+tag @s remove sunward.blue
+tag @s remove sunward.def
+tag @s remove sunward.atk
+tag @s remove sunward.clicker
+scoreboard players reset @s sunward.sel
+scoreboard players reset @s sunward.trigger
+attribute @s minecraft:attack_damage modifier remove sunward.noattack
+clear @s *[custom_data~{sunward_item:1}]
+experience set @s 0 levels
+experience set @s 0 points

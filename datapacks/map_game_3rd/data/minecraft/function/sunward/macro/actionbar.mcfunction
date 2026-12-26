@@ -1,0 +1,4 @@
+##
+## 阳光守卫战：行动栏（宏；$(team)/$(color) 由 game/hud 写入）
+##
+$title @s actionbar [{"text":"队伍 ","color":"gray"},{"text":"$(team)","color":"$(color)","bold":true},{"text":" | ","color":"dark_gray"},{"text":"第 ","color":"gray"},{"score":{"name":"sunward.round","objective":"board"},"color":"yellow"},{"text":"/2 轮 ","color":"gray"},{"text":"⏱ ","color":"gray"},{"score":{"name":"sunward.time","objective":"board"},"color":"aqua"},{"text":"s ","color":"gray"},{"text":"| ","color":"dark_gray"},{"text":"☀防守 ","color":"green"},{"score":{"name":"sunward.sun","objective":"state"},"color":"green"},{"text":" | ","color":"dark_gray"},{"text":"☠进攻 ","color":"red"},{"score":{"name":"sunward.corrupt","objective":"state"},"color":"red"},{"text":" | ","color":"dark_gray"},{"text":"核心 ","color":"gold"},{"score":{"name":"sunward.core.hp","objective":"state"},"color":"red"},{"text":"/","color":"gray"},{"score":{"name":"sunward.core.max","objective":"state"},"color":"gray"}]

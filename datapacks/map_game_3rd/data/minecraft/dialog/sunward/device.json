@@ -1,0 +1,42 @@
+{
+    "type": "minecraft:multi_action",
+    "title": "§e阳光守卫战 · 装置操作",
+    "body": [
+        {
+            "type": "minecraft:plain_message",
+            "contents": {
+                "text": "升级：Lv2 费用为造价的 100%，Lv3 为造价的 200%；每升 1 级生命与伤害/效果 +50%（Lv3 为 ×2.0），同时施法间隔缩短（Lv2 ×3/4、Lv3 ×1/2），升级后装置回满生命。",
+                "color": "gold"
+            }
+        },
+        {
+            "type": "minecraft:plain_message",
+            "contents": {
+                "text": "拆除：立即移除该装置且不返还资源；潜行右键并手持铲子也可直接拆除。",
+                "color": "gray"
+            }
+        }
+    ],
+    "actions": [
+        {
+            "label": "§a升级装置",
+            "tooltip": "消耗阳光提升等级（最高 Lv3）",
+            "action": {
+                "type": "minecraft:run_command",
+                "command": "trigger sunward.trigger set 1"
+            }
+        },
+        {
+            "label": "§c拆除装置",
+            "tooltip": "移除装置，不返还阳光",
+            "action": {
+                "type": "minecraft:run_command",
+                "command": "trigger sunward.trigger set 2"
+            }
+        }
+    ],
+    "exit_action": {
+        "label": "§7关闭"
+    },
+    "pause": false
+}

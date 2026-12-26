@@ -282,6 +282,7 @@ execute if score tmp.canset board matches 0 run return 0
 | `python debug/scripts/team_split_check.py datapacks` | 组队优先分队接线（5 个游戏：是否只调用一次、队名是否与游戏其它文件一致、旧计数器是否清干净） |
 | `python debug/scripts/random_parkour_check.py datapacks` | 随机跑酷记录点（越界断言、平台 3×3、`park.*` 写入/读取/重置齐全、掉落池与 debug 发道具一致） |
 | `python debug/scripts/t_says_check.py datapacks` | T 氏的话任务表（任务表 ↔ 判定函数 ↔ 宏调用） |
+| `python debug/scripts/sunward_check.py .` | 阳光守卫战：引用完整、全局接入、场地/数值/装置/僵尸/告警牌/调试、资源包资产、编码 |
 
 `mcfunction_lint.py` 不带参数时**只查工作区改动过的文件**（`--all` 查全仓库；目前 3068 个文件 0 错）。
 

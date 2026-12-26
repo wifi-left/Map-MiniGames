@@ -253,6 +253,7 @@ execute if score workshop.state state matches 1.. in overworld run function mine
 execute if score ranch.state state matches 1.. in overworld run function minecraft:ranch/tick
 execute if score sculk.state state matches 1.. in overworld run function minecraft:sculk/tick
 execute if score platform_drop.state state matches 1.. in overworld run function minecraft:platform_drop/tick
+execute if score sunward.state state matches 1.. in overworld run function minecraft:sunward/tick
 
 execute as @e[type=ender_dragon,tag=!dragon.flagged] run function minecraft:lock_dragon
 

@@ -125,3 +125,4 @@
 24. 展示实体问题：物品展示实体一般是中心对齐（但y坐标可能不是中心，取决于Item Display类型）。方块展示实体是角落对齐，推荐 `transform` 增加 `-0.5 -0.5 -0.5`(变成了中心位置) 或者坐标 `align xyz`。文本展示实体一般也是中心对齐（文本条中心位置）。
 25. 高版本的文本组件均使用SNBT。不再需要外加引号。例如：{CustomName:{text:"你好"}}
 26. **抗性提升 25 不免疫 `force_damage`**：玩家在抗性提升 25（resistance 25）状态下，使用 `/damage <目标> <数值> minecraft:force_damage` 仍然可以正常扣血。需要保护玩家免受伤但不影响模拟扣血时，可保留常驻抗性提升 25 并统一使用 `force_damage` 结算（不要误以为抗性 25 会让 force_damage 失效）。
+27. 快速上手清单：`docs/onboarding.md`

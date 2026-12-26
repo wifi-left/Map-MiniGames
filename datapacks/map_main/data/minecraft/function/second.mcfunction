@@ -68,3 +68,5 @@ scoreboard players add team.clock board 1
 
 # 组队（/trigger team）：每秒调用一次，内部按 team.sweep 分频，每 10 秒才真正清理一轮邀请
 function minecraft:team/sweep
+# 阳光守卫战：每秒逻辑（准备/战斗倒计时、被动资源、HUD、保护与快捷栏补齐）
+execute if score sunward.state state matches 1.. in overworld run function minecraft:sunward/second

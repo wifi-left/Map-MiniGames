@@ -41,6 +41,7 @@ function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"盲盒
 function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"兽圈争霸",color:b,join:"function ranch/join"}
 function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"幽匿潜行",color:b,join:"function sculk/join"}
 function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"掉落",color:b,join:"function platform_drop/join"}
+function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"阳光守卫战",color:b,join:"function sunward/join"}
 
 function minecraft:lobby/quickplay_info {category:"灾难类游戏",name:"灾难：雪灾",color:b,join:"function disaster/snow/join"}
 

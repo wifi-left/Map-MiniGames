@@ -455,3 +455,31 @@ scoreboard players set #slot5 gun.slot 0
 scoreboard players set #slot6 gun.slot 0
 scoreboard players set #slot7 gun.slot 0
 scoreboard players set #slot8 gun.slot 0
+
+# ===== 阳光守卫战（sunward）：状态与实体计分项（只 add 不 remove/re-add，/reload 保留进行中状态） =====
+scoreboard players add sunward.state state 0
+scoreboard objectives add sunward.site dummy "阳光守卫战|场地编号"
+scoreboard objectives add sunward.hp dummy "阳光守卫战|实体生命"
+scoreboard objectives add sunward.maxhp dummy "阳光守卫战|实体最大生命"
+scoreboard objectives add sunward.dtype dummy "阳光守卫战|装置类型"
+scoreboard objectives add sunward.lvl dummy "阳光守卫战|装置等级"
+scoreboard objectives add sunward.cd dummy "阳光守卫战|计时"
+scoreboard objectives add sunward.ztype dummy "阳光守卫战|僵尸类型"
+scoreboard objectives add sunward.zroute dummy "阳光守卫战|僵尸路线"
+scoreboard objectives add sunward.zwp dummy "阳光守卫战|僵尸路点"
+scoreboard objectives add sunward.zspd dummy "阳光守卫战|僵尸速度"
+scoreboard objectives add sunward.zslow dummy "阳光守卫战|僵尸减速"
+scoreboard objectives add sunward.zspec dummy "阳光守卫战|僵尸技能计时"
+scoreboard objectives add sunward.zspec2 dummy "阳光守卫战|僵尸召唤计时"
+scoreboard objectives add sunward.zvuln dummy "阳光守卫战|僵尸易伤"
+scoreboard objectives add sunward.zvulnt dummy "阳光守卫战|僵尸易伤计时"
+scoreboard objectives add sunward.zstun dummy "阳光守卫战|僵尸眩晕"
+scoreboard objectives add sunward.zshield dummy "阳光守卫战|僵尸护盾"
+scoreboard objectives add sunward.zboost dummy "阳光守卫战|僵尸冲锋"
+scoreboard objectives add sunward.zrevive dummy "阳光守卫战|僵尸复活"
+scoreboard objectives add sunward.tx dummy "阳光守卫战|目标X"
+scoreboard objectives add sunward.ty dummy "阳光守卫战|目标Y"
+scoreboard objectives add sunward.tz dummy "阳光守卫战|目标Z"
+scoreboard objectives add sunward.sel dummy "阳光守卫战|选中装置"
+scoreboard objectives add sunward.trigger trigger "阳光守卫战|交互触发"
+function minecraft:sunward/setup
