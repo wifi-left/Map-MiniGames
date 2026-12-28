@@ -176,9 +176,9 @@
 
 1. 加入：`workshop/join` → `team join workshop`、冒险模式、传送等候大厅、发标题/简介、清物品/效果/本模块状态；若对局进行中（state 2..99）则 `queue/add` 排入下一波并旁观。
 2. 开始：`trystart` 统计 `@a[team=workshop,gamemode=adventure]` ≥1 且通过 `admin/play/canplay` → `start`（state=1、forceload add）→ 区块就绪后 `start/begin`。
-3. `start/begin`：`cleanup/all` → `workshop/shuffle/run`（三档各抽 10 张并打乱本场序列） → 生成工坊锚点/复位全部工坊/生成展示与交付实体 → 标记 `workshop.session` → `wave/assign_initial` 前 16 人为第一波 → 其余 `queue/add` → 第一波 `wave/prepare_player`（清物品、传送到站位、刷新展示）→ state=2、准备倒计时。
-4. 准备结束：`wave/start` → state=3、波次号 +1、建立/激活档案 marker（`played`）、`wave/start_player` 刷新展示。
-5. 波次中每 tick：`tick/play` 计时；无上场玩家提前 `wave/end`；`tick/marker_online` 清理掉线玩家工坊；交付冷却递减；`tick` 顶部每 tick 检测交付台交互实体。
+3. `start/begin`：`cleanup/all` → `workshop/shuffle/run`（三档各抽 10 张并打乱本场序列） → 生成工坊锚点/复位全部工坊/生成展示与交付实体 → 标记 `workshop.session` → `wave/assign_initial` 前 16 人为第一波 → 其余 `queue/add` → 第一波 `wave/prepare_player`（清物品、传送到站位、提前建立 `pending` 档案 marker、刷新展示）→ state=2、准备倒计时。
+4. 准备结束：`wave/start` → state=3、波次号 +1、`wave/start_player` 激活档案（`archive/activate` 登记 `played`、移除 `pending`）并刷新展示。
+5. 波次中每 tick：`tick/play` 先执行 `marker_online` 停用离场/掉线档案、复位展示并清理其工坊，`prune` 移出重连残留玩家；再计时；无上场玩家提前 `wave/end`；交付冷却递减；`tick` 顶部每 tick 检测交付台交互实体。准备/过渡阶段由 `tick/reconcile` 每 tick 做同样的对账。
 6. 交付：`deliver/detect` 读取 `interaction.player` UUID → `deliver/click` → `order/load_self`（加载当前/下一单）→ `order/match` 检查主手谓词与数量并消耗 `count` 个 → 失败 `deliver/reject`（不消耗）→ 成功 `order/complete`（完成数 +1、按 `cur.score` 累加 `workshop.score`、记录 elapsed、同步档案、反馈、刷新展示）。
 7. 波次结束：`wave/end` → state=4；当前波次玩家 `end_player` 归档/停用档案并转为旁观；`station/reset_all` 复位 16 间工坊；`display/spawn_all` 重置展示实体；`rank/display_wave` 按总积分展示当前累计排名（前 5 + 自己，含积分/完成数/用时）；`queue/prepare_batch` 按 q 先进先出取至多 16 人准备下一波。
 8. 过渡结束：`tick/transition` → 有下一波则 `wave/start`，否则 `over/over`。
@@ -191,7 +191,8 @@
 | 标签 | `workshop.session` | 本场参与者 |
 | 标签 | `workshop.wave` | 当前波次/下一波准备中的上场玩家 |
 | 标签 | `workshop.queued` | 等待队列成员 |
-| 标签 | `workshop.played` | 已上场（拥有档案 marker） |
+| 标签 | `workshop.played` | 已正式上场（波次开始时由 `archive/activate` 打上） |
+| 实体标签 | `workshop.pending` | 档案 marker 已提前建立但尚未正式上场（不计入排名；`activate` 时移除） |
 | 标签 | `workshop.pick` | 出队临时标记 |
 | 标签 | `workshop.clicker` | 交互 UUID 匹配临时标记 |
 | 标签 | `workshop.selftag` | 排名自查临时标记 |
@@ -208,6 +209,9 @@
 | 计分项 | `workshop.cd` | 交付台防抖冷却（tick） |
 
 所有玩家跨 tick 标签与计分项在 `player:cleartags` 与 `workshop/cleanup/all` 中清理；档案 marker（`@e[tag=workshop.archive]`）与工坊锚点（`@e[tag=workshop.station]`）在整场清理时删除；无生物计分板项。
+
+- 档案 marker 在 `wave/prepare_player` 分配到工坊时即建立（带 `workshop.pending`，`active=1`），用于在准备/过渡/波次阶段识别离场/掉线玩家的工坊槽位；波次正式开始 `wave/start_player` 调 `archive/activate` 时登记 `workshop.played` 并移除 `workshop.pending`。
+- 离场/掉线自修复：每 tick（准备/过渡由 `tick/reconcile`，波次由 `tick/play`）以 `tick/marker_online` 核对 `active=1` 档案与 `@a[tag=workshop.wave]`：对应玩家不在波次时停用档案、复位展示台并清理其工坊（成绩保留）；`tick/prune` 对残留 `workshop.wave` 标签的重连玩家移出波次、回收配方并转旁观。等待队列按 `workshop.q` 连续号出队，缺失/离场/掉线的队列成员在 `queue/pop` 中直接跳过，不占名额也不阻塞后续波次。
 
 ## 六、配置键（共享计分板 `board`，`workshop/setup` 只补默认值）
 
@@ -231,7 +235,7 @@
   ```
 - 队伍属性：`friendlyFire false`、`collisionRule never`、颜色 `gold`、前缀 `[G] 工坊大师 | `。
 - 配方：世界开启 `limited_crafting`；`wave/prepare_player` 调用 `workshop/recipes/give` 仅解锁订单所需 114 个配方（含新增红石/装备/纹饰/食物/生活/药箭配方，不含全配方书），`join`/`wave/end_player`/离场/结算回收配方。
-- `player:cleartags` 会在清理前调用 `minecraft:workshop/leave`：上场玩家归档成绩并清理其工坊；排队玩家移出队列；随后清理本模块标签与计分项。
+- `player:cleartags` 仅清理本模块的玩家标签与计分项（fallback）：不调用游戏流程函数；离场/掉线后的档案停用、工坊清理、展示复位与队列排除由游戏自身 tick 逻辑完成。
 - 工坊复位 `station/reset`：清空酿造台、熔炉、高炉、烟熏炉、两处篝火、玩家自用双箱与掉落物/经验球；补满资源节点、水炼药锅、蜂箱、铁砧、工具箱、模板箱、经验瓶箱与资源箱。
 - 整场清理 `cleanup/all`：清理锚点/档案/展示实体、掉落物、玩家标签/计分项、重置共享板运行时值。
 

@@ -3,6 +3,9 @@
 ##
 execute unless score sunward.state state matches 1.. run return 0
 
+# 离场/掉线玩家自动移出 BossBar 可见列表（/trigger hub 已由 cleartags 清标签；掉线玩家下一 tick 起不在 @a）
+execute if score sunward.state state matches 2..3 run bossbar set minecraft:sunward players @a[tag=sunward.play]
+
 # 准备/战斗阶段：处理塔位与召唤区右键、装置对话触发（单位冻结时也可操作布置/召唤）
 execute if score sunward.state state matches 2..3 in minecraft:overworld run function minecraft:sunward/interact/tick
 

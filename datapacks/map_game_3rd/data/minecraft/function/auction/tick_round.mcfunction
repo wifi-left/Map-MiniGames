@@ -1,7 +1,8 @@
 ##
 ## 盲盒拍卖会：当前轮每 tick 兜底
+## 仅依据仍在场的 @a[tag=auction.in] 统计：最高出价者或其他参与者离场/掉线后，
+## 由 flow/check 统一处理重新起拍、只剩最高出价者成交或无人留在场流拍；
+## 不依赖离场玩家标签或 auction.gold/idx 计分仍在。
 ##
-# 最高出价者离线：本轮重新起拍
-execute if score auction.price board matches 1.. unless entity @a[tag=auction.high,tag=auction.in] run function minecraft:auction/flow/check
-# 所有参与玩家都不在线：流拍
-execute unless entity @a[tag=auction.in] run function minecraft:auction/flow/check
+execute unless score auction.state state matches 3 run return 0
+function minecraft:auction/flow/check

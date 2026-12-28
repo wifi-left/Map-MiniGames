@@ -12,6 +12,9 @@ execute as @e[type=interaction,tag=gemheist.gem.ground] at @s run function minec
 execute as @e[type=interaction,tag=gemheist.gem.ground] run scoreboard players add @s board 1
 execute as @e[type=interaction,tag=gemheist.gem.ground,scores={board=200..}] at @s run function minecraft:gemheist/gem/ground_timeout
 
+## 赃物追踪：持有者离场/掉线后自动回收至原主队槽位
+function minecraft:gemheist/gem/track_tick
+
 ## 偷取读条与玩家计时/重生
 execute as @a[tag=gemheist.channel,gamemode=adventure] at @s run function minecraft:gemheist/steal/channel_tick
 function minecraft:gemheist/combat/timers

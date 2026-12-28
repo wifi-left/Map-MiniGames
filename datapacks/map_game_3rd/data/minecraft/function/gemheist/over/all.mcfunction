@@ -11,6 +11,7 @@ execute in minecraft:overworld run kill @e[type=item,nbt={Item:{components:{"min
 execute in minecraft:overworld run kill @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{gemheist_team_item:1}}}}]
 execute in minecraft:overworld run kill @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{gemheist_weapon:1}}}}]
 execute in minecraft:overworld run kill @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{gemheist_carry_banner:1}}}}]
+execute in minecraft:overworld run kill @e[type=marker,tag=gemheist.stolen.track]
 
 ## 清理玩家携带与临时状态（保留 gemheist.play 到 over/tp 处理派对/回到等待区）
 tag @a[tag=gemheist.play] remove gemheist.carry

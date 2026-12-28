@@ -1,4 +1,4 @@
-## 商贾传奇：玩家中途离场（/trigger hub 等，由 player:cleartags 调用）
+## 商贾传奇：手动/调试用中途离场清理（player:cleartags 不再调用任何游戏函数）
 # 当前正在摇骰时清理骰子展示实体
 execute if entity @s[tag=merchant.turn.now] run function minecraft:merchant/animation/dice_clean
 # 清理棋盘上的 NPC

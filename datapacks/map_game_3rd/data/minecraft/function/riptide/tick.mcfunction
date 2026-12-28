@@ -6,6 +6,12 @@ execute unless score riptide.state state matches 1.. run return 0
 # 每 tick 清理玩家周围 5 格内掉落物
 execute in parkourworld as @a[team=riptide] at @s run kill @e[type=item,distance=..5]
 
+# 准备阶段（状态 2）全员离场/掉线：提前结算
+execute if score riptide.state state matches 2 unless entity @a[team=riptide] run return run function minecraft:riptide/over/over
+
+# 冒险准备阶段（状态 3）无仍在参赛的冒险模式参与者：提前结算
+execute if score riptide.state state matches 3 unless entity @a[team=riptide,gamemode=adventure] run return run function minecraft:riptide/over/over
+
 # 仅正式比赛（状态 4）执行区域判定
 execute unless score riptide.state state matches 4 run return 0
 

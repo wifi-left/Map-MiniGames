@@ -9,6 +9,9 @@ schedule clear minecraft:auction/host/settle_late
 function minecraft:auction/display/clean
 function minecraft:auction/item/kill_drops
 function minecraft:auction/item/clear_team
+# 清理上一场档案 marker 与档案区块强制加载
+execute in minecraft:overworld run kill @e[tag=auction.marker]
+execute in minecraft:overworld run forceload remove -452 376 -452 376
 
 # 清理玩家本模块临时标签
 tag @a remove auction.in

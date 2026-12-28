@@ -6,6 +6,9 @@ scoreboard players set auction.state state 0
 
 # 清理本模块展示与临时状态
 function minecraft:auction/display/clean
+# 清理档案 marker 与档案区块强制加载
+execute in minecraft:overworld run kill @e[tag=auction.marker]
+execute in minecraft:overworld run forceload remove -452 376 -452 376
 schedule clear minecraft:auction/host/open_late
 schedule clear minecraft:auction/host/reveal_late
 schedule clear minecraft:auction/host/settle_late

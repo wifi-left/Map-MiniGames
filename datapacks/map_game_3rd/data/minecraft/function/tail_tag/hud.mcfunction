@@ -1,0 +1,6 @@
+##
+## 抢尾巴：对局中每名玩家的动作栏 HUD（执行者为玩家）
+##
+execute if entity @s[tag=tail_tag.has] run title @s actionbar [{"text":"剩余 ","color":"yellow"},{"score":{"name":"tail_tag.time","objective":"board"},"color":"red"},{"text":"s  |  ","color":"gray"},{"text":"持有尾巴中","color":"green"},{"text":"  |  ","color":"gray"},{"text":"累计 ","color":"yellow"},{"score":{"name":"@s","objective":"number"},"color":"aqua"},{"text":" 秒","color":"yellow"}]
+execute if entity @s[tag=tail_tag.prot] run title @s actionbar [{"text":"剩余 ","color":"yellow"},{"score":{"name":"tail_tag.time","objective":"board"},"color":"red"},{"text":"s  |  ","color":"gray"},{"text":"无尾（保护中，不可被抢）","color":"gold"},{"text":"  |  ","color":"gray"},{"text":"累计 ","color":"yellow"},{"score":{"name":"@s","objective":"number"},"color":"aqua"},{"text":" 秒","color":"yellow"}]
+execute unless entity @s[tag=tail_tag.has] unless entity @s[tag=tail_tag.prot] run title @s actionbar [{"text":"剩余 ","color":"yellow"},{"score":{"name":"tail_tag.time","objective":"board"},"color":"red"},{"text":"s  |  ","color":"gray"},{"text":"无尾（去抢别人的尾巴！）","color":"red"},{"text":"  |  ","color":"gray"},{"text":"累计 ","color":"yellow"},{"score":{"name":"@s","objective":"number"},"color":"aqua"},{"text":" 秒","color":"yellow"}]

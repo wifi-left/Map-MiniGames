@@ -1,4 +1,6 @@
 $function minecraft:gemheist/vault/add_slot {code:$(code)}
+## 交付后取消赃物追踪 marker（普通宝石无 marker，不会命中）
+execute if entity @s[tag=gemheist.carry.stolen] run function minecraft:gemheist/gem/stolen_untrack
 tag @s remove gemheist.carry
 tag @s remove gemheist.carry.stolen
 scoreboard players reset @s gemheist.code

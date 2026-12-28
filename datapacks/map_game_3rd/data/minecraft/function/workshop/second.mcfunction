@@ -6,8 +6,7 @@ execute unless score workshop.state state matches 1..100 run return 0
 # 准备/进行/过渡阶段：为全部 16 间工坊补满资源节点与供给箱、修复铁砧
 execute if score workshop.state state matches 2..4 as @e[tag=workshop.station] at @s run function workshop/station/replenish
 
-# 清理已掉线重连但档案已停用的上场玩家
-execute if score workshop.state state matches 3 as @a[tag=workshop.wave] run function workshop/tick/prune
+# 掉线/离场对账已在 workshop/tick 中每 tick 处理（准备/过渡 reconcile，波次 tick/play）
 
 # 换算显示秒数（向上取整）
 scoreboard players operation workshop.hud.raw board = workshop.phase board

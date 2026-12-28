@@ -55,7 +55,7 @@
 ## 清理
 
 - 每局结束/重开用 `fill` 将水池区域回填为水，清理游玩区域掉落物、临时效果、颜色头饰、标签与玩家计分。
-- 中途离场由 `player:cleartags` 调用 `platform_drop/leave` 清理。
+- 中途离场由对局 `tick` 检测在线参与者（全员离场立即结算），标签与计分由 `player:cleartags` 清理，物品与颜色头饰由返回大厅清包及重进 `join` 的 `clear @s` / `item replace entity @s armor.head with air` 兜底清理。
 
 ## 调试入口
 

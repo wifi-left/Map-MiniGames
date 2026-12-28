@@ -35,7 +35,7 @@
 
 - 已删除旧计分项：`riptide.lap`、`riptide.cp`、`riptide.finish`、`riptide.ftime`、`riptide.rank`、`riptide.px`、`riptide.py`、`riptide.pz`、`riptide.stuck`。
 - 派对给分（`lap/at_finish`，类 `elytra` 完成即给分）：玩家完成全部圈数时统计此前已完赛标签人数（`@a[team=riptide,tag=riptide.finish]`），依次调用 `minecraft:small_games/total/win_score {score:5/4/3/2/1}`；仅带 `play.total` 的派对玩家生效。未完成者不发分，不再排名。
-- 完赛收尾（`step/finish_count`）：统计仍在参赛的冒险模式参与者 `active`（`@a[team=riptide,gamemode=adventure]`），`active <= 0` 时立即调用 `over/over` 提前结算；否则超过 3 人完赛（`finish.count >= 4`）且 `time > 30` 时把 `time` 设为 30 并提示。`tick` 每 tick 也用同一条件兜底提前结算。
+- 完赛收尾（`step/finish_count`）：统计仍在参赛的冒险模式参与者 `active`（`@a[team=riptide,gamemode=adventure]`），`active <= 0` 时立即调用 `over/over` 提前结算；否则超过 3 人完赛（`finish.count >= 4`）且 `time > 30` 时把 `time` 设为 30 并提示。`tick` 每 tick 也用同一条件兜底提前结算；状态 2（旁观准备）`team=riptide` 无在线成员时、状态 3（冒险准备）无在线 `gamemode=adventure` 参赛者时也在 `tick` 中立即提前结算，`race_start` 同样按冒险模式参赛者判定。
 - 计时归属：旁观准备（`state=2`）与冒险准备（`state=3`，固定 5 秒）均不计入 `time` / `elapsed`；`state=4` 由 `race_start` 打开玻璃墙后才把 `time` 设为 `limit`、`elapsed` 从 0 开始计。
 - 复位方式：有墙不做出界检测，也没有卡住检测；玩家使用快捷栏“返回检查点”物品（1 秒 consumable）主动复位。进度检测使用 `minecraft:consume_item`（`advancement/riptide/use_reset.json`，条件 `team=riptide` + `paper` + `custom_data="{riptide_reset:1}"`），奖励函数 `riptide/reset/use_item`：先 `advancement revoke`，本圈有 `riptide.checkpoint` 标签则回 `642 -46 -221 90 0` 并保留标签，否则回 `641 -46 4 -90 0`；不重置 `number` 圈数，并立即调用 `kit/ensure` 补发消耗物品。
 
@@ -56,7 +56,7 @@
 
 - 玩家：本场参与者由 `team=riptide` 与 `gamemode`（`adventure` 参赛中 / `spectator` 已完赛或旁观）区分，不使用参与者标签。
 - 进度标签：`riptide.checkpoint`（本圈已到达检查点）、`riptide.finish`（已完赛）；区域边缘检测标签：`riptide.in_cp`（在检查点区域内）、`riptide.in_finish`（在终点区域内，开局/回起点复位时预打避免误提示）。
-- 全部在 `cleanup/players`、`leave`、`cleartags`、`over/over`、`join`、`reset`、`resetover` 中清理。
+- 全部在 `cleanup/players`、`over/over`、`join`、`reset`、`resetover` 中清理；中途 `/trigger hub` 由大厅清包与 `player:cleartags` 兜底清理标签、`number` 与进度，掉线与提前结算由 `tick`/`second` 自行处理。
 
 ## 调试入口与宏
 

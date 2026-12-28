@@ -1,3 +1,4 @@
+function minecraft:blaze/owner/cleanup
 function minecraft:blaze/place/cleanup
 execute if score blaze.special state matches 3 run function minecraft:blaze/dm/cleanup
 execute if score blaze.special state matches 3 in killerworld as @a run function minecraft:blaze/dm/reset_player

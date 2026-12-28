@@ -4,7 +4,7 @@ title @a[team=blaze.wait] subtitle ["\u00a7e分配队伍中"]
 execute as @a[team=blaze.wait] run function minecraft:blaze/tips
 function minecraft:blaze/before/random_team
 function minecraft:blaze/during/tag_blaze_players
-execute if score blaze.special state matches 3 run function minecraft:blaze/dm/ensure_uids
+function minecraft:blaze/dm/ensure_uids
 title @a[tag=blaze.player] title ["\u00a7c\u00a7l烽火燎原"]
 title @a[tag=blaze.player] subtitle ["\u00a7e游戏将在\u00a7c10s\u00a7e后开始"]
 scoreboard players set blaze.time board 11

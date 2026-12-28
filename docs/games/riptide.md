@@ -20,7 +20,7 @@
 - 计圈：`tick` 每 tick 检测玩家是否在检查点 1 区域（`x 640..643、y -47..-41、z -226..-216`）与起点/终点区域（`x 640..642、y -47..-41、z -1..9`）。进入检查点区域打上 `riptide.checkpoint` 标签并显示 title（空标题）+ 带样式 subtitle“你已到达检查点”；进入终点区域且带有 `riptide.checkpoint` 标签时移除该标签、`@s number` 圈数 +1 并显示 title（空标题）+ 带样式 subtitle“你已完成第 x 圈”；未到检查点进入终点不计圈并提示。圈数达到设置值后打上 `riptide.finish` 标签、立即用共享 `riptide.elapsed` 播报“完赛！用时 X 秒”、转旁观并清理装备；已完赛玩家继续看到“已完赛 · 剩余时间”的 actionbar 提示。
 - 复位：场地有墙，不做出界检测，也不做自动卡住检测；玩家使用物品栏中的“返回检查点”物品（`paper` + `clock` 图标，`consumable={consume_seconds:1,...}`，长按 1 秒主动使用）返回记录点。消耗后由 `kit/ensure` 自动补发。使用后若本圈已到达检查点则传回 `642 -46 -221 90 0` 并保留 `riptide.checkpoint` 标签，否则传回起点 `641 -46 4 -90 0`；已计圈数不变。使用通过进度 `minecraft:consume_item` 检测（`advancement/riptide/use_reset.json` → `riptide/reset/use_item`）。
 - 收尾：总时限到点结算；**仍在参赛（`team=riptide` 且 `gamemode=adventure`）的玩家数量 ≤0 时立即提前结算**（即全部参与者完赛或离场）；另有超过 3 人完赛（至少 4 人）且仍有未完成者时，若剩余时间 >30 秒缩短为 30 秒收尾。完赛时立即按完成先后发放派对积分（第 1~5 名依次 5/4/3/2/1，仅 `play.total` 生效）；5 秒后返回等候大厅或触发派对下一局。
-- 中途加入：自动旁观当前对局，下一场可参加；离开/掉线由 `player:cleartags` 调用 `riptide/leave` 退出并清理其状态。
+- 中途加入：自动旁观当前对局，下一场可参加。中途离开（`/trigger hub`）时大厅会把玩家移出 `team=riptide`，并由大厅清理物品/效果、`player:cleartags` 兜底清理 `riptide.*` 标签、`number` 与进度；掉线玩家下一 tick 起不在 `@a` 中。`tick`/`second` 按在线 `team=riptide,gamemode=adventure` 统计仍在参赛人数并自动提前结算。
 
 ## 场地坐标（`minecraft:parkourworld`）
 
@@ -69,7 +69,7 @@
 
 - 静态场地：不做 clone、不做全区域 forceload、不破坏方块；每 tick 清理玩家周围 5 格内掉落物。
 - `cleanup/world`：清理场地内（边界盒）掉落物与三叉戟实体，并用 `fill glass replace air` 恢复起点玻璃等待围墙。
-- `cleanup/players`、`leave`：清空玩家物品栏（含返回检查点物品）、靴子槽位、效果、全部 `riptide.*` 标签、当前队伍 `number` 圈数与相关进度。
+- `cleanup/players`：清空玩家物品栏（含返回检查点物品）、靴子槽位、效果、全部 `riptide.*` 标签、当前队伍 `number` 圈数与相关进度。中途 `/trigger hub` 由大厅 `clear`/`effect clear` 与 `player:cleartags` 兜底清理；掉线玩家离线不执行命令，剩余对局由 `tick`/`second` 自动修正并提前结算。
 - 回合/重开/结束：`reset` 重置 `number` 圈数、检查点/完赛标签、共享板值与起点玻璃围墙；`over/tp` 5 秒后清理（仅清 `team=riptide` 的 `number`）并返回大厅/派对下一局。
 
 ## 调试入口

@@ -1,3 +1,4 @@
+# 不要在外层判断tag=play.total，以便非小游戏派对时调试模式下可以清晰看到是否得分。
 $execute unless entity @s[tag=play.total] if score GENERAL.dev_mode board matches 1 run tellraw @a ["\n",{text:"[调试]",color:gold,bold:true}," ",{selector:"@s",color:yellow,bold:false},{text:" 能获得 ",color:aqua},{text:"$(score)",color:yellow},{text:" 积分",color:aqua},"\n"]
 execute unless entity @s[tag=play.total] run return fail
 

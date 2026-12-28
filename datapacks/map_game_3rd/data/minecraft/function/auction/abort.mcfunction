@@ -4,6 +4,9 @@
 scoreboard players set auction.state state 0
 execute as @a[tag=auction.play] run tellraw @s ["§c人数不足 2 人，盲盒拍卖会已取消。"]
 function minecraft:auction/display/clean
+# 清理档案 marker 与档案区块强制加载
+execute in minecraft:overworld run kill @e[tag=auction.marker]
+execute in minecraft:overworld run forceload remove -452 376 -452 376
 execute as @a[team=auction,gamemode=!creative] run function minecraft:auction/join
 tag @a remove auction.play
 tag @a remove auction.in

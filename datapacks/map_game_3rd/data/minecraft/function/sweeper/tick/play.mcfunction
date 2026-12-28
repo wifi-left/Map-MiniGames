@@ -2,6 +2,9 @@
 ##
 ## 方块扫雷：当前回合每 tick 逻辑
 ##
+# 当前玩家离场/掉线（cleartags 已清标签或玩家离线）时，立即结束其并轮转下一位
+execute unless entity @a[tag=sweeper.current] run return run function minecraft:sweeper/round/current_left
+
 # 倒计时
 scoreboard players remove sweeper.time board 1
 scoreboard players add sweeper.cur.elapsed board 1

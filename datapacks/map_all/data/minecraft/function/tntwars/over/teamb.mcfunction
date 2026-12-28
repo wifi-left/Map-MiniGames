@@ -4,7 +4,7 @@
 ## 
 title @a[team=play.tntwars] title ["\u00a7c游戏结束"]
 title @a[team=play.tntwars,tag=tntwars.b] title ["\u00a76你赢了！"]
-execute as @a[team=play.tntwars,tag=tntwars.b,tag=play.total] run function minecraft:small_games/total/win_score {score:2}
+execute as @a[team=play.tntwars,tag=tntwars.b] run function minecraft:small_games/total/win_score {score:2}
 title @a[team=wait.tntwars] title ["\u00a7c游戏结束"]
 title @a[team=play.tntwars] subtitle ["\u00a7b「队伍B」\u00a7f获胜！"]
 title @a[team=wait.tntwars] subtitle ["\u00a7b「队伍B」\u00a7f获胜！"]

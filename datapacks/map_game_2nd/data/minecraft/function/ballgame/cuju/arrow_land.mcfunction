@@ -3,6 +3,10 @@ execute unless score ballgame.type board matches 3 run kill @s
 execute unless score ballgame.type board matches 3 run return 0
 execute unless score ballgame.state state matches 1..99 run kill @s
 execute unless score ballgame.state state matches 1..99 run return 0
+# 持球者已离场/掉线（场上无在线持球者）：移除无主箭矢与轨迹，球交由 tick 兜底重新生成
+execute unless entity @a[tag=cuju.holder] run kill @e[type=marker,tag=cuju.arrow.trail]
+execute unless entity @a[tag=cuju.holder] run kill @s
+execute unless entity @a[tag=cuju.holder] run return 0
 # 先判定是否处于球门范围
 function minecraft:ballgame/cuju/arrow/check_goal
 execute if entity @s[tag=cuju.goalhit.red] if score cuju.lastteam board matches 1 run return run function minecraft:ballgame/cuju/score/a

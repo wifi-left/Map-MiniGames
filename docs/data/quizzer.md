@@ -3,7 +3,7 @@
 > 正确性与免责声明：[docs/DISCLAIMER.md](../DISCLAIMER.md)
 
 > 数据文件：`docs/data/quizzer.md`（对应玩法文档：[`docs/games/quizzer.md`](../games/quizzer.md)）
-> 更新时间：2026-12-18
+> 更新时间：2026-12-28
 > 题量：110 道 MC 题（90 道原版冷门机制题 + 20 道本地图常识题，MC-001~MC-090 + MAP-001~MAP-020）+ 40 道外部 AI 单选题（AI-xxx）。
 
 ## 元数据与约束
@@ -1389,8 +1389,8 @@
 - **每场开始**：`quizzer/reset` 清理展示实体、掉落物、回答物品、旧档案 marker（`data.name` 保存玩家名）、玩家临时标签/计分、`storage quizzer:cur/state/temp` 与运行时板值（保留 `quizzer.play` 与配置）。
 - **每题开始**：`round/apply_core` 随机选择选项排列（`state/shuffle` → `shuffle_0..23`）并重算正确答案位置，重置 `answered`/`ans`/`qscore`、清理并发放四件回答物品、计算阈值与最高分；`round/apply` 再刷新展示与播报。
 - **每题结算**：清除全部回答物品、展示答案与解析、反馈每人结果；5 秒后下一题。
-- **整场结束**：`over/over` 归档在线参与者总分并计算排名；`over/tp` 触发派对下一局、非派对成员回等候区，再调用 `cleanup/all` 清理全部状态。
-- **玩家离场**：`player:cleartags` 在 `quizzer.state` 2..99 且玩家带 `quizzer.play` 时调用 `quizzer/leave` 归档并移除参与标签；随后清理四件回答物品、`quizzer.play/quizzer.answered` 标签与 `quizzer.idx/total/ans/qscore/rank` 计分项。
+- **整场结束**：`over/over` 归档在线参与者总分（离场/掉线档案已由 `answer/commit` 每次提交时同步）并按档案 marker 计算排名；`over/tp` 触发派对下一局、非派对成员回等候区，再调用 `cleanup/all` 清理全部状态。
+- **玩家离场/掉线**：流程各函数只统计仍在线（`@a`）的 `quizzer.play` 参与者；每次提交答案已在 `answer/commit` 把总分同步到档案 marker，离场/掉线后不再计入 `resp.active/done`、不再补发回答物品或反馈，不会卡住本题结算与最终结算，档案 marker 继续参与最终排名。`player:cleartags` 仅按 fallback 清理玩家标签与计分（玩家回大厅/掉线重连时不调用任何游戏函数）。
 - **重载**：`map_main/setup` 只 `add` 计分项不 `remove quizzer.*`；`quizzer/setup` 只补默认配置，保留进行中对局；每次 reload 重新加载题库。
 - **宏与数据生成**：核心函数（除 `debug/show`、`debug/set_count`）不使用 macro；题库与索引/档案分发函数由 `debug/scripts/gen_quizzer_bank.py` 自动生成（`bank/load_*.mcfunction`、`bank/select`、`state/check_dup`、`state/archive_self`、`state/read_rank_self`、`state/shuffle` 与 `state/shuffle_0..23`；当前共 123 个函数文件）。
 - **静态自检**：`python debug/scripts/quizzer_check.py datapacks` 校验接入点、题库/抽题/物品/计分/展示/排名/清理/调试与文件编码。

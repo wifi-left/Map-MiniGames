@@ -1,4 +1,6 @@
 function minecraft:blaze/during/tag_blaze_players
+# 离场/掉线玩家清理先于据点/陷阱/弹幕刷新，避免其遗留放置物再作用一次
+function minecraft:blaze/owner/tick
 execute if score blaze.state state matches 2..10 run function minecraft:blaze/point
 execute if score blaze.state state matches 1..11 if score blaze.time board matches 1.. run scoreboard players remove blaze.time board 1
 execute if score blaze.state state matches 1.. if score blaze.time board matches 0 run function minecraft:blaze/during/timeout

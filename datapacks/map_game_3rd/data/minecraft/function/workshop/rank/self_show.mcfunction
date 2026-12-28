@@ -5,7 +5,7 @@ execute unless entity @s[tag=workshop.played] run return run tellraw @s ["§7你
 tag @s add workshop.selftag
 scoreboard players operation workshop.find.idx board = @s workshop.idx
 scoreboard players set @s workshop.rank 0
-execute in minecraft:overworld as @e[tag=workshop.archive] if score @s workshop.idx = workshop.find.idx board run function workshop/rank/copy_to_self
+execute in minecraft:overworld as @e[tag=workshop.archive,tag=!workshop.pending] if score @s workshop.idx = workshop.find.idx board run function workshop/rank/copy_to_self
 tag @s remove workshop.selftag
 execute unless score @s workshop.rank matches 1.. run return run tellraw @s ["§7暂无成绩。"]
 

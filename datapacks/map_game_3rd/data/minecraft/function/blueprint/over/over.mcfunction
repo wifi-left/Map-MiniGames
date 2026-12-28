@@ -8,6 +8,9 @@ schedule clear minecraft:blueprint/over/tp
 # 若强制结算时仍有波次玩家：归档并清物品
 execute as @a[tag=blueprint.wave] run function blueprint/over/archive_wave
 
+# 所有档案标记为不在场（含此前已离场/掉线的档案）
+execute in minecraft:overworld as @e[tag=blueprint.archive] run scoreboard players set @s blueprint.active 0
+
 # 同时清空全部 16 个建造台的建筑区与参考区
 function blueprint/station/clear_all
 function blueprint/item/kill_drops

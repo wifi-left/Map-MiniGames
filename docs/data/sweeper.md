@@ -79,7 +79,7 @@
 - 刷怪蛋使用后会被消耗：`tick/play` 每 tick 对当前玩家调用 `item/ensure`，检查快捷栏 0/1 格并自动补发缺失的揭开/标记刷怪蛋（同时清除错位副本，避免重复堆积）。
 - 右键棋盘格生成对应 marker 实体；tick 读取 marker 位置，按 3D 距离 `<=1.3` 选取唯一格子 marker 执行揭开/标记（顶面点击在格子上方 1 格、侧面点击在相邻格，相邻非活跃格距离约 1.414 不命中），随后清除所有交互 marker。
 - 无效操作（如揭已揭开格、揭旗格、在已揭开格插旗）只提示、不扣分。
-- **说明书**：开局准备阶段每位参与者获得一本《方块扫雷指南》（`written_book`，快捷栏第 9 格 `hotbar.8`，`custom_data={sweeper_guide:1}`），右键可阅读玩法/工具/外观/计分说明；发放操作工具时保留说明书，清场与 `player:cleartags` 时统一清除。
+- **说明书**：开局准备阶段每位参与者获得一本《方块扫雷指南》（`written_book`，快捷栏第 9 格 `hotbar.8`，`custom_data={sweeper_guide:1}`），右键可阅读玩法/工具/外观/计分说明；发放操作工具时保留说明书，清场时由 `item/clear_all` 统一清除（`player:cleartags` 仅清理标签与计分项，物品由返回大厅清包兜底）。
 - 冒险模式下玩家不可破坏方块、不可随意放置；重置时清理所有 marker、展示实体并填充棋盘为 `pale_oak_log`。
 - 隐藏状态（每格）存储在格子 marker 实体标签与计分项中：`sweeper.cell`、`sweeper.mine`、`sweeper.rev`、`sweeper.flag`、`sweeper.zero`、`sweeper.exp`；周围雷数存 `sweeper.adj`。**本模块不使用 macro。**
 
@@ -100,7 +100,7 @@
 2. 至少 1 名冒险模式玩家可点击开始牌（受现有管理员可开始校验）；若对局进行中点击开始牌，按现有约定转为旁观/提示。
 3. 开局后所有人在 `(-452, -61, 275)` 面向 `(0, 0)`；5 秒准备后按随机顺序每回合仅当前玩家冒险模式操作，其余玩家旁观模式同位置观看。
 4. 每回合踩雷/超时/揭开全部安全格结束（踩雷时棋盘上全部雷格换成 `redstone_block` 显示所有雷位）；回合切换前约 3 秒过渡并展示下一位，过渡阶段保留本回合结束时的棋盘画面；下一位正式开始时再清 air、按档位恢复棋盘并重新布雷；每人完成设置回合数（1/2/3）后整场结算。
-5. **退出/掉线不监听、不缓存状态**：中途离场或掉线不做特殊档案处理；`player:cleartags` 只做普通玩家标签/计分/操作物品清理；整场结束 `cleanup_all` 统一删除所有档案 marker、格子 marker、展示实体与残留状态。
+5. **退出/掉线不监听、不缓存状态**：中途离场或掉线不做特殊档案处理；当前回合玩家离场/掉线时由 `tick/play` 检测并立即结束其回合并轮转下一位；`player:cleartags` 只清理普通玩家标签与计分项（不处理物品，工具/说明书由返回大厅清包兜底）；整场结束 `cleanup_all` 统一删除所有档案 marker、格子 marker、展示实体与残留状态。
 6. 整场结束展示前 5 名与在线参与者自己的名次/累计分/总用时，5 秒后回等候大厅（派对模式触发下一局）。
 
 ## 六、配置键
@@ -125,7 +125,7 @@
   /function dev/temp/sweeper_team
   ```
 - 队伍属性：`friendlyFire false`、`collisionRule never`、颜色 `aqua`、前缀 `[G] 方块扫雷 | `。
-- 玩家跨 tick 标签与计分项：`sweeper.play`、`sweeper.current`、`sweeper.self`、`sweeper.idx`、`sweeper.rank`、`sweeper.total`、`sweeper.time`；均在 `player:cleartags` 与 `cleanup_all` 中清理；说明书（`sweeper_guide:1`）同样由 `item/clear_all` 与 `player:cleartags` 清理。
+- 玩家跨 tick 标签与计分项：`sweeper.play`、`sweeper.current`、`sweeper.self`、`sweeper.idx`、`sweeper.rank`、`sweeper.total`、`sweeper.time`；均在 `player:cleartags` 与 `cleanup_all` 中清理；操作工具与说明书（`sweeper_tool:1/2`、`sweeper_guide:1`）由 `item/clear_all` / `item/clear_self` 清理，玩家返回大厅时由大厅清包兜底。
 - 本游戏无生物计分板项；格子/档案/交互 marker 与数字 text_display 在整场结束/重置时清理。
 
 ## 八、调试入口

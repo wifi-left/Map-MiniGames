@@ -101,8 +101,7 @@ MiniGames/
 ├─ abort.mcfunction         # 无人可开局时中止
 ├─ sign/                    # 设置告示牌函数（时间、模式等）
 ├─ debug/                   # help / status / set_* / force_over / reset …
-├─ 玩法子目录/              # 采集、战斗、节点等
-└─ leave.mcfunction         # （可选）中途离场清理，由 player:cleartags 调用
+└─ 玩法子目录/              # 采集、战斗、节点等
 ```
 
 > **`tick` 和 `second` 不会自动生效**：还要在 `map_main/main.mcfunction` 加一行 `tick` 调用，并在 `map_main/seconds/<1-4>.mcfunction` 里挑一个加一行 `second` 调用（见第 4 节第 2、3 条）。`seconds/1`~`4` 各每秒跑一次，放哪个都行。
@@ -138,15 +137,14 @@ MiniGames/
    ```
    - `state_var` 必须是新版可用的状态项（`<gameid>.state state`），否则派对会以为游戏没结束。
    - 若游戏有多种模式，拆成两个条目，用 `start_func` 先 `scoreboard players set <gameid>.mode board 0/1` 再 join/trystart（参考 finder 的两条：`收集类游戏·彩蛋猎人` / `收集类游戏·采蜜大作战`）。
-6. **中途离场清理** `datapacks/utils/data/player/function/cleartags.mcfunction`：
-   为中转退出/回大厅的玩家加：
+6. **玩家残留数据清理** `datapacks/utils/data/player/function/cleartags.mcfunction`：
+   `cleartags` 仅作为掉线后回到服务器的 fallback，只登记玩家标签、计分项与进度；**禁止调用任何游戏流程函数（如 `<gameid>/leave`），不放物品、药水效果清理**。所有跨 tick 保留的玩家标签、计分项、进度都要登记（ADR-0003）：
    ```mcfunction
-   execute if score <gameid>.state state matches 1..99 if entity @s[tag=<gameid>.play] run function minecraft:<gameid>/leave
    tag @s remove <gameid>.play
    scoreboard players reset @s <gameid>.xxx
    advancement revoke @s only <gameid>/xxx
    ```
-   所有跨 tick 保留的玩家标签、计分项、进度都要登记（ADR-0003）。
+   中途离场/掉线的对局状态需要各游戏流程自行修复，不能依赖 `cleartags` 触发游戏函数。
 7. **队伍**（若需要）：在 `datapacks/develop/data/minecraft/function/dev/temp/<gameid>_team.mcfunction` 新建创建函数：
    ```mcfunction
    team add <gameid>

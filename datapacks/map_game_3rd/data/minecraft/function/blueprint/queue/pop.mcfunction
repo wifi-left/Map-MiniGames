@@ -9,6 +9,7 @@ execute as @a[tag=blueprint.queued] if score @s blueprint.q = blueprint.qhead bo
 scoreboard players add blueprint.qhead board 1
 
 execute unless entity @a[tag=blueprint.pick] run return run function blueprint/queue/pop
+execute as @a[tag=blueprint.pick,limit=1] run scoreboard players operation @s blueprint.slot = blueprint.assign.slot board
 execute as @a[tag=blueprint.pick,limit=1] run function blueprint/wave/prepare_player
 tag @a[tag=blueprint.pick] remove blueprint.pick
 scoreboard players add blueprint.assign.slot board 1

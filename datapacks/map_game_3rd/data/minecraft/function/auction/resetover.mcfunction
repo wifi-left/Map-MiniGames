@@ -33,6 +33,11 @@ scoreboard players set auction.alloc board 0
 function minecraft:auction/state/expand_players
 execute as @a[tag=auction.play] run function minecraft:auction/state/init_player_entry
 
+# 为上场玩家建立档案 marker（离场/掉线后仍参与最终排名），并强制加载档案与场地所在区块
+execute in minecraft:overworld run forceload add -452 376 -452 376
+execute in minecraft:overworld run kill @e[tag=auction.marker]
+execute as @a[tag=auction.play] run function minecraft:auction/state/create_marker
+
 # 展示台与准备阶段
 function minecraft:auction/display/create
 function minecraft:auction/display/prepare

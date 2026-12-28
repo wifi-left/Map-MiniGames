@@ -7,6 +7,8 @@ execute as @a[team=ballgame,gamemode=adventure,tag=cuju.player] unless items ent
 execute as @e[type=interaction,tag=cuju.ball.interact] at @s run tp @s @e[type=armor_stand,tag=cuju.ball,limit=1,sort=nearest]
 # 新射出的箭矢：标记并让持弓者失去持弓
 execute as @e[type=arrow,x=960,y=-70,z=-235,dx=50,dy=100,dz=130,tag=!cuju.arrow] at @s run function minecraft:ballgame/cuju/arrow/claim_new
+# 持球者离场/掉线：无在线持球者时回收无主箭矢/轨迹与抢断临时状态（不依赖离场玩家标签或物品）
+function minecraft:ballgame/cuju/leave
 # 清理掉落的蹴鞠弓/箭
 execute in overworld run kill @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{cuju_bow:1}}}}]
 execute in overworld run kill @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{cuju_arrow:1}}}}]

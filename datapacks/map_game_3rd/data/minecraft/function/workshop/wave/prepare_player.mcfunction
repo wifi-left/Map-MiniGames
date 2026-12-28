@@ -10,6 +10,8 @@ scoreboard players set @s workshop.done 0
 scoreboard players set @s workshop.score 0
 scoreboard players set @s workshop.time 0
 scoreboard players set @s workshop.cd 0
+# 提前建立档案 marker（pending）：离场/掉线时据此复位展示并清理工坊
+execute unless score @s workshop.idx matches 1.. run function workshop/archive/create
 clear @s
 effect clear @s
 recipe take @s *

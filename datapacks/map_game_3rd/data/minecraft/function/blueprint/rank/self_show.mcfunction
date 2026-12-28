@@ -1,11 +1,12 @@
 ##
 ## 蓝图筑造：向在线玩家输出自己的名次/完成数/用时（执行者为玩家）
 ##
+# 仅已完成正式上场（played 且非 pending 档案）的玩家计入成绩
 execute unless entity @s[tag=blueprint.played] run return run tellraw @s ["§7你尚未上场，正在等待下一波。"]
 tag @s add blueprint.selftag
 scoreboard players operation blueprint.find.idx board = @s blueprint.idx
 scoreboard players set @s blueprint.rank 0
-execute in minecraft:overworld as @e[tag=blueprint.archive] if score @s blueprint.idx = blueprint.find.idx board run function blueprint/rank/copy_to_self
+execute in minecraft:overworld as @e[tag=blueprint.archive,tag=!blueprint.pending] if score @s blueprint.idx = blueprint.find.idx board run function blueprint/rank/copy_to_self
 tag @s remove blueprint.selftag
 execute unless score @s blueprint.rank matches 1.. run return run tellraw @s ["§7暂无成绩。"]
 

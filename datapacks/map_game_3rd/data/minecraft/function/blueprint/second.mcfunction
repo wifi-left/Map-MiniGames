@@ -7,7 +7,7 @@ execute unless score blueprint.state state matches 1..100 run return 0
 effect give @a[team=blueprint] minecraft:resistance 2 25 true
 effect give @a[team=blueprint,gamemode=adventure] minecraft:haste 2 3 true
 effect give @a[team=blueprint,gamemode=adventure] minecraft:jump_boost 2 4 true
-execute if score blueprint.state state matches 3 as @a[tag=blueprint.wave] run function blueprint/tick/prune
+# 掉线/离场对账已在 blueprint/tick 中每 tick 处理（准备/过渡 reconcile，波次 tick/play）
 execute if score blueprint.state state matches 3 as @a[team=blueprint,gamemode=adventure] run function blueprint/station/overflow_self
 
 # 换算显示秒数（向上取整）

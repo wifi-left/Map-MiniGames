@@ -20,6 +20,9 @@ execute if entity @a[tag=gemheist.clicker,tag=gemheist.carry.stolen] run scorebo
 execute if entity @a[tag=gemheist.clicker] run scoreboard players set @e[type=interaction,tag=gemheist.gem.new,limit=1] board 0
 execute if entity @a[tag=gemheist.clicker] run tag @e[tag=gemheist.gem.new] remove gemheist.gem.new
 
+## 丢弃赃物时先移除玩家名下的追踪 marker（地面宝石已记录来源槽位）
+execute as @a[tag=gemheist.clicker,tag=gemheist.carry.stolen] run function minecraft:gemheist/gem/stolen_untrack
+
 ## 清除丢弃者携带状态并删除丢弃出的宝石物品
 execute if entity @a[tag=gemheist.clicker] run tag @a[tag=gemheist.clicker] remove gemheist.carry
 execute if entity @a[tag=gemheist.clicker] run tag @a[tag=gemheist.clicker] remove gemheist.carry.stolen

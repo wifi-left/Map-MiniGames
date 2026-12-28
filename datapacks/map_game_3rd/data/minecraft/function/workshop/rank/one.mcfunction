@@ -3,7 +3,7 @@
 ##
 tag @s add workshop.currank
 scoreboard players set workshop.rank.cnt board 0
-execute in minecraft:overworld as @e[tag=workshop.archive] run function workshop/rank/cmp
+execute in minecraft:overworld as @e[tag=workshop.archive,tag=!workshop.pending] run function workshop/rank/cmp
 scoreboard players operation @s workshop.rank = workshop.rank.cnt board
 scoreboard players add @s workshop.rank 1
 tag @s remove workshop.currank

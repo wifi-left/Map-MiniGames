@@ -1,3 +1,5 @@
+# 按在线追踪 marker 检测离场/掉线玩家，并立即清理其遗留的放置物、弹幕与苦力怕
+function minecraft:blaze/owner/tick
 function minecraft:blaze/point_detect
 execute if block 54 -24 396 minecraft:lever[powered=false] if block 54 -25 402 minecraft:waxed_oxidized_copper_bars run function minecraft:blaze/during/bg/door_a_open
 execute if block 54 -24 396 minecraft:lever[powered=true] unless block 54 -25 402 minecraft:waxed_oxidized_copper_bars run function minecraft:blaze/during/bg/door_a_close

@@ -1,0 +1,47 @@
+{
+    "criteria": {
+        "hurt": {
+            "trigger": "minecraft:entity_hurt_player",
+            "conditions": {
+                "damage": {
+                    "source_entity": {
+                        "entity_type": "player",
+                        "entity_tags": {
+                            "any_of": [
+                                "tail_tag.play"
+                            ]
+                        }
+                    },
+                    "type": {
+                        "tags": [
+                            {
+                                "expected": false,
+                                "id": "force_damage"
+                            }
+                        ]
+                    }
+                },
+                "player": {
+                    "type": "entity_properties",
+                    "entity": "this",
+                    "predicate": {
+                        "entity_tags": {
+                            "any_of": [
+                                "tail_tag.play"
+                            ]
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "requirements": [
+        [
+            "hurt"
+        ]
+    ],
+    "rewards": {
+        "function": "tail_tag/adv/hit_vic"
+    },
+    "sends_telemetry_event": false
+}

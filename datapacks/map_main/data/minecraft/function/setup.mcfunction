@@ -471,3 +471,6 @@ function minecraft:sunward/setup
 
 # ===== 激流回旋（riptide）：仅使用公共 state / board / number，不新增 riptide.* 计分项 =====
 function minecraft:riptide/setup
+
+# ===== 抢尾巴（tail_tag）：仅使用公共 state / board / number，不新增计分项 =====
+function minecraft:tail_tag/setup

@@ -2,7 +2,8 @@
 ## 读条被击倒打断：通知被偷队
 execute if entity @s[tag=gemheist.channel] run function minecraft:gemheist/steal/interrupt_knockdown_pre
 
-## 掉落携带的宝石
+## 掉落携带的宝石（先移除赃物追踪 marker，地面宝石由自身记录来源槽位）
+execute if entity @s[tag=gemheist.carry.stolen] run function minecraft:gemheist/gem/stolen_untrack
 execute if entity @s[tag=gemheist.carry] run function minecraft:gemheist/gem/drop_token
 
 ## 击杀提示（击杀者与全场）

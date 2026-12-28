@@ -42,6 +42,7 @@
   - 未完成人数为 0 → 立即 `over/over` 结算；
   - 已完成 3 人（`car.finish.count >= 3`）或只剩 1 人未完成（`car.unfinished == 1`）且剩余 >30 秒 → 缩短为 30 秒。
 - 结算时未完赛玩家名次从 `car.finish.count + 1` 开始分配。
+- 离场/掉线：`/trigger hub` 时大厅切换队伍并清物品/效果，`player:cleartags` 兜底清 `car.*` 标签/计分/进度；掉线者下一 tick 起不在 `@a` 中。`tick` 每 tick 在预备/倒计时/比赛阶段清理无 `@a[team=car.play,gamemode=adventure]` 乘坐的 `car.vehicle` 与失去载具的 `car.visual`；状态 2..3 无在线 `team=car.play` 或状态 4 无冒险参赛者时立即提前结算。
 
 ## 玩家计分项
 

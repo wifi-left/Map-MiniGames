@@ -8,6 +8,9 @@ schedule clear minecraft:workshop/over/tp
 # 若强制结算时仍有波次玩家：归档并清物品
 execute as @a[tag=workshop.wave] run function workshop/over/archive_wave
 
+# 所有档案标记为不在场（含此前已离场/掉线的档案）
+execute in minecraft:overworld as @e[tag=workshop.archive] run scoreboard players set @s workshop.active 0
+
 # 清理全部 16 间工坊并重置展示实体
 function workshop/station/reset_all
 function workshop/display/spawn_all

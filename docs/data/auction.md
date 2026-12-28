@@ -3,7 +3,7 @@
 > 正确性与免责声明：[docs/DISCLAIMER.md](../DISCLAIMER.md)
 
 > 数据文件：`docs/data/auction.md`（对应玩法文档：`docs/games/auction.md`）
-> 更新时间：2026-12-18
+> 更新时间：2026-12-28
 
 ## 一、基础配置（默认值，可在实现中集中配置/告示牌调整）
 
@@ -137,7 +137,14 @@
 | X-M-02 | 神话 | 海洋之心 | `minecraft:heart_of_the_sea` | 120 |
 | X-M-03 | 神话 | 追溯指针 | `minecraft:recovery_compass` | 112 |
 
-## 三、校验规则
+## 三、状态与离场/掉线档案
+
+- **档案存储**：`storage auction:state players` 按开局分配的 `auction.idx` 保存每位上场玩家的档案（`u0..u3` 为 UUID 四段、`gold` 金币、`wins` 拍得件数、`rank` 预留）；`resetover` 初始化，`flow/deal` 成交后经 `state/winner_update` → `state/entry_snapshot` 同步，`over/over` 再刷新在线参与者。
+- **档案 marker**：`resetover` 在 overworld `(-452, -44, 376)` 为每位参与者生成 `minecraft:marker`（`Tags:["auction.marker"]`，`data.name` 保存玩家名，计分板 `auction.idx/gold/wins/rank`）；`state/snapshot` 把在线玩家金币/拍得件数同时写入存储与同 `idx` 的 marker。离场/掉线者的 marker 保留，最终排名（前 5 名与个人名次）按全部 marker 计算，因此仍参与最终排名。
+- **流程修复**：`auction/tick_round` 在 `state 3` 每 tick 调 `flow/check`，只依据仍在场的 `@a[tag=auction.in]` 重新判定：最高出价者不在场 → `flow/clear_high` 重新起拍；仅剩最高出价者 → `flow/deal`；无人在场 → `flow/void`。不读取离场玩家标签或 `auction.gold/idx` 计分（可被 `player:cleartags` 清理或离线无法访问）。
+- **清理**：`reset`/`abort`/`over/tp` 删除全部 `auction.marker` 并移除区块强制加载（档案与场地所在区块 `-452 376`）；`over/tp` 同时清理玩家标签与计分。
+
+## 四、校验规则
 
 - 每档价值均在对应区间内（普通 10~25、稀有 26~45、史诗 46~70、传说 71~100、神话 101~150）。
 - 每个「类别 × 稀有度」组合恰好 3 件物品，共 75 件；物品 ID 均不重复。

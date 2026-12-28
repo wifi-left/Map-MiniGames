@@ -59,8 +59,8 @@
 - 地雷爆炸阳光上限（`tower/act_mine` + `reward/sun`）：爆炸期间启用 `#sunward.mineactive temp=1`，预算 `#sunward.minebudget temp = sunward.dcfg.cost.5 × 4 / 5`（地雷最新价格的 80%）；伤害转化与击杀奖励统一经 `reward/sun` 扣减预算，单次爆炸合计最多获得当前造价 80% 的阳光（当前造价 150，上限 120）。
 - 攻击装置/核心奖励（`tower/damage_taken` / `core/damage`）：进攻方对装置累计每实际扣血 10 点 +3 腐化能量，对核心每实际扣血 5 点 +3 腐化能量；摧毁装置额外 +10。
 - 队伍显示（`game/hud` → `macro/actionbar`）：行动栏按 `sunward.red` / `sunward.blue` 分别写入 `红队`（red）/`蓝队`（blue）并渲染完整行动栏，显示队伍、轮次、倒计时、双方资源与核心血量。
-- 队伍胸甲（`player/prepare` → `player/team_chestplate`）：红队 `dyed_color=16711680` / 蓝队 `dyed_color=255` 的 `leather_chestplate`，带 `unbreakable={}` 与 `enchantments={"minecraft:binding_curse":1s}`，并通过 `attribute_modifiers` 提供 `attack_damage -1 (add_multiplied_base)`（攻击伤害 -100%）与 `armor +3`；不再对玩家执行 `/attribute`，`sunward/leave` 与 `cleanup/players` 负责清空该胸甲槽位。
-- 经验等级显示（`game/hud` → `macro/xp`）：每秒（及每轮开始）把防守方玩家经验等级设为 `sunward.sun`、进攻方玩家设为 `sunward.corrupt`，并把经验条进度清零（`experience set @s 0 points`）；`over/over`、`leave`、`cleanup/players` 将参与者经验等级与进度归零。
+- 队伍胸甲（`player/prepare` → `player/team_chestplate`）：红队 `dyed_color=16711680` / 蓝队 `dyed_color=255` 的 `leather_chestplate`，带 `unbreakable={}` 与 `enchantments={"minecraft:binding_curse":1s}`，并通过 `attribute_modifiers` 提供 `attack_damage -1 (add_multiplied_base)`（攻击伤害 -100%）与 `armor +3`；不再对玩家执行 `/attribute`，`cleanup/players`（`over/tp`、`abort` 等）负责清空该胸甲槽位；中途 `/trigger hub` 由大厅 `clear` 清空。
+- 经验等级显示（`game/hud` → `macro/xp`）：每秒（及每轮开始）把防守方玩家经验等级设为 `sunward.sun`、进攻方玩家设为 `sunward.corrupt`，并把经验条进度清零（`experience set @s 0 points`）；`over/over`、`cleanup/players` 将参与者经验等级与进度归零；`/trigger hub` 由 `player:cleartags` 的 `sunward` 段兜底归零。
 - 对核心累计伤害奖励（`core/damage`）：写入 `sunward.atk.acc board`，每累计满 5 → `sunward.corrupt += 3` 并扣回 5 点已结算伤害；实际伤害不超过核心剩余生命。
 - 对装置累计伤害奖励（`tower/damage_taken`）：实际伤害（不超过装置剩余生命）写入 `sunward.atk.devacc board`，每累计满 10 → `sunward.corrupt += 3` 并扣回 10 点已结算伤害（`#sunward.deal/#sunward.dq/#sunward.dbonus/#sunward.dconsume temp`）。
 - 防守方伤害转化阳光：`zombie/take_damage` 将护盾吸收 + 实际扣除生命写入 `sunward.def.acc board`，每累计满 5 → `sunward.sun += 1` 并扣回 5；每轮开始归零。
@@ -152,7 +152,7 @@
 | `sunward.def.acc board` | 防守方伤害转化阳光累计余数（每 5 伤害 +1 阳光，每轮清零） |
 | `sunward.zcount board` | 当前僵尸/Boss 数量 |
 
-- HUD（`game/hud`）：BossBar `minecraft:sunward` 每秒设置 max/value/players，标题显示“第 x/2 轮 · ⏱剩余秒 · 核心 hp/max · ☀防守 sun · ☠进攻 corrupt”；`style` 为 `notched_10`；颜色按 `hp×10` 与 `max×3 / max×6` 比较变为红/黄/绿。`over/over`、`over/tp`、`cleanup/players` 使用 `bossbar set minecraft:sunward players` 清空显示玩家，`leave` 重新设置剩余参与者列表，避免游戏结束后再次显示。
+- HUD（`game/hud`）：BossBar `minecraft:sunward` 每秒设置 max/value/players，标题显示“第 x/2 轮 · ⏱剩余秒 · 核心 hp/max · ☀防守 sun · ☠进攻 corrupt”；`style` 为 `notched_10`；颜色按 `hp×10` 与 `max×3 / max×6` 比较变为红/黄/绿。`over/over`、`over/tp`、`cleanup/players` 使用 `bossbar set minecraft:sunward players` 清空显示玩家；`sunward/tick` 每 tick（准备/战斗阶段）与 `game/hud` 每秒用 `@a[tag=sunward.play]` 刷新当前可见参与者列表，中途离场/掉线玩家会自动移出，避免结束后或离场后残留。
 
 - 提前结束（`game/check_teams`，`tick` 在准备/战斗阶段每 tick 调用）：任一队无 `@a[tag=sunward.play,tag=sunward.red]` 或 `@a[tag=sunward.play,tag=sunward.blue]` 即调用 `over/over`；`over/over` 判定仅剩红队→`winner=1`、仅剩蓝队→`winner=2`，双方都在/都无人时按常规 `game/decide_winner`。仍走 `over/over` 完整流程（派对 `win_score` 得分、`over/tp` 5 秒后 `next_game_trigger` 返回/进入下一局、清理与重入），保持小游戏派对兼容。
 - 掉落物清理：`second_playing` 与 `cleanup/world` 仅清理场地盒 `x=-677,y=-49,z=31,dx=58,dy=30,dz=110`、等候大厅 `x=-646,y=-42,z=14,distance=..12`、以及参与者 `distance=..8` 内的 `type=item`，不做全局 `kill @e[type=item]`。
@@ -166,7 +166,7 @@
 - 临时玩家标签：`sunward.clicker`（每次交互解析后清理；`cleartags` 兜底清理）。
 - 僵尸：`sunward.zombie`；路线 2 分支：`sunward.br.e` / `sunward.br.w`；临时选择：`sunward.z.hit`、`sunward.z.tgt`。
 - 塔位/装置/展示/核心：`sunward.site`、`sunward.device`、`sunward.device.disp`、`sunward.device.txt`、`sunward.core`、`sunward.core.disp`、`sunward.core.txt`、`sunward.zone`；临时：`sunward.dev.sel`、`sunward.damaged`。
-- 清理：`round/begin`、`round/end`、`over/over`、`over/tp`、`abort`、`debug/reset` 调用 `cleanup/world`；`cleanup/world` / `second_playing` 额外局部清理场地内残留 `slime`/`magma_cube`；`over/tp`/`cleanup/players` 清空玩家物品/标签/计分/效果/胸甲；`cleartags` 在玩家离开时调用 `leave` 并兜底清理全部本游戏标签与计分项。
+- 清理：`round/begin`、`round/end`、`over/over`、`over/tp`、`abort`、`debug/reset` 调用 `cleanup/world`；`cleanup/world` / `second_playing` 额外局部清理场地内残留 `slime`/`magma_cube`；`over/tp`/`cleanup/players` 清空玩家物品/标签/计分/效果/胸甲；`player:cleartags` 仅兜底清理本游戏玩家标签、计分与经验（不再调用任何游戏流程函数），中途离场/掉线的对局状态由 `tick`、`game/check_teams` 与结束后 `cleanup/players` 自行修复。
 - 僵尸状态数据（实体 NBT，路径 `data.sunward.<字段>`）：`zvuln`（易伤 %）、`zvulnt`（易伤剩余 tick）、`zstun`（眩晕剩余 tick）、`zshield`（护盾值）、`zboost`（冲锋剩余 tick）、`zrevive`（重生精英是否已复活）。
 
 ## 玩家物品（`items/give_def` / `items/give_atk`）

@@ -25,6 +25,7 @@ data modify storage minecraft:temp random_games_all.games append value {id:59,na
 data modify storage minecraft:temp random_games_all.games append value {id:60,name:"\u00a7b兽圈争霸",prefix:"[休闲游戏]",desc:"2 队对抗两阶段！阶段一拿击退武器把怪物打进自家兽圈捕获（蓝=绿宝石块、红=金块）；阶段二释放捕获怪在竞技场原版互殴，最后存活的一方获胜！",state_var:"ranch.state state",start_func:["execute as @a[team=play.total] run function ranch/join","function ranch/trystart"]}
 data modify storage minecraft:temp random_games_all.games append value {id:61,name:"\u00a7b幽匿潜行",prefix:"[休闲游戏]",desc:"在深暗之域潜行收集 3 颗宝石并返回起点逃离！小心尖啸体累计 3 次后召唤的监守者；物资箱提供雪球、冰球、火焰弹、风弹与反击铁剑；死亡会掉落全部宝石并在起点复活。",state_var:"sculk.state state",start_func:["execute as @a[team=play.total] run function sculk/join","function sculk/trystart"]}
 data modify storage minecraft:temp random_games_all.games append value {id:62,name:"§b掉落",prefix:"[休闲游戏]",desc:"从顶部 8 个出生点自由跳下，抢占 21×21 水池！落入水格得 1 分并染成你的颜色，落入方块/已有羊毛/池外不加分并立即回顶；限时内个人得分最高者获胜！",state_var:"platform_drop.state state",start_func:["execute as @a[team=play.total] run function platform_drop/join","function platform_drop/trystart"]}
+data modify storage minecraft:temp random_games_all.games append value {id:68,name:"§b抢尾巴",prefix:"[休闲游戏]",desc:"全员开局持有 1 条尾巴！左键攻击持尾玩家即可抢走尾巴，被抢者获得 2 秒保护；持尾每秒 +1 分，限时结束时按持有尾巴累计时间排名！",state_var:"tail_tag.state state",start_func:["execute as @a[team=play.total] run function tail_tag/join","function tail_tag/trystart"]}
 
 data modify storage minecraft:temp random_games_all.games append value {id:49,name:"\u00a7d方块竞速",prefix:"[策略游戏]",desc:"挖掘，合成，找到一条最高效的路径抵达终点！",state_var:"blockrace.state state",start_func:["execute as @a[team=play.total] run function blockrace/join","execute in airworld run function blockrace/trystart"]}
 data modify storage minecraft:temp random_games_all.games append value {id:50,name:"\u00a7e谢幕者胜",prefix:"[策略游戏]",desc:"第一个谢幕（在游戏中死亡）的获胜！",state_var:"firstoutwins.state state",start_func:["execute as @a[team=play.total] run function firstoutwins/join","execute in airworld run function firstoutwins/trystart"]}
@@ -49,6 +50,8 @@ data modify storage minecraft:temp random_games_all.games append value {id:67,na
 
 
 data modify storage minecraft:temp random_games_all.games append value {id:66,name:"§b阳光守卫战",prefix:"[策略游戏]",desc:"2 队 2 轮攻防互换的塔防对战：防守方用阳光在塔位放置装置保护核心，进攻方用腐化能量召唤僵尸推进！",state_var:"sunward.state state",start_func:["execute as @a[team=play.total] run function sunward/join","function sunward/trystart"]}
+
+data modify storage minecraft:temp random_games_all.games append value {id:25,name:"\u00a7b赛车",prefix:"[休闲游戏]",desc:"道具障碍竞速！\n驾驶赛车冲过检查点，抢先完成圈数！",state_var:"car.state state",start_func:["execute as @a[team=play.total] run function minecraft:car_race/join","function car_race/trystart"]}
 
 data modify storage minecraft:temp random_games_all.games append value {id:39,name:"\u00a7a建筑猜猜乐",prefix:"[建筑游戏]",desc:"通过建筑，让别人知道你的词汇是什么。",state_var:"build_guess.state state",start_func:["execute as @a[team=play.total] run function build_guess/join","execute in minecraft:parkourworld run function build_guess/trystart"]}
 data modify storage minecraft:temp random_games_all.games append value {id:46,name:"\u00a7d1、2、3，木头人",prefix:"[跑酷游戏]",desc:"跑到终点。但在鬼说“不许动”的时候停下。",state_var:"mutouren.state state",start_func:["execute as @a[team=play.total] run function mutouren/join","execute in airworld run function mutouren/trystart"]}
@@ -82,8 +85,6 @@ data modify storage minecraft:temp random_games_all.games append value {id:19,na
 data modify storage minecraft:temp random_games_all.games append value {id:12,name:"\u00a7b冬泳怪鸽",prefix:"[人多不推荐]",desc:"咕咕咕咕咕~\n不适合太多人游玩\n建议游玩人数：少于6人",state_var:"pw.state state",start_func:["execute as @a[team=play.total] run function poolwar/join","function poolwar/teststart"]}
 data modify storage minecraft:temp random_games_all.games append value {id:10,name:"\u00a7d高尔夫游戏",prefix:"[人多不推荐]",desc:"Ping, Pong!\n不适合多人游玩\n适合1~3人的时候游戏",state_var:"golf.state state",start_func:["execute as @a[team=play.total] run function golf/join","function golf/trystart"]}
 data modify storage minecraft:temp random_games_all.games append value {id:13,name:"\u00a7f拆弹专家",prefix:"[人多不推荐]",desc:"Sisisii~ Boooooom!\n不适合多人游玩\n适合1~3人的时候游戏",state_var:"boom.state state",start_func:["execute as @a[team=play.total] run function bomb/join","function bomb/trystart"]}
-
-data modify storage minecraft:temp random_games_all.games append value {id:25,name:"\u00a7b赛车",prefix:"[休闲游戏]",desc:"道具障碍竞速！\n驾驶赛车冲过检查点，抢先完成圈数！",state_var:"car.state state",start_func:["execute as @a[team=play.total] run function minecraft:car_race/join","function car_race/trystart"]}
 
 data modify storage minecraft:temp random_games_all.games append value {id:7,name:"\u00a7b道具躲猫猫",prefix:"[废案]",desc:"此游戏为废案，游玩体验可能不好，不建议游玩。",state_var:"hide2.state state",start_func:["execute as @a[team=play.total] run function hide2/join","function hide2/trystart"]}
 data modify storage minecraft:temp random_games_all.games append value {id:24,name:"\u00a76船战",prefix:"[废案]",desc:"此游戏为废案，游玩体验可能不好，不建议游玩。",state_var:"btw.state state",start_func:["execute as @a[team=play.total] run function minecraft:boatwars/join","function boatwars/trystart"]}

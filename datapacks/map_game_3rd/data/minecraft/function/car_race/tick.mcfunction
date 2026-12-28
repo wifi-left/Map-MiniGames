@@ -6,6 +6,17 @@ execute unless score car.state state matches 1.. run return 0
 # 每 tick 清理玩家周围 5 格内掉落物
 execute in parkourworld as @a[team=car.play] at @s run kill @e[type=item,distance=..5]
 
+# 清理离场/掉线玩家遗留的无主赛车与失去坐骑的残留外观展示实体（预备/倒计时/比赛阶段均执行）
+tag @e[tag=car.vehicle] remove car.occupied
+tag @e[tag=car.visual] remove car.attached
+execute in parkourworld as @a[team=car.play,gamemode=adventure] on vehicle run tag @s add car.occupied
+execute in parkourworld as @e[tag=car.vehicle] on passengers if entity @s[type=item_display,tag=car.visual] run tag @s add car.attached
+execute in parkourworld run kill @e[tag=car.vehicle,tag=!car.occupied]
+execute in parkourworld run kill @e[type=item_display,tag=car.visual,tag=!car.attached]
+
+# 旁观观察/倒计时阶段参与者全部离场或掉线：提前结算
+execute if score car.state state matches 2..3 unless entity @a[team=car.play] run return run function minecraft:car_race/over/over
+
 # 仅正式比赛（状态 4）执行对局逻辑
 execute unless score car.state state matches 4 run return 0
 
@@ -36,11 +47,3 @@ tag @a[team=car.play] remove car.picked
 execute in parkourworld as @e[type=item_display,tag=car.point] at @s run function minecraft:car_race/points/tick
 execute in parkourworld as @e[type=item_display,tag=car.trap] at @s run function minecraft:car_race/item/trap_tick
 execute in parkourworld as @e[type=item_display,tag=car.bullet] at @s run function minecraft:car_race/item/bullet_tick
-
-# 清理无人乘坐的遗弃赛车与失去坐骑的残留外观展示实体
-tag @e[tag=car.vehicle] remove car.occupied
-tag @e[tag=car.visual] remove car.attached
-execute in parkourworld as @a[team=car.play,gamemode=adventure] on vehicle run tag @s add car.occupied
-execute in parkourworld as @e[tag=car.vehicle] on passengers if entity @s[type=item_display,tag=car.visual] run tag @s add car.attached
-execute in parkourworld run kill @e[tag=car.vehicle,tag=!car.occupied]
-execute in parkourworld run kill @e[type=item_display,tag=car.visual,tag=!car.attached]

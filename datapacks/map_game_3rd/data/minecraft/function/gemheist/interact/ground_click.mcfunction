@@ -17,6 +17,8 @@ execute unless entity @s[tag=gemheist.gem.stolen] run tag @a[tag=gemheist.pick.o
 ## 玩家进入持宝状态
 tag @a[tag=gemheist.pick.ok] add gemheist.carry
 item replace entity @a[tag=gemheist.pick.ok] weapon.offhand with minecraft:diamond[item_name="宝石",custom_data={gemheist_gem:1},attribute_modifiers=[{id:"gemheist.carry",type:"attack_damage",amount:-10.0d,operation:"add_value",slot:"offhand"}]] 1
+## 赃物拾取：记录新的持有者追踪 marker
+execute if entity @s[tag=gemheist.gem.stolen] as @a[tag=gemheist.pick.ok] run function minecraft:gemheist/gem/stolen_track
 tellraw @a[tag=gemheist.pick.ok] ["§a已拾取宝石！"]
 tellraw @a[tag=gemheist.play] ["§e",{"selector":"@a[tag=gemheist.pick.ok,limit=1]"}," §e拾取了掉落的宝石！"]
 execute if entity @a[tag=gemheist.pick.ok] at @s run playsound minecraft:entity.item.pickup player @a[tag=gemheist.pick.ok] ~ ~ ~ 1 1.2 1

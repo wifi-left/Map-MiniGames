@@ -11,3 +11,5 @@ tellraw @a[tag=gemheist.play] ["§e",{"selector":"@s"}," §e成功偷取了一�
 playsound minecraft:entity.experience_orb.pickup player @s ~ ~ ~ 1 1.2 1
 $tellraw @a[team=gemheist.$(team)] ["§c",{"selector":"@s"}," §c偷走了我方 1 颗宝石！"]
 $execute as @a[team=gemheist.$(team)] at @s run playsound minecraft:entity.item.break player @s ~ ~ ~ 1 0.8 1
+## 记录赃物追踪 marker，持有者离场/掉线时由对局 tick 自动归还
+function minecraft:gemheist/gem/stolen_track

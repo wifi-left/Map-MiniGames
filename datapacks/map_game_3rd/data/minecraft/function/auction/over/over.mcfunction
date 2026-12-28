@@ -15,7 +15,7 @@ tag @a remove auction.high
 function minecraft:auction/item/clear_team
 scoreboard players set auction.price board 0
 
-# 刷新所有在线参与者档案（含中途离开者此前已写入的档案）
+# 刷新所有在线参与者档案（含中途离开/掉线者此前已写入的存储与 marker）
 execute as @a[tag=auction.play] run function minecraft:auction/state/entry_snapshot
 
 # 展示与排名

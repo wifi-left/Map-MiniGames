@@ -16,7 +16,7 @@
 - 等候大厅：overworld `(-646, -42, 14)`。
 - 开始：至少 2 名冒险模式玩家后由管理员/开始告示牌执行 `/function sunward/trystart`（沿用 `admin/play/canplay` 校验）。
 - 开始后先加载场地（`forceload add -677 31 -619 141`），随后自动均分红/蓝两队并进入 **第 1 轮准备阶段**（默认 15 秒，可由准备时间牌调整）。
-- 对局进行中加入者自动旁观（`sunward/spec`），下一场可参加；离开/掉线由 `player:cleartags` 调用 `sunward/leave` 退出并清理其状态。
+- 对局进行中加入者自动旁观（`sunward/spec`），下一场可参加。中途离开（`/trigger hub`）由大厅流程切换队伍并清理物品/效果，`player:cleartags` 兜底清理 `sunward.*` 标签、计分与经验；掉线玩家下一 tick 起不再属于 `@a`。`sunward/tick` 每 tick 按 `@a[tag=sunward.play]` 刷新 BossBar 可见玩家，`sunward/game/check_teams` 自动处理队伍/参与状态并提前结算。
 
 ## 回合流程
 
@@ -162,7 +162,7 @@
 - 静态场地不改方块、不做 clone；清理只针对实体与玩家状态：
   - `cleanup/world`：清除 `sunward.device` / `.disp` / `.txt`、`sunward.zombie`、`sunward.core`（含展示/文字）、`sunward.site` 塔位锚点、`sunward.zone` 召唤区、**场地内掉落物 + 等候大厅 12 格内掉落物 + 参与者 8 格内掉落物**（不做全局清理）与场地内雪球/鸡蛋/箭/火球/药水云、误生成的僵尸/尸壳，以及场地内残留的 `slime`/`magma_cube`（防止旧史莱姆分裂体跨局残留）；
   - `cleanup/players`：清包（含队伍胸甲）、清效果、移除所有 `sunward.*` 标签与计分项；
-  - `leave`：中途离场先退出本场并清理该玩家物品/标签/计分/属性；
+  - 中途离场/掉线：`/trigger hub` 由大厅切换队伍并清物品/效果，`player:cleartags` 兜底清标签/计分/经验；掉线者下一 tick 起自动从 `@a` 排除；`tick` 即时刷新 BossBar 与 `game/check_teams` 参与/队伍判定并触发提前结算；
   - 回合切换与结束统一重建核心/塔位/召唤区并重置资源、核心血量、塔位占用与路线状态。
 - `forceload add/remove -677 31 -619 141` 覆盖整张场地，整场结束 5 秒后移除。
 

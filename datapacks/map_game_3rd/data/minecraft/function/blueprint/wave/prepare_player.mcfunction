@@ -9,6 +9,8 @@ scoreboard players reset @s blueprint.idx
 scoreboard players set @s blueprint.done 0
 scoreboard players set @s blueprint.time 0
 scoreboard players set @s blueprint.sample 0
+# 提前建立档案 marker（pending）：离场/掉线时据此定位建造台并清理
+execute unless score @s blueprint.idx matches 1.. run function blueprint/archive/create
 clear @s
 effect clear @s
 gamemode adventure @s

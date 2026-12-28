@@ -23,6 +23,7 @@
 |色盲大战|color|
 |宝石大劫案|gemheist|
 |掉落|platform_drop|
+|抢尾巴|tail_tag|
 |盲盒拍卖会|auction|
 |蓝图筑造|blueprint|
 |工坊大师|workshop|

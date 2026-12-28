@@ -1,12 +1,6 @@
 ##
-## 盲盒拍卖会：离场玩家本轮处理（执行者为正在离开的玩家）
+## 盲盒拍卖会：离场后的本轮处理（兼容/手动入口；常规离场由 tick_round 每 tick 调 flow/check）
+## 不再读取离场玩家标签或计分，直接由 flow/check 依据仍在场参与者重新判定
 ##
-scoreboard players set auction.left_high board 0
-execute if entity @s[tag=auction.high] run scoreboard players set auction.left_high board 1
-execute if score auction.left_high board matches 1 run tag @a[tag=auction.high] remove auction.high
-execute if score auction.left_high board matches 1 run scoreboard players set auction.price board 0
-execute if score auction.left_high board matches 1 run scoreboard players set auction.time board 10
-execute if score auction.left_high board matches 1 run function minecraft:auction/host/line {key:"leave_high",sound:"minecraft:entity.villager.ambient",pitch:0.9}
-execute if score auction.left_high board matches 1 run function minecraft:auction/turn/give
-execute if score auction.left_high board matches 1 run function minecraft:auction/display/dynamic
-execute if score auction.left_high board matches 1 run function minecraft:auction/hud
+execute unless score auction.state state matches 3 run return 0
+function minecraft:auction/flow/check

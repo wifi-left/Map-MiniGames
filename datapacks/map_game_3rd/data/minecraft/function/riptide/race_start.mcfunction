@@ -2,7 +2,7 @@
 ## 激流回旋：冒险准备阶段结束，打开起点玻璃围墙并正式开始比赛（同时出发、开始计时）
 ##
 execute unless score riptide.state state matches 3 run return 0
-execute unless entity @a[team=riptide] run return run function minecraft:riptide/over/over
+execute unless entity @a[team=riptide,gamemode=adventure] run return run function minecraft:riptide/over/over
 
 scoreboard players set riptide.state state 4
 scoreboard players set riptide.adprep board 0
