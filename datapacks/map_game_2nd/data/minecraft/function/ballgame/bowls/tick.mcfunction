@@ -1,3 +1,10 @@
+# 中途参赛者全部离场：按意外结束清理（移除 forceload、实体与残留状态）并返回结束流程
+execute unless entity @a[tag=bowl.player] run return run function minecraft:ballgame/bowls/over/all
+
+# 当前击球玩家已离场（标签已清理）：立即按超时跳过本次击球
+execute if score bowl.phase board matches 2 unless entity @a[tag=bowl.current] run function minecraft:ballgame/bowls/accuracy/timeout
+execute if score bowl.phase board matches 4 unless entity @a[tag=bowl.current] run function minecraft:ballgame/bowls/round/timeout
+
 # 室内滚球：每 tick 状态机
 execute if score bowl.phase board matches 1..6 run scoreboard players remove bowl.timer board 1
 

@@ -20,6 +20,7 @@ function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"冬泳
 function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"棋类游戏",color:b,join:"function small_games/chess/join"}
 function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"贪吃蛇",color:b,join:"function sneak/join"}
 function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"吃豆人",color:b,join:"function pacman/join"}
+function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"赛车",color:b,join:"function car_race/join"}
 function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"追杀游戏",color:b,join:"function live/join"}
 function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"一掘到底",color:b,join:"function miner/join"}
 function minecraft:lobby/quickplay_info {category:"休闲类游戏",name:"钓鱼达人",color:b,join:"function fishing/join"}
@@ -63,6 +64,7 @@ function minecraft:lobby/quickplay_info {category:"PVP类游戏",name:"起床战
 function minecraft:lobby/quickplay_info {category:"杂项",name:"搭路练习",color:a,join:"function bridge_practice/join"}
 
 function minecraft:lobby/quickplay_info {category:"单多人休闲类游戏",name:"飞行大赛",color:3,join:"function elytra/join"}
+function minecraft:lobby/quickplay_info {category:"单多人休闲类游戏",name:"激流回旋",color:3,join:"function riptide/join"}
 function minecraft:lobby/quickplay_info {category:"单多人休闲类游戏",name:"桌游",color:3,join:"function desk/join"}
 function minecraft:lobby/quickplay_info {category:"单多人休闲类游戏",name:"拆弹专家",color:3,join:"function bomb/join"}
 function minecraft:lobby/quickplay_info {category:"单多人休闲类游戏",name:"高尔夫",color:3,join:"function golf/join"}
@@ -82,7 +84,6 @@ function minecraft:lobby/quickplay_info {category:"跑酷类游戏",name:"坑爹
 function minecraft:lobby/quickplay_info {category:"跑酷类游戏",name:"关卡跑酷",color:6,join:"function lpark/join"}
 
 function minecraft:lobby/quickplay_info {category:"废案",name:"船战 (废案)",color:7,join:"function boatwars/join"}
-function minecraft:lobby/quickplay_info {category:"废案",name:"赛猪游戏 (废案)",color:7,join:"function car_race/join"}
 function minecraft:lobby/quickplay_info {category:"废案",name:"道具躲猫猫 (废案)",color:7,join:"function hide2/join"}
 
 execute if score quickplay.showmode temp matches 1 run tellraw @s "\n§e使用 §6/trigger quickplay set <游戏ID>§b ，或者点击上方文字快速进入"

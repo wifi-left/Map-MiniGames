@@ -22,6 +22,7 @@ execute store result bossbar minecraft:live value run scoreboard players get liv
 execute if score live.state state matches 1..1 run scoreboard players add live.time live.all 1
 
 execute if score park.state state matches 1.. in parkourworld run function minecraft:parkourrace/second
+effect give @a[team=wait.parkour] resistance 2 25 true
 execute if score pw.state state matches 1.. run function minecraft:poolwar/second
 
 execute as @e[tag=block_entity] run data merge entity @s {Time:100}
@@ -44,29 +45,15 @@ execute as @e[type=area_effect_cloud,tag=lobby] at @s run data merge entity @s {
 # function foodparty:second
 
 function dev/second
-
-# 盲盒拍卖会：每秒逻辑（含等待区安全效果）
-execute in overworld run function minecraft:auction/second
-# 商贾传奇：每秒逻辑（棋盘在 lobby，仅活跃时执行）
-execute in lobby if score merchant.state state matches 1..99 run function minecraft:merchant/second
-# 节奏回响：每秒逻辑（准备倒计时 HUD / 旁观提示 / 安全保护）
-execute if score rhythm.state state matches 1.. in overworld run function minecraft:rhythm/second
-# 方块扫雷：每秒逻辑（准备/过渡/回合倒计时 HUD 与安全保护）
-execute if score sweeper.state state matches 1.. in overworld run function minecraft:sweeper/second
-# 方块问答王：每秒逻辑（准备/答题/结算 HUD 与安全保护）
-execute if score quizzer.state state matches 1.. in overworld run function minecraft:quizzer/second
-# 蓝图筑造：每秒逻辑（准备/过渡/波次倒计时 HUD、急迫 IV 与安全保护）
-execute if score blueprint.state state matches 1.. in overworld run function minecraft:blueprint/second
-execute if score workshop.state state matches 1.. in overworld run function minecraft:workshop/second
-# 兽圈争霸：每秒逻辑（准备倒计时、阶段倒计时 HUD、抗性保护与结算）
-execute if score ranch.state state matches 1.. in overworld run function minecraft:ranch/second
-execute if score sculk.state state matches 1.. in overworld run function minecraft:sculk/second
-# 掉落：每秒逻辑（准备倒计时、对局 HUD、抗性保护与水池计时）
-execute if score platform_drop.state state matches 1.. in overworld run function minecraft:platform_drop/second
+# 这里不要放游戏的second事件，请放在seconds/x.mcfunction。x代表数字，1-4。
 # 组队（/trigger team）：邀请有效期用的秒表，每秒 +1（不要重置，跨重载持续）
 scoreboard players add team.clock board 1
 
 # 组队（/trigger team）：每秒调用一次，内部按 team.sweep 分频，每 10 秒才真正清理一轮邀请
 function minecraft:team/sweep
-# 阳光守卫战：每秒逻辑（准备/战斗倒计时、被动资源、HUD、保护与快捷栏补齐）
-execute if score sunward.state state matches 1.. in overworld run function minecraft:sunward/second
+
+execute if score speed lobby.effect matches 1 run effect give @a[team=lobby,tag=!parkouring,tag=!mazing] speed 2 0 true
+execute if score speed lobby.effect matches 2 run effect give @a[team=lobby,tag=!parkouring,tag=!mazing] speed 2 1 true
+execute if score jump lobby.effect matches 1 run effect give @a[team=lobby,tag=!parkouring,tag=!mazing] jump_boost 2 1 true
+execute if score jump lobby.effect matches 2 run effect give @a[team=lobby,tag=!parkouring,tag=!mazing] jump_boost 2 3 true
+effect give @a[team=lobby,tag=mazing] speed 2 0 true

@@ -1,9 +1,9 @@
 ##
-## 阳光守卫战：范围溅射（每 1.35 秒对 10 格内最近僵尸及其周围 6 格内僵尸造成 4 伤害，按等级 ×1.5/×2.0）
+## 阳光守卫战：范围溅射（每 1.35 秒对 8 格内最近僵尸及其周围 6 格内僵尸造成 4 伤害，按等级 ×1.5/×2.0）
 ## 执行者 = 装置 marker @s
 ##
-execute at @s as @e[tag=sunward.zombie,distance=..10,sort=nearest,limit=1] run tag @s add sunward.z.hit
-scoreboard players operation @s sunward.cd = sunward.dcfg.int.8 board
+execute at @s as @e[tag=sunward.zombie,distance=..8,sort=nearest,limit=1] run tag @s add sunward.z.hit
+scoreboard players operation #sunward.d.cd temp = sunward.dcfg.int.8 board
 function minecraft:sunward/tower/calc_int
 execute unless entity @e[tag=sunward.zombie,tag=sunward.z.hit] run return 0
 scoreboard players operation #sunward.base temp = sunward.dcfg.dmg.8 board

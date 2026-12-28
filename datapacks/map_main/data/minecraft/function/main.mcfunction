@@ -149,7 +149,7 @@ tag @a[tag=join.snow] remove join.snow
 
 effect give @a[team=wait.total] resistance 2 25 true
 execute if score pw.state state matches 1.. run function minecraft:poolwar/tick
-execute if score car.state state matches 1.. run function minecraft:car_race/tick
+execute if score car.state state matches 1.. in parkourworld run function minecraft:car_race/tick
 execute if score t_says.state state matches 1.. run function minecraft:t_says/tick
 # execute if score pw.state state matches 1.. run function minecraft:poolwar/tick
 execute as @a[tag=parkouring,team=!lobby] run function npark/cancel
@@ -170,8 +170,6 @@ scoreboard players reset @a[tag=!bw.play] bw.kill
 execute in airworld positioned 413 -60 -383 as @a[distance=..2,gamemode=!creative] at @s run function hunger/died
 
 execute as @e[type=minecart,tag=lobby.car] at @s if block ~ ~-1 ~ piston_head run data modify entity @s Motion[2] set value -1
-
-execute if score car.state state matches 1.. run function minecraft:car_race/tick
 
 execute if score sw.state state matches 1.. run function minecraft:cloud/tick
 execute if score endwolf.state state matches 1.. run function endless_wolf/tick
@@ -237,6 +235,7 @@ execute if score finder.state state matches 1.. in overworld run function minecr
 execute if score one_arrow.state state matches 1.. in overworld run function minecraft:one_arrow/tick
 execute if score elytra.state state matches 1.. in parkourworld run function minecraft:elytra/tick
 execute if score mutouren.state state matches 1.. in parkourworld run function minecraft:mutouren/tick
+execute if score riptide.state state matches 1.. in parkourworld run function minecraft:riptide/tick
 execute if score disaster.snow.state state matches 1.. in airworld run function minecraft:disaster/snow/tick
 execute if score blockrace.state state matches 1.. in airworld run function minecraft:blockrace/tick
 execute if score firstoutwins.state state matches 1.. in airworld run function minecraft:firstoutwins/tick

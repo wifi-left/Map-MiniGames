@@ -1,7 +1,7 @@
 ##
 ## 霜冻领域塔（dtype 13）：每轮对 7 格内全部僵尸造成少量伤害并减速
 ##
-scoreboard players operation @s sunward.cd = sunward.dcfg.int.13 board
+scoreboard players operation #sunward.d.cd temp = sunward.dcfg.int.13 board
 function minecraft:sunward/tower/calc_int
 scoreboard players operation #sunward.base temp = sunward.dcfg.dmg.13 board
 function minecraft:sunward/tower/calc_dmg

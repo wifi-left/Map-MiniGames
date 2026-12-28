@@ -160,7 +160,7 @@
 ## Further Notes
 
 - 显示名：兽圈争霸；游戏 ID 与玩家预建 MC 队伍：`ranch`；额外预建怪物队伍：`ranch.red`、`ranch.blue`（由用户手动创建）。
-- 队伍创建提醒：队伍 `ranch`、`ranch.red`、`ranch.blue` 属于本游戏自己，**实施本游戏时再创建**（规划阶段不提前创建）；届时在 `dev/temp` 下新建本游戏自己的队伍创建函数（函数名不固定，如按游戏命名）并告知用户执行命令；默认 `friendlyFire false`、`collisionRule never`；颜色 `ranch` 为 `aqua`、`ranch.red`/`ranch.blue` 为特殊要求的 `red`/`blue`；前缀均为 `[G] 兽圈争霸 | `（`[G]` 代表 Game）；详见 `rules.md` 第 22 条。
+- 队伍创建提醒：队伍 `ranch`、`ranch.red`、`ranch.blue` 属于本游戏自己，**实施本游戏时再创建**（规划阶段不提前创建）；届时在 `dev/temp` 下新建本游戏自己的队伍创建函数（函数名不固定，如按游戏命名）并告知用户执行命令；默认 `friendlyFire false`、`collisionRule never`；颜色 `ranch` 为 `aqua`、`ranch.red`/`ranch.blue` 为特殊要求的 `red`/`blue`；前缀均为 `[G] 兽圈争霸 | `（`[G]` 代表 Game）；详见 `rules.md` 第 26 条。
 - 快捷开始分类：休闲类游戏；登记小游戏派对随机池。
 - 术语以根目录 `GLOSSARY.md` 为准；相关 ADR：`docs/adr/0003-single-game-team-with-faction-tags.md`、`docs/adr/0006-ranch-monster-team-colors.md`。
 - 场地坐标已确认（overworld 大厅 `(-503,-45,541)`；兽圈区域 `(-502,-64,597)~(-575,-48,633)`；竞技场 `(-504,-64,529)~(-557,-51,582)`；旁观阶段一 `(-538.5,-46,615)`、阶段二 `(-530.5,-49,555.5)`；forceload `-575 529 -502 633`）；各阶段时长档位、捕获上限、玩家生命/伤害、怪物池集中可调（怪物名单实施时拟定并交付用户审核）。

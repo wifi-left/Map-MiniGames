@@ -10,70 +10,70 @@ execute if score #sunward.sp.route temp matches 2 store result score #sunward.sp
 
 # 按兵种生成对应怪物外观载体（同队 sunward 由 tick 统一 team join；不启用 NoAI 以保证 Motion 生效）
 execute in minecraft:overworld run function minecraft:sunward/zombie/summon_type
-scoreboard players operation @e[tag=sunward.new,limit=1] sunward.ztype = #sunward.sp.type temp
-scoreboard players operation @e[tag=sunward.new,limit=1] sunward.zroute = #sunward.sp.route temp
-scoreboard players set @e[tag=sunward.new,limit=1] sunward.zwp 0
-scoreboard players set @e[tag=sunward.new,limit=1] sunward.zslow 0
-scoreboard players set @e[tag=sunward.new,limit=1] sunward.cd 0
-scoreboard players set @e[tag=sunward.new,limit=1] sunward.zspec 40
-execute if score #sunward.sp.type temp matches 10..11 run scoreboard players set @e[tag=sunward.new,limit=1] sunward.zspec 115
-execute if score #sunward.sp.type temp matches 12 run scoreboard players set @e[tag=sunward.new,limit=1] sunward.zspec 100
-execute if score #sunward.sp.type temp matches 13..14 run scoreboard players set @e[tag=sunward.new,limit=1] sunward.zspec 160
-execute if score #sunward.sp.type temp matches 16 run scoreboard players set @e[tag=sunward.new,limit=1] sunward.zspec 115
-execute if score #sunward.sp.type temp matches 18 run scoreboard players set @e[tag=sunward.new,limit=1] sunward.zspec 115
-execute if score #sunward.sp.type temp matches 20..21 run scoreboard players set @e[tag=sunward.new,limit=1] sunward.zspec 115
-scoreboard players set @e[tag=sunward.new,limit=1] sunward.zspec2 0
-scoreboard players set @e[tag=sunward.new,limit=1] sunward.zvuln 0
-scoreboard players set @e[tag=sunward.new,limit=1] sunward.zvulnt 0
-scoreboard players set @e[tag=sunward.new,limit=1] sunward.zstun 0
-scoreboard players set @e[tag=sunward.new,limit=1] sunward.zshield 0
-scoreboard players set @e[tag=sunward.new,limit=1] sunward.zboost 0
-scoreboard players set @e[tag=sunward.new,limit=1] sunward.zrevive 0
-execute if score #sunward.sp.type temp matches 12 run scoreboard players set @e[tag=sunward.new,limit=1] sunward.zshield 20
+execute store result entity @e[tag=sunward.new,limit=1] data.sunward.ztype int 1 run scoreboard players get #sunward.sp.type temp
+execute store result entity @e[tag=sunward.new,limit=1] data.sunward.zroute int 1 run scoreboard players get #sunward.sp.route temp
+data modify entity @e[tag=sunward.new,limit=1] data.sunward.zwp set value 0
+data modify entity @e[tag=sunward.new,limit=1] data.sunward.zslow set value 0
+data modify entity @e[tag=sunward.new,limit=1] data.sunward.cd set value 0
+data modify entity @e[tag=sunward.new,limit=1] data.sunward.zspec set value 40
+execute if score #sunward.sp.type temp matches 10..11 run data modify entity @e[tag=sunward.new,limit=1] data.sunward.zspec set value 115
+execute if score #sunward.sp.type temp matches 12 run data modify entity @e[tag=sunward.new,limit=1] data.sunward.zspec set value 100
+execute if score #sunward.sp.type temp matches 13..14 run data modify entity @e[tag=sunward.new,limit=1] data.sunward.zspec set value 160
+execute if score #sunward.sp.type temp matches 16 run data modify entity @e[tag=sunward.new,limit=1] data.sunward.zspec set value 115
+execute if score #sunward.sp.type temp matches 18 run data modify entity @e[tag=sunward.new,limit=1] data.sunward.zspec set value 115
+execute if score #sunward.sp.type temp matches 20..21 run data modify entity @e[tag=sunward.new,limit=1] data.sunward.zspec set value 115
+data modify entity @e[tag=sunward.new,limit=1] data.sunward.zspec2 set value 0
+data modify entity @e[tag=sunward.new,limit=1] data.sunward.zvuln set value 0
+data modify entity @e[tag=sunward.new,limit=1] data.sunward.zvulnt set value 0
+data modify entity @e[tag=sunward.new,limit=1] data.sunward.zstun set value 0
+data modify entity @e[tag=sunward.new,limit=1] data.sunward.zshield set value 0
+data modify entity @e[tag=sunward.new,limit=1] data.sunward.zboost set value 0
+data modify entity @e[tag=sunward.new,limit=1] data.sunward.zrevive set value 0
+execute if score #sunward.sp.type temp matches 12 run data modify entity @e[tag=sunward.new,limit=1] data.sunward.zshield set value 20
 
 # 按类型写入生命与速度
-execute if score #sunward.sp.type temp matches 1 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.hp = sunward.zcfg.hp.1 board
-execute if score #sunward.sp.type temp matches 2 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.hp = sunward.zcfg.hp.2 board
-execute if score #sunward.sp.type temp matches 3 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.hp = sunward.zcfg.hp.3 board
-execute if score #sunward.sp.type temp matches 4 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.hp = sunward.zcfg.hp.4 board
-execute if score #sunward.sp.type temp matches 5 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.hp = sunward.zcfg.hp.5 board
-execute if score #sunward.sp.type temp matches 6 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.hp = sunward.zcfg.hp.6 board
-execute if score #sunward.sp.type temp matches 7 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.hp = sunward.zcfg.hp.7 board
-execute if score #sunward.sp.type temp matches 8 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.hp = sunward.zcfg.hp.8 board
-execute if score #sunward.sp.type temp matches 10 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.hp = sunward.zcfg.hp.10 board
-execute if score #sunward.sp.type temp matches 11 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.hp = sunward.zcfg.hp.11 board
-execute if score #sunward.sp.type temp matches 12 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.hp = sunward.zcfg.hp.12 board
-execute if score #sunward.sp.type temp matches 13 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.hp = sunward.zcfg.hp.13 board
-execute if score #sunward.sp.type temp matches 14 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.hp = sunward.zcfg.hp.14 board
-execute if score #sunward.sp.type temp matches 15 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.hp = sunward.zcfg.hp.15 board
-execute if score #sunward.sp.type temp matches 16 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.hp = sunward.zcfg.hp.16 board
-execute if score #sunward.sp.type temp matches 17 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.hp = sunward.zcfg.hp.17 board
-execute if score #sunward.sp.type temp matches 18 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.hp = sunward.zcfg.hp.18 board
-execute if score #sunward.sp.type temp matches 19 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.hp = sunward.zcfg.hp.19 board
-execute if score #sunward.sp.type temp matches 20 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.hp = sunward.zcfg.hp.20 board
-execute if score #sunward.sp.type temp matches 21 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.hp = sunward.zcfg.hp.21 board
-scoreboard players operation @e[tag=sunward.new,limit=1] sunward.maxhp = @e[tag=sunward.new,limit=1] sunward.hp
+execute if score #sunward.sp.type temp matches 1 store result entity @e[tag=sunward.new,limit=1] data.sunward.hp int 1 run scoreboard players get sunward.zcfg.hp.1 board
+execute if score #sunward.sp.type temp matches 2 store result entity @e[tag=sunward.new,limit=1] data.sunward.hp int 1 run scoreboard players get sunward.zcfg.hp.2 board
+execute if score #sunward.sp.type temp matches 3 store result entity @e[tag=sunward.new,limit=1] data.sunward.hp int 1 run scoreboard players get sunward.zcfg.hp.3 board
+execute if score #sunward.sp.type temp matches 4 store result entity @e[tag=sunward.new,limit=1] data.sunward.hp int 1 run scoreboard players get sunward.zcfg.hp.4 board
+execute if score #sunward.sp.type temp matches 5 store result entity @e[tag=sunward.new,limit=1] data.sunward.hp int 1 run scoreboard players get sunward.zcfg.hp.5 board
+execute if score #sunward.sp.type temp matches 6 store result entity @e[tag=sunward.new,limit=1] data.sunward.hp int 1 run scoreboard players get sunward.zcfg.hp.6 board
+execute if score #sunward.sp.type temp matches 7 store result entity @e[tag=sunward.new,limit=1] data.sunward.hp int 1 run scoreboard players get sunward.zcfg.hp.7 board
+execute if score #sunward.sp.type temp matches 8 store result entity @e[tag=sunward.new,limit=1] data.sunward.hp int 1 run scoreboard players get sunward.zcfg.hp.8 board
+execute if score #sunward.sp.type temp matches 10 store result entity @e[tag=sunward.new,limit=1] data.sunward.hp int 1 run scoreboard players get sunward.zcfg.hp.10 board
+execute if score #sunward.sp.type temp matches 11 store result entity @e[tag=sunward.new,limit=1] data.sunward.hp int 1 run scoreboard players get sunward.zcfg.hp.11 board
+execute if score #sunward.sp.type temp matches 12 store result entity @e[tag=sunward.new,limit=1] data.sunward.hp int 1 run scoreboard players get sunward.zcfg.hp.12 board
+execute if score #sunward.sp.type temp matches 13 store result entity @e[tag=sunward.new,limit=1] data.sunward.hp int 1 run scoreboard players get sunward.zcfg.hp.13 board
+execute if score #sunward.sp.type temp matches 14 store result entity @e[tag=sunward.new,limit=1] data.sunward.hp int 1 run scoreboard players get sunward.zcfg.hp.14 board
+execute if score #sunward.sp.type temp matches 15 store result entity @e[tag=sunward.new,limit=1] data.sunward.hp int 1 run scoreboard players get sunward.zcfg.hp.15 board
+execute if score #sunward.sp.type temp matches 16 store result entity @e[tag=sunward.new,limit=1] data.sunward.hp int 1 run scoreboard players get sunward.zcfg.hp.16 board
+execute if score #sunward.sp.type temp matches 17 store result entity @e[tag=sunward.new,limit=1] data.sunward.hp int 1 run scoreboard players get sunward.zcfg.hp.17 board
+execute if score #sunward.sp.type temp matches 18 store result entity @e[tag=sunward.new,limit=1] data.sunward.hp int 1 run scoreboard players get sunward.zcfg.hp.18 board
+execute if score #sunward.sp.type temp matches 19 store result entity @e[tag=sunward.new,limit=1] data.sunward.hp int 1 run scoreboard players get sunward.zcfg.hp.19 board
+execute if score #sunward.sp.type temp matches 20 store result entity @e[tag=sunward.new,limit=1] data.sunward.hp int 1 run scoreboard players get sunward.zcfg.hp.20 board
+execute if score #sunward.sp.type temp matches 21 store result entity @e[tag=sunward.new,limit=1] data.sunward.hp int 1 run scoreboard players get sunward.zcfg.hp.21 board
+execute store result entity @e[tag=sunward.new,limit=1] data.sunward.maxhp int 1 run data get entity @e[tag=sunward.new,limit=1] data.sunward.hp
 execute as @e[tag=sunward.new,limit=1] run function minecraft:sunward/zombie/refresh_name
-execute if score #sunward.sp.type temp matches 1 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.zspd = sunward.zcfg.spd.1 board
-execute if score #sunward.sp.type temp matches 2 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.zspd = sunward.zcfg.spd.2 board
-execute if score #sunward.sp.type temp matches 3 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.zspd = sunward.zcfg.spd.3 board
-execute if score #sunward.sp.type temp matches 4 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.zspd = sunward.zcfg.spd.4 board
-execute if score #sunward.sp.type temp matches 5 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.zspd = sunward.zcfg.spd.5 board
-execute if score #sunward.sp.type temp matches 6 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.zspd = sunward.zcfg.spd.6 board
-execute if score #sunward.sp.type temp matches 7 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.zspd = sunward.zcfg.spd.7 board
-execute if score #sunward.sp.type temp matches 8 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.zspd = sunward.zcfg.spd.8 board
-execute if score #sunward.sp.type temp matches 10 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.zspd = sunward.zcfg.spd.10 board
-execute if score #sunward.sp.type temp matches 11 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.zspd = sunward.zcfg.spd.11 board
-execute if score #sunward.sp.type temp matches 12 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.zspd = sunward.zcfg.spd.12 board
-execute if score #sunward.sp.type temp matches 13 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.zspd = sunward.zcfg.spd.13 board
-execute if score #sunward.sp.type temp matches 14 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.zspd = sunward.zcfg.spd.14 board
-execute if score #sunward.sp.type temp matches 15 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.zspd = sunward.zcfg.spd.15 board
-execute if score #sunward.sp.type temp matches 16 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.zspd = sunward.zcfg.spd.16 board
-execute if score #sunward.sp.type temp matches 17 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.zspd = sunward.zcfg.spd.17 board
-execute if score #sunward.sp.type temp matches 18 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.zspd = sunward.zcfg.spd.18 board
-execute if score #sunward.sp.type temp matches 19 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.zspd = sunward.zcfg.spd.19 board
-execute if score #sunward.sp.type temp matches 20 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.zspd = sunward.zcfg.spd.20 board
-execute if score #sunward.sp.type temp matches 21 run scoreboard players operation @e[tag=sunward.new,limit=1] sunward.zspd = sunward.zcfg.spd.21 board
+execute if score #sunward.sp.type temp matches 1 store result entity @e[tag=sunward.new,limit=1] data.sunward.zspd int 1 run scoreboard players get sunward.zcfg.spd.1 board
+execute if score #sunward.sp.type temp matches 2 store result entity @e[tag=sunward.new,limit=1] data.sunward.zspd int 1 run scoreboard players get sunward.zcfg.spd.2 board
+execute if score #sunward.sp.type temp matches 3 store result entity @e[tag=sunward.new,limit=1] data.sunward.zspd int 1 run scoreboard players get sunward.zcfg.spd.3 board
+execute if score #sunward.sp.type temp matches 4 store result entity @e[tag=sunward.new,limit=1] data.sunward.zspd int 1 run scoreboard players get sunward.zcfg.spd.4 board
+execute if score #sunward.sp.type temp matches 5 store result entity @e[tag=sunward.new,limit=1] data.sunward.zspd int 1 run scoreboard players get sunward.zcfg.spd.5 board
+execute if score #sunward.sp.type temp matches 6 store result entity @e[tag=sunward.new,limit=1] data.sunward.zspd int 1 run scoreboard players get sunward.zcfg.spd.6 board
+execute if score #sunward.sp.type temp matches 7 store result entity @e[tag=sunward.new,limit=1] data.sunward.zspd int 1 run scoreboard players get sunward.zcfg.spd.7 board
+execute if score #sunward.sp.type temp matches 8 store result entity @e[tag=sunward.new,limit=1] data.sunward.zspd int 1 run scoreboard players get sunward.zcfg.spd.8 board
+execute if score #sunward.sp.type temp matches 10 store result entity @e[tag=sunward.new,limit=1] data.sunward.zspd int 1 run scoreboard players get sunward.zcfg.spd.10 board
+execute if score #sunward.sp.type temp matches 11 store result entity @e[tag=sunward.new,limit=1] data.sunward.zspd int 1 run scoreboard players get sunward.zcfg.spd.11 board
+execute if score #sunward.sp.type temp matches 12 store result entity @e[tag=sunward.new,limit=1] data.sunward.zspd int 1 run scoreboard players get sunward.zcfg.spd.12 board
+execute if score #sunward.sp.type temp matches 13 store result entity @e[tag=sunward.new,limit=1] data.sunward.zspd int 1 run scoreboard players get sunward.zcfg.spd.13 board
+execute if score #sunward.sp.type temp matches 14 store result entity @e[tag=sunward.new,limit=1] data.sunward.zspd int 1 run scoreboard players get sunward.zcfg.spd.14 board
+execute if score #sunward.sp.type temp matches 15 store result entity @e[tag=sunward.new,limit=1] data.sunward.zspd int 1 run scoreboard players get sunward.zcfg.spd.15 board
+execute if score #sunward.sp.type temp matches 16 store result entity @e[tag=sunward.new,limit=1] data.sunward.zspd int 1 run scoreboard players get sunward.zcfg.spd.16 board
+execute if score #sunward.sp.type temp matches 17 store result entity @e[tag=sunward.new,limit=1] data.sunward.zspd int 1 run scoreboard players get sunward.zcfg.spd.17 board
+execute if score #sunward.sp.type temp matches 18 store result entity @e[tag=sunward.new,limit=1] data.sunward.zspd int 1 run scoreboard players get sunward.zcfg.spd.18 board
+execute if score #sunward.sp.type temp matches 19 store result entity @e[tag=sunward.new,limit=1] data.sunward.zspd int 1 run scoreboard players get sunward.zcfg.spd.19 board
+execute if score #sunward.sp.type temp matches 20 store result entity @e[tag=sunward.new,limit=1] data.sunward.zspd int 1 run scoreboard players get sunward.zcfg.spd.20 board
+execute if score #sunward.sp.type temp matches 21 store result entity @e[tag=sunward.new,limit=1] data.sunward.zspd int 1 run scoreboard players get sunward.zcfg.spd.21 board
 
 # 路线 2 分支标签
 execute if score #sunward.sp.br temp matches 1 run tag @e[tag=sunward.new,limit=1] add sunward.br.w

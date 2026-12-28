@@ -14,11 +14,19 @@ execute if score utils.reset.cd state matches 1.. run return 0
 # 当前阶段完成 → 切换阶段或收尾
 execute if score utils.reset.done state >= utils.reset.total state run function utils:reset/phase_done
 execute unless score utils.reset.active state matches 1 run return 0
+# 阶段切换可能更换了 forceload 区域，需要重新等待新区域加载
+execute if score utils.reset.ready state matches 0 run return 0
 execute if score utils.reset.done state >= utils.reset.total state run return 0
+
+# 复制阶段当前分组的所有层已完成：撤掉本组条带 forceload，加载下一组
+execute if score utils.reset.phase state matches 6 if score utils.reset.copy_layer state >= utils.reset.copy_dy state run function utils:reset/copy_next_group
+execute unless score utils.reset.active state matches 1 run return 0
+execute if score utils.reset.ready state matches 0 run return 0
+execute if score utils.reset.phase state matches 6 if score utils.reset.copy_layer state >= utils.reset.copy_dy state run return 0
 
 # 执行一批：阶段 0..5 清场，阶段 6 复制
 execute if score utils.reset.phase state matches 0..5 run function utils:reset/step_clear
-execute if score utils.reset.phase state matches 6.. run function utils:reset/step_copy
+execute if score utils.reset.phase state matches 6 run function utils:reset/step_copy
 
 # 推进进度
 scoreboard players add utils.reset.done state 1

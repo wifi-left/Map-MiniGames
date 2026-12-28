@@ -1,7 +1,7 @@
 ##
 ## 阳光金库塔（dtype 15）：每 10 秒（随等级缩短）产出大量阳光
 ##
-scoreboard players operation @s sunward.cd = sunward.dcfg.int.15 board
+scoreboard players operation #sunward.d.cd temp = sunward.dcfg.int.15 board
 function minecraft:sunward/tower/calc_int
 scoreboard players operation #sunward.base temp = sunward.dcfg.dmg.15 board
 function minecraft:sunward/tower/calc_dmg

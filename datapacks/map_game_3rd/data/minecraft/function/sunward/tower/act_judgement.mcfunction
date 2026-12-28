@@ -1,7 +1,7 @@
 ##
 ## 天罚塔（塔Boss，dtype 18）：每 5.4 秒对 12 格内最多 4 个僵尸造成高额天罚伤害
 ##
-scoreboard players operation @s sunward.cd = sunward.dcfg.int.18 board
+scoreboard players operation #sunward.d.cd temp = sunward.dcfg.int.18 board
 function minecraft:sunward/tower/calc_int
 scoreboard players operation #sunward.base temp = sunward.dcfg.dmg.18 board
 function minecraft:sunward/tower/calc_dmg

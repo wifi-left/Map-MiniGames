@@ -18,14 +18,24 @@ bossbar set boom value 420
 scoreboard objectives add board dummy "常态计分板"
 scoreboard objectives add tick dummy "时间计分板"
 scoreboard objectives add state dummy "状态计分板"
+scoreboard objectives add number dummy "小游戏计分板"
 
 scoreboard objectives remove bw.bridge.place.wool
 scoreboard objectives remove bw.bridge.count.wool
 scoreboard objectives add bw.bridge.place.wool minecraft.used:minecraft.white_wool
 scoreboard objectives add bw.bridge.count.wool dummy
 
-scoreboard objectives remove car.speed
-scoreboard objectives add car.speed dummy "Speed of car"
+# 赛车
+scoreboard objectives add car.speed dummy "赛车|速度"
+scoreboard objectives add car.cp dummy "赛车|检查点进度"
+scoreboard objectives add car.finish dummy "赛车|完赛顺序"
+scoreboard objectives add car.rank dummy "赛车|名次"
+scoreboard objectives add car.boost dummy "赛车|冲刺剩余刻"
+scoreboard objectives add car.shield dummy "赛车|护盾剩余刻"
+scoreboard objectives add car.slow dummy "赛车|减速剩余刻"
+scoreboard objectives add car.pt dummy "赛车|道具/陷阱/追踪弹计时"
+scoreboard objectives add car.uid dummy "赛车|实体标识"
+function minecraft:car_race/setup
 scoreboard objectives remove bw.tmp.ir
 scoreboard objectives remove bw.tmp.gd
 scoreboard objectives remove blaze.trigger
@@ -230,7 +240,6 @@ function minecraft:version/gamev
 # function inits/resetuuid
 kill @e[tag=lobby.car,type=minecart]
 
-execute in overworld run forceload add 0 0
 # scoreboard objectives remove leave
 scoreboard objectives add leave minecraft.custom:minecraft.leave_game "退出游戏"
 # MOD：
@@ -246,8 +255,6 @@ bossbar set minigames:bedwars players @a[tag=bw.player]
 
 gamerule elytra_movement_check false
 gamerule player_movement_check false
-
-forceload add 0 0 0 0
 
 scoreboard objectives add touzi.count dummy "还能刷新几次骰子"
 
@@ -271,8 +278,8 @@ scoreboard players set GENERAL.dev_mode board 0
 function #minecraft:dev_on
 execute unless score GENERAL.dev_mode board matches 1 run function minecraft:dev_off
 
-execute in overworld run forceload remove -1 -1 0 0 
-execute in overworld run forceload add -1 -1 0 0 
+execute in overworld run forceload remove -1 -1 1 1
+execute in overworld run forceload add -1 -1 1 1
 
 # 注册快捷开始游戏的自动ID与加入命令，并一次性构建对话框缓存（供 /trigger quickplay set <id> 使用）
 function minecraft:lobby/quickplay/build
@@ -456,30 +463,11 @@ scoreboard players set #slot6 gun.slot 0
 scoreboard players set #slot7 gun.slot 0
 scoreboard players set #slot8 gun.slot 0
 
-# ===== 阳光守卫战（sunward）：状态与实体计分项（只 add 不 remove/re-add，/reload 保留进行中状态） =====
+# ===== 阳光守卫战（sunward）：状态与玩家交互计分项（实体数据存实体 NBT data.sunward；只保留玩家选择与对话触发） =====
 scoreboard players add sunward.state state 0
-scoreboard objectives add sunward.site dummy "阳光守卫战|场地编号"
-scoreboard objectives add sunward.hp dummy "阳光守卫战|实体生命"
-scoreboard objectives add sunward.maxhp dummy "阳光守卫战|实体最大生命"
-scoreboard objectives add sunward.dtype dummy "阳光守卫战|装置类型"
-scoreboard objectives add sunward.lvl dummy "阳光守卫战|装置等级"
-scoreboard objectives add sunward.cd dummy "阳光守卫战|计时"
-scoreboard objectives add sunward.ztype dummy "阳光守卫战|僵尸类型"
-scoreboard objectives add sunward.zroute dummy "阳光守卫战|僵尸路线"
-scoreboard objectives add sunward.zwp dummy "阳光守卫战|僵尸路点"
-scoreboard objectives add sunward.zspd dummy "阳光守卫战|僵尸速度"
-scoreboard objectives add sunward.zslow dummy "阳光守卫战|僵尸减速"
-scoreboard objectives add sunward.zspec dummy "阳光守卫战|僵尸技能计时"
-scoreboard objectives add sunward.zspec2 dummy "阳光守卫战|僵尸召唤计时"
-scoreboard objectives add sunward.zvuln dummy "阳光守卫战|僵尸易伤"
-scoreboard objectives add sunward.zvulnt dummy "阳光守卫战|僵尸易伤计时"
-scoreboard objectives add sunward.zstun dummy "阳光守卫战|僵尸眩晕"
-scoreboard objectives add sunward.zshield dummy "阳光守卫战|僵尸护盾"
-scoreboard objectives add sunward.zboost dummy "阳光守卫战|僵尸冲锋"
-scoreboard objectives add sunward.zrevive dummy "阳光守卫战|僵尸复活"
-scoreboard objectives add sunward.tx dummy "阳光守卫战|目标X"
-scoreboard objectives add sunward.ty dummy "阳光守卫战|目标Y"
-scoreboard objectives add sunward.tz dummy "阳光守卫战|目标Z"
 scoreboard objectives add sunward.sel dummy "阳光守卫战|选中装置"
 scoreboard objectives add sunward.trigger trigger "阳光守卫战|交互触发"
 function minecraft:sunward/setup
+
+# ===== 激流回旋（riptide）：仅使用公共 state / board / number，不新增 riptide.* 计分项 =====
+function minecraft:riptide/setup

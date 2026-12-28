@@ -1,7 +1,7 @@
 ##
 ## 毒雾塔（dtype 11）：每轮对 8 格内全部僵尸造成毒雾伤害
 ##
-scoreboard players operation @s sunward.cd = sunward.dcfg.int.11 board
+scoreboard players operation #sunward.d.cd temp = sunward.dcfg.int.11 board
 function minecraft:sunward/tower/calc_int
 scoreboard players operation #sunward.base temp = sunward.dcfg.dmg.11 board
 function minecraft:sunward/tower/calc_dmg

@@ -91,8 +91,8 @@ function utils:reset/start {map:"mogu"}
 
 - `game`：清场范围；**粘贴盒之外的部分会被清成空气**，粘贴盒本身由复制覆盖。
 - `copy`：源区域尺寸决定粘贴盒大小：粘贴盒 = `dest_min` + `(source_max - source_min)`。
-- `fillbiome`（可选）：每批复制完成后，对同一目标区域执行 `fillbiome`，把整个粘贴盒填成该生物群系（写生物群系 id，例如 `"minecraft:plains"`）。
-- `setup` 在临时 forceload 还在时执行；`on_finish` 在 forceload 已移除后执行。
+- `fillbiome`（可选）：复制时按 16 层（区块段 Y 边界）对当前组目标条带执行 `fillbiome`（组末尾补最后不足 16 层），把粘贴盒填成该生物群系（写生物群系 id，例如 `"minecraft:plains"`）。
+- `setup` 在复制完成后、完整目标粘贴盒临时 forceload 已加载时执行；`on_finish` 在全部临时 forceload 已移除后执行。
 
 ### 生命周期
 
@@ -100,18 +100,20 @@ function utils:reset/start {map:"mogu"}
    - 检查 `active`，初始化 `done/total/phase/cd/ready`；
    - 读取每批上限与间隔（见下）；
    - 计算游戏区域、源区域、粘贴盒；
-   - `forceload_all` 加临时 forceload；
+   - 按阶段加临时 forceload：有 `game` 时只加载清场游戏区域（`fl_stage=1`）；无 `game` 时由 `copy_init` 按条带分组加载；
    - 进入阶段 0（没有 `game` 时直接进入阶段 6）。
 2. 每 tick `tick`：
-   - 未加载完 → `check_loaded`，直到 `ready=1`；
+   - 未加载完 → `check_loaded` 按当前 `fl_stage` 只检查该阶段需要的区域角点，直到 `ready=1`；
    - 间隔 `utils.reset.interval` tick 执行一批；
-   - 阶段 0..5 清场，阶段 6 复制；
+   - 阶段 0..5 清场；
+   - 阶段 6 复制：按区块列把源区域切成若干水平条带组，逐组执行「`forceload add` 本组源/目标条带 → 等加载 → clone 本组全部高度层 → `forceload remove` → 下一组」（`copy_init` / `copy_group_begin` / `copy_next_group` / `copy_group_remove`）；
    - 每批完成后调用 `on_step`。
-3. `finish`：
+3. 阶段 6 最后一组完成 → `copy_clone_done`：移除最后组条带 forceload，给完整目标粘贴盒加 forceload（`fl_stage=3`），进入阶段 7 等待目标区加载。
+4. 阶段 7 加载完成 → `finish`：
    - `active=0`；
-   - 执行 `setup`；
-   - 移除本次添加的所有 forceload；
-   - 执行 `on_finish`；
+   - 执行 `setup`（需要完整目标粘贴盒已加载）；
+   - 移除目标粘贴盒 forceload（`fl_stage=0`）；
+   - 执行 `on_finish`（由调用方重新添加游玩区永久 forceload）；
    - 删除 `current`。
 
 ### 清场阶段
@@ -126,16 +128,18 @@ function utils:reset/start {map:"mogu"}
 | 3 | 东侧（`粘贴盒.max.x + 1` ~ `game.max.x`，只取粘贴盒 y 范围） |
 | 4 | 北侧（`game.min.z` ~ `粘贴盒.min.z - 1`，只取粘贴盒 x/y 范围） |
 | 5 | 南侧（`粘贴盒.max.z + 1` ~ `game.max.z`，只取粘贴盒 x/y 范围） |
-| 6 | 复制源区域 → 粘贴盒（`clone ... strict`）；配置了 `fillbiome` 时同批次执行 `fillbiome` |
+| 6 | 按水平区块列条带分组复制源区域 → 粘贴盒（`clone ... strict`）；配置了 `fillbiome` 时每 16 层执行一次 `fillbiome` |
+| 7 | 加载完整目标粘贴盒给 `setup` 收尾（不复制） |
 
 ### 分批与性能
 
-- 清场每批上限：`gamerule max_block_modifications`（`utils.reset.fmax`）。
-- 复制每批上限：`bw.max_blocks_per_copy state`（默认 10000，`utils.reset.cmax`），且不超过游戏规则上限。
+- 清场每批上限：`bw.max_blocks_per_clear state`（起床战争在 `bedwars/setup` 写默认 `262144`；API 未配置兜底 `32768`，`utils.reset.clear`），且不超过游戏规则上限 `utils.reset.fmax`。
+- 复制每批上限：`bw.max_blocks_per_copy state`（起床战争在 `bedwars/setup` 写默认 `20000`；API 未配置兜底 `32768`，`utils.reset.cmax`），且不超过游戏规则上限。
 - 每批间隔：`bw.reset.interval state`（默认 1 tick）。
-- 分批方式自动选择：
+- 清场分批自动选择：
   - 一层方块数 `dx*dz ≤ 每批上限` → **整层模式**；
   - 否则把一层拆成若干 X 条带 → **条带模式**。
+- 复制分组：每组横向跨 `floor(cmax / (源 z 长度 * 16))` 个完整区块列（至少 1），组内按 Y 一层一条 clone（条带宽度 × z 长度 ≤ 每批上限）；逐组 forceload/remove，避免同时加载整张源区域和目标区域。
 - `fill` / `clone` 都用 `strict`（不触发方块更新）。
 
 ### 中止
@@ -144,16 +148,16 @@ function utils:reset/start {map:"mogu"}
 function utils:reset/cancel
 ```
 
-仅当 `active=1` 时生效：停止推进、移除本次 forceload、删除 `current`。
+仅当 `active=1` 时生效：停止推进、按当前 `fl_stage` 移除对应阶段的临时 forceload、删除 `current`。
 **不会**执行 `setup` / `on_finish`。
 
 ### 加载检查（`check_loaded`）
 
-等待以下位置所在区块加载完成：
+按当前阶段只等待实际加了 forceload 的区域：
 
-- 源区域 min / max 角；
-- 目标粘贴区域 min / max 角；
-- 若配置了 `game`：游戏区域 min / max 角（见 `check_loaded_game`）。
+- `fl_stage=1`（清场）：只检查游戏区域 min / max 角（`check_loaded_game`）；
+- `fl_stage=2`（复制）：检查当前条带组的源条带/目标条带 min / max 角（`check_loaded_copy`）；
+- `fl_stage=3`（收尾）：检查完整目标粘贴盒 min / max 角（`check_loaded_dest`）。
 
 全部加载后 `ready=1`，才开始清场/复制。
 
@@ -163,10 +167,14 @@ function utils:reset/cancel
 |---|---|
 | `utils.reset.active` | 1 = 重置进行中 |
 | `utils.reset.ready` | 1 = 区块已加载 |
-| `utils.reset.phase` | 当前阶段（0..6） |
-| `utils.reset.done` / `total` | 当前阶段进度 / 总批次数 |
+| `utils.reset.phase` | 当前阶段（0..5 清场 / 6 复制 / 7 目标区准备收尾） |
+| `utils.reset.done` / `total` | 当前阶段进度 / 总批次数（小进度） |
+| `utils.reset.big_now` / `big_total` | 当前阶段序号 / 总阶段数（1-based 大进度） |
 | `utils.reset.cd` / `interval` | 批间隔倒计时 / 配置间隔 |
-| `utils.reset.cmax` / `fmax` | 复制 / 清场每批上限 |
+| `utils.reset.cmax` | 复制每批上限（已被游戏规则上限夹紧） |
+| `utils.reset.clear` | 清场每批上限（已被游戏规则上限夹紧） |
+| `utils.reset.fmax` | 游戏规则 `max_block_modifications` 上限 |
+| `utils.reset.fl_stage` | 当前临时 forceload 阶段：0 无 / 1 游戏清场区 / 2 当前复制组源+目标条带 / 3 完整目标粘贴区 |
 | `utils.reset.mode` | 0 = 整层，1 = 条带 |
 
 ---
@@ -199,8 +207,9 @@ function utils:reset/forceload_remove
 |---|---|
 | `utils:reset/forceload_add` / `forceload_remove` | 任意区域自动分条 |
 | `utils:reset/forceload_game` / `forceload_remove_game` | 对 `current.game` 自动分条 |
-| `utils:reset/forceload_all` / `forceload_remove_all` | 重置流程：源区域 + 目标区域 + 游戏区域 |
+| `utils:reset/forceload_all` / `forceload_remove_all` | 手动封装：源区域 + 目标区域 + 游戏区域（重置流程不再使用） |
 
+> 重置流程不再全程 `forceload_all`：清场阶段只加载游戏清场区；复制阶段按条带分组局部加载源/目标条带，复制完一组即移除；收尾阶段只加载完整目标粘贴盒。`forceload_all/remove_all` 仅保留作为手动封装。
 > 游玩区域的**永久** forceload 由调用方在 `on_finish` 里自行添加/移除。
 > 例如起床战争用 `bedwars/resets/area_forceload_add/remove`，区域取自 `storage utils:reset game`。
 
@@ -359,14 +368,15 @@ function cmdtnt:tntpick
    ```
 2. 在 `storage utils:reset maps.<id>` 写入地图配置（`copy` / `setup` / `on_step` / `on_finish`）。
    没有单独 `game` 时使用全局 `storage utils:reset game`；需要时自行写入自己的 `game`。
-3. `setup` 里生成地图点位/标记/文字（此时临时 forceload 还在）。
+3. `setup` 里生成地图点位/标记/文字（此时复制已完成，目标粘贴区临时 forceload 仍在；源区域/清场区 forceload 已移除）。
 4. `on_finish` 里重新添加游玩区 forceload（大区域请用 `utils:reset/forceload_add`），并做开局逻辑。
 5. 调整性能参数（可选）：
    ```mcfunction
    scoreboard players set <game>.max_blocks_per_copy state 10000
+   scoreboard players set <game>.max_blocks_per_clear state 32768
    scoreboard players set <game>.reset.interval state 1
    ```
-   重置 API 默认读 `bw.max_blocks_per_copy` / `bw.reset.interval`。
+   重置 API 默认读 `bw.max_blocks_per_copy` / `bw.max_blocks_per_clear` / `bw.reset.interval`。
 
 ### 使用分队 API
 

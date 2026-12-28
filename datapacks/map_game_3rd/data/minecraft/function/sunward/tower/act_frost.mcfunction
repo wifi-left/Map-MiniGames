@@ -3,7 +3,7 @@
 ## 执行者 = 装置 marker @s
 ##
 execute at @s as @e[tag=sunward.zombie,distance=..10,sort=nearest,limit=1] run tag @s add sunward.z.hit
-scoreboard players operation @s sunward.cd = sunward.dcfg.int.3 board
+scoreboard players operation #sunward.d.cd temp = sunward.dcfg.int.3 board
 function minecraft:sunward/tower/calc_int
 execute unless entity @e[tag=sunward.zombie,tag=sunward.z.hit] run return 0
 scoreboard players operation #sunward.base temp = sunward.dcfg.dmg.3 board

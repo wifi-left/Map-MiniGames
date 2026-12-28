@@ -50,7 +50,7 @@ recipe take @a[tag=bw.player] *
 function bedwars/shop/resetshop
 
 ## Events
-execute if score bw.state state matches 1.. run function bedwars/events/eventsecond
+execute if score bw.state state matches 1..5 run function bedwars/events/eventsecond
 
 ## 出生点 / 商店附近的放置保护（每秒一次）
 function minecraft:bedwars/protect/tick

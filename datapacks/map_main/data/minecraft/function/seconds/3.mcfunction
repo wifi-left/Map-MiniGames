@@ -25,7 +25,7 @@ execute if score desk.state state matches 1.. run function minecraft:desk/second
 execute if score sw.state state matches 1.. run function minecraft:cloud/second
 
 execute if score duel.state state matches 1.. run function minecraft:duel/hftick
-execute if score car.state state matches 1.. run function minecraft:car_race/second
+execute if score car.state state matches 1.. in parkourworld run function minecraft:car_race/second
 execute if score endwolf.state state matches 1.. run function endless_wolf/second
 
 
@@ -38,3 +38,17 @@ execute if score disaster.snow.state state matches 1.. in airworld run function 
 execute if score disaster.snow.state state matches 1.. in airworld run function minecraft:disaster/snow/1_4_tick
 execute if score firstoutwins.state state matches 1.. in airworld run function minecraft:firstoutwins/second
 execute if score pigfight.state state matches 1.. in overworld run function minecraft:pigfight/second
+
+
+# 盲盒拍卖会：每秒逻辑（含等待区安全效果）
+execute in overworld run function minecraft:auction/second
+# 商贾传奇：每秒逻辑（棋盘在 lobby，仅活跃时执行）
+execute in lobby if score merchant.state state matches 1..99 run function minecraft:merchant/second
+# 节奏回响：每秒逻辑（准备倒计时 HUD / 旁观提示 / 安全保护）
+execute if score rhythm.state state matches 1.. in overworld run function minecraft:rhythm/second
+# 方块扫雷：每秒逻辑（准备/过渡/回合倒计时 HUD 与安全保护）
+execute if score sweeper.state state matches 1.. in overworld run function minecraft:sweeper/second
+# 方块问答王：每秒逻辑（准备/答题/结算 HUD 与安全保护）
+execute if score quizzer.state state matches 1.. in overworld run function minecraft:quizzer/second
+# 蓝图筑造：每秒逻辑（准备/过渡/波次倒计时 HUD、急迫 IV 与安全保护）
+execute if score blueprint.state state matches 1.. in overworld run function minecraft:blueprint/second

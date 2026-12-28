@@ -14,15 +14,19 @@ scoreboard players set utils.reset.cd state 0
 scoreboard players set utils.reset.ready state 0
 scoreboard players set utils.reset.one state 1
 
-# 清场用游戏规则上限（和旧版两大 fill 一致，避免逐层 fill 太慢）
-# 复制用 bw.max_blocks_per_copy；未配置则回退到游戏规则上限，并夹紧到该上限
+# 清场/复制每批上限：bw.max_blocks_per_clear / bw.max_blocks_per_copy；未配置默认 32768，且不超过游戏规则上限
 scoreboard players set utils.reset.cmax state 0
 execute store result score utils.reset.cmax state run scoreboard players get bw.max_blocks_per_copy state
-execute if score utils.reset.cmax state matches ..0 store result score utils.reset.cmax state run gamerule max_block_modifications
+execute if score utils.reset.cmax state matches ..0 run scoreboard players set utils.reset.cmax state 32768
+scoreboard players set utils.reset.clear state 0
+execute store result score utils.reset.clear state run scoreboard players get bw.max_blocks_per_clear state
+execute if score utils.reset.clear state matches ..0 run scoreboard players set utils.reset.clear state 32768
 execute store result score utils.reset.fmax state run gamerule max_block_modifications
 execute if score utils.reset.fmax state matches ..0 run scoreboard players set utils.reset.fmax state 32768
 execute if score utils.reset.cmax state > utils.reset.fmax state run scoreboard players operation utils.reset.cmax state = utils.reset.fmax state
 execute if score utils.reset.cmax state matches ..0 run scoreboard players set utils.reset.cmax state 32768
+execute if score utils.reset.clear state > utils.reset.fmax state run scoreboard players operation utils.reset.clear state = utils.reset.fmax state
+execute if score utils.reset.clear state matches ..0 run scoreboard players set utils.reset.clear state 32768
 
 # 每批间隔 tick：bw.reset.interval state；未配置按 1 tick
 scoreboard players set utils.reset.interval state 0
@@ -59,9 +63,17 @@ scoreboard players operation utils.reset.cz1 state = utils.reset.sz1 state
 scoreboard players operation utils.reset.cz1 state -= utils.reset.sz0 state
 scoreboard players operation utils.reset.cz1 state += utils.reset.cz0 state
 
-# 阶段 0..5 = 游戏区域挖掉粘贴盒后的 6 个盒子；阶段 6 = 复制
+# 按阶段按需加载：清场阶段只加载游戏区域；复制阶段由 copy_init 按条带分组局部加载
+scoreboard players set utils.reset.fl_stage state 0
+execute if data storage utils:reset current.game run function utils:reset/forceload_game
+execute if data storage utils:reset current.game run scoreboard players set utils.reset.fl_stage state 1
+
+# 阶段 0..5 = 游戏区域挖掉粘贴盒后的 6 个盒子；阶段 6..7 = 分组复制 / 目标区准备收尾
+# 大进度：当前阶段序号 / 总阶段数（1-based；有 game 时为 8 个阶段，无 game 时为 2 个阶段）
+scoreboard players set utils.reset.big_now state 1
+execute if data storage utils:reset current.game run scoreboard players set utils.reset.big_total state 8
+execute unless data storage utils:reset current.game run scoreboard players set utils.reset.big_total state 2
 scoreboard players set utils.reset.phase state 6
 execute if data storage utils:reset current.game run scoreboard players set utils.reset.phase state 0
 
-function utils:reset/forceload_all
 function utils:reset/init_phase

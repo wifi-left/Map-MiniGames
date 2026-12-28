@@ -2,7 +2,7 @@
 ## 泰坦炮塔（塔Boss，dtype 17）：每 3.6 秒对 12 格内最近僵尸造成高额单发伤害
 ##
 execute at @s as @e[tag=sunward.zombie,distance=..12,sort=nearest,limit=1] run tag @s add sunward.z.hit
-scoreboard players operation @s sunward.cd = sunward.dcfg.int.17 board
+scoreboard players operation #sunward.d.cd temp = sunward.dcfg.int.17 board
 function minecraft:sunward/tower/calc_int
 execute unless entity @e[tag=sunward.z.hit] run return 0
 scoreboard players operation #sunward.base temp = sunward.dcfg.dmg.17 board

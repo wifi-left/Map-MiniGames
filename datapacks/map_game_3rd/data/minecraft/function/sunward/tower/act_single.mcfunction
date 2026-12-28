@@ -1,9 +1,9 @@
 ##
-## 阳光守卫战：单体射手（每 0.7 秒对范围 24 内最近僵尸造成 4 伤害，按等级 ×1.5/×2.0）
+## 阳光守卫战：单体射手（每 0.7 秒对范围 16 内最近僵尸造成 3 伤害，按等级 ×1.5/×2.0）
 ## 执行者 = 装置 marker @s
 ##
-execute at @s as @e[tag=sunward.zombie,distance=..24,sort=nearest,limit=1] run tag @s add sunward.z.hit
-scoreboard players operation @s sunward.cd = sunward.dcfg.int.2 board
+execute at @s as @e[tag=sunward.zombie,distance=..16,sort=nearest,limit=1] run tag @s add sunward.z.hit
+scoreboard players operation #sunward.d.cd temp = sunward.dcfg.int.2 board
 function minecraft:sunward/tower/calc_int
 execute unless entity @e[tag=sunward.zombie,tag=sunward.z.hit] run return 0
 scoreboard players operation #sunward.base temp = sunward.dcfg.dmg.2 board

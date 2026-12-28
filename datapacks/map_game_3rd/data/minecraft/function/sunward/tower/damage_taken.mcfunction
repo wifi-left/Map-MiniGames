@@ -5,11 +5,13 @@
 ## - 受击粒子与低音量音效
 ## - 生命归零触发摧毁逻辑
 ##
-execute if score @s sunward.hp matches ..0 run return 0
+execute store result score #sunward.d.hp temp run data get entity @s data.sunward.hp
+execute if score #sunward.d.hp temp matches ..0 run return 0
 scoreboard players operation #sunward.deal temp = #sunward.dmg temp
-execute if score #sunward.deal temp > @s sunward.hp run scoreboard players operation #sunward.deal temp = @s sunward.hp
+execute if score #sunward.deal temp > #sunward.d.hp temp run scoreboard players operation #sunward.deal temp = #sunward.d.hp temp
 execute if score #sunward.deal temp matches ..0 run return 0
-scoreboard players operation @s sunward.hp -= #sunward.deal temp
+scoreboard players operation #sunward.d.hp temp -= #sunward.deal temp
+execute store result entity @s data.sunward.hp int 1 run scoreboard players get #sunward.d.hp temp
 
 # 进攻方：对装置累计伤害每满 10 点 +5 腐化能量
 scoreboard players operation sunward.atk.devacc board += #sunward.deal temp
@@ -28,5 +30,5 @@ execute at @s run particle minecraft:crit ~ ~1.2 ~ 0.3 0.3 0.3 0.02 8 normal
 execute at @s run particle minecraft:damage_indicator ~ ~1.2 ~ 0.25 0.25 0.25 0.02 3 normal
 execute at @s run particle minecraft:explosion ~ ~1.2 ~ 0.1 0.1 0.1 0.02 2 normal
 execute at @s run playsound entity.generic.hurt player @a[team=sunward] ~ ~ ~ 0.3 0.8
-execute if score @s sunward.hp matches 1.. run return run function minecraft:sunward/tower/refresh_text
+execute if score #sunward.d.hp temp matches 1.. run return run function minecraft:sunward/tower/refresh_text
 function minecraft:sunward/tower/destroy_impl

@@ -2,7 +2,7 @@
 ## 阳光守卫战：穿透射手（每 2.25 秒对 28 格内范围全部僵尸造成 5 伤害，按等级 ×1.5/×2.0）
 ## 执行者 = 装置 marker @s
 ##
-scoreboard players operation @s sunward.cd = sunward.dcfg.int.7 board
+scoreboard players operation #sunward.d.cd temp = sunward.dcfg.int.7 board
 function minecraft:sunward/tower/calc_int
 scoreboard players operation #sunward.base temp = sunward.dcfg.dmg.7 board
 function minecraft:sunward/tower/calc_dmg

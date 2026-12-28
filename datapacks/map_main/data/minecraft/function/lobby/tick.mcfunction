@@ -2,13 +2,6 @@ function minecraft:lobby/eggs/tick
 function minecraft:lobby/menu_opener/tick
 function minecraft:lobby/festival/new_year
 
-execute if score speed lobby.effect matches 1 run effect give @a[team=lobby,tag=!parkouring,tag=!mazing] speed 1 0 true
-execute if score speed lobby.effect matches 2 run effect give @a[team=lobby,tag=!parkouring,tag=!mazing] speed 1 1 true
-execute if score jump lobby.effect matches 1 run effect give @a[team=lobby,tag=!parkouring,tag=!mazing] jump_boost 1 1 true
-execute if score jump lobby.effect matches 2 run effect give @a[team=lobby,tag=!parkouring,tag=!mazing] jump_boost 1 3 true
-execute run effect give @a[team=lobby,tag=mazing] speed 1 0 true
-
-
 ## Back to the Lobby
 effect give @a[team=lobby] resistance 1 127 true
 execute as @e[type=tnt,nbt={fuse:80s}] at @s run function minecraft:lobby/tntremove

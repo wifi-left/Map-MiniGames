@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:cos",
+  "input": {
+    "type": "minecraft:mul",
+    "inputs": [
+      {
+        "type": "minecraft:storage",
+        "storage": "minecraft:car_race",
+        "path": "yaw"
+      },
+      {
+        "type": "minecraft:constant",
+        "value": 0.017453292519943295
+      }
+    ]
+  }
+}

@@ -5,6 +5,6 @@ execute unless entity @s[tag=sunward.play,tag=sunward.def] run return 0
 execute unless score @s sunward.sel matches 1.. run return 0
 scoreboard players operation #sunward.click.idx temp = @s sunward.sel
 tag @e[tag=sunward.device] remove sunward.dev.sel
-execute as @e[tag=sunward.device] if score @s sunward.site = #sunward.click.idx temp run tag @s add sunward.dev.sel
+execute as @e[tag=sunward.device] run function minecraft:sunward/tower/match_site
 execute unless entity @e[tag=sunward.device,tag=sunward.dev.sel] run return run tellraw @s ["§c该装置已不存在。"]
 execute as @e[tag=sunward.device,tag=sunward.dev.sel,limit=1] at @s run function minecraft:sunward/tower/remove_impl

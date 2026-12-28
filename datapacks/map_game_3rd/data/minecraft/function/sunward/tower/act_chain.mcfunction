@@ -1,7 +1,7 @@
 ##
 ## 连锁闪电塔（dtype 12）：击中最近僵尸并向 6 格内至多 2 个额外目标跳跃
 ##
-scoreboard players operation @s sunward.cd = sunward.dcfg.int.12 board
+scoreboard players operation #sunward.d.cd temp = sunward.dcfg.int.12 board
 function minecraft:sunward/tower/calc_int
 scoreboard players operation #sunward.base temp = sunward.dcfg.dmg.12 board
 function minecraft:sunward/tower/calc_dmg

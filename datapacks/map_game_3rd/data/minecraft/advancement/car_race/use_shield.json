@@ -1,0 +1,25 @@
+{
+    "criteria": {
+        "requirement": {
+            "trigger": "minecraft:consume_item",
+            "conditions": {
+                "player": {
+                    "type": "entity_properties",
+                    "entity": "this",
+                    "predicate": {
+                        "team": "car.play"
+                    }
+                },
+                "item": {
+                    "items": "minecraft:shield",
+                    "components": {
+                        "minecraft:custom_data": "{car_item:\"shield\"}"
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "minecraft:car_race/item/use_shield"
+    }
+}

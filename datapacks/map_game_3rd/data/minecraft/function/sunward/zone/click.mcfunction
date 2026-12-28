@@ -40,10 +40,10 @@ execute if entity @s[tag=sunward.zone.r2] run scoreboard players set #sunward.sp
 execute if entity @s[tag=sunward.zone.r3] run scoreboard players set #sunward.sp.route temp 3
 execute unless score #sunward.sp.route temp matches 1..3 run return 0
 
-# 同一召唤区为中心、边长 20 的正方体区域（中心 ±10 格，三轴）内同时最多只能有 1 只僵尸
-execute if entity @s[tag=sunward.zone.r1] if entity @e[tag=sunward.zombie,x=-678.5,y=-58,z=113.5,dx=19,dy=19,dz=19] run return run tellraw @a[tag=sunward.clicker] ["§c该召唤区 10 格正方体范围内已有僵尸，请等待其离开后再召唤。"]
-execute if entity @s[tag=sunward.zone.r2] if entity @e[tag=sunward.zombie,x=-657.5,y=-58,z=113.5,dx=19,dy=19,dz=19] run return run tellraw @a[tag=sunward.clicker] ["§c该召唤区 10 格正方体范围内已有僵尸，请等待其离开后再召唤。"]
-execute if entity @s[tag=sunward.zone.r3] if entity @e[tag=sunward.zombie,x=-636.5,y=-58,z=113.5,dx=19,dy=19,dz=19] run return run tellraw @a[tag=sunward.clicker] ["§c该召唤区 10 格正方体范围内已有僵尸，请等待其离开后再召唤。"]
+# 同一召唤区为中心、边长 12 的正方体区域（中心 ±6 格，三轴；框尺寸沿 2r-1 口径取 11）内同时最多只能有 1 只僵尸
+execute if entity @s[tag=sunward.zone.r1] if entity @e[tag=sunward.zombie,x=-674.5,y=-54,z=117.5,dx=11,dy=11,dz=11] run return run tellraw @a[tag=sunward.clicker] ["§c该召唤区 6 格正方体范围内已有僵尸，请等待其离开后再召唤。"]
+execute if entity @s[tag=sunward.zone.r2] if entity @e[tag=sunward.zombie,x=-653.5,y=-54,z=117.5,dx=11,dy=11,dz=11] run return run tellraw @a[tag=sunward.clicker] ["§c该召唤区 6 格正方体范围内已有僵尸，请等待其离开后再召唤。"]
+execute if entity @s[tag=sunward.zone.r3] if entity @e[tag=sunward.zombie,x=-632.5,y=-54,z=117.5,dx=11,dy=11,dz=11] run return run tellraw @a[tag=sunward.clicker] ["§c该召唤区 6 格正方体范围内已有僵尸，请等待其离开后再召唤。"]
 
 # 按类型读取召唤费用
 scoreboard players set #sunward.sp.cost temp 0

@@ -3,6 +3,10 @@
 ## If you encounter a problem, make an issue on https://github.com/wifi-left/Datapack-Upgrader
 ## 
 team join play.parkour @a[team=wait.parkour]
+gamemode adventure @a[team=play.parkour]
+scoreboard players reset @a[team=play.parkour] park.x
+scoreboard players reset @a[team=play.parkour] park.y
+scoreboard players reset @a[team=play.parkour] park.z
 execute in parkourworld run tp @a[team=play.parkour] 12 -58 306 -90 0
 scoreboard players set park.state state 1
 tellraw @a ["§a[INFO] §bParkour Race §a开始了！"]

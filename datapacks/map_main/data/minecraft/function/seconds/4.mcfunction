@@ -45,3 +45,14 @@ execute if score pillar.state state matches 1.. in airworld run function minecra
 
 execute if score sneak.state state matches 1.. run function sneak/second
 execute if score pacman.state state matches 1.. run function pacman/second
+
+
+
+execute if score workshop.state state matches 1.. in overworld run function minecraft:workshop/second
+# 兽圈争霸：每秒逻辑（准备倒计时、阶段倒计时 HUD、抗性保护与结算）
+execute if score ranch.state state matches 1.. in overworld run function minecraft:ranch/second
+execute if score sculk.state state matches 1.. in overworld run function minecraft:sculk/second
+# 阳光守卫战：每秒逻辑（准备/战斗倒计时、被动资源、HUD、保护与快捷栏补齐）
+execute if score sunward.state state matches 1.. in overworld run function minecraft:sunward/second
+# 掉落：每秒逻辑（准备倒计时、对局 HUD、抗性保护与水池计时）
+execute if score platform_drop.state state matches 1.. in overworld run function minecraft:platform_drop/second

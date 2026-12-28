@@ -6,6 +6,8 @@ execute at @s run particle minecraft:large_smoke ~ ~0.5 ~ 0.9 0.2 0.9 0.03 10 no
 execute at @s run playsound entity.generic.explode player @a[team=sunward] ~ ~ ~ 0.9 1.2 1
 scoreboard players set #sunward.dmg temp 6
 execute at @s as @e[tag=sunward.device,distance=..9] at @s run function minecraft:sunward/tower/damage_taken
-scoreboard players add @s sunward.zspec2 1
-execute if score @s sunward.zspec2 matches 2.. run scoreboard players set @s sunward.zspec2 0
-execute if score @s sunward.zspec2 matches 0 run function minecraft:sunward/zombie/spawn_mini
+execute store result score #sunward.d.zspec2 temp run data get entity @s data.sunward.zspec2
+scoreboard players add #sunward.d.zspec2 temp 1
+execute if score #sunward.d.zspec2 temp matches 2.. run scoreboard players set #sunward.d.zspec2 temp 0
+execute store result entity @s data.sunward.zspec2 int 1 run scoreboard players get #sunward.d.zspec2 temp
+execute if score #sunward.d.zspec2 temp matches 0 run function minecraft:sunward/zombie/spawn_mini

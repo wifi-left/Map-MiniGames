@@ -2,6 +2,8 @@
 
 > 配套玩法说明见 [docs/games/sunward.md](../games/sunward.md)。所有数值集中在 `datapacks/map_game_3rd/data/minecraft/function/sunward/setup.mcfunction`（计分板 `board` 假名），接受验收后可在此调整。
 
+- 实体运行时数据统一存于实体 NBT 复合标签 `data.sunward`（全部 int），需要运算时先 `data get` 到 `temp` 假名，算完再 `store result entity ... int 1` 写回；不再使用实体专用计分板。`map_main/setup` 仅保留 `sunward.sel`（玩家选中塔位，dummy）与 `sunward.trigger`（对话触发，trigger）；旧存档残留的 22 个实体计分板可用 `dev/temp/sunward_remove_old_objectives` 清理。
+
 ## 场地与固定锚点
 
 - 场地边界（overworld）：`x -677..-619, y -49..-20, z 31..141`；`forceload -677 31 -619 141`。
@@ -12,13 +14,13 @@
   - 路线 1（西）：中心 `(-668.5, -48, 123.5)`，绿宝石块 `x -671..-667, z 121..125`
   - 路线 2（中）：中心 `(-647.5, -48, 123.5)`，绿宝石块 `x -650..-646, z 121..125`
   - 路线 3（东）：中心 `(-626.5, -48, 123.5)`，绿宝石块 `x -629..-625, z 121..125`
-- 召唤限制：每个召唤区以中心 ±10 格（20×20×20 正方体，x/y/z 三轴）内只要存在任意 `sunward.zombie`，该区即不能继续召唤（三个区互不影响）。
+- 召唤限制：每个召唤区以中心 ±6 格（12×12×12 正方体，x/y/z 三轴；选择器框尺寸沿 2r-1 口径取 11）内只要存在任意 `sunward.zombie`，该区即不能继续召唤（三个区互不影响）。
 - 塔位（`tower/spawn_sites.mcfunction`，93 处，编号 1..93）：全部 `deepslate_gold_ore` 3×3 粗金块中心，锚点 `interaction` 位于 `(x+0.5, 金矿方块 y, z+0.5)`，`width:1.0f,height:1.4f`：
   - `y=-49`：列 `x=-674`（z 39,44,…,109）、`x=-669`（z 34）、`x=-664`（z 34,44,…,109）、`x=-653`（z 54..109 步长 5）、`x=-643`（z 54..109 步长 5）、`x=-632`（z 34,44..109 步长 5）、`x=-627`（z 34）、`x=-622`（z 39,44,49..109 步长 5）
   - `y=-47`（高架走廊）：`(-658,34/44)`、`(-653,34/44)`、`(-648,44)`、`(-643,34/44)`、`(-638,34/44)`
   - 位置由脚本 `debug/scripts/sunward_map_scan.py` 扫描存档核实。
 
-## 路线路点（`route/*.mcfunction`，单位千分之一格，写入僵尸计分项 `sunward.tx/ty/tz`）
+## 路线路点（`route/*.mcfunction`，单位千分之一格，写入僵尸实体 NBT `data.sunward.tx/ty/tz`）
 
 | 路线 | 路点序列（feet 坐标） |
 |---|---|
@@ -28,21 +30,21 @@
 | 2 西支路（`br.w`） | `(-647.5,-48,49.5)` → `(-668.5,-48,49.5)` → `(-668.5,-48,39.5)` → `(-662.5,-48,39.5)` → `(-662.5,-46,39.5)` → `(-658.5,-46,39.5)` → `(-647.5,-46,39.5)` → `(-647.5,-46,34.5)` |
 
 - 路线 2 在生成时 `random value 1..2` 随机打上 `sunward.br.w` / `sunward.br.e` 标签，后续路点由 `route/set` 按标签分支。
-- 移动机制（`zombie/move`）：每 tick 读取实体 `Pos ×1000` 与目标点，三轴均在 ±250 内则 `zombie/arrive` 推进 `sunward.zwp` 并重新加载路点；否则按轴（x 优先、其次 z、最后 y，轴选择容差同样为 ±250，避免 250..300 残差死区在分岔口卡死）以 `sunward.zspd`（千分之一格/tick）写入 `Motion[0..2]`，并按移动方向写入 `Rotation`（yaw：0=南、90=西、180=北、-90=东）使僵尸朝向行走方向。
+- 移动机制（`zombie/move`）：每 tick 读取实体 `Pos ×1000` 与目标点，三轴均在 ±250 内则 `zombie/arrive` 推进 `data.sunward.zwp` 并重新加载路点；否则按轴（x 优先、其次 z、最后 y，轴选择容差同样为 ±250，避免 250..300 残差死区在分岔口卡死）以 `data.sunward.zspd`（千分之一格/tick）写入 `Motion[0..2]`，并按移动方向写入 `Rotation`（yaw：0=南、90=西、180=北、-90=东）使僵尸朝向行走方向。
 - 转角校验：所有路点（含分岔口、楼梯前后转角）已按最大碰撞箱（史莱姆 `Size:2`，约 1.04 格宽）做 AABB 模拟验证；楼梯前升空点为 `x=-662.5`（西）/`x=-632.5`（东），与台阶留出安全间距。僵尸不再使用 `NoAI:1b`，而使用 `NoGravity:1b, Invulnerable:1b, Silent:1b, PersistenceRequired:1b, CanPickUpLoot:0b, DeathLootTable:"minecraft:empty"`，并用 `attributes` 将 `movement_speed / follow_range / attack_damage / attack_speed / jump_strength` 基数设为 0（移除 `NoAI` 以确保实体物理处理 `Motion`）。
 
 ### 几何适配说明（与 spec 半径数值的关系）
 
 地图中每个塔位 3×3 粗金块中心到相邻路线中心线的横向距离**恒为 5 格**（路径中心与塔位列中心差 5.0），走廊高架段有 1 格高度差。因此：
 
-- 僵尸—装置近战“接触/阻挡距离”统一取 **5.8 格（3D 距离）**（投掷僵尸为远程 8 格）：`sqrt(5² + 1²) ≈ 5.10` 到 `5.6` 均能命中相邻塔位装置，同时不会波及相邻 16 格外的其他路线塔位；
-- 僵尸到核心近战攻击距离取 **2.9 格（3D）**（投掷僵尸为远程 6 格）；
+- 僵尸—装置近战“接触/阻挡距离”统一取 **5.8 格（3D 距离）**（投掷僵尸为远程 16 格，与单体射手相同）：`sqrt(5² + 1²) ≈ 5.10` 到 `5.6` 均能命中相邻塔位装置，同时不会波及相邻 16 格外的其他路线塔位；
+- 僵尸到核心近战攻击距离取 **2.9 格（3D）**（投掷僵尸为远程 16 格，与单体射手相同）；
 - spec 中写着“范围 2/3/5”的装置/僵尸效果按接触目标口径落地：
-  - 自爆僵尸：进入接触范围（装置 5.8 / 核心 2.9）即对目标造成 14 爆炸伤害后消失（爆炸视觉半径 2）；
+  - 自爆僵尸：进入接触范围（装置 5.8 / 核心 2.9）即对目标造成 19 爆炸伤害后消失（爆炸视觉半径 2）；
   - 地雷爆破：僵尸进入 6 格内触发，对**触发者周围 4.5 格内**全部僵尸造成 45 伤害后地雷消失；
-  - 投掷僵尸：远程攻击范围为装置 8 格 / 核心 6 格，每 2.2 秒造成 4 伤害；
-  - 范围溅射：选 10 格内最近僵尸为目标，对目标周围 **6 格**内全部僵尸造成 3 伤害；
-  - 单体射手/寒冰/穿透/修复的覆盖半径分别取 12 / 10 / 14 / 12（核心修复）与 8（装置修复），均能覆盖“同路”相邻塔位。
+  - 投掷僵尸：远程攻击范围为装置 16 格 / 核心 16 格（与单体射手相同），每 2.2 秒造成 6 伤害；
+  - 范围溅射：选 8 格内最近僵尸为目标，对目标周围 **6 格**内全部僵尸造成 4 伤害；
+  - 单体射手/寒冰/穿透/修复的覆盖半径分别取 16 / 10 / 28 / 12（核心修复）与 8（装置修复），均能覆盖“同路”相邻塔位。
 
 ## 资源经济
 
@@ -69,13 +71,13 @@
 | 类型 | 名称 | 造价 `cost.i` | 初始生命 `hp.i` | 基础效果值 `dmg.i` | 间隔 tick `int.i` | 效果说明（`tower/act_*.mcfunction`） |
 |---:|---|---:|---:|---:|---:|---|
 | 1 | 产能装置 | 50 | 22 | 11 | 100（5s） | `act_gen`：`sunward.sun += 值`；`happy_villager`/`end_rod` 特效 |
-| 2 | 单体射手 | 75 | 33 | 4 | 14（0.7s） | `act_single`：24 格内最近僵尸受伤（优先最近）；`fx/beam_single` 光弹轨迹 + 命中 `crit` |
-| 3 | 寒冰减速 | 75 | 28 | 1 | 36（1.8s） | `act_frost`：10 格内最近僵尸受伤并附加 `sunward.zslow=40`（速度 ×3/5）；`fx/beam_frost` 冰晶轨迹 + `snowflake` |
+| 2 | 单体射手 | 75 | 33 | 3 | 14（0.7s） | `act_single`：16 格内最近僵尸受伤（优先最近）；`fx/beam_single` 光弹轨迹 + 命中 `crit` |
+| 3 | 寒冰减速 | 75 | 28 | 1 | 36（1.8s） | `act_frost`：10 格内最近僵尸受伤并附加 `data.sunward.zslow=40`（速度 ×3/5）；`fx/beam_frost` 冰晶轨迹 + `snowflake` |
 | 4 | 屏障 | 50 | 115 | 0 | 0 | 无主动效果（高生命阻挡） |
 | 5 | 地雷爆破 | 150 | 1 | 45 | 每 tick | `act_mine`：6 格内发现僵尸触发，触发者周围 4.5 格内僵尸 45 伤害，随后 `vanish_impl` 消失；`explosion`/`large_smoke`/`flame`；单次爆炸阳光收益不超过地雷最新价格的 80%（`reward/sun` 统一封顶） |
 | 6 | 修复装置 | 100 | 28 | 2 | 54（2.7s） | `act_repair`：优先治疗 12 格内受损核心，否则治疗 8 格内受损最近装置；`fx/beam_heal` + `heart` |
 | 7 | 穿透射手 | 125 | 28 | 5 | 41（2.05s） | `act_pierce`：28 格内全部僵尸受伤；`fx/beam_pierce` 贯穿光束 + 全目标 `crit` |
-| 8 | 范围溅射 | 125 | 28 | 4 | 27（1.35s） | `act_splash`：10 格内最近僵尸为目标，目标 6 格内全部僵尸受伤；`fx/beam_fire` + `flame`/`lava` |
+| 8 | 范围溅射 | 125 | 28 | 4 | 27（1.35s） | `act_splash`：8 格内最近僵尸为目标，目标 6 格内全部僵尸受伤；`fx/beam_fire` + `flame`/`lava` |
 | 9 | 破甲塔 | 90 | 33 | 25（易伤%） | 36（1.8s） | `act_vuln`：12 格内最近僵尸获得 5 秒易伤（受击伤害 +zvuln%） |
 | 10 | 眩晕塔 | 100 | 28 | 2 | 90（4.5s） | `act_stun`：10 格内最近僵尸定身 40 tick（2 秒）并受伤 |
 | 11 | 毒雾塔 | 85 | 28 | 3 | 27（1.35s） | `act_poison`：8 格内全部僵尸持续毒雾伤害 |
@@ -92,40 +94,40 @@
 - 施法间隔缩放（`tower/calc_int.mcfunction`）：`Lv1=基础`；`Lv2=ceil(基础×3/4)=(基础×3+3)/4`；`Lv3=ceil(基础×1/2)`；各主动装置（含新增 9/10/11/12/13/15/16/17/18）设置基础间隔后统一调用 `calc_int`。
 - 增幅光环（`tower/calc_dmg`）：8 格内最近增幅塔（`dtype=14`）按等级提供 +15%/级（通过 `sunward.dcfg.dmg.14`），影响其范围内所有调用 `calc_dmg` 的装置伤害/效果。
 - 升级费用：`Lv1→Lv2 = 造价`（50/75/100/125）；`Lv2→Lv3 = 造价×2`（100/150/200/250，累计 4×造价）。
-- 装置随身计分项：`sunward.site`（塔位编号）、`sunward.dtype`、`sunward.lvl`、`sunward.hp`、`sunward.maxhp`、`sunward.cd`。
+- 装置随身数据（实体 NBT，路径 `data.sunward.<字段>`，全部 int）：`site`（塔位编号）、`dtype`、`lvl`、`hp`、`maxhp`、`cd`；塔位 `interaction` 存 `site`，`text_display`/`item_display` 存 `site` 供 `macro/dev_text` 用 NBT 选择器匹配。
 - 展示：`item_display`（`minecraft:paper` + `item_model="minecraft:sunward/device_<1..18>"`，位于塔位锚点 `~ ~1.65 ~`）缩放 1.35（Lv2 1.65 / Lv3 1.95）+ `text_display`（位于 `~ ~2.9 ~`，名称/等级/❤生命，宏 `macro/dev_text` 刷新）。核心展示同理使用 `paper` + `item_model="minecraft:sunward/base_core"`；核心 `text_display` 文本通过 `core/refresh_text` + 宏 `macro/core_name` 在生成、扣血、治疗时刷新（不依赖分数文本自动更新）。
 - 攻击特效：`fx/beam_single|frost|pierce|fire|heal|melee|throw` 为固定步长粒子轨迹函数（调用前由 `execute at @s facing entity <目标> eyes` 设置朝向），新增特效不影响数值；装置受击时播放 `crit`/`damage_indicator`/`explosion` 粒子与低音量 `entity.generic.hurt`（音量 0.3，pitch 0.8）音效。
 
 ## 僵尸配置（`sunward.zcfg.* board`）
 
-| 类型 | 名称 | 外观/召唤 | 造价 `cost.i` | 生命 `hp.i` | 速度 `spd.i`（1/1000 格每 tick；50=1.0 格/秒） | 单次伤害 `dmg.i`（常规/精英冷却 22 tick，投掷 44 tick；Boss 20 tick） | 特殊逻辑 |
+| 类型 | 名称 | 外观/召唤 | 造价 `cost.i` | 生命 `hp.i` | 速度 `spd.i`（1/1000 格每 tick；50=1.0 格/秒） | 单次伤害 `dmg.i`（常规/精英冷却 22 tick，投掷 44 tick；Boss 18 tick） | 特殊逻辑 |
 |---:|---|---|---:|---:|---:|---:|---|
-| 1 | 普通 | `zombie`（无装备） | 15 | 25 | 150（3.0） | 4 | — |
-| 2 | 快速 | `husk` | 20 | 14 | 240（4.8） | 3 | — |
-| 3 | 装甲 | `zombie` + 铁甲全套 + 盾牌 | 35 | 70 | 100（2.0） | 5 | `zombie/take_damage`：受到伤害 ×7/10 向上取整 |
-| 4 | 自爆 | `zombie` + 头顶 TNT 方块 | 60 | 16 | 160（3.2） | 14 | `explode_core` / `explode_device`：接触核心/装置时 14 伤害（取 `zcfg.dmg.4`）后消失（不奖防守方） |
-| 5 | 投掷 | `skeleton`（主手雪球） | 30 | 20 | 120（2.4） | 4 | 远程攻击（装置 8 格 / 核心 6 格），`cd` 间隔 44 tick（2.2 秒） |
-| 6 | 治疗/召唤 | `witch`（主手恶魂之泪） | 40 | 27 | 120（2.4） | 3 | `healer_tick`：每 40 tick 治疗 6 格内最多 10 只僵尸 +2；每 4 次（160 tick）`spawn_mini` |
-| 7 | 破障 | `vindicator`（主手铁斧） | 30 | 38 | 120（2.4） | 4（对装置 ×2=8） | `at_device`：`dmg ×=2` |
-| 8 | 分裂 | `zombie` + 头顶 `slime_block` | 35 | 32 | 150（3.0） | 4 | `death`：死亡时 `spawn_mini` 两次生成 2 只小僵尸 |
-| 9 | 小僵尸 | `zombie`（`scale:0.55`） | — | 7 | 180（3.6） | 3 | 由分裂/召唤生成，继承父路线与路点 |
-| 10 | 小Boss | `zombie` + 钻石甲/剑/盾（`scale:1.35`） | 120 | 150 | 120（2.4） | 7 | `boss_tick`：每 115 tick（5.75 秒）震地，对 7 格内装置造成 4 伤害（`boss_quake_small`） |
-| 11 | 大Boss | `zombie` + 下界合金甲/剑（`scale:1.7`，`Glowing:1b`） | 280 | 420 | 90（1.8） | 12 | `boss_tick`：每 115 tick（5.75 秒）震地，对 9 格内装置造成 8 伤害并自回血 10（`boss_quake_big`） |
-| 12 | 护盾僵尸 | `drowned` + 盾牌 | 50 | 25 | 140（2.8） | 4 | `shield_tick`：初始护盾 20，每 5 秒恢复 10（上限 20）；`take_damage` 护盾先吸收 |
-| 13 | 召唤僵尸 | `evoker` + 恶魂之泪 | 55 | 32 | 110（2.2） | 3 | `summoner_tick`：每 8 秒 `spawn_normal` 召唤普通僵尸 |
-| 14 | 冲锋僵尸 | `zombie` + 皮革靴 | 45 | 27 | 130（2.6） | 4 | `charge_tick`：每 8 秒 `zboost=60`（移动速度 ×1.5） |
-| 15 | 刺客僵尸 | `stray` + 铁剑（`scale:0.9`） | 60 | 16 | 280（5.6） | 6 | 无视沿途装置（`zombie/tick` 跳过装置目标），直奔核心 |
-| 16 | 腐蚀精英 | `bogged`（`scale:1.15`） | 85 | 72 | 120（2.4） | 5 | `corrupt_tick`：每 115 tick（5.75 秒）对 6 格内装置造成 4 伤害 |
-| 17 | 死亡爆破精英 | `wither_skeleton` + 石剑（`scale:1.2`） | 90 | 63 | 110（2.2） | 5 | `explode_death`：死亡时对 5 格内装置造成 14 伤害 |
-| 18 | 牧师精英 | `zombie_villager` + 恶魂之泪（`scale:1.15`） | 100 | 81 | 100（2.0） | 4 | `priest_tick`：每 115 tick（5.75 秒）给 6 格内最多 10 只僵尸 +8 护盾（上限 20） |
-| 19 | 重生精英 | `zombie` + 全套金甲（`scale:1.3`） | 105 | 90 | 100（2.0） | 5 | `death`→`revive`：首次死亡以 50% 最大生命复活（首次不奖励） |
-| 20 | 巨像（新小Boss） | `iron_golem`（`Glowing:1b`） | 180 | 280 | 90（1.8） | 10 | `boss_tick`→`boss_quake_giant`（115 tick）：9 格内装置 6 伤害，每 2 次召唤 1 小僵尸 |
-| 21 | 天灾巨兽（新大Boss） | `ravager`（`Glowing:1b`） | 420 | 650 | 70（1.4） | 16 | `boss_tick`→`boss_quake_disaster`（115 tick）：10 格内装置 12 伤害+自回血 15，每 2 次召唤 2 小僵尸 |
+| 1 | 普通 | `zombie`（无装备） | 13 | 33 | 150（3.0） | 6 | — |
+| 2 | 快速 | `husk` | 17 | 19 | 240（4.8） | 5 | — |
+| 3 | 装甲 | `zombie` + 铁甲全套 + 盾牌 | 30 | 93 | 100（2.0） | 7 | `zombie/take_damage`：受到伤害 ×7/10 向上取整 |
+| 4 | 自爆 | `zombie` + 头顶 TNT 方块 | 51 | 22 | 160（3.2） | 19 | `explode_core` / `explode_device`：接触核心/装置时 19 伤害（取 `zcfg.dmg.4`）后消失（不奖防守方） |
+| 5 | 投掷 | `skeleton`（主手雪球） | 26 | 27 | 120（2.4） | 6 | 远程攻击（装置 16 格 / 核心 16 格），`cd` 间隔 44 tick（2.2 秒） |
+| 6 | 治疗/召唤 | `witch`（主手恶魂之泪） | 34 | 37 | 120（2.4） | 5 | `healer_tick`：每 40 tick 治疗 6 格内最多 10 只僵尸 +2；每 4 次（160 tick）`spawn_mini` |
+| 7 | 破障 | `vindicator`（主手铁斧） | 26 | 51 | 120（2.4） | 6（对装置 ×2=12） | `at_device`：`dmg ×=2` |
+| 8 | 分裂 | `zombie` + 头顶 `slime_block` | 30 | 43 | 150（3.0） | 6 | `death`：死亡时 `spawn_mini` 两次生成 2 只小僵尸 |
+| 9 | 小僵尸 | `zombie`（`scale:0.55`） | — | 10 | 180（3.6） | 5 | 由分裂/召唤生成，继承父路线与路点 |
+| 10 | 小Boss | `zombie` + 钻石甲/剑/盾（`scale:1.35`） | 120 | 200 | 120（2.4） | 9 | `boss_tick`：每 115 tick（5.75 秒）震地，对 7 格内装置造成 4 伤害（`boss_quake_small`） |
+| 11 | 大Boss | `zombie` + 下界合金甲/剑（`scale:1.7`，`Glowing:1b`） | 280 | 500 | 90（1.8） | 15 | `boss_tick`：每 115 tick（5.75 秒）震地，对 9 格内装置造成 8 伤害并自回血 10（`boss_quake_big`） |
+| 12 | 护盾僵尸 | `drowned` + 盾牌 | 43 | 33 | 140（2.8） | 6 | `shield_tick`：初始护盾 20，每 5 秒恢复 10（上限 20）；`take_damage` 护盾先吸收 |
+| 13 | 召唤僵尸 | `evoker` + 恶魂之泪 | 47 | 43 | 110（2.2） | 5 | `summoner_tick`：每 8 秒 `spawn_normal` 召唤普通僵尸 |
+| 14 | 冲锋僵尸 | `zombie` + 皮革靴 | 39 | 37 | 130（2.6） | 6 | `charge_tick`：每 8 秒 `data.sunward.zboost=60`（移动速度 ×1.5） |
+| 15 | 刺客僵尸 | `stray` + 铁剑（`scale:0.9`） | 51 | 22 | 280（5.6） | 9 | 无视沿途装置（`zombie/tick` 跳过装置目标），直奔核心 |
+| 16 | 腐蚀精英 | `bogged`（`scale:1.15`） | 73 | 96 | 120（2.4） | 7 | `corrupt_tick`：每 115 tick（5.75 秒）对 6 格内装置造成 4 伤害 |
+| 17 | 死亡爆破精英 | `wither_skeleton` + 石剑（`scale:1.2`） | 77 | 84 | 110（2.2） | 7 | `explode_death`：死亡时对 5 格内装置造成 14 伤害 |
+| 18 | 牧师精英 | `zombie_villager` + 恶魂之泪（`scale:1.15`） | 85 | 108 | 100（2.0） | 6 | `priest_tick`：每 115 tick（5.75 秒）给 6 格内最多 10 只僵尸 +8 护盾（上限 20） |
+| 19 | 重生精英 | `zombie` + 全套金甲（`scale:1.3`） | 90 | 119 | 100（2.0） | 7 | `death`→`revive`：首次死亡以 50% 最大生命复活（首次不奖励） |
+| 20 | 巨像（新小Boss） | `iron_golem`（`Glowing:1b`） | 180 | 350 | 90（1.8） | 12 | `boss_tick`→`boss_quake_giant`（115 tick）：9 格内装置 6 伤害，每 2 次召唤 1 小僵尸 |
+| 21 | 天灾巨兽（新大Boss） | `ravager`（`Glowing:1b`） | 420 | 800 | 70（1.4） | 20 | `boss_tick`→`boss_quake_disaster`（115 tick）：10 格内装置 12 伤害+自回血 15，每 2 次召唤 2 小僵尸 |
 
 - 说明：8 种常规僵尸、小僵尸、2 种旧 Boss 与 10 种新怪物（12..21）均由 `zombie/summon_type.mcfunction` 按 `#sunward.sp.type temp` 召唤不同怪物/装备实现外观区分（均带 `sunward.zombie`、`sunward.new` 标签，共享 `NoGravity:1b, Silent:1b, CustomNameVisible:1b, Invulnerable:1b, PersistenceRequired:1b, CanPickUpLoot:0b, DeathLootTable:"minecraft:empty"` 与 `movement_speed/follow_range=0` 属性）；装备仅作视觉区分，`drop_chances` 全为 0。自爆僵尸改用 `zombie` + 头顶 TNT，避免苦力怕靠近玩家时触发原版自爆；分裂僵尸改用 `zombie` + 头顶 `slime_block`，避免原版史莱姆死亡分裂残留；`cleanup/world` 与 `second_playing` 额外局部清理场地内残留 `slime`/`magma_cube`。击杀奖励：普通/快速/小僵尸 +11，装甲/自爆/投掷/治疗召唤/破障/分裂与护盾/召唤/冲锋/刺客 +22，精英 16..19 +39，旧小Boss +44，巨像 +66，旧大Boss +88，天灾巨兽 +132 阳光（`zombie/death`）。
 - 攻击特效：`at_core`/`at_device` 对投掷僵尸使用 `fx/beam_throw`，其余使用 `fx/beam_melee`，并附 `damage_indicator`/`sweep_attack`/音效；`explode_core`/`explode_device` 附 `explosion`/`large_smoke`/`flame`；`heal_one` 附 `heart`；`spawn` 附 `smoke`/`large_smoke`/`poof`；僵尸受击（实际扣血）播放 `crit`/`damage_indicator` 粒子，非致命时播放低音量 `entity.generic.hurt`（音量 0.25，pitch 1.2）。
-- 僵尸计分项：`sunward.ztype`、`sunward.zroute`、`sunward.zwp`（当前目标路点索引）、`sunward.zspd`（当前速度）、`sunward.zslow`（减速剩余 tick）、`sunward.cd`（攻击冷却；常规/精英普攻 22、投掷 44、Boss 20）、`sunward.zspec`（治疗 40 tick；精英/Boss 技能计时 115 tick）、`sunward.zspec2`（召唤计数）、`sunward.hp` / `sunward.maxhp`、`sunward.tx/ty/tz`（目标点坐标 ×1000）。
-- 头顶血量：所有 zombie 载体 `CustomNameVisible:1b`；`zombie/refresh_name` 将 `sunward.hp` / `sunward.maxhp` 写入 `storage sunward:tmp zombie_name` 并调用宏 `macro/zombie_name` 设置 `CustomName` 为 `❤ hp/maxhp`（红色粗体），在 `spawn`、`spawn_mini`、`take_damage`、`heal_one` 时刷新。
+- 僵尸随身数据（实体 NBT，路径 `data.sunward.<字段>`，全部 int）：`ztype`、`zroute`、`zwp`（当前目标路点索引）、`zspd`（当前速度）、`zslow`（减速剩余 tick）、`cd`（攻击冷却；常规/精英普攻 22、投掷 44、Boss 18）、`zspec`（治疗 40 tick；精英/Boss 技能计时 115 tick）、`zspec2`（召唤计数）、`hp` / `maxhp`、`tx/ty/tz`（目标点坐标 ×1000）。
+- 头顶血量：所有 zombie 载体 `CustomNameVisible:1b`；`zombie/refresh_name` 将 `data.sunward.hp` / `data.sunward.maxhp` 写入 `storage sunward:tmp zombie_name` 并调用宏 `macro/zombie_name` 设置 `CustomName` 为 `❤ hp/maxhp`（红色粗体），在 `spawn`、`spawn_mini`、`take_damage`、`heal_one` 时刷新。
 - 上限：`sunward.cfg.maxzombies board` 默认 40（包含小僵尸与 Boss），设置牌 `sign/maxzombies` 循环 40/60/80/100/120（非法值回落 40）；`sunward.zcount board` 合理增减。
 
 ## 回合与结算状态
@@ -165,7 +167,7 @@
 - 僵尸：`sunward.zombie`；路线 2 分支：`sunward.br.e` / `sunward.br.w`；临时选择：`sunward.z.hit`、`sunward.z.tgt`。
 - 塔位/装置/展示/核心：`sunward.site`、`sunward.device`、`sunward.device.disp`、`sunward.device.txt`、`sunward.core`、`sunward.core.disp`、`sunward.core.txt`、`sunward.zone`；临时：`sunward.dev.sel`、`sunward.damaged`。
 - 清理：`round/begin`、`round/end`、`over/over`、`over/tp`、`abort`、`debug/reset` 调用 `cleanup/world`；`cleanup/world` / `second_playing` 额外局部清理场地内残留 `slime`/`magma_cube`；`over/tp`/`cleanup/players` 清空玩家物品/标签/计分/效果/胸甲；`cleartags` 在玩家离开时调用 `leave` 并兜底清理全部本游戏标签与计分项。
-- 新增僵尸状态计分项（`map_main/setup` 创建）：`sunward.zvuln`（易伤 %）、`sunward.zvulnt`（易伤剩余 tick）、`sunward.zstun`（眩晕剩余 tick）、`sunward.zshield`（护盾值）、`sunward.zboost`（冲锋剩余 tick）、`sunward.zrevive`（重生精英是否已复活）。
+- 僵尸状态数据（实体 NBT，路径 `data.sunward.<字段>`）：`zvuln`（易伤 %）、`zvulnt`（易伤剩余 tick）、`zstun`（眩晕剩余 tick）、`zshield`（护盾值）、`zboost`（冲锋剩余 tick）、`zrevive`（重生精英是否已复活）。
 
 ## 玩家物品（`items/give_def` / `items/give_atk`）
 
@@ -192,4 +194,4 @@
 ## 调试入口与宏
 
 - 调试函数位于 `sunward/debug/*`，使用 `$` 宏参数（`round/phase/seconds/sun/corrupt/hp/lv/type/route`），与其他正式入口完全隔离。
-- 宏函数：`sunward/macro/dev_text.mcfunction`（按站点编号刷新装置 `text_display`，参数 `idx/name/color/lv/hp/maxhp`）；所有 `$` 行均含 `$(变量)`，`with storage sunward:tmp text` 提供完整参数。
+- 宏函数：`sunward/macro/dev_text.mcfunction`（按站点编号刷新装置 `text_display`，选择器 `nbt={data:{sunward:{site:$(idx)}}}`，参数 `idx/name/color/lv/hp/maxhp`）；所有 `$` 行均含 `$(变量)`，`with storage sunward:tmp text` 提供完整参数。

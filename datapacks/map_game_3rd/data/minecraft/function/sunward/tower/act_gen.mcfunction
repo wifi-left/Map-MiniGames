@@ -5,7 +5,7 @@
 scoreboard players operation #sunward.base temp = sunward.dcfg.dmg.1 board
 function minecraft:sunward/tower/calc_dmg
 scoreboard players operation sunward.sun state += #sunward.dmg temp
-scoreboard players operation @s sunward.cd = sunward.dcfg.int.1 board
+scoreboard players operation #sunward.d.cd temp = sunward.dcfg.int.1 board
 function minecraft:sunward/tower/calc_int
 execute at @s run particle minecraft:happy_villager ~ ~1.2 ~ 0.3 0.3 0.3 0.02 6 normal
 execute at @s run particle minecraft:end_rod ~ ~1.0 ~ 0.2 0.2 0.2 0.02 4 normal

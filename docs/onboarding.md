@@ -14,6 +14,7 @@
    - `scoreboard players operation` 的另一个操作数必须给 objective 名，不能用纯数字。
    - 文件编码：UTF-8 无 BOM，Windows 下 CRLF；MC 命令文本里换行写 `\n`。
    - 不自动下载客户端/服务端测试；改完自己跑静态检查，游戏内验收交给用户。
+   - 少增加/不增加新的计分板。尽量使用已有的公共计分板/API。
 2. **`note.md`** —— 常用代码片段与公共 API 速查（通用启动检测、设置检测、分队 API、抗性 25 与 `force_damage` 等）。
 3. **`GLOSSARY.md`** —— 项目术语表，命名时优先复用。
 4. **`docs/agents/`** —— 本地 issue tracker（`.scratch/<feature>/spec.md`、`issues/NN-*.md`）与 triage 标签约定。
@@ -276,7 +277,7 @@ MiniGames/
   - 采蜜流程的 `finder/collect/reset.mcfunction`（`datapacks/map_game_3rd/data/minecraft/function/finder/collect/reset.mcfunction`，带 `execute in minecraft:overworld unless loaded <x> <y> <z> run schedule function ... 1s replace` 等区块加载）。
   - `utils` 包的区域重置 API、`cmdtnt` 爆炸模拟、`utils:team/distribute` 分队（详见 `datapacks/utils/README.md`）。
 - **清包/回满血**：`function player:full_health` / `function player:clear_effect_and_item`。
-- **伤害模拟**：`damage @s <点数> minecraft:force_damage` —— **抗性 25 不免疫 `force_damage`**（见 `rules.md` 第 26 条），可保留常驻抗性 25 保护玩家同时用 force_damage 精确扣血。完整说明、生命值换算（`Health 100`）与进度递归坑见第 11 节。
+- **伤害模拟**：`damage @s <点数> minecraft:force_damage` —— **抗性 25 不免疫 `force_damage`**（见 `rules.md` 第 16 条），可保留常驻抗性 25 保护玩家同时用 force_damage 精确扣血。完整说明、生命值换算（`Health 100`）与进度递归坑见第 11 节。
 
 ## 6. 标准流程（照抄的顺序）
 
@@ -437,7 +438,7 @@ python debug/scripts/team_split_check.py datapacks         # 若用了分队 API
   - `bypasses_armor`：**不受盔甲减免**；
   - `bypasses_cooldown`：**不受受击无敌帧/冷却限制**，连续多次调用都生效；
   - `bypasses_resistance`：**不受抗性提升减免**（包括抗性 25）。
-- 所以「常驻抗性 25 保护玩家 + `force_damage` 模拟固定扣血」成立。**不要为了模拟伤害去移除抗性 25**，也别误以为抗性 25 会抵消 `force_damage`。见 `rules.md` 第 26 条与 `note.md` 同款提醒。
+- 所以「常驻抗性 25 保护玩家 + `force_damage` 模拟固定扣血」成立。**不要为了模拟伤害去移除抗性 25**，也别误以为抗性 25 会抵消 `force_damage`。见 `rules.md` 第 16 条与 `note.md` 同款提醒。
 - 同样，抗性提升/盔甲/保护等减伤**不会影响进度伤害判定**（进度看的是原始伤害事件，不是最终掉血）；详见本节下方「进度检测 + `damage` 的递归坑」。
 - 抗性 25 只用来抵消**原版/环境伤害**（摔落、着火、原版生物攻击等）；模拟伤害统一用 `force_damage` 给固定值。
 

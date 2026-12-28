@@ -6,6 +6,6 @@ execute unless entity @a[tag=sunward.clicker,tag=sunward.def] run return run tel
 execute if entity @a[tag=sunward.clicker,tag=action.sneaking] unless items entity @a[tag=sunward.clicker] weapon.mainhand *[custom_data~{sunward_shovel:1}] unless items entity @a[tag=sunward.clicker] weapon.mainhand #minecraft:shovels run return run tellraw @a[tag=sunward.clicker] ["§c潜行拆除装置需要手持铲子。"]
 execute if entity @a[tag=sunward.clicker,tag=action.sneaking] run return run function minecraft:sunward/tower/sneak_remove
 # 普通右键：打开装置操作对话（升级 / 拆除）
-scoreboard players operation @a[tag=sunward.clicker] sunward.sel = @s sunward.site
+execute store result score @a[tag=sunward.clicker] sunward.sel run data get entity @s data.sunward.site
 dialog show @a[tag=sunward.clicker] minecraft:sunward/device
 execute as @a[tag=sunward.clicker] at @s run playsound ui.button.click player @s ~ ~ ~ 1 1 1

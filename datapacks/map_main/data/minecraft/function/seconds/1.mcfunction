@@ -38,3 +38,4 @@ execute if score build_guess.state state matches 1.. in parkourworld run functio
 execute if score jumpice.state state matches 1.. in overworld run function minecraft:jumpice/second
 execute if score colorstorm.state state matches 1.. in overworld run function minecraft:colorstorm/second
 execute if score gemheist.state state matches 1..99 in overworld run function minecraft:gemheist/second
+

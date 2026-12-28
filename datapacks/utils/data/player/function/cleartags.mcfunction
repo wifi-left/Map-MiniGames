@@ -335,6 +335,7 @@ tag @s remove blaze.place.ok
 scoreboard players reset @s blaze.job
 scoreboard players reset @s blaze.pb
 scoreboard players reset @s blaze.pt
+scoreboard players reset @s number
 tag @s remove dm.victim
 tag @s remove dm.victim.cur
 tag @s remove dm.owner.cur
@@ -372,10 +373,21 @@ tag @s remove cuju.pass.target
 clear @s *[custom_data~{cuju_bow:1}]
 clear @s *[custom_data~{cuju_arrow:1}]
 
+# 室内滚球：清理玩家标签、计分与矛
+tag @s remove bowl.player
+tag @s remove bowl.inplay
+tag @s remove bowl.current
+tag @s remove bowl.win
+tag @s remove bowl.roundpt
+tag @s remove bowl.ranknow
+tag @s remove bowl.ranked
+tag @s remove bowl.rankpt
+scoreboard players reset @s bowl.score
+scoreboard players reset @s bowl.pid
+scoreboard players reset @s bowl.order
+scoreboard players reset @s bowl.dist
+
 # 收集类游戏（finder）：中途离场清理玩家标签、计分、物品与进度
-clear @s *[custom_data~{finder_tool:1}]
-clear @s minecraft:honey_bottle
-clear @s minecraft:honeycomb
 tag @s remove finder.play
 tag @s remove finder.dead
 tag @s remove finder.clicker
@@ -411,3 +423,42 @@ attribute @s minecraft:attack_damage modifier remove sunward.noattack
 clear @s *[custom_data~{sunward_item:1}]
 experience set @s 0 levels
 experience set @s 0 points
+
+# 激流回旋：中途离场先退出当前对局并清理玩家物品、靴子、标签与计分/进度
+execute if score riptide.state state matches 1..99 if entity @s[team=riptide] run function minecraft:riptide/leave
+tag @s remove riptide.in_finish
+tag @s remove riptide.in_cp
+tag @s remove riptide.checkpoint
+tag @s remove riptide.finish
+clear @s *[custom_data~{riptide_tool:1}]
+clear @s *[custom_data~{riptide_reset:1}]
+advancement revoke @s only minecraft:riptide/use_reset
+
+# 赛车：中途离场先退出当前对局并清理玩家物品、标签、计分与进度
+execute if score car.state state matches 1..99 if entity @s[team=car.play] run function minecraft:car_race/leave
+tag @s remove car.finish
+tag @s remove car.ranked
+tag @s remove car.rank.pick
+tag @s remove car.in.finish
+tag @s remove car.riding
+tag @s remove car.slow.50
+tag @s remove car.slow.40
+clear @s *[custom_data~{car_return:1}]
+clear @s *[custom_data~{car_item:"boost"}]
+clear @s *[custom_data~{car_item:"shield"}]
+clear @s *[custom_data~{car_item:"trap"}]
+clear @s *[custom_data~{car_item:"homing"}]
+clear @s *[custom_data~{car_item:"smoke"}]
+scoreboard players reset @s car.cp
+scoreboard players reset @s car.finish
+scoreboard players reset @s car.rank
+scoreboard players reset @s car.boost
+scoreboard players reset @s car.shield
+scoreboard players reset @s car.slow
+scoreboard players reset @s car.uid
+advancement revoke @s only minecraft:car_race/use_return
+advancement revoke @s only minecraft:car_race/use_boost
+advancement revoke @s only minecraft:car_race/use_shield
+advancement revoke @s only minecraft:car_race/use_trap
+advancement revoke @s only minecraft:car_race/use_homing
+advancement revoke @s only minecraft:car_race/use_smoke

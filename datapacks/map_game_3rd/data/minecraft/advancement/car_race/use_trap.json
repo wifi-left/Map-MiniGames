@@ -1,0 +1,25 @@
+{
+    "criteria": {
+        "requirement": {
+            "trigger": "minecraft:consume_item",
+            "conditions": {
+                "player": {
+                    "type": "entity_properties",
+                    "entity": "this",
+                    "predicate": {
+                        "team": "car.play"
+                    }
+                },
+                "item": {
+                    "items": "minecraft:cobweb",
+                    "components": {
+                        "minecraft:custom_data": "{car_item:\"trap\"}"
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "minecraft:car_race/item/use_trap"
+    }
+}

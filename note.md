@@ -283,6 +283,8 @@ execute if score tmp.canset board matches 0 run return 0
 | `python debug/scripts/random_parkour_check.py datapacks` | 随机跑酷记录点（越界断言、平台 3×3、`park.*` 写入/读取/重置齐全、掉落池与 debug 发道具一致） |
 | `python debug/scripts/t_says_check.py datapacks` | T 氏的话任务表（任务表 ↔ 判定函数 ↔ 宏调用） |
 | `python debug/scripts/sunward_check.py .` | 阳光守卫战：引用完整、全局接入、场地/数值/装置/僵尸/告警牌/调试、资源包资产、编码 |
+| `python debug/scripts/riptide_check.py .` | 激流回旋：引用完整、全局接入、场地/检查点/复位/装备/排名/告示牌/调试、编码 |
+| `python debug/scripts/car_race_check.py .` | 赛车：引用完整、全局接入、场地/检查点/道具点/载具/道具/资源包回退、编码 |
 
 `mcfunction_lint.py` 不带参数时**只查工作区改动过的文件**（`--all` 查全仓库；目前 3068 个文件 0 错）。
 

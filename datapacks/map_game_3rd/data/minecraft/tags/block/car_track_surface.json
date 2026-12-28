@@ -1,0 +1,8 @@
+{
+    "replace": false,
+    "values": [
+        "#minecraft:car_road",
+        "#minecraft:slabs",
+        "#minecraft:stairs"
+    ]
+}
