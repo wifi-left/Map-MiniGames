@@ -474,3 +474,12 @@ function minecraft:riptide/setup
 
 # ===== 抢尾巴（tail_tag）：仅使用公共 state / board / number，不新增计分项 =====
 function minecraft:tail_tag/setup
+
+# ===== 记忆配对（memory）：仅使用公共 state / board / number / temp，不新增计分项 =====
+function minecraft:memory/setup
+
+# ===== 打地鼠（whack）：使用公共 state / board / number，另在开局临时创建 whack.cd 计分项（结束删除） =====
+function minecraft:whack/setup
+
+# ===== 洞洞墙（hole）：仅使用公共 state / board / number / temp，不新增计分项 =====
+function minecraft:hole/setup

@@ -1,0 +1,20 @@
+##
+## 洞洞墙：按 hole.wall.color（1..16）设置本轮墙色到存储 wallcolor.color（供 wall/build 宏使用）
+##
+execute if score hole.wall.color board matches 1 run data modify storage minecraft:hole wallcolor.color set value "white"
+execute if score hole.wall.color board matches 2 run data modify storage minecraft:hole wallcolor.color set value "orange"
+execute if score hole.wall.color board matches 3 run data modify storage minecraft:hole wallcolor.color set value "magenta"
+execute if score hole.wall.color board matches 4 run data modify storage minecraft:hole wallcolor.color set value "light_blue"
+execute if score hole.wall.color board matches 5 run data modify storage minecraft:hole wallcolor.color set value "yellow"
+execute if score hole.wall.color board matches 6 run data modify storage minecraft:hole wallcolor.color set value "lime"
+execute if score hole.wall.color board matches 7 run data modify storage minecraft:hole wallcolor.color set value "pink"
+execute if score hole.wall.color board matches 8 run data modify storage minecraft:hole wallcolor.color set value "gray"
+execute if score hole.wall.color board matches 9 run data modify storage minecraft:hole wallcolor.color set value "light_gray"
+execute if score hole.wall.color board matches 10 run data modify storage minecraft:hole wallcolor.color set value "cyan"
+execute if score hole.wall.color board matches 11 run data modify storage minecraft:hole wallcolor.color set value "purple"
+execute if score hole.wall.color board matches 12 run data modify storage minecraft:hole wallcolor.color set value "blue"
+execute if score hole.wall.color board matches 13 run data modify storage minecraft:hole wallcolor.color set value "brown"
+execute if score hole.wall.color board matches 14 run data modify storage minecraft:hole wallcolor.color set value "green"
+execute if score hole.wall.color board matches 15 run data modify storage minecraft:hole wallcolor.color set value "red"
+execute if score hole.wall.color board matches 16 run data modify storage minecraft:hole wallcolor.color set value "black"
+execute unless score hole.wall.color board matches 1..16 run data modify storage minecraft:hole wallcolor.color set value "red"

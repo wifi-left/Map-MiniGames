@@ -1,0 +1,4 @@
+##
+## 洞洞墙：调试入口说明
+##
+tellraw @s ["\n§6§l洞洞墙 调试入口\n§e/function hole/debug/status §7- 查看状态/轮次/速度/墙位置/洞形/存活与个人保护刻\n§e/function hole/debug/set_time {seconds:30} §7- 设置对局剩余秒数\n§e/function hole/debug/set_round {round:3} §7- 设置当前轮次并重建本轮墙/速度（对局中）\n§e/function hole/debug/set_speed {speed:240} §7- 设置当前轮次墙速（120..1200，5 的倍数，对局中）\n§e/function hole/debug/temp_speed {speed:600,seconds:5} §7- 临时改变当前墙速（持续指定秒数后恢复，对局中）\n§e/function hole/debug/force_shape {shape:1..8} §7- 强制生成指定洞形墙并重置到起点\n§e以玩家执行：/execute as <玩家> run function hole/debug/set_lives {lives:0..3} §7- 设置玩家剩余生命\n§e以玩家执行：/execute as <玩家> run function hole/debug/force_hit §7- 强制判定一次撞墙/掉落扣命\n§e以玩家执行：/execute as <玩家> run function hole/debug/force_eliminate §7- 强制淘汰该玩家\n§e/function hole/debug/force_over §7- 强制整场结算\n§e/function hole/debug/reset §7- 清场重置并返回等候大厅\n"]

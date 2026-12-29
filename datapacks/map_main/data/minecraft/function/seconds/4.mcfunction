@@ -58,3 +58,9 @@ execute if score sunward.state state matches 1.. in overworld run function minec
 execute if score platform_drop.state state matches 1.. in overworld run function minecraft:platform_drop/second
 # 抢尾巴：每秒逻辑（准备倒计时、持有时间计分、抗性保护与 HUD）
 execute if score tail_tag.state state matches 1.. in overworld run function minecraft:tail_tag/second
+# 记忆配对：每秒逻辑（准备/亮牌/对局倒计时、HUD、保护与孤立锁定清理）
+execute if score memory.state state matches 1.. in overworld run function minecraft:memory/second
+# 打地鼠：每秒逻辑（准备/对局倒计时、生成加速、HUD、保护与结算）
+execute if score whack.state state matches 1.. in overworld run function minecraft:whack/second
+# 洞洞墙：每秒逻辑（准备/对局倒计时、HUD、保护与结算）
+execute if score hole.state state matches 1.. in overworld run function minecraft:hole/second

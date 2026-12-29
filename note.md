@@ -286,6 +286,9 @@ execute if score tmp.canset board matches 0 run return 0
 | `python debug/scripts/riptide_check.py .` | 激流回旋：引用完整、全局接入、场地/检查点/复位/装备/排名/告示牌/调试、编码 |
 | `python debug/scripts/car_race_check.py .` | 赛车：引用完整、全局接入、场地/检查点/道具点/载具/道具/资源包回退、编码 |
 | `python debug/scripts/tail_tag_check.py .` | 抢尾巴：引用完整、全局接入、场地/规则/零新增计分项/队伍/编码 |
+| `python debug/scripts/memory_check.py .` | 记忆配对：引用完整、全局接入、轮流上场/告示牌/排名公告、临时计分项生命周期、调试/队伍/编码 |
+| `python debug/scripts/whack_check.py .` | 打地鼠：引用完整、全局接入、场地/洞口/3 类目标与概率/左键计分/冷却/加速节奏/资源包回退/临时计分项/调试/队伍/编码 |
+| `python debug/scripts/hole_check.py .` | 洞洞墙：引用完整、全局接入、场地/墙体/洞形/速度/生命保护/结算给分/调试/编码 |
 
 `mcfunction_lint.py` 不带参数时**只查工作区改动过的文件**（`--all` 查全仓库；目前 3068 个文件 0 错）。
 
