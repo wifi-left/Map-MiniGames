@@ -6,7 +6,7 @@ execute unless score car.state state matches 1..100 run return 0
 # 保护与夜视（每秒刷新），并确保重生点在赛场（parkourworld）
 execute in parkourworld run spawnpoint @a[team=car.play] 642 -58 -108 -180 0
 effect give @a[team=car.play] minecraft:resistance 5 25 true
-effect give @a[team=car.play] minecraft:night_vision 5 0 true
+effect give @a[team=car.play] minecraft:night_vision 15 0 true
 
 # 状态 1：场地加载中
 execute if score car.state state matches 1 run title @a[team=car.play] actionbar {"color":"gray","text":"赛车：场地加载中……"}
