@@ -62,106 +62,106 @@
 
 | 档位 | 名称 | 目标谓词 / 物品 | 加工指引 |
 |---|---|---|---|
-| 简单 | 木棍 | `minecraft:stick` | 橡木原木→橡木木板→木棍（工作台合成） |
+| 简单 | 木棍 | `minecraft:stick` | 原木（资源箱）→木板（工作台或背包合成）→2 木板合 4 木棍 |
 | 简单 | 面包 | `minecraft:bread` | 3 小麦（资源箱）在工作台合成 |
-| 简单 | 火把 | `minecraft:torch` | 原木→木板→木棍，加煤炭在工作台合成（一次 4 个） |
-| 简单 | 工作台 | `minecraft:crafting_table` | 1 原木→4 木板，在工作台合成 |
-| 简单 | 木镐 | `minecraft:wooden_pickaxe` | 原木→木板与木棍，在工作台按镐形合成 |
-| 简单 | 箱子 | `minecraft:chest` | 原木→8 木板，在工作台围一圈合成 |
-| 简单 | 玻璃 | `minecraft:glass` | 沙子（资源箱）在熔炉烧炼（木板或煤炭作燃料） |
-| 简单 | 烤马铃薯 | `minecraft:baked_potato` | 马铃薯（资源箱）在熔炉或烟熏炉烤制（木板或煤炭作燃料） |
-| 简单 | 熟牛排 | `minecraft:cooked_beef` | 生牛肉（资源箱）在熔炉或烟熏炉烤制（木板或煤炭作燃料） |
-| 中等 | 石砖 | `minecraft:stone_bricks` | 石头节点挖圆石→熔炉烧成石头（木板或煤炭作燃料）；石头在切石机切石砖（或 4 石头合成 4 石砖） |
-| 中等 | 铁锭 | `minecraft:iron_ingot` | 粗铁块节点挖取→工作台拆成 9 粗铁→熔炉或高炉烧炼（木板或煤炭作燃料） |
-| 中等 | 铁剑 | `minecraft:iron_sword` | 粗铁块→粗铁→熔炉或高炉烧铁锭（木板或煤炭作燃料）；2 铁锭+1 木棍在工作台合成 |
-| 中等 | 铁桶 | `minecraft:bucket[!custom_data~{workshop_tool:1}]` | 粗铁块→粗铁→铁锭×3，在工作台合成（不要用工具箱的普通桶） |
-| 简单 | 弓 | `minecraft:bow` | 3 木棍+3 线（资源箱）在工作台合成 |
-| 中等 | 蛋糕 | `minecraft:cake` | 甘蔗（资源箱）→糖；3 牛奶桶+2 糖+1 鸡蛋+3 小麦在工作台合成 |
-| 中等 | 白色苦力怕旗帜 | `minecraft:white_banner[banner_patterns=[{pattern:"minecraft:creeper",color:"black"}]]` | 白色旗帜+黑色染料+苦力怕旗帜图案（资源箱），在织布机选择苦力怕图案 |
-| 中等 | 金苹果 | `minecraft:golden_apple` | 8 金锭+1 苹果（资源箱）在工作台合成 |
-| 中等 | 粗制的药水 | `minecraft:potion[potion_contents={potion:"minecraft:awkward"}]` | 玻璃瓶对水炼药锅取水瓶；水瓶+下界疣在酿造台酿造，烈焰粉作燃料 |
-| 中等 | 迅捷药水 | `minecraft:potion[potion_contents={potion:"minecraft:swiftness"}]` | 水瓶+下界疣→粗制药水；粗制药水+糖（甘蔗合成）在酿造台酿造，烈焰粉作燃料 |
-| 中等 | 夜视药水 | `minecraft:potion[potion_contents={potion:"minecraft:night_vision"}]` | 水瓶+下界疣→粗制药水；粗制药水+金胡萝卜在酿造台酿造，烈焰粉作燃料 |
-| 中等 | 抗火药水 | `minecraft:potion[potion_contents={potion:"minecraft:fire_resistance"}]` | 水瓶+下界疣→粗制药水；粗制药水+岩浆膏在酿造台酿造，烈焰粉作燃料 |
-| 中等 | 治疗药水 | `minecraft:potion[potion_contents={potion:"minecraft:healing"}]` | 水瓶+下界疣→粗制药水；粗制药水+闪烁的西瓜片在酿造台酿造，烈焰粉作燃料 |
-| 困难 | 下界合金剑 | `minecraft:netherite_sword` | 2 钻石（挖钻石矿）+1 木棍合成钻石剑；锻造台加下界合金锭与下界合金升级锻造模板 |
-| 困难 | 铁砧 | `minecraft:anvil` | 粗铁块→粗铁→熔炉或高炉烧 31 个铁锭（木板或煤炭作燃料）；9 铁锭合成铁块，3 铁块+4 铁锭合成铁砧 |
-| 简单 | 蜂蜜瓶 | `minecraft:honey_bottle` | 手持玻璃瓶右键蜂箱（蜂蜜满时）获得，蜂箱会自动补满 |
-| 简单 | 紫水晶碎片 | `minecraft:amethyst_shard` | 用镐挖掘紫水晶簇获得，紫水晶簇会自动恢复 |
-| 简单 | 蘑菇煲 | `minecraft:mushroom_stew` | 锄头采集红蘑菇与棕蘑菇；木板合成木碗；红蘑菇+棕蘑菇+木碗合成 |
-| 中等 | 红石中继器 | `minecraft:repeater` | 挖红石矿得红石粉；挖石头节点得圆石→熔炉烧成石头（木板或煤炭作燃料）；3 石头+2 红石火把+1 红石粉合成 |
-| 中等 | 绿宝石块 | `minecraft:emerald_block` | 用镐挖掘绿宝石矿得绿宝石；9 绿宝石在工作台合成 |
-| 困难 | 钻石块 | `minecraft:diamond_block` | 用镐挖掘钻石矿得钻石；9 钻石在工作台合成 |
-| 中等 | 活塞 | `minecraft:piston` | 3 木板+4 圆石+1 铁锭+1 红石粉在工作台合成 |
-| 中等 | 黏性活塞 | `minecraft:sticky_piston` | 先做活塞，再用活塞+黏液球（资源箱）在工作台合成 |
-| 困难 | 侦测器 | `minecraft:observer` | 6 圆石+2 红石粉+1 下界石英（资源箱）在工作台合成 |
-| 困难 | 红石比较器 | `minecraft:comparator` | 3 石头（圆石熔炉烧成）+3 红石火把+1 下界石英（资源箱）合成 |
-| 中等 | 漏斗 | `minecraft:hopper` | 5 铁锭+1 箱子在工作台合成 |
-| 简单 | 投掷器 | `minecraft:dropper` | 7 圆石+1 红石粉在工作台合成 |
-| 困难 | 发射器 | `minecraft:dispenser` | 7 圆石+1 弓+1 红石粉在工作台合成 |
-| 简单 | 矿车 | `minecraft:minecart` | 5 铁锭在工作台合成 |
-| 困难 | 铁轨 ×16 | `minecraft:rail[count~{min:16}]` | 6 铁锭+1 木棍在工作台合成（一次 16 个，手持叠放 16 个提交） |
-| 困难 | 动力铁轨 ×6 | `minecraft:powered_rail[count~{min:6}]` | 6 金锭+1 木棍+1 红石粉在工作台合成（一次 6 个） |
-| 中等 | 探测铁轨 | `minecraft:detector_rail` | 6 铁锭+1 石质压力板（2 石头）+1 红石粉在工作台合成 |
-| 中等 | 阳光探测器 | `minecraft:daylight_detector` | 3 玻璃+3 下界石英+3 橡木台阶（木板合成）在工作台合成 |
-| 简单 | 拉杆 ×4 | `minecraft:lever[count~{min:4}]` | 木棍+圆石在工作台合成（一次 1 个，需做 4 个提交） |
-| 简单 | 红石块 | `minecraft:redstone_block` | 9 红石粉在工作台合成 |
-| 中等 | 红石灯 | `minecraft:redstone_lamp` | 4 红石粉+1 荧石（4 荧石粉合成）在工作台合成 |
-| 简单 | 红石火把 ×8 | `minecraft:redstone_torch[count~{min:8}]` | 木棍+红石粉在工作台合成（一次 1 个，需做 8 个提交） |
-| 简单 | 绊线钩 ×2 | `minecraft:tripwire_hook[count~{min:2}]` | 铁锭+木棍+木板在工作台合成（一次 2 个） |
-| 困难 | 锋利 III 铁剑 | `minecraft:iron_sword[enchantments~[{enchantments:"minecraft:sharpness",levels:{min:3,max:255}}]]` | 铁剑=2 铁锭+1 木棍；附魔台 30 级附魔出锋利 III，或用固定附魔书+铁砧；含锋利 III 及以上即可 |
-| 中等 | 效率 III 铁镐 | `minecraft:iron_pickaxe[enchantments~[{enchantments:"minecraft:efficiency",levels:{min:3,max:255}}],!custom_data~{workshop_tool:1}]` | 铁镐=3 铁锭+2 木棍；附魔台 30 级附魔效率 III，或用固定附魔书+铁砧；等级 ≥III 即可 |
-| 中等 | 保护 III 铁胸甲 | `minecraft:iron_chestplate[enchantments~[{enchantments:"minecraft:protection",levels:{min:3,max:255}}]]` | 铁胸甲=8 铁锭；附魔台 30 级附魔保护 III，或用固定附魔书+铁砧；等级 ≥III 即可 |
-| 中等 | 力量 III 弓 | `minecraft:bow[enchantments~[{enchantments:"minecraft:power",levels:{min:3,max:255}}]]` | 弓=3 木棍+3 线；附魔台 30 级附魔力量 III，或用固定附魔书+铁砧；等级 ≥III 即可 |
-| 困难 | 耐久 III 钻石镐 | `minecraft:diamond_pickaxe[enchantments~[{enchantments:"minecraft:unbreaking",levels:{min:3,max:255}}]]` | 钻石镐=3 钻石+2 木棍；附魔台 30 级附魔耐久 III，或用固定附魔书+铁砧；等级 ≥III 即可 |
-| 困难 | 穿刺 III 弩 | `minecraft:crossbow[enchantments~[{enchantments:"minecraft:piercing",levels:{min:3,max:255}}]]` | 弩=木棍/铁锭/线/绊线钩；附魔台 30 级附魔穿刺 III，或用固定附魔书+铁砧；等级 ≥III 即可 |
-| 简单 | 盾牌 | `minecraft:shield` | 6 木板+1 铁锭在工作台合成 |
-| 困难 | 弩 | `minecraft:crossbow` | 木棍×3、铁锭、线×2、绊线钩（铁锭+木棍+木板）在工作台合成 |
-| 简单 | 铁镐 | `minecraft:iron_pickaxe[!custom_data~{workshop_tool:1}]` | 3 铁锭+2 木棍在工作台合成 |
-| 中等 | 钻石剑 | `minecraft:diamond_sword` | 2 钻石+1 木棍在工作台合成 |
-| 中等 | 铁头盔（哨兵纹饰） | `minecraft:iron_helmet[trim~{material:"minecraft:iron",pattern:"minecraft:sentry"}]` | 铁头盔=5 铁锭；锻造台用哨兵盔甲纹饰模板+铁锭加纹饰 |
-| 中等 | 铁胸甲（沙丘纹饰） | `minecraft:iron_chestplate[trim~{material:"minecraft:gold",pattern:"minecraft:dune"}]` | 铁胸甲=8 铁锭；锻造台用沙丘盔甲纹饰模板+金锭加纹饰 |
-| 中等 | 铁护腿（海岸纹饰） | `minecraft:iron_leggings[trim~{material:"minecraft:redstone",pattern:"minecraft:coast"}]` | 铁护腿=7 铁锭；锻造台用海岸盔甲纹饰模板+红石粉加纹饰 |
-| 中等 | 铁靴子（荒野纹饰） | `minecraft:iron_boots[trim~{material:"minecraft:emerald",pattern:"minecraft:wild"}]` | 铁靴子=4 铁锭；锻造台用荒野盔甲纹饰模板+绿宝石加纹饰 |
-| 困难 | 钻石头盔（守卫纹饰） | `minecraft:diamond_helmet[trim~{material:"minecraft:amethyst",pattern:"minecraft:ward"}]` | 钻石头盔=5 钻石；锻造台用守卫盔甲纹饰模板+紫水晶碎片加纹饰 |
-| 困难 | 钻石胸甲（潮汐纹饰） | `minecraft:diamond_chestplate[trim~{material:"minecraft:lapis",pattern:"minecraft:tide"}]` | 钻石胸甲=8 钻石；锻造台用潮汐盔甲纹饰模板+青金石加纹饰 |
-| 困难 | 钻石护腿（眼眸纹饰） | `minecraft:diamond_leggings[trim~{material:"minecraft:diamond",pattern:"minecraft:eye"}]` | 钻石护腿=7 钻石；锻造台用眼眸盔甲纹饰模板+钻石加纹饰 |
-| 困难 | 钻石靴子（猪鼻纹饰） | `minecraft:diamond_boots[trim~{material:"minecraft:netherite",pattern:"minecraft:snout"}]` | 钻石靴子=4 钻石；锻造台用猪鼻盔甲纹饰模板+下界合金锭加纹饰 |
-| 中等 | 力量药水 | `minecraft:potion[potion_contents={potion:"minecraft:strength"}]` | 水瓶+下界疣→粗制药水；粗制药水+烈焰粉在酿造台酿造（烈焰粉也可作燃料） |
-| 中等 | 再生药水 | `minecraft:potion[potion_contents={potion:"minecraft:regeneration"}]` | 水瓶+下界疣→粗制；粗制+恶魂之泪（资源箱）在酿造台酿造 |
-| 中等 | 跳跃药水 | `minecraft:potion[potion_contents={potion:"minecraft:leaping"}]` | 水瓶+下界疣→粗制；粗制+兔子脚（资源箱）在酿造台酿造 |
-| 中等 | 水肺药水 | `minecraft:potion[potion_contents={potion:"minecraft:water_breathing"}]` | 水瓶+下界疣→粗制；粗制+河豚（资源箱）在酿造台酿造 |
-| 中等 | 剧毒药水 | `minecraft:potion[potion_contents={potion:"minecraft:poison"}]` | 水瓶+下界疣→粗制；粗制+蜘蛛眼（资源箱）在酿造台酿造 |
-| 困难 | 隐身药水 | `minecraft:potion[potion_contents={potion:"minecraft:invisibility"}]` | 先酿夜视药水（粗制+金胡萝卜）；夜视药水+发酵蛛眼（资源箱）在酿造台酿造 |
-| 困难 | 延长版迅捷药水 | `minecraft:potion[potion_contents={potion:"minecraft:long_swiftness"}]` | 粗制+糖→迅捷药水；迅捷药水+红石粉在酿造台延长 |
-| 困难 | 延长版夜视药水 | `minecraft:potion[potion_contents={potion:"minecraft:long_night_vision"}]` | 粗制+金胡萝卜→夜视；夜视药水+红石粉延长 |
-| 困难 | 延长版抗火药水 | `minecraft:potion[potion_contents={potion:"minecraft:long_fire_resistance"}]` | 粗制+岩浆膏→抗火；抗火药水+红石粉延长 |
-| 困难 | 增强版治疗药水 | `minecraft:potion[potion_contents={potion:"minecraft:strong_healing"}]` | 粗制+闪烁的西瓜片→治疗；治疗药水+荧石粉在酿造台增强 |
-| 困难 | 增强版迅捷药水 | `minecraft:potion[potion_contents={potion:"minecraft:strong_swiftness"}]` | 粗制+糖→迅捷；迅捷药水+荧石粉增强 |
-| 困难 | 增强版力量药水 | `minecraft:potion[potion_contents={potion:"minecraft:strong_strength"}]` | 粗制+烈焰粉→力量；力量药水+荧石粉增强 |
-| 困难 | 喷溅型迅捷药水 | `minecraft:splash_potion[potion_contents={potion:"minecraft:swiftness"}]` | 先酿迅捷药水；迅捷药水+火药（资源箱）在酿造台酿成喷溅型 |
-| 困难 | 喷溅型治疗药水 | `minecraft:splash_potion[potion_contents={potion:"minecraft:healing"}]` | 先酿治疗药水；治疗药水+火药（资源箱）酿成喷溅型 |
-| 困难 | 喷溅型抗火药水 | `minecraft:splash_potion[potion_contents={potion:"minecraft:fire_resistance"}]` | 先酿抗火药水；抗火药水+火药（资源箱）酿成喷溅型 |
-| 困难 | 滞留型迅捷药水 | `minecraft:lingering_potion[potion_contents={potion:"minecraft:swiftness"}]` | 先做喷溅型迅捷药水；喷溅型+龙息（资源箱）在酿造台酿成滞留型 |
-| 困难 | 滞留型夜视药水 | `minecraft:lingering_potion[potion_contents={potion:"minecraft:night_vision"}]` | 先做喷溅型夜视药水；喷溅型+龙息（资源箱）酿成滞留型 |
-| 困难 | 治疗之箭 ×8 | `minecraft:tipped_arrow[potion_contents={potion:"minecraft:healing"},count~{min:8}]` | 先酿滞留型治疗药水；滞留型治疗药水+箭（资源箱）在工作台合成 8 支治疗之箭 |
-| 简单 | 曲奇 ×8 | `minecraft:cookie[count~{min:8}]` | 3 小麦+1 可可豆（资源箱）在工作台合成 8 个曲奇 |
-| 简单 | 南瓜派 | `minecraft:pumpkin_pie` | 南瓜（资源箱）+糖（甘蔗合成）+鸡蛋（资源箱）在工作台合成 |
-| 中等 | 甜菜汤 | `minecraft:beetroot_soup` | 木碗（木板合成）+6 甜菜根（资源箱）在工作台合成 |
-| 简单 | 熟鸡肉 | `minecraft:cooked_chicken` | 生鸡肉（资源箱）在熔炉或烟熏炉烤制（木板或煤炭作燃料） |
-| 中等 | 熟羊肉 ×4 | `minecraft:cooked_mutton[count~{min:4}]` | 生羊肉（资源箱）在熔炉或烟熏炉烤制（一次交付 4 个） |
-| 简单 | 熟猪排 | `minecraft:cooked_porkchop` | 生猪排（资源箱）在熔炉或烟熏炉烤制（木板或煤炭作燃料） |
-| 中等 | 白色羊毛 ×8 | `minecraft:white_wool[count~{min:8}]` | 4 线（资源箱）合成 1 个白色羊毛（共需制作 8 个提交） |
-| 简单 | 白色床 | `minecraft:white_bed` | 3 白色羊毛+3 木板在工作台合成 |
-| 中等 | 黑色床 | `minecraft:black_bed` | 白色床+黑色染料（资源箱）合成，或用 3 黑色羊毛+3 木板合成 |
-| 简单 | 白色地毯 ×3 | `minecraft:white_carpet[count~{min:3}]` | 2 白色羊毛在工作台合成 3 个白色地毯 |
-| 中等 | 黑色地毯 ×3 | `minecraft:black_carpet[count~{min:3}]` | 黑色羊毛×2 合成 3 个黑色地毯（或白色地毯+黑染料） |
-| 简单 | 物品展示框 | `minecraft:item_frame` | 8 木棍+1 皮革（资源箱）在工作台合成 |
-| 简单 | 画 | `minecraft:painting` | 8 木棍+1 白色羊毛在工作台合成 |
-| 中等 | 黑色羊毛 ×4 | `minecraft:black_wool[count~{min:4}]` | 白色羊毛+黑色染料（资源箱）合成黑色羊毛（共需 4 个提交） |
-| 中等 | 黑色旗帜 ×4 | `minecraft:black_banner[count~{min:4}]` | 6 黑色羊毛（白色羊毛+黑色染料合成）+1 木棍合成 1 面黑色旗帜（共需 4 面提交） |
-| 简单 | 制图台 | `minecraft:cartography_table` | 2 纸（资源箱）+4 木板在工作台合成 |
-| 困难 | 书架 | `minecraft:bookshelf` | 6 木板+3 书（3 纸+1 皮革合成 1 本书）在工作台合成 |
+| 简单 | 火把 | `minecraft:torch` | 原木→木板→木棍；镐挖煤矿石得煤炭；1 木棍+1 煤炭在工作台合成 4 个火把 |
+| 简单 | 工作台 | `minecraft:crafting_table` | 1 原木→4 木板，4 木板在背包或工作台合成工作台 |
+| 简单 | 木镐 | `minecraft:wooden_pickaxe` | 原木→木板→木棍；3 木板+2 木棍在工作台按镐形合成 |
+| 简单 | 箱子 | `minecraft:chest` | 原木→木板；8 木板在工作台围一圈合成 |
+| 简单 | 玻璃 | `minecraft:glass` | 沙子（资源箱）放入熔炉烧炼，木板或煤炭作燃料 |
+| 简单 | 烤马铃薯 | `minecraft:baked_potato` | 马铃薯（资源箱）放入熔炉或烟熏炉烤制，木板或煤炭作燃料 |
+| 简单 | 熟牛排 | `minecraft:cooked_beef` | 生牛肉（资源箱）放入熔炉或烟熏炉烤制，木板或煤炭作燃料 |
+| 中等 | 石砖 | `minecraft:stone_bricks` | 镐挖石头节点得圆石→熔炉烧成石头（木板或煤炭作燃料）→切石机切成石砖（或 4 石头合成 4 石砖） |
+| 中等 | 铁锭 | `minecraft:iron_ingot` | 镐挖粗铁块节点得粗铁块→工作台拆成 9 粗铁→熔炉或高炉烧成铁锭（木板或煤炭作燃料） |
+| 中等 | 铁剑 | `minecraft:iron_sword` | 镐挖粗铁块→工作台拆 9 粗铁→熔炉或高炉烧成铁锭（木板或煤炭作燃料）；2 铁锭+1 木棍在工作台按剑形合成 |
+| 中等 | 铁桶 | `minecraft:bucket[!custom_data~{workshop_tool:1}]` | 镐挖粗铁块→工作台拆 9 粗铁→熔炉或高炉烧铁锭（木板或煤炭作燃料）；3 铁锭在工作台按凹形合成铁桶（不可用工具箱的桶） |
+| 简单 | 弓 | `minecraft:bow` | 3 木棍（木板合成）+3 线（资源箱）在工作台合成 |
+| 中等 | 蛋糕 | `minecraft:cake` | 甘蔗（资源箱）在工作台合成糖；3 牛奶桶（资源箱）+2 糖+1 鸡蛋（资源箱）+3 小麦（资源箱）在工作台合成 |
+| 中等 | 白色苦力怕旗帜 | `minecraft:white_banner[banner_patterns=[{pattern:"minecraft:creeper",color:"black"}]]` | 织布机：白色旗帜（资源箱）放旗帜槽，苦力怕旗帜图案（资源箱）放图案槽，黑色染料（资源箱）放染料槽，选苦力怕图案 |
+| 中等 | 金苹果 | `minecraft:golden_apple` | 8 金锭（资源箱）+1 苹果（资源箱）在工作台合成 |
+| 中等 | 粗制的药水 | `minecraft:potion[potion_contents={potion:"minecraft:awkward"}]` | 粗制：玻璃瓶（工具箱）右键水炼药锅得水瓶；酿造台燃料槽放烈焰粉（资源箱），水瓶槽放水瓶，材料槽放 1 个下界疣（资源箱），酿 20 秒得粗制的药水 |
+| 中等 | 迅捷药水 | `minecraft:potion[potion_contents={potion:"minecraft:swiftness"}]` | 迅捷：玻璃瓶（工具箱）右键水炼药锅得水瓶；酿造台放烈焰粉燃料，3 水瓶+下界疣（资源箱）酿成粗制；粗制+糖（甘蔗资源箱合成）酿 20 秒 |
+| 中等 | 夜视药水 | `minecraft:potion[potion_contents={potion:"minecraft:night_vision"}]` | 夜视：玻璃瓶（工具箱）右键水炼药锅得水瓶；酿造台放烈焰粉燃料，3 水瓶+下界疣（资源箱）酿成粗制；粗制+金胡萝卜（资源箱）酿 20 秒 |
+| 中等 | 抗火药水 | `minecraft:potion[potion_contents={potion:"minecraft:fire_resistance"}]` | 抗火：玻璃瓶（工具箱）右键水炼药锅得水瓶；酿造台放烈焰粉燃料，3 水瓶+下界疣（资源箱）酿成粗制；粗制+岩浆膏（资源箱）酿 20 秒 |
+| 中等 | 治疗药水 | `minecraft:potion[potion_contents={potion:"minecraft:healing"}]` | 治疗：玻璃瓶（工具箱）右键水炼药锅得水瓶；酿造台放烈焰粉燃料，3 水瓶+下界疣（资源箱）酿成粗制；粗制+闪烁的西瓜片（资源箱）酿 20 秒 |
+| 困难 | 下界合金剑 | `minecraft:netherite_sword` | 2 钻石（镐挖钻石矿）+1 木棍合成钻石剑；锻造台：钻石剑+下界合金锭（资源箱）+下界合金升级锻造模板（模板箱）升级 |
+| 困难 | 铁砧 | `minecraft:anvil` | 镐挖粗铁块→工作台拆粗铁→熔炉或高炉烧 31 个铁锭（木板或煤炭作燃料）；9 铁锭合铁块×3，3 铁块+4 铁锭在工作台合成铁砧 |
+| 简单 | 蜂蜜瓶 | `minecraft:honey_bottle` | 手持玻璃瓶（工具箱）右键蜂箱（蜂蜜满）得蜂蜜瓶，蜂箱每秒自动补满 |
+| 简单 | 紫水晶碎片 | `minecraft:amethyst_shard` | 镐挖紫水晶簇节点得紫水晶碎片（1 簇掉 4 片），节点会自动恢复 |
+| 简单 | 蘑菇煲 | `minecraft:mushroom_stew` | 锄头（工具箱）采红蘑菇和棕蘑菇；3 木板合 4 木碗；红蘑菇+棕蘑菇+木碗在工作台合成 |
+| 中等 | 红石中继器 | `minecraft:repeater` | 镐挖红石矿得红石粉；镐挖石头节点得圆石→熔炉烧成石头（木板或煤炭作燃料）；木棍+红石粉合红石火把；3 石头+2 红石火把+1 红石粉在工作台合成 |
+| 中等 | 绿宝石块 | `minecraft:emerald_block` | 镐挖绿宝石矿得绿宝石；9 绿宝石在工作台合成 |
+| 困难 | 钻石块 | `minecraft:diamond_block` | 镐挖钻石矿得钻石；9 钻石在工作台合成 |
+| 中等 | 活塞 | `minecraft:piston` | 原木→木板；镐挖粗铁块→拆粗铁→熔炉或高炉烧铁锭（木板或煤炭作燃料）；镐挖石头节点得圆石、红石矿得红石粉；3 木板+4 圆石+1 铁锭+1 红石粉在工作台合成 |
+| 中等 | 黏性活塞 | `minecraft:sticky_piston` | 先按活塞配方做活塞（3 木板+4 圆石+1 铁锭+1 红石粉）；活塞+黏液球（资源箱）在工作台合成 |
+| 困难 | 侦测器 | `minecraft:observer` | 镐挖石头节点得圆石、红石矿得红石粉；6 圆石+2 红石粉+1 下界石英（资源箱）在工作台合成 |
+| 困难 | 红石比较器 | `minecraft:comparator` | 镐挖石头节点得圆石→熔炉烧成石头（木板或煤炭作燃料）；镐挖红石矿得红石粉，木棍+红石粉合红石火把；3 石头+3 红石火把+1 下界石英（资源箱）在工作台合成 |
+| 中等 | 漏斗 | `minecraft:hopper` | 镐挖粗铁块→拆粗铁→熔炉或高炉烧 5 铁锭（木板或煤炭作燃料）；原木→8 木板围一圈合箱子；5 铁锭+1 箱子在工作台合成 |
+| 简单 | 投掷器 | `minecraft:dropper` | 镐挖石头节点得圆石、红石矿得红石粉；7 圆石+1 红石粉在工作台合成 |
+| 困难 | 发射器 | `minecraft:dispenser` | 镐挖石头节点得圆石、红石矿得红石粉；3 木棍+3 线（资源箱）合成弓；7 圆石+1 弓+1 红石粉在工作台合成 |
+| 简单 | 矿车 | `minecraft:minecart` | 镐挖粗铁块→拆粗铁→熔炉或高炉烧 5 铁锭（木板或煤炭作燃料）；5 铁锭在工作台合成 |
+| 困难 | 铁轨 ×16 | `minecraft:rail[count~{min:16}]` | 镐挖粗铁块→拆粗铁→熔炉或高炉烧 6 铁锭（木板或煤炭作燃料）；6 铁锭+1 木棍在工作台合成 16 个铁轨，手持叠满 16 个再交付 |
+| 困难 | 动力铁轨 ×6 | `minecraft:powered_rail[count~{min:6}]` | 金锭（资源箱或烧粗金块）+红石粉（挖红石矿）+木棍（木板合成）；6 金锭+1 木棍+1 红石粉在工作台合成 6 个动力铁轨 |
+| 中等 | 探测铁轨 | `minecraft:detector_rail` | 镐挖粗铁块→拆粗铁→熔炉或高炉烧 6 铁锭（木板或煤炭作燃料）；镐挖石头节点得圆石→熔炉烧 2 石头合石质压力板；镐挖红石矿得红石粉；6 铁锭+1 石质压力板+1 红石粉在工作台合成 |
+| 中等 | 阳光探测器 | `minecraft:daylight_detector` | 沙子（资源箱）熔炉烧成玻璃（木板或煤炭作燃料）；3 玻璃+3 下界石英（资源箱）+3 橡木台阶（3 木板合成 6 台阶）在工作台合成 |
+| 简单 | 拉杆 ×4 | `minecraft:lever[count~{min:4}]` | 镐挖石头节点得圆石；木棍（木板合成）+圆石在工作台合成 1 个拉杆，需制作 4 个并叠放交付 |
+| 简单 | 红石块 | `minecraft:redstone_block` | 镐挖红石矿得 9 个红石粉，9 红石粉在工作台合成 |
+| 中等 | 红石灯 | `minecraft:redstone_lamp` | 镐挖红石矿得红石粉；4 荧石粉（资源箱）合成 1 荧石；4 红石粉+1 荧石在工作台合成 |
+| 简单 | 红石火把 ×8 | `minecraft:redstone_torch[count~{min:8}]` | 镐挖红石矿得红石粉；木棍（木板合成）+红石粉在工作台合成 1 个红石火把，需制作 8 个并叠放交付 |
+| 简单 | 绊线钩 ×2 | `minecraft:tripwire_hook[count~{min:2}]` | 镐挖粗铁块→拆粗铁→熔炉或高炉烧铁锭；木棍（木板合成）+木板；铁锭+木棍+木板在工作台合成 2 个绊线钩 |
+| 困难 | 锋利 III 铁剑 | `minecraft:iron_sword[enchantments~[{enchantments:"minecraft:sharpness",levels:{min:3,max:255}}]]` | 2 铁锭（烧粗铁）+1 木棍合成铁剑；附魔台 30 级附魔或铁砧用模板箱的锋利 III 附魔书；经验不足可投掷经验瓶箱的经验之瓶 |
+| 中等 | 效率 III 铁镐 | `minecraft:iron_pickaxe[enchantments~[{enchantments:"minecraft:efficiency",levels:{min:3,max:255}}],!custom_data~{workshop_tool:1}]` | 3 铁锭（烧粗铁）+2 木棍合成铁镐；附魔台 30 级附魔或铁砧用模板箱的效率 III 附魔书；经验不足可投掷经验瓶箱的经验之瓶；不可用工具箱的镐 |
+| 中等 | 保护 III 铁胸甲 | `minecraft:iron_chestplate[enchantments~[{enchantments:"minecraft:protection",levels:{min:3,max:255}}]]` | 8 铁锭（烧粗铁）在工作台按甲形合成铁胸甲；附魔台 30 级附魔或铁砧用模板箱的保护 III 附魔书；经验不足可投掷经验瓶箱的经验之瓶 |
+| 中等 | 力量 III 弓 | `minecraft:bow[enchantments~[{enchantments:"minecraft:power",levels:{min:3,max:255}}]]` | 3 木棍+3 线（资源箱）合成弓；附魔台 30 级附魔或铁砧用模板箱的力量 III 附魔书；经验不足可投掷经验瓶箱的经验之瓶 |
+| 困难 | 耐久 III 钻石镐 | `minecraft:diamond_pickaxe[enchantments~[{enchantments:"minecraft:unbreaking",levels:{min:3,max:255}}]]` | 3 钻石（镐挖钻石矿）+2 木棍合成钻石镐；附魔台 30 级附魔或铁砧用模板箱的耐久 III 附魔书；经验不足可投掷经验瓶箱的经验之瓶 |
+| 困难 | 穿刺 III 弩 | `minecraft:crossbow[enchantments~[{enchantments:"minecraft:piercing",levels:{min:3,max:255}}]]` | 弩=3 木棍+1 铁锭+2 线+1 绊线钩（铁锭+木棍+木板）在工作台合成；附魔台 30 级附魔或铁砧用模板箱的穿刺 III 附魔书；经验不足可投掷经验瓶箱的经验之瓶 |
+| 简单 | 盾牌 | `minecraft:shield` | 原木→木板；镐挖粗铁块→拆粗铁→熔炉或高炉烧铁锭；6 木板+1 铁锭在工作台合成 |
+| 困难 | 弩 | `minecraft:crossbow` | 3 木棍+1 铁锭（烧粗铁）+2 线（资源箱）+1 绊线钩（铁锭+木棍+木板）在工作台合成 |
+| 简单 | 铁镐 | `minecraft:iron_pickaxe[!custom_data~{workshop_tool:1}]` | 镐挖粗铁块→拆粗铁→熔炉或高炉烧 3 铁锭（木板或煤炭作燃料）；3 铁锭+2 木棍在工作台合成（不可用工具箱的镐） |
+| 中等 | 钻石剑 | `minecraft:diamond_sword` | 镐挖钻石矿得 2 钻石；2 钻石+1 木棍在工作台合成 |
+| 中等 | 铁头盔（哨兵纹饰） | `minecraft:iron_helmet[trim~{material:"minecraft:iron",pattern:"minecraft:sentry"}]` | 5 铁锭（烧粗铁）合成铁头盔；锻造台放入铁头盔+哨兵盔甲纹饰模板（模板箱）+铁锭（另需 1 铁锭）加纹饰 |
+| 中等 | 铁胸甲（沙丘纹饰） | `minecraft:iron_chestplate[trim~{material:"minecraft:gold",pattern:"minecraft:dune"}]` | 8 铁锭（烧粗铁）合成铁胸甲；锻造台放入铁胸甲+沙丘盔甲纹饰模板（模板箱）+金锭（资源箱）加纹饰 |
+| 中等 | 铁护腿（海岸纹饰） | `minecraft:iron_leggings[trim~{material:"minecraft:redstone",pattern:"minecraft:coast"}]` | 7 铁锭（烧粗铁）合成铁护腿；锻造台放入铁护腿+海岸盔甲纹饰模板（模板箱）+红石粉（挖红石矿）加纹饰 |
+| 中等 | 铁靴子（荒野纹饰） | `minecraft:iron_boots[trim~{material:"minecraft:emerald",pattern:"minecraft:wild"}]` | 4 铁锭（烧粗铁）合成铁靴子；锻造台放入铁靴子+荒野盔甲纹饰模板（模板箱）+绿宝石（挖绿宝石矿）加纹饰 |
+| 困难 | 钻石头盔（守卫纹饰） | `minecraft:diamond_helmet[trim~{material:"minecraft:amethyst",pattern:"minecraft:ward"}]` | 5 钻石（挖钻石矿）合成钻石头盔；锻造台放入钻石头盔+守卫盔甲纹饰模板（模板箱）+紫水晶碎片（挖紫水晶簇）加纹饰 |
+| 困难 | 钻石胸甲（潮汐纹饰） | `minecraft:diamond_chestplate[trim~{material:"minecraft:lapis",pattern:"minecraft:tide"}]` | 8 钻石（挖钻石矿）合成钻石胸甲；锻造台放入钻石胸甲+潮汐盔甲纹饰模板（模板箱）+青金石（挖青金石矿）加纹饰 |
+| 困难 | 钻石护腿（眼眸纹饰） | `minecraft:diamond_leggings[trim~{material:"minecraft:diamond",pattern:"minecraft:eye"}]` | 7 钻石（挖钻石矿）合成钻石护腿；锻造台放入钻石护腿+眼眸盔甲纹饰模板（模板箱）+钻石（另需 1 钻石）加纹饰 |
+| 困难 | 钻石靴子（猪鼻纹饰） | `minecraft:diamond_boots[trim~{material:"minecraft:netherite",pattern:"minecraft:snout"}]` | 4 钻石（挖钻石矿）合成钻石靴子；锻造台放入钻石靴子+猪鼻盔甲纹饰模板（模板箱）+下界合金锭（资源箱）加纹饰 |
+| 中等 | 力量药水 | `minecraft:potion[potion_contents={potion:"minecraft:strength"}]` | 力量：玻璃瓶（工具箱）右键水炼药锅得水瓶；酿造台放烈焰粉燃料，3 水瓶+下界疣（资源箱）酿成粗制；粗制+烈焰粉（资源箱，也作燃料）酿 20 秒 |
+| 中等 | 再生药水 | `minecraft:potion[potion_contents={potion:"minecraft:regeneration"}]` | 再生：玻璃瓶（工具箱）右键水炼药锅得水瓶；酿造台放烈焰粉燃料，3 水瓶+下界疣（资源箱）酿成粗制；粗制+恶魂之泪（资源箱）酿 20 秒 |
+| 中等 | 跳跃药水 | `minecraft:potion[potion_contents={potion:"minecraft:leaping"}]` | 跳跃：玻璃瓶（工具箱）右键水炼药锅得水瓶；酿造台放烈焰粉燃料，3 水瓶+下界疣（资源箱）酿成粗制；粗制+兔子脚（资源箱）酿 20 秒 |
+| 中等 | 水肺药水 | `minecraft:potion[potion_contents={potion:"minecraft:water_breathing"}]` | 水肺：玻璃瓶（工具箱）右键水炼药锅得水瓶；酿造台放烈焰粉燃料，3 水瓶+下界疣（资源箱）酿成粗制；粗制+河豚（资源箱）酿 20 秒 |
+| 中等 | 剧毒药水 | `minecraft:potion[potion_contents={potion:"minecraft:poison"}]` | 剧毒：玻璃瓶（工具箱）右键水炼药锅得水瓶；酿造台放烈焰粉燃料，3 水瓶+下界疣（资源箱）酿成粗制；粗制+蜘蛛眼（资源箱）酿 20 秒 |
+| 困难 | 隐身药水 | `minecraft:potion[potion_contents={potion:"minecraft:invisibility"}]` | 隐身：玻璃瓶（工具箱）右键水炼药锅得水瓶；酿造台放烈焰粉燃料，3 水瓶+下界疣（资源箱）酿成粗制；粗制+金胡萝卜（资源箱）酿成夜视；夜视+发酵蛛眼（资源箱）腐化成隐身 |
+| 困难 | 延长版迅捷药水 | `minecraft:potion[potion_contents={potion:"minecraft:long_swiftness"}]` | 延长迅捷：玻璃瓶（工具箱）右键水炼药锅得水瓶；酿造台放烈焰粉燃料，3 水瓶+下界疣（资源箱）→粗制；粗制+糖（甘蔗合成）→迅捷；迅捷+红石粉（挖红石矿）→延长版 |
+| 困难 | 延长版夜视药水 | `minecraft:potion[potion_contents={potion:"minecraft:long_night_vision"}]` | 延长夜视：玻璃瓶（工具箱）右键水炼药锅得水瓶；酿造台放烈焰粉燃料，3 水瓶+下界疣（资源箱）→粗制；粗制+金胡萝卜（资源箱）→夜视；夜视+红石粉（挖红石矿）→延长版 |
+| 困难 | 延长版抗火药水 | `minecraft:potion[potion_contents={potion:"minecraft:long_fire_resistance"}]` | 延长抗火：玻璃瓶（工具箱）右键水炼药锅得水瓶；酿造台放烈焰粉燃料，3 水瓶+下界疣（资源箱）→粗制；粗制+岩浆膏（资源箱）→抗火；抗火+红石粉（挖红石矿）→延长版 |
+| 困难 | 增强版治疗药水 | `minecraft:potion[potion_contents={potion:"minecraft:strong_healing"}]` | 增强治疗：玻璃瓶（工具箱）右键水炼药锅得水瓶；酿造台放烈焰粉燃料，3 水瓶+下界疣（资源箱）→粗制；粗制+闪烁的西瓜片（资源箱）→治疗；治疗+荧石粉（资源箱）→增强版 |
+| 困难 | 增强版迅捷药水 | `minecraft:potion[potion_contents={potion:"minecraft:strong_swiftness"}]` | 增强迅捷：玻璃瓶（工具箱）右键水炼药锅得水瓶；酿造台放烈焰粉燃料，3 水瓶+下界疣（资源箱）→粗制；粗制+糖（甘蔗合成）→迅捷；迅捷+荧石粉（资源箱）→增强版 |
+| 困难 | 增强版力量药水 | `minecraft:potion[potion_contents={potion:"minecraft:strong_strength"}]` | 增强力量：玻璃瓶（工具箱）右键水炼药锅得水瓶；酿造台放烈焰粉燃料，3 水瓶+下界疣（资源箱）→粗制；粗制+烈焰粉（资源箱）→力量；力量+荧石粉（资源箱）→增强版 |
+| 困难 | 喷溅型迅捷药水 | `minecraft:splash_potion[potion_contents={potion:"minecraft:swiftness"}]` | 喷溅迅捷：玻璃瓶（工具箱）右键水炼药锅得水瓶；酿造台放烈焰粉燃料，3 水瓶+下界疣（资源箱）→粗制；粗制+糖（甘蔗合成）→迅捷；迅捷+火药（资源箱）→喷溅型 |
+| 困难 | 喷溅型治疗药水 | `minecraft:splash_potion[potion_contents={potion:"minecraft:healing"}]` | 喷溅治疗：玻璃瓶（工具箱）右键水炼药锅得水瓶；酿造台放烈焰粉燃料，3 水瓶+下界疣（资源箱）→粗制；粗制+闪烁的西瓜片（资源箱）→治疗；治疗+火药（资源箱）→喷溅型 |
+| 困难 | 喷溅型抗火药水 | `minecraft:splash_potion[potion_contents={potion:"minecraft:fire_resistance"}]` | 喷溅抗火：玻璃瓶（工具箱）右键水炼药锅得水瓶；酿造台放烈焰粉燃料，3 水瓶+下界疣（资源箱）→粗制；粗制+岩浆膏（资源箱）→抗火；抗火+火药（资源箱）→喷溅型 |
+| 困难 | 滞留型迅捷药水 | `minecraft:lingering_potion[potion_contents={potion:"minecraft:swiftness"}]` | 滞留迅捷：玻璃瓶（工具箱）右键水炼药锅得水瓶；酿造台放烈焰粉燃料，3 水瓶+下界疣（资源箱）→粗制；粗制+糖（甘蔗合成）→迅捷；迅捷+火药（资源箱）→喷溅型；喷溅型+龙息（资源箱）→滞留型 |
+| 困难 | 滞留型夜视药水 | `minecraft:lingering_potion[potion_contents={potion:"minecraft:night_vision"}]` | 滞留夜视：玻璃瓶（工具箱）右键水炼药锅得水瓶；酿造台放烈焰粉燃料，3 水瓶+下界疣（资源箱）→粗制；粗制+金胡萝卜（资源箱）→夜视；夜视+火药（资源箱）→喷溅型；喷溅型+龙息（资源箱）→滞留型 |
+| 困难 | 治疗之箭 ×8 | `minecraft:tipped_arrow[potion_contents={potion:"minecraft:healing"},count~{min:8}]` | 治疗之箭：玻璃瓶（工具箱）右键水炼药锅得水瓶；酿造台放烈焰粉燃料，3 水瓶+下界疣（资源箱）→粗制；粗制+闪烁的西瓜片（资源箱）→治疗；治疗+火药（资源箱）→喷溅型；喷溅型+龙息（资源箱）→滞留型；滞留型治疗药水+8 支箭（资源箱）在工作台合成 8 支治疗之箭 |
+| 简单 | 曲奇 ×8 | `minecraft:cookie[count~{min:8}]` | 3 小麦（资源箱）+1 可可豆（资源箱）在工作台合成 8 个曲奇，全部叠放交付 |
+| 简单 | 南瓜派 | `minecraft:pumpkin_pie` | 南瓜（资源箱）+糖（甘蔗资源箱合成）+鸡蛋（资源箱）在工作台合成 |
+| 中等 | 甜菜汤 | `minecraft:beetroot_soup` | 3 木板合成 4 木碗；1 木碗+6 甜菜根（资源箱）在工作台合成 |
+| 简单 | 熟鸡肉 | `minecraft:cooked_chicken` | 生鸡肉（资源箱）放入熔炉或烟熏炉烤制，木板或煤炭作燃料 |
+| 中等 | 熟羊肉 ×4 | `minecraft:cooked_mutton[count~{min:4}]` | 生羊肉（资源箱）放入熔炉或烟熏炉烤制 4 个（木板或煤炭作燃料），手持叠放 4 个交付 |
+| 简单 | 熟猪排 | `minecraft:cooked_porkchop` | 生猪排（资源箱）放入熔炉或烟熏炉烤制，木板或煤炭作燃料 |
+| 中等 | 白色羊毛 ×8 | `minecraft:white_wool[count~{min:8}]` | 4 线（资源箱）在工作台合成 1 个白色羊毛，需制作 8 个（共 32 线）并叠放交付 |
+| 简单 | 白色床 | `minecraft:white_bed` | 4 线（资源箱）合成白色羊毛，3 白色羊毛+3 木板在工作台合成白色床（共需 12 线） |
+| 中等 | 黑色床 | `minecraft:black_bed` | 先做白色床（3 白色羊毛+3 木板，羊毛由 4 线合成）；白色床+黑色染料（资源箱）在工作台染色；或 3 黑色羊毛（白色羊毛+黑染料）+3 木板合成 |
+| 简单 | 白色地毯 ×3 | `minecraft:white_carpet[count~{min:3}]` | 4 线（资源箱）合成 1 白色羊毛；2 白色羊毛在工作台合成 3 个白色地毯 |
+| 中等 | 黑色地毯 ×3 | `minecraft:black_carpet[count~{min:3}]` | 白色羊毛（4 线合成）+黑色染料（资源箱）合成黑色羊毛；2 黑色羊毛在工作台合成 3 个黑色地毯（或 2 白色羊毛合成 3 白地毯后逐张用黑染料染黑） |
+| 简单 | 物品展示框 | `minecraft:item_frame` | 8 木棍（木板合成）+1 皮革（资源箱）在工作台合成 |
+| 简单 | 画 | `minecraft:painting` | 8 木棍（木板合成）+1 白色羊毛（4 线资源箱合成）在工作台合成 |
+| 中等 | 黑色羊毛 ×4 | `minecraft:black_wool[count~{min:4}]` | 白色羊毛（4 线资源箱合成）+黑色染料（资源箱）合成 1 个黑色羊毛，需制作 4 个并叠放交付 |
+| 中等 | 黑色旗帜 ×4 | `minecraft:black_banner[count~{min:4}]` | 白色羊毛（4 线合成）+黑色染料（资源箱）合成黑色羊毛；6 黑色羊毛+1 木棍合成 1 面黑色旗帜，需制作 4 面并叠放交付 |
+| 简单 | 制图台 | `minecraft:cartography_table` | 2 纸（资源箱）+4 木板（原木合成）在工作台合成 |
+| 困难 | 书架 | `minecraft:bookshelf` | 6 木板（原木合成）+3 本书；每本书=3 纸（资源箱）+1 皮革（资源箱）在工作台合成；6 木板+3 书在工作台合成书架 |
 
 ## 四、流程与状态机
 
