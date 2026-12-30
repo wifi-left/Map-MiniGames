@@ -1,1 +1,1 @@
-data modify storage statics:settings version_info set value {mc_version:"26.4.1", map_version:"2026.12.30 (22:11:11)"}
+data modify storage statics:settings version_info set value {mc_version:"26.4.1", map_version:"2026.12.30 (22:37:06)"}
