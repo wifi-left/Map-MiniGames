@@ -28,9 +28,9 @@ execute if score hole.gen.side board matches 51.. run scoreboard players add hol
 execute if score hole.gen.side board matches 51.. run scoreboard players operation hole.gen.c2 board = hole.gen.c1 board
 execute if score hole.gen.side board matches 51.. run scoreboard players operation hole.gen.c2 board += hole.gen.wlen board
 execute if score hole.gen.side board matches 51.. run scoreboard players remove hole.gen.c2 board 1
-# 夹到 1..7
-execute if score hole.gen.c1 board matches ..0 run scoreboard players set hole.gen.c1 board 1
-execute if score hole.gen.c2 board matches 8.. run scoreboard players set hole.gen.c2 board 7
+# 夹到中央 7 列 2..8（两侧加宽列恒实心，不生成洞）
+execute if score hole.gen.c1 board matches ..1 run scoreboard players set hole.gen.c1 board 2
+execute if score hole.gen.c2 board matches 9.. run scoreboard players set hole.gen.c2 board 8
 scoreboard players operation hole.gen.r1 board = hole.gen.wr board
 scoreboard players operation hole.gen.r2 board = hole.gen.wr board
 execute if score hole.gen.c1 board <= hole.gen.c2 board run function minecraft:hole/gen/carve_rect

@@ -27,9 +27,9 @@ execute if score hole.state state matches 3 run scoreboard players remove hole.t
 execute if score hole.state state matches 3 if score hole.time tick matches ..0 run return run function minecraft:hole/over/over
 execute if score hole.state state matches 3 run scoreboard players add hole.elapsed tick 1
 
-# 60 秒后开启 PvP（只击退；抗性提升 25 已全场刷新）
-execute if score hole.state state matches 3 if score hole.elapsed tick matches ..59 run team modify hole friendlyFire false
-execute if score hole.state state matches 3 if score hole.elapsed tick matches 60.. if score hole.pvp.on board matches 0 run function minecraft:hole/pvp_on
+# 120 秒后开启 PvP（只击退；抗性提升 25 已全场刷新）
+execute if score hole.state state matches 3 if score hole.elapsed tick matches ..119 run team modify hole friendlyFire false
+execute if score hole.state state matches 3 if score hole.elapsed tick matches 120.. if score hole.pvp.on board matches 0 run function minecraft:hole/pvp_on
 
 
 execute if score hole.state state matches 3 as @a[tag=hole.play,gamemode=adventure] run function minecraft:hole/hud

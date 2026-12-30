@@ -19,8 +19,8 @@ execute if score hole.wall.z board >= hole.cfg.wall_end board run return run fun
 # 撞墙判定（区域判定兜底：展示实体只负责显示，命中由墙格实心标记判定）
 execute as @a[tag=hole.play,gamemode=adventure] at @s run function minecraft:hole/hit_check
 
-# 掉落判定：离开平台区域（含掉到岩浆块上方）扣 1 命
-execute in minecraft:overworld as @a[tag=hole.play,gamemode=adventure] at @s unless entity @s[x=-730,y=-54,z=275,dx=8,dy=60,dz=9] run function minecraft:hole/hit
+# 掉落判定：玩家中心超出平台实际方块范围（含掉到岩浆块上方/边界外缘）扣 1 命
+execute in minecraft:overworld as @a[tag=hole.play,gamemode=adventure] at @s run function minecraft:hole/fall_check
 
 # 统计存活人数；只剩 1 人（或无人）立即结算
 scoreboard players set hole.alive board 0

@@ -1,5 +1,6 @@
 ##
-## 洞洞墙：先把 7×5 共 35 个墙格全部置为实心（1），随后由 shape/apply_* 把洞格置为 0
+## 洞洞墙：先把 9×5 共 45 个墙格全部置为实心（1），随后由 gen_shape / debug 预置把洞格置为 0
+## 中央 7 列为平台范围 x -729..-723（列 2..8），左右各扩 1 列（列 1 x=-730、列 9 x=-722）覆盖边界合法站位
 ##
 scoreboard players set hole.wc.1 board 1
 scoreboard players set hole.wc.2 board 1
@@ -36,3 +37,13 @@ scoreboard players set hole.wc.32 board 1
 scoreboard players set hole.wc.33 board 1
 scoreboard players set hole.wc.34 board 1
 scoreboard players set hole.wc.35 board 1
+scoreboard players set hole.wc.36 board 1
+scoreboard players set hole.wc.37 board 1
+scoreboard players set hole.wc.38 board 1
+scoreboard players set hole.wc.39 board 1
+scoreboard players set hole.wc.40 board 1
+scoreboard players set hole.wc.41 board 1
+scoreboard players set hole.wc.42 board 1
+scoreboard players set hole.wc.43 board 1
+scoreboard players set hole.wc.44 board 1
+scoreboard players set hole.wc.45 board 1

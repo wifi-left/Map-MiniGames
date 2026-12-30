@@ -1,5 +1,5 @@
 ##
-## 洞洞墙：按当前临时墙格编号 hole.tmp.idx 检查该行是否命中实心格（执行者 = 玩家 @s）
+## 洞洞墙：按当前临时墙格编号 hole.tmp.idx 检查该行是否命中实心格（9×5 共 45 格；执行者 = 玩家 @s）
 ##
 execute if score hole.tmp.idx temp matches 1 if score hole.wc.1 board matches 1 run function minecraft:hole/hit
 execute if score hole.tmp.idx temp matches 2 if score hole.wc.2 board matches 1 run function minecraft:hole/hit
@@ -36,3 +36,13 @@ execute if score hole.tmp.idx temp matches 32 if score hole.wc.32 board matches 
 execute if score hole.tmp.idx temp matches 33 if score hole.wc.33 board matches 1 run function minecraft:hole/hit
 execute if score hole.tmp.idx temp matches 34 if score hole.wc.34 board matches 1 run function minecraft:hole/hit
 execute if score hole.tmp.idx temp matches 35 if score hole.wc.35 board matches 1 run function minecraft:hole/hit
+execute if score hole.tmp.idx temp matches 36 if score hole.wc.36 board matches 1 run function minecraft:hole/hit
+execute if score hole.tmp.idx temp matches 37 if score hole.wc.37 board matches 1 run function minecraft:hole/hit
+execute if score hole.tmp.idx temp matches 38 if score hole.wc.38 board matches 1 run function minecraft:hole/hit
+execute if score hole.tmp.idx temp matches 39 if score hole.wc.39 board matches 1 run function minecraft:hole/hit
+execute if score hole.tmp.idx temp matches 40 if score hole.wc.40 board matches 1 run function minecraft:hole/hit
+execute if score hole.tmp.idx temp matches 41 if score hole.wc.41 board matches 1 run function minecraft:hole/hit
+execute if score hole.tmp.idx temp matches 42 if score hole.wc.42 board matches 1 run function minecraft:hole/hit
+execute if score hole.tmp.idx temp matches 43 if score hole.wc.43 board matches 1 run function minecraft:hole/hit
+execute if score hole.tmp.idx temp matches 44 if score hole.wc.44 board matches 1 run function minecraft:hole/hit
+execute if score hole.tmp.idx temp matches 45 if score hole.wc.45 board matches 1 run function minecraft:hole/hit

@@ -29,14 +29,14 @@
     - `hole.wall.color`：本轮墙色编号（1..16，`round/gen_shape` 每轮随机生成；由 `wall/set_color` 映射到 16 种混凝土颜色）；
     - `hole.wall.last`：旧版模板最后编号（保留供调试/状态查看，正式流程不再依赖）；
     - `hole.rank.max` / `hole.rank.tmp`：排名逐个取最高剩余生命的临时值（参考 fishing/calc/highest）；
-    - `hole.pvp.on`：60 秒后 PvP 是否已开启（0/1，`second` 在 `elapsed >= 60` 时调用 `pvp_on` 仅触发一次）；
+    - `hole.pvp.on`：120 秒后 PvP 是否已开启（0/1，`second` 在 `elapsed >= 120` 时调用 `pvp_on` 仅触发一次）；
     - `hole.set.lives` / `hole.set.speed` / `hole.set.shape`：调试参数暂存；
     - `hole.temp.active` / `hole.temp.left` / `hole.temp.prev` / `hole.temp.secs`：调试临时速度开关、剩余秒数、原速度与输入秒数（`debug/temp_speed` 使用，到期 `temp_speed_end` 恢复）；
-  - 35 个墙格实心标记（假名 holder）：`hole.wc.1` .. `hole.wc.35`（`1` 实心 / `0` 洞格），每轮由 `round/gen_shape` 先 `shape/fill_solid` 全部置 1，再调用程序随机生成函数把洞格置 0；调试 `force_shape` 则用 `shape/apply_1..8` 预置模板。
+  - 45 个墙格实心标记（假名 holder）：`hole.wc.1` .. `hole.wc.45`（9×5）（`1` 实心 / `0` 洞格），每轮由 `round/gen_shape` 先 `shape/fill_solid` 全部置 1，再调用程序随机生成函数把洞格置 0；调试 `force_shape` 则用 `shape/apply_1..8` 预置模板。
 - `tick`（公共时间计分板，假名 holder）：
   - `hole.phase`：准备剩余秒数；
   - `hole.time`：对局剩余秒数（初始 `hole.limit`，每秒 -1，到 0 结算；HUD 动作栏显示）；
-  - `hole.elapsed`：对局已进行秒数（每秒 +1，达到 60 秒触发一次 PvP 开启）；
+  - `hole.elapsed`：对局已进行秒数（每秒 +1，达到 120 秒触发一次 PvP 开启）；
 - `number`（玩家名 holder）：
   - 对局中：该玩家保护剩余刻（0..30，每 tick 1.. 递减；>0 时忽略撞墙/掉落扣命）；
   - 结算前（`over/over`）：用生命标签换算成剩余生命分数（`hole.life3`→3、`hole.life2`→2、`hole.life1`→1、无→0），作为排名唯一依据；
@@ -49,9 +49,9 @@
   - `hole.gen.tmp/span1/wr/wlen/side/nw/maxc/c8/c3`：翼展、顶部凸起、合法列选择等临时计算值。
 - `temp`（假名 holder 临时值）：
   - `hole.tmp.sp`：速度公式计算临时值；
-  - `hole.tmp.px100` / `hole.tmp.py100` / `hole.tmp.pz4`：玩家 x/y×100 与 z×400 定点值；
+  - `hole.tmp.px100` / `hole.tmp.py100` / `hole.tmp.pz4` / `hole.tmp.pz100`：玩家 x/y/z 定点值（hit_check 用 pz4，fall_check 用 pz100）；
   - `hole.tmp.xmin` / `xmax` / `ymin` / `ymax`：玩家判定包围盒（真实宽 0.6、高 1.8 四周各放宽 0.1 后：宽 0.4、高 1.6、z 半宽 0.2）覆盖的墙格坐标边界；
-  - `hole.tmp.ixmin` / `ixmax` / `iymin` / `iymax` / `rowspan` / `idx`：覆盖的列/行范围、行跨度和当前墙格编号；
+  - `hole.tmp.ixmin` / `ixmax` / `iymin` / `iymax` / `rowspan` / `idx`：9 列墙覆盖的列/行范围、行跨度和当前墙格编号（`cell=(iy-1)*9+ix`，列号 `floor(x)+731`）；
   - `hole.tmp.c10` / `c20` / `c80` / `c100` / `c170` / `c480` / `c10000` / `c1000000`：包围盒放宽与数学取整常量（半宽 0.2、z 重叠 1.2/0.2、y 底部 +0.1/顶部 +1.7）；
   - `hole.tmp.lo` / `hole.tmp.hi`：墙与玩家 z 碰撞箱重叠区间（1/400 格）；
   - `hole.tmp.c5` / `c7` / `c54` / `c120` / `c520` / `c730` / `div5` / `mod`：常量与取模临时值；
@@ -72,7 +72,7 @@
 
 ## 实体数据（墙体）
 
-- 墙格为实心时（`hole.wc.<idx> == 1`），`wall/build` 在 `(x, y, 252)` 召唤 `block_display`，并在墙格中心 `(x+0.5, y, 252.5)` 召唤载具盔甲架（乘客为潜影盒）：
+- 墙格为实心时（`hole.wc.<idx> == 1`），`wall/build` 9×5 共 45 格（中央 7 列 + 左右各加宽 1 列 x=-730/-722）中实心格在 `(x, y, 252)` 召唤 `block_display`，并在墙格中心 `(x+0.5, y, 252.5)` 召唤载具盔甲架（乘客为潜影盒）：
   - `block_display`：标签 `hole.wall` / `hole.wall.disp`；`block_state:{id:"minecraft:$(color)_concrete"}`（宏变量 `color` 来自存储 `minecraft:hole` 的 `wallcolor.color`，由 `wall/set_color` 根据 `hole.wall.color` 从 16 种混凝土颜色中设置）；`brightness:{sky:15,block:15}`；`teleport_duration:1`；`Invulnerable:1b`；默认方块展示模型角落对齐，而整数坐标 summon 实际落在 x/z 中心，故使用 `transformation:{translation:[-0.5f,0f,-0.5f],left_rotation:[0f,0f,0f,1f],scale:[1f,1f,1f],right_rotation:[0f,0f,0f,1f]}` 将方块模型对齐到墙格 `1×1×1`。
   - 载具 `armor_stand`：标签 `hole.wall` / `hole.wall.carrier`；`NoAI:1b,NoGravity:1b,Small:1b,Invisible:1b,Marker:1b,Invulnerable:1b,PersistenceRequired:1b`；作为移动载体（Marker 边界箱为 0，避免阻挡玩家）。
   - 乘客 `shulker`：标签 `hole.wall` / `hole.wall.shulker`；`NoAI:1b,NoGravity:1b,Silent:1b,Invulnerable:1b,PersistenceRequired:1b,DeathLootTable:"minecraft:empty"` + `active_effects:[{id:"minecraft:invisibility",amplifier:0,duration:-1,show_particles:false}]`；提供实体碰撞/命中；不隐形需通过状态效果（潜影贝无 `Invisible` 通用 NBT），空战利品表保证清理/死亡不掉落。
@@ -84,17 +84,17 @@
 - 状态流程（`second` 每秒驱动）：
   - `state=1`：场地加载中提示；
   - `state=2`：`phase` 递减，归零 → `resetover`（恢复冒险模式、回出生点、`time=limit`、`state=3`、`round/start` 开始第 1 轮）；
-  - `state=3`：`time` 递减，归零 → `over/over`；HUD 刷新；每秒刷新抗性 25 + 抗火；`elapsed` 递增，60 秒时触发一次 `pvp_on`（`team modify hole friendlyFire true` + 标题/提示），60 秒前保持 `friendlyFire false`；因全场抗性 25，PvP 只有击退；不提供跳跃提升/跳跃靴子；
+  - `state=3`：`time` 递减，归零 → `over/over`；HUD 刷新；每秒刷新抗性 25 + 抗火；`elapsed` 递增，120 秒时触发一次 `pvp_on`（`team modify hole friendlyFire true` + 标题/提示），120 秒前保持 `friendlyFire false`；因全场抗性 25，PvP 只有击退；不提供跳跃提升/跳跃靴子；
   - `state=100`：结算展示。
 - 每 tick 对局逻辑（`tick`，仅 `state=3`）：
   1. 保护计时 `number` 1.. 递减；
   2. `wall/move` 推进墙体实体与 `hole.wall.z`；若 `hole.wall.z >= hole.cfg.wall_end` 立即 `round/start` 进入下一轮并结束本 tick；
-  3. 对每名存活参与者执行 `hit_check`（区域判定）：若保护中跳过；用玩家真实包围盒做数学重叠判定——z 方向检查 `wall.z ∈ (pz-1.3, pz+0.3)`；判定在真实包围盒基础上四周各放宽 0.1 格：z 方向 `wall.z ∈ (pz-1.2, pz+0.2)`；x 方向按 `floor(x-0.2)..floor(x+0.2)` 覆盖最多 2 列（列号 `floor(x)+730` 夹到 1..7）；y 方向按 `floor(y+0.1)..floor(y+1.7)` 覆盖最多 2 行（行号 `floor(y)+54` 夹到 1..5）；逐行逐列经 `check_row` / `hit_row` 检查所有与玩家包围盒重叠的墙格，任一 `hole.wc.*` 为实心即命中并调用 `hit`（负数向下取整用“×100 后加 1000000 整除 100 再减 10000”的数学方法实现）；
-  4. 掉落判定：存活玩家不在平台包围盒 `x=-730..-722, y=-54..6, z=275..284`（含掉到岩浆块/平台外）→ `hit`；
+  3. 对每名存活参与者执行 `hit_check`（区域判定）：若保护中跳过；用玩家真实包围盒做数学重叠判定——z 方向检查 `wall.z ∈ (pz-1.3, pz+0.3)`；判定在真实包围盒基础上四周各放宽 0.1 格：z 方向 `wall.z ∈ (pz-1.2, pz+0.2)`；x 方向按 `floor(x-0.2)..floor(x+0.2)` 覆盖最多 2 列（列号 `floor(x)+731` 夹到 1..9）；y 方向按 `floor(y+0.1)..floor(y+1.7)` 覆盖最多 2 行（行号 `floor(y)+54` 夹到 1..5）；逐行逐列经 `check_row` / `hit_row` 检查所有与玩家包围盒重叠的墙格，任一 `hole.wc.*` 为实心即命中并调用 `hit`（负数向下取整用“×100 后加 1000000 整除 100 再减 10000”的数学方法实现）；
+  4. 掉落判定（`fall_check` 数学判定）：平台宽 0.6 允许中心外探 0.3，中心 ×100 向下取整须在 `x -72930..-72170`、`z 27570..28330`、`y >= -5300`；超出即调用 `hit`（合法站在边缘方块上不误判；边缘站位由 9 列加宽墙命中）；
   5. 统计 `hole.alive`，≤1 立即 `over/over`。
 - 扣命（`hit`）：保护中/非存活/非 `state=3` 直接返回；按 `life3→life2→life1→淘汰` 递减；仍有生命 → `number = protect_ticks`、传送回 `(-726,-53,279)`、播放受击音效与动作栏提示；0 命 → `eliminate` 清空生命标签、转旁观、回旁观位置、提示淘汰（不扣原版血量，不伤害其他玩家）。
 - 轮次与速度：`round/start` 轮次 +1 → `round/begin`：
-  - `round/gen_shape`：`fill_solid` 后程序随机拼接生成洞形：40% 地面主洞（行 1..2~3，偏重 2，宽 1~2）/35% 高处 2 格高洞（起始行 2..4 随机，宽 1~2）/25% 高处 3 格高洞（起始行 2..3 随机，宽 1~2），随后 35% 翼展 `gen/wing`（长 1~2）、35% 顶部凸起 `gen/top`（仅 2 格高洞加至 3 格高且不超 5 行）、20% 第二洞 `gen/second`（地面宽 1~2、高处宽 1，高 2 格或 3 格）；`gen/carve_rect` 按 `hole.gen.r1..r2/c1..c2` 把对应 `hole.wc.*` 置 0；`gen/pick_col` 用随机值对可用列数取模保证列范围合法；高处洞允许 2 格或 3 格高（配合玩家高度平台），全墙最高 3 格；
+  - `round/gen_shape`：`fill_solid` 后程序随机拼接生成洞形：40% 地面主洞（行 1..2~3，偏重 2，宽 1~2）/35% 高处 2 格高洞（起始行 2..4 随机，宽 1~2）/25% 高处 3 格高洞（起始行 2..3 随机，宽 1~2），随后 35% 翼展 `gen/wing`（长 1~2）、35% 顶部凸起 `gen/top`（仅 2 格高洞加至 3 格高且不超 5 行）、20% 第二洞 `gen/second`（地面宽 1~2、高处宽 1，高 2 格或 3 格）；`gen/carve_rect` 按 `hole.gen.r1..r2/c1..c2` 把对应 `hole.wc.*` 置 0；`gen/pick_col` 在中央 7 列（9 列墙的列2..8）内随机选合法列，两侧加宽列1/9恒实心；`gen/wing` 夹到2..8；高处洞允许 2 格或 3 格高（配合玩家高度平台），全墙最高 3 格；
   - `round/set_speed`：`speed = min(speed0 + (round-1)*speed_step, speed_max)`；
   - `speed/apply`：`hole.wall.dz = speed / 5`（1/400 格每 tick）并刷新存储速度字符串；
   - `wall/build_current`：清除旧墙体、`hole.wall.z = wall_start`、`build`（按当前 `hole.wc.*` 重建展示实体；自动轮次的洞形由 `gen_shape` 设置，调试 `force_shape` 会先 `fill_solid` + `wall/apply_shape`）；

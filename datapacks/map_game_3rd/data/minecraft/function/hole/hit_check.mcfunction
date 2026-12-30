@@ -43,15 +43,15 @@ scoreboard players operation hole.tmp.xmax temp += hole.tmp.c1000000 temp
 scoreboard players operation hole.tmp.xmax temp /= hole.tmp.c100 temp
 scoreboard players operation hole.tmp.xmax temp -= hole.tmp.c10000 temp
 
-# 映射到列号 ix = floor(x)+730，夹到 1..7；完全不重叠则返回
-scoreboard players set hole.tmp.c730 temp 730
+# 映射到列号 ix = floor(x)+731（9 列：1..9，x -730..-722），夹到 1..9；完全不重叠则返回
+scoreboard players set hole.tmp.c731 temp 731
 scoreboard players operation hole.tmp.ixmin temp = hole.tmp.xmin temp
-scoreboard players operation hole.tmp.ixmin temp += hole.tmp.c730 temp
+scoreboard players operation hole.tmp.ixmin temp += hole.tmp.c731 temp
 scoreboard players operation hole.tmp.ixmax temp = hole.tmp.xmax temp
-scoreboard players operation hole.tmp.ixmax temp += hole.tmp.c730 temp
+scoreboard players operation hole.tmp.ixmax temp += hole.tmp.c731 temp
 execute if score hole.tmp.ixmin temp matches ..0 run scoreboard players set hole.tmp.ixmin temp 1
-execute if score hole.tmp.ixmax temp matches 8.. run scoreboard players set hole.tmp.ixmax temp 7
-execute unless score hole.tmp.ixmin temp matches ..7 run return 0
+execute if score hole.tmp.ixmax temp matches 10.. run scoreboard players set hole.tmp.ixmax temp 9
+execute unless score hole.tmp.ixmin temp matches ..9 run return 0
 execute unless score hole.tmp.ixmax temp matches 1.. run return 0
 
 # y 覆盖范围：floor(py+0.1) 与 floor(py+1.7)
@@ -77,21 +77,21 @@ execute if score hole.tmp.iymax temp matches 6.. run scoreboard players set hole
 execute unless score hole.tmp.iymin temp matches ..5 run return 0
 execute unless score hole.tmp.iymax temp matches 1.. run return 0
 
-# 行跨度（0..2），以及起始墙格编号 cell=(iymin-1)*7+ixmin
+# 行跨度（0..2），以及起始墙格编号 cell=(iymin-1)*9+ixmin
 scoreboard players operation hole.tmp.rowspan temp = hole.tmp.iymax temp
 scoreboard players operation hole.tmp.rowspan temp -= hole.tmp.iymin temp
 scoreboard players set hole.tmp.idx temp 0
 scoreboard players operation hole.tmp.idx temp = hole.tmp.iymin temp
 scoreboard players remove hole.tmp.idx temp 1
-scoreboard players set hole.tmp.c7 temp 7
-scoreboard players operation hole.tmp.idx temp *= hole.tmp.c7 temp
+scoreboard players set hole.tmp.c9 temp 9
+scoreboard players operation hole.tmp.idx temp *= hole.tmp.c9 temp
 scoreboard players operation hole.tmp.idx temp += hole.tmp.ixmin temp
 
 # 逐行检查（最多 3 行；每行最多 2 列，由 check_row 处理）
 function minecraft:hole/check_row
 execute if score @s number matches 1.. run return 0
-scoreboard players operation hole.tmp.idx temp += hole.tmp.c7 temp
+scoreboard players operation hole.tmp.idx temp += hole.tmp.c9 temp
 execute if score hole.tmp.rowspan temp matches 1.. run function minecraft:hole/check_row
 execute if score @s number matches 1.. run return 0
-scoreboard players operation hole.tmp.idx temp += hole.tmp.c7 temp
+scoreboard players operation hole.tmp.idx temp += hole.tmp.c9 temp
 execute if score hole.tmp.rowspan temp matches 2.. run function minecraft:hole/check_row
