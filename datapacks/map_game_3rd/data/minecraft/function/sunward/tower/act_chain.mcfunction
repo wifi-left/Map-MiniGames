@@ -25,4 +25,4 @@ execute as @e[tag=sunward.z.c3] at @s run particle minecraft:crit ~ ~1 ~ 0.2 0.2
 tag @e[tag=sunward.z.c1] remove sunward.z.c1
 tag @e[tag=sunward.z.c2] remove sunward.z.c2
 tag @e[tag=sunward.z.c3] remove sunward.z.c3
-execute at @s run playsound block.dispenser.launch player @a[team=sunward] ~ ~ ~ 0.7 1.7 1
+execute at @s run playsound block.dispenser.launch player @a[team=sunward] ~ ~ ~ 0.7 1.7 0

@@ -2,9 +2,9 @@
 ## 洞洞墙：重置共享板运行时值（保留 cfg.* 配置、limit 与 state）
 ##
 function minecraft:hole/setup
-scoreboard players set hole.phase board 0
-scoreboard players set hole.time board 0
-scoreboard players set hole.elapsed board 0
+scoreboard players set hole.phase tick 0
+scoreboard players set hole.time tick 0
+scoreboard players set hole.elapsed tick 0
 scoreboard players set hole.round board 0
 scoreboard players set hole.alive board 0
 scoreboard players set hole.pcount board 0
@@ -20,6 +20,7 @@ scoreboard players set hole.temp.active board 0
 scoreboard players set hole.temp.left board 0
 scoreboard players set hole.temp.prev board 0
 scoreboard players set hole.temp.secs board 0
+scoreboard players set hole.pvp.on board 0
 scoreboard players set hole.set.lives board 0
 scoreboard players set hole.set.speed board 0
 scoreboard players set hole.set.shape board 0

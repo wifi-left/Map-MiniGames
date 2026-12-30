@@ -29,6 +29,7 @@ scoreboard players set sunward.r2.dmg board 0
 scoreboard players set sunward.r1.break board 0
 scoreboard players set sunward.r2.break board 0
 scoreboard players set sunward.winner board 0
+scoreboard players set sunward.reason board 0
 scoreboard players set sunward.atk.acc board 0
 scoreboard players set sunward.atk.devacc board 0
 

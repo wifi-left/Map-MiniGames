@@ -8,4 +8,4 @@ execute unless score #sunward.d.zspec temp matches 0 run return 0
 data modify entity @s data.sunward.zspec set value 160
 data modify entity @s data.sunward.zboost set value 60
 execute at @s run particle minecraft:smoke ~ ~0.3 ~ 0.3 0.2 0.3 0.02 8 normal
-execute at @s run playsound entity.zombie.infect player @a[team=sunward] ~ ~ ~ 0.7 1.6 1
+execute at @s run playsound entity.zombie.infect player @a[team=sunward] ~ ~ ~ 0.7 1.6 0

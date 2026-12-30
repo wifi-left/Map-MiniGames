@@ -29,6 +29,7 @@ tag @s remove workshop.queued
 tag @s remove workshop.played
 tag @s remove workshop.pick
 tag @s remove workshop.clicker
+function workshop/group/clear_gtags
 tag @s remove workshop.selftag
 scoreboard players reset @s workshop.idx
 scoreboard players reset @s workshop.slot

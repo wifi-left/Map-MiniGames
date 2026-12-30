@@ -36,9 +36,9 @@ execute unless score hole.cfg.wall_end board matches 0.. run scoreboard players 
 execute if score hole.cfg.wall_end board matches 113200 run scoreboard players set hole.cfg.wall_end board 114000
 
 # ===== 运行时共享值：只确保存在，不覆盖进行中的值 =====
-execute unless score hole.phase board matches 0.. run scoreboard players set hole.phase board 0
-execute unless score hole.time board matches 0.. run scoreboard players set hole.time board 0
-execute unless score hole.elapsed board matches 0.. run scoreboard players set hole.elapsed board 0
+execute unless score hole.phase tick matches 0.. run scoreboard players set hole.phase tick 0
+execute unless score hole.time tick matches 0.. run scoreboard players set hole.time tick 0
+execute unless score hole.elapsed tick matches 0.. run scoreboard players set hole.elapsed tick 0
 execute unless score hole.round board matches 0.. run scoreboard players set hole.round board 0
 execute unless score hole.alive board matches 0.. run scoreboard players set hole.alive board 0
 execute unless score hole.pcount board matches 0.. run scoreboard players set hole.pcount board 0
@@ -48,6 +48,7 @@ execute unless score hole.speed board matches 0.. run scoreboard players set hol
 execute unless score hole.wall.shape board matches 0.. run scoreboard players set hole.wall.shape board 0
 execute unless score hole.wall.color board matches 0.. run scoreboard players set hole.wall.color board 1
 execute unless score hole.temp.active board matches 0.. run scoreboard players set hole.temp.active board 0
+execute unless score hole.pvp.on board matches 0.. run scoreboard players set hole.pvp.on board 0
 execute unless score hole.temp.left board matches 0.. run scoreboard players set hole.temp.left board 0
 execute unless score hole.temp.prev board matches 0.. run scoreboard players set hole.temp.prev board 0
 execute unless score hole.temp.secs board matches 0.. run scoreboard players set hole.temp.secs board 0

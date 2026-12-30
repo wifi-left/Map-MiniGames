@@ -9,6 +9,7 @@ execute in minecraft:overworld as @e[tag=workshop.archive] if score @s workshop.
 execute if score workshop.complete.ok board matches 1 run return 0
 execute if score @s workshop.slot matches 0..15 run function workshop/display/neutral_self
 tag @s remove workshop.wave
+function workshop/group/clear_gtags
 scoreboard players reset @s workshop.slot
 scoreboard players reset @s workshop.cd
 clear @s

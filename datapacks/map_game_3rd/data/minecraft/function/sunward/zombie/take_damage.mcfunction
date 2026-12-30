@@ -41,6 +41,6 @@ scoreboard players operation #sunward.d.hp temp -= #sunward.dmg2 temp
 execute store result entity @s data.sunward.hp int 1 run scoreboard players get #sunward.d.hp temp
 execute if score #sunward.dmg2 temp matches 1.. at @s run particle minecraft:crit ~ ~0.5 ~ 0.3 0.3 0.3 0.02 6 normal
 execute if score #sunward.dmg2 temp matches 1.. at @s run particle minecraft:damage_indicator ~ ~0.8 ~ 0.25 0.25 0.25 0.02 3 normal
-execute if score #sunward.d.hp temp matches 1.. at @s run playsound entity.generic.hurt player @a[team=sunward] ~ ~ ~ 0.25 1.2
+execute if score #sunward.d.hp temp matches 1.. at @s run playsound entity.generic.hurt player @a[team=sunward] ~ ~ ~ 0.25 1.2 0
 execute if score #sunward.d.hp temp matches 1.. run return run function minecraft:sunward/zombie/refresh_name
 execute run function minecraft:sunward/zombie/death

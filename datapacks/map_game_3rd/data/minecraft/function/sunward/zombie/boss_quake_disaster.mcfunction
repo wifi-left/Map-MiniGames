@@ -4,7 +4,7 @@
 execute at @s run particle minecraft:explosion ~ ~0.5 ~ 1.0 0.2 1.0 0.05 20 normal
 execute at @s run particle minecraft:large_smoke ~ ~0.5 ~ 1.0 0.2 1.0 0.03 16 normal
 execute at @s run particle minecraft:flame ~ ~0.5 ~ 1.0 0.2 1.0 0.03 16 normal
-execute at @s run playsound entity.generic.explode player @a[team=sunward] ~ ~ ~ 1.1 0.7 1
+execute at @s run playsound entity.generic.explode player @a[team=sunward] ~ ~ ~ 1.1 0.7 0
 scoreboard players set #sunward.dmg temp 12
 execute at @s as @e[tag=sunward.device,distance=..10] at @s run function minecraft:sunward/tower/damage_taken
 execute store result score #sunward.d.hp temp run data get entity @s data.sunward.hp

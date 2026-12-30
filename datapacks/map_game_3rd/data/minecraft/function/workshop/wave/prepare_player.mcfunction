@@ -1,6 +1,7 @@
 ##
 ## 工坊大师：把执行者放入其工坊（清物品/效果、冒险模式、传送站位、刷新展示）
 ##
+execute if score workshop.team.cap board matches 2.. run return run function workshop/group/prepare_player
 tag @s add workshop.session
 tag @s add workshop.wave
 tag @s remove workshop.queued

@@ -7,5 +7,5 @@ execute store result entity @s data.sunward.zspec int 1 run scoreboard players g
 execute unless score #sunward.d.zspec temp matches 0 run return 0
 data modify entity @s data.sunward.zspec set value 160
 execute at @s run particle minecraft:large_smoke ~ ~0.5 ~ 0.4 0.4 0.4 0.02 8 normal
-execute at @s run playsound entity.zombie.infect player @a[team=sunward] ~ ~ ~ 0.8 1.2 1
+execute at @s run playsound entity.zombie.infect player @a[team=sunward] ~ ~ ~ 0.8 1.2 0
 function minecraft:sunward/zombie/spawn_normal

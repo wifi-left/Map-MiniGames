@@ -11,4 +11,4 @@ execute if score workshop.dc.found board matches 1 run return 0
 scoreboard players set @s workshop.active 0
 function workshop/display/neutral_self
 function workshop/station/clear_by_self
-tellraw @a[team=workshop] ["§7一名上场玩家已离场/掉线，其工坊已清理（成绩保留）。"]
+tellraw @a[team=workshop] ["§7有上场队伍/玩家已全部离场或掉线，其工坊已清理（成绩保留）。"]

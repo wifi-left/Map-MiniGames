@@ -1,6 +1,7 @@
 ##
 ## 工坊大师：加入下一波等待队列并旁观（执行者为玩家）
 ##
+execute if score workshop.team.cap board matches 2.. run return run function workshop/group/queue_join
 tag @s add workshop.session
 tag @s add workshop.queued
 tag @s remove workshop.wave

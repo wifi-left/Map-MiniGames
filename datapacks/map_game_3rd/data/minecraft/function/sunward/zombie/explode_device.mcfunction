@@ -6,7 +6,7 @@ execute as @e[tag=sunward.device,tag=sunward.z.tgt,limit=1] at @s run function m
 execute at @s run particle minecraft:explosion ~ ~0.5 ~ 0.2 0.2 0.2 0.1 24 normal
 execute at @s run particle minecraft:large_smoke ~ ~0.5 ~ 0.25 0.25 0.25 0.03 10 normal
 execute at @s run particle minecraft:flame ~ ~0.5 ~ 0.25 0.25 0.25 0.03 12 normal
-execute at @s run playsound entity.generic.explode player @a[team=sunward] ~ ~ ~ 1 1
+execute at @s run playsound entity.generic.explode player @a[team=sunward] ~ ~ ~ 1 1 0
 tag @e[tag=sunward.z.tgt] remove sunward.z.tgt
 scoreboard players remove sunward.zcount board 1
 kill @s

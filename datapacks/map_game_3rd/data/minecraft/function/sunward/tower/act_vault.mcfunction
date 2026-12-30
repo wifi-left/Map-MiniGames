@@ -8,4 +8,4 @@ function minecraft:sunward/tower/calc_dmg
 scoreboard players operation sunward.sun state += #sunward.dmg temp
 execute at @s run particle minecraft:happy_villager ~ ~1.2 ~ 0.3 0.3 0.3 0.02 8 normal
 execute at @s run particle minecraft:end_rod ~ ~1.0 ~ 0.2 0.2 0.2 0.02 4 normal
-execute at @s run playsound block.note_block.pling player @a[team=sunward] ~ ~ ~ 0.6 2 1
+execute at @s run playsound block.note_block.pling player @a[team=sunward] ~ ~ ~ 0.6 2 0

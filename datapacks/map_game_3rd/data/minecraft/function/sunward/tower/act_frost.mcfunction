@@ -8,6 +8,7 @@ function minecraft:sunward/tower/calc_int
 execute unless entity @e[tag=sunward.zombie,tag=sunward.z.hit] run return 0
 scoreboard players operation #sunward.base temp = sunward.dcfg.dmg.3 board
 function minecraft:sunward/tower/calc_dmg
+execute at @s facing entity @e[tag=sunward.z.hit,limit=1] eyes run function minecraft:sunward/tower/face_target
 execute at @s facing entity @e[tag=sunward.z.hit,limit=1] eyes run function minecraft:sunward/fx/beam_frost
 execute at @e[tag=sunward.z.hit,limit=1] run particle minecraft:snowflake ~ ~1 ~ 0.3 0.3 0.3 0.04 10 normal
 execute as @e[tag=sunward.zombie,tag=sunward.z.hit,limit=1] at @s run function minecraft:sunward/zombie/apply_slow

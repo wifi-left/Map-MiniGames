@@ -5,6 +5,7 @@ execute unless score workshop.state state matches 3 run return 0
 execute unless entity @s[tag=workshop.wave] run return 0
 execute unless score @s workshop.slot matches 0..15 run return 0
 execute if score @s workshop.cd matches 1.. run return 0
+execute if score workshop.cfg.bingo board matches 1 run return run function workshop/bingo/click
 execute if score @s workshop.done >= workshop.order.count board run return run function workshop/deliver/done_all
 
 function workshop/order/load_self

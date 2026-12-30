@@ -6,4 +6,4 @@ execute at @s as @e[tag=sunward.device,distance=..5] at @s run function minecraf
 execute at @s run particle minecraft:explosion ~ ~0.5 ~ 0.2 0.2 0.2 0.1 20 normal
 execute at @s run particle minecraft:large_smoke ~ ~0.5 ~ 0.25 0.25 0.25 0.03 10 normal
 execute at @s run particle minecraft:flame ~ ~0.5 ~ 0.25 0.25 0.25 0.03 10 normal
-execute at @s run playsound entity.generic.explode player @a[team=sunward] ~ ~ ~ 1 1
+execute at @s run playsound entity.generic.explode player @a[team=sunward] ~ ~ ~ 1 1 0

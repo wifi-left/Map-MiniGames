@@ -263,6 +263,7 @@ execute unless score hunger.state state matches 1.. run execute in airworld run 
 kill @e[type=firework_rocket]
 kill @e[type=fireball]
 # kill @e[type=item]
+difficulty normal
 
 gamerule max_block_modifications 1145141
 gamerule max_command_forks 1145141

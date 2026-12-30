@@ -73,4 +73,4 @@ execute if score #sunward.d.lvl temp matches 2 run data modify entity @e[type=it
 execute if score #sunward.d.lvl temp matches 3 run data modify entity @e[type=item_display,tag=sunward.device.disp,distance=..3,sort=nearest,limit=1] transformation.scale set value [1.95f,1.95f,1.95f]
 function minecraft:sunward/tower/refresh_text
 tellraw @a[tag=sunward.def] ["§a已升级一座装置！"]
-execute at @s run playsound block.anvil.use player @a[tag=sunward.def] ~ ~ ~ 1 1.2 1
+execute at @s run playsound block.anvil.use player @a[tag=sunward.def] ~ ~ ~ 1 1.2 0

@@ -17,6 +17,10 @@ tag @a remove workshop.clicker
 tag @a remove workshop.selftag
 tag @a remove workshop.currank
 tag @a remove workshop.dbg.viewer
+tag @a remove workshop.gpool
+tag @a remove workshop.gcur
+tag @a remove workshop.bingo.dbg
+execute as @a run function workshop/group/clear_gtags
 scoreboard players reset @a workshop.idx
 scoreboard players reset @a workshop.slot
 scoreboard players reset @a workshop.done

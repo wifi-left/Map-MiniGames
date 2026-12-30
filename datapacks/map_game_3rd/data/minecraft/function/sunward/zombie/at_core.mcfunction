@@ -31,6 +31,6 @@ scoreboard players operation #sunward.dmg temp = #sunward.base temp
 execute at @s if score #sunward.d.ztype temp matches 5 facing entity @e[tag=sunward.core,limit=1] eyes run function minecraft:sunward/fx/beam_throw
 execute at @s unless score #sunward.d.ztype temp matches 5 facing entity @e[tag=sunward.core,limit=1] eyes run function minecraft:sunward/fx/beam_melee
 execute at @e[tag=sunward.core,limit=1] run particle minecraft:damage_indicator ~ ~1.5 ~ 0.3 0.3 0.3 0.03 6 normal
-execute at @s run playsound entity.player.attack.strong player @a[team=sunward] ~ ~ ~ 0.6 1 1
+execute at @s run playsound entity.player.attack.strong player @a[team=sunward] ~ ~ ~ 0.6 1 0
 function minecraft:sunward/core/damage
 function minecraft:sunward/zombie/set_attack_cd

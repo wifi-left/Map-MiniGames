@@ -29,6 +29,6 @@ scoreboard players operation sunward.atk.devacc board -= #sunward.dconsume temp
 execute at @s run particle minecraft:crit ~ ~1.2 ~ 0.3 0.3 0.3 0.02 8 normal
 execute at @s run particle minecraft:damage_indicator ~ ~1.2 ~ 0.25 0.25 0.25 0.02 3 normal
 execute at @s run particle minecraft:explosion ~ ~1.2 ~ 0.1 0.1 0.1 0.02 2 normal
-execute at @s run playsound entity.generic.hurt player @a[team=sunward] ~ ~ ~ 0.3 0.8
+execute at @s run playsound entity.generic.hurt player @a[team=sunward] ~ ~ ~ 0.3 0.8 0
 execute if score #sunward.d.hp temp matches 1.. run return run function minecraft:sunward/tower/refresh_text
 function minecraft:sunward/tower/destroy_impl

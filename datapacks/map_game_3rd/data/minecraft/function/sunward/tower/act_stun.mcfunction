@@ -11,5 +11,5 @@ data modify entity @e[tag=sunward.z.hit,limit=1] data.sunward.zstun set value 40
 execute as @e[tag=sunward.z.hit,limit=1] at @s run function minecraft:sunward/zombie/take_damage
 execute at @e[tag=sunward.z.hit,limit=1] run particle minecraft:end_rod ~ ~1 ~ 0.25 0.25 0.25 0.05 8 normal
 execute at @s run particle minecraft:end_rod ~ ~1 ~ 0.3 0.3 0.3 0.03 6 normal
-execute at @s run playsound block.note_block.pling player @a[team=sunward] ~ ~ ~ 0.7 1.6 1
+execute at @s run playsound block.note_block.pling player @a[team=sunward] ~ ~ ~ 0.7 1.6 0
 tag @e[tag=sunward.z.hit] remove sunward.z.hit

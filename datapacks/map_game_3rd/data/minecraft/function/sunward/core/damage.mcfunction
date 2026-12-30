@@ -31,4 +31,4 @@ scoreboard players operation sunward.atk.acc board -= #sunward.dconsume temp
 
 # 受击表现
 execute in minecraft:overworld run particle minecraft:crit -647.5 -45 34.5 0.3 0.3 0.3 0.02 8 normal
-execute in minecraft:overworld run playsound minecraft:block.anvil.land player @a[team=sunward] -647.5 -45 34.5 0.8 1 1
+execute in minecraft:overworld run playsound minecraft:block.anvil.land player @a[team=sunward] -647.5 -45 34.5 0.8 1 0

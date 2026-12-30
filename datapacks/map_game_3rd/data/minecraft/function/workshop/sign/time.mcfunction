@@ -34,5 +34,3 @@ execute if score workshop.limit board matches 420 run data modify block ~ ~ ~ fr
 execute if score workshop.limit board matches 480 run data modify block ~ ~ ~ front_text.messages[1] set value [{text:"480 秒",color:"aqua",bold:true}]
 execute if score workshop.limit board matches 540 run data modify block ~ ~ ~ front_text.messages[1] set value [{text:"540 秒",color:"aqua",bold:true}]
 execute if score workshop.limit board matches 600 run data modify block ~ ~ ~ front_text.messages[1] set value [{text:"600 秒",color:"aqua",bold:true}]
-data merge block ~ ~ ~ {allow_op_features:1b}
-tellraw @s ["§a[工坊大师] 每波时长已设为 ",{"score":{"name":"workshop.limit","objective":"board"}}," 秒（下一波生效）。"]

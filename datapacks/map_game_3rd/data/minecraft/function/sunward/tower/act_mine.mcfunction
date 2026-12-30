@@ -16,6 +16,6 @@ scoreboard players set #sunward.mineactive temp 0
 execute at @s run particle minecraft:explosion ~ ~0.9 ~ 0.3 0.3 0.3 0.05 10 normal
 execute at @s run particle minecraft:large_smoke ~ ~0.9 ~ 0.25 0.25 0.25 0.03 8 normal
 execute at @s run particle minecraft:flame ~ ~0.9 ~ 0.25 0.25 0.25 0.03 10 normal
-execute at @s run playsound entity.generic.explode player @a[team=sunward] ~ ~ ~ 1 1
+execute at @s run playsound entity.generic.explode player @a[team=sunward] ~ ~ ~ 1 1 0
 tag @e[tag=sunward.z.hit] remove sunward.z.hit
 function minecraft:sunward/tower/vanish_impl

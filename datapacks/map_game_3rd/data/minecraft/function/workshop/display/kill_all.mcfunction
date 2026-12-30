@@ -3,3 +3,4 @@
 ##
 execute in minecraft:overworld run kill @e[tag=workshop.display]
 execute in minecraft:overworld run kill @e[type=interaction,tag=workshop.deliver]
+execute in minecraft:overworld run kill @e[type=interaction,tag=workshop.view]

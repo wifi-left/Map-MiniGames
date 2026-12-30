@@ -21,7 +21,7 @@ function minecraft:sunward/reward/sun
 execute if score #sunward.d.ztype temp matches 8 run function minecraft:sunward/zombie/spawn_mini
 execute if score #sunward.d.ztype temp matches 8 run function minecraft:sunward/zombie/spawn_mini
 execute at @s run particle minecraft:smoke ~ ~0.5 ~ 0.35 0.35 0.35 0.02 10 normal
-execute at @s run playsound entity.zombie.death player @a[team=sunward] ~ ~ ~ 1 1
+execute at @s run playsound entity.zombie.death player @a[team=sunward] ~ ~ ~ 1 1 0
 tag @e[tag=sunward.z.hit] remove sunward.z.hit
 tag @e[tag=sunward.z.c1] remove sunward.z.c1
 tag @e[tag=sunward.z.c2] remove sunward.z.c2

@@ -4,7 +4,7 @@
 
 - `state`：
   - `hole.state`：0 空闲 / 1 场地加载 / 2 开局准备 / 3 对局进行中 / 100 结算展示。
-  - `state` / `board` 仅允许假名 holder 存全局状态与数据，**禁存玩家或实体数据**。
+  - `state` / `board` / `tick` 仅允许假名 holder 存全局状态与数据，**禁存玩家或实体数据**；计时类值使用公共 `tick`（时间计分板）。
 - `board`（假名 holder）：
   - 可调配置（只补缺失，不覆盖已有设置/进行中状态）：
     - `hole.limit`：整场总时限（秒），默认 `180`；
@@ -19,9 +19,6 @@
     - `hole.cfg.wall_start`：墙起点 `z=252` → `100800`；
     - `hole.cfg.wall_end`：墙终点 `z=285` → `114000`（旧默认 `113200` 会在 `/reload` 时自动迁移为 `114000`）。
   - 运行时：
-    - `hole.phase`：准备剩余秒数；
-    - `hole.time`：对局剩余秒数（初始 `hole.limit`，每秒 -1，到 0 结算）；
-    - `hole.elapsed`：对局已进行秒数；
     - `hole.round`：当前轮次（第 1 轮起，每轮穿越后 +1）；
     - `hole.alive`：当前存活人数（每 tick 统计 `tag=hole.play,gamemode=adventure` 的人数，≤1 立即结算）；
     - `hole.pcount`：本场参与者人数；
@@ -32,9 +29,14 @@
     - `hole.wall.color`：本轮墙色编号（1..16，`round/gen_shape` 每轮随机生成；由 `wall/set_color` 映射到 16 种混凝土颜色）；
     - `hole.wall.last`：旧版模板最后编号（保留供调试/状态查看，正式流程不再依赖）；
     - `hole.rank.max` / `hole.rank.tmp`：排名逐个取最高剩余生命的临时值（参考 fishing/calc/highest）；
+    - `hole.pvp.on`：60 秒后 PvP 是否已开启（0/1，`second` 在 `elapsed >= 60` 时调用 `pvp_on` 仅触发一次）；
     - `hole.set.lives` / `hole.set.speed` / `hole.set.shape`：调试参数暂存；
     - `hole.temp.active` / `hole.temp.left` / `hole.temp.prev` / `hole.temp.secs`：调试临时速度开关、剩余秒数、原速度与输入秒数（`debug/temp_speed` 使用，到期 `temp_speed_end` 恢复）；
   - 35 个墙格实心标记（假名 holder）：`hole.wc.1` .. `hole.wc.35`（`1` 实心 / `0` 洞格），每轮由 `round/gen_shape` 先 `shape/fill_solid` 全部置 1，再调用程序随机生成函数把洞格置 0；调试 `force_shape` 则用 `shape/apply_1..8` 预置模板。
+- `tick`（公共时间计分板，假名 holder）：
+  - `hole.phase`：准备剩余秒数；
+  - `hole.time`：对局剩余秒数（初始 `hole.limit`，每秒 -1，到 0 结算；HUD 动作栏显示）；
+  - `hole.elapsed`：对局已进行秒数（每秒 +1，达到 60 秒触发一次 PvP 开启）；
 - `number`（玩家名 holder）：
   - 对局中：该玩家保护剩余刻（0..30，每 tick 1.. 递减；>0 时忽略撞墙/掉落扣命）；
   - 结算前（`over/over`）：用生命标签换算成剩余生命分数（`hole.life3`→3、`hole.life2`→2、`hole.life1`→1、无→0），作为排名唯一依据；
@@ -82,7 +84,7 @@
 - 状态流程（`second` 每秒驱动）：
   - `state=1`：场地加载中提示；
   - `state=2`：`phase` 递减，归零 → `resetover`（恢复冒险模式、回出生点、`time=limit`、`state=3`、`round/start` 开始第 1 轮）；
-  - `state=3`：`time` 递减，归零 → `over/over`；HUD 刷新；每秒刷新抗性 25 + 抗火；不提供跳跃提升/跳跃靴子；
+  - `state=3`：`time` 递减，归零 → `over/over`；HUD 刷新；每秒刷新抗性 25 + 抗火；`elapsed` 递增，60 秒时触发一次 `pvp_on`（`team modify hole friendlyFire true` + 标题/提示），60 秒前保持 `friendlyFire false`；因全场抗性 25，PvP 只有击退；不提供跳跃提升/跳跃靴子；
   - `state=100`：结算展示。
 - 每 tick 对局逻辑（`tick`，仅 `state=3`）：
   1. 保护计时 `number` 1.. 递减；

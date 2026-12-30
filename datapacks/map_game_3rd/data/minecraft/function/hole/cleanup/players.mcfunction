@@ -18,3 +18,4 @@ tag @a remove hole.out
 tag @a remove hole.hit1
 tag @a remove hole.hit2
 tag @a remove hole.hit3
+team modify hole friendlyFire false

@@ -95,7 +95,7 @@
 - 增幅光环（`tower/calc_dmg`）：8 格内最近增幅塔（`dtype=14`）按等级提供 +15%/级（通过 `sunward.dcfg.dmg.14`），影响其范围内所有调用 `calc_dmg` 的装置伤害/效果。
 - 升级费用：`Lv1→Lv2 = 造价`（50/75/100/125）；`Lv2→Lv3 = 造价×2`（100/150/200/250，累计 4×造价）。
 - 装置随身数据（实体 NBT，路径 `data.sunward.<字段>`，全部 int）：`site`（塔位编号）、`dtype`、`lvl`、`hp`、`maxhp`、`cd`；塔位 `interaction` 存 `site`，`text_display`/`item_display` 存 `site` 供 `macro/dev_text` 用 NBT 选择器匹配。
-- 展示：`item_display`（`minecraft:paper` + `item_model="minecraft:sunward/device_<1..18>"`，位于塔位锚点 `~ ~1.65 ~`）缩放 1.35（Lv2 1.65 / Lv3 1.95）+ `text_display`（位于 `~ ~2.9 ~`，名称/等级/❤生命，宏 `macro/dev_text` 刷新）。核心展示同理使用 `paper` + `item_model="minecraft:sunward/base_core"`；核心 `text_display` 文本通过 `core/refresh_text` + 宏 `macro/core_name` 在生成、扣血、治疗时刷新（不依赖分数文本自动更新）。
+- 展示：`item_display`（`minecraft:paper` + `item_model="minecraft:sunward/device_<1..18>"`，位于塔位锚点 `~ ~1.65 ~`）缩放 1.35（Lv2 1.65 / Lv3 1.95）+ `text_display`（位于 `~ ~2.9 ~`，名称/等级/❤生命，宏 `macro/dev_text` 刷新）。装置模型为各塔专属具象造型（32×32 材质图集逐面 UV，总高 ≤15.5 像素、底座约 4.5px 厚，Lv3 放大时底座下部嵌入平台）。`dtype` 2/3/7/9/17 五座正面塔在攻击触发时调用 `tower/face_target`（上下文 `at` 装置 marker、`facing` 目标 eyes）水平转向目标：用隐藏辅助 marker（tag `sunward.aim_helper`，世界清理时移除）读取 yaw 度数存入 `storage sunward:tmp` 的 `aim_deg`，经 `/compute` 求 sin/cos 后写回展示实体 `left_rotation=[0,-sin(Y/2),0,cos(Y/2)]`，插值 `interpolation_duration` 为 3 tick（约 0.15 秒）；该函数同时确保旧有展示实体的 `interpolation_duration` 被设为 3，全程不使用宏。核心展示同理使用 `paper` + `item_model="minecraft:sunward/base_core"`（不旋转）；核心 `text_display` 文本通过 `core/refresh_text` + 宏 `macro/core_name` 在生成、扣血、治疗时刷新（不依赖分数文本自动更新）。
 - 攻击特效：`fx/beam_single|frost|pierce|fire|heal|melee|throw` 为固定步长粒子轨迹函数（调用前由 `execute at @s facing entity <目标> eyes` 设置朝向），新增特效不影响数值；装置受击时播放 `crit`/`damage_indicator`/`explosion` 粒子与低音量 `entity.generic.hurt`（音量 0.3，pitch 0.8）音效。
 
 ## 僵尸配置（`sunward.zcfg.* board`）
@@ -156,7 +156,7 @@
 
 - 提前结束（`game/check_teams`，`tick` 在准备/战斗阶段每 tick 调用）：任一队无 `@a[tag=sunward.play,tag=sunward.red]` 或 `@a[tag=sunward.play,tag=sunward.blue]` 即调用 `over/over`；`over/over` 判定仅剩红队→`winner=1`、仅剩蓝队→`winner=2`，双方都在/都无人时按常规 `game/decide_winner`。仍走 `over/over` 完整流程（派对 `win_score` 得分、`over/tp` 5 秒后 `next_game_trigger` 返回/进入下一局、清理与重入），保持小游戏派对兼容。
 - 掉落物清理：`second_playing` 与 `cleanup/world` 仅清理场地盒 `x=-677,y=-49,z=31,dx=58,dy=30,dz=110`、等候大厅 `x=-646,y=-42,z=14,distance=..12`、以及参与者 `distance=..8` 内的 `type=item`，不做全局 `kill @e[type=item]`。
-- 结算判定 `game/decide_winner`：① `r1.defhp` vs `r2.defhp`（高者胜）→ ② `r2.dmg` vs `r1.dmg`（高者胜）→ ③ 双方 `break` 均 >0 时较小者胜 → ④ 其余平局。
+- 结算判定 `game/decide_winner`：① `r1.defhp` vs `r2.defhp`（高者胜）→ ② 双方均破核（`r1.defhp` 与 `r2.defhp` 均为 0）直接比 `r2.break` vs `r1.break`（更短者胜，用时相同直接平局）→ ③ 双方都未破核且血量相同时比 `r2.dmg` vs `r1.dmg`（高者胜）→ ④ 其余平局。函数写入 `sunward.reason`（1=剩余血量更高 2=均破核用时更短 3=未破核同血量比伤害 0=平局），提前结束由 `over/over` 写 `4`（对方全员离场），结算播报按 `winner`+`reason` 显示具体胜因文案。
 - 派对积分（`over/over`）：红胜→红队成员 `win_score {score:2}`；蓝胜→蓝队成员 `{score:2}`；平局→双方成员各 `{score:1}`（`win_score` 仅对带 `play.total` 的派对玩家生效）。文档规则与代码一致。
 - 防重入：`round/end` 要求 `state=3`；`over/over` 若已是 `state=100` 直接返回；`reset`/`try_reset` 清理 `schedule`；`over/tp` 要求 `state=100`。
 

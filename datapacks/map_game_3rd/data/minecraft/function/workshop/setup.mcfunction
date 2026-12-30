@@ -13,6 +13,12 @@ execute unless score workshop.cfg.transition_ticks board matches 1.. run scorebo
 execute unless score workshop.cfg.over_ticks board matches 1.. run scoreboard players set workshop.cfg.over_ticks board 100
 execute unless score workshop.cfg.max_players board matches 1.. run scoreboard players set workshop.cfg.max_players board 16
 execute unless score workshop.cfg.sample_per_tier board matches 1.. run scoreboard players set workshop.cfg.sample_per_tier board 10
+# Bingo 模式开关（0=关闭，1=开启；仅空闲可经告示牌切换）
+execute unless score workshop.cfg.bingo board matches 0..1 run scoreboard players set workshop.cfg.bingo board 0
+# 组队人数档（1=不组队，2/3/4=每队人数上限，0=auto 按 ceil(人数/16)）
+execute unless score workshop.cfg.team_size board matches 0..4 run scoreboard players set workshop.cfg.team_size board 1
+# 本场运行时实际每队人数上限（开局计算；>1 时启用共用工坊与队伍共享进度）
+execute unless score workshop.team.cap board matches 1.. run scoreboard players set workshop.team.cap board 1
 
 # 订单库（数据驱动）：base_orders 为基础清单，orders 为当前场次共享序列
 function workshop/config/orders

@@ -1,6 +1,7 @@
 ##
 ## 工坊大师：向在线玩家输出自己的名次/积分/完成数/用时（执行者为玩家）
 ##
+execute if score workshop.cfg.bingo board matches 1 run return run function workshop/rank/self_show_bingo
 execute unless entity @s[tag=workshop.played] run return run tellraw @s ["§7你尚未上场，正在等待下一波。"]
 tag @s add workshop.selftag
 scoreboard players operation workshop.find.idx board = @s workshop.idx

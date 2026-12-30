@@ -4,6 +4,7 @@
 execute if score @s workshop.idx matches 1.. run function workshop/archive/sync_self
 execute if score @s workshop.idx matches 1.. run function workshop/archive/deactivate
 tag @s remove workshop.wave
+function workshop/group/clear_gtags
 scoreboard players reset @s workshop.slot
 scoreboard players reset @s workshop.cd
 clear @s

@@ -2,6 +2,7 @@
 ## 工坊大师：完成执行者当前订单（+1 完成数、加积分、记录用时、同步档案、反馈、刷新展示）
 ## 由交付台成功匹配或调试入口调用
 ##
+execute if score workshop.team.cap board matches 2.. run return run function workshop/order/complete_group
 function workshop/order/load_self
 execute store result score workshop.tmp.add board run data get storage workshop:tmp cur.score
 scoreboard players set @s workshop.cd 5

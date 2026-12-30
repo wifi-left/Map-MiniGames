@@ -42,4 +42,4 @@ execute at @e[tag=sunward.device,tag=sunward.z.tgt,limit=1] run particle minecra
 execute as @e[tag=sunward.device,tag=sunward.z.tgt,limit=1] at @s run function minecraft:sunward/tower/damage_taken
 tag @e[tag=sunward.z.tgt] remove sunward.z.tgt
 function minecraft:sunward/zombie/set_attack_cd
-execute at @s run playsound entity.zombie.attack_wooden_door player @a[tag=sunward] ~ ~ ~ 0.6 1.2 1
+execute at @s run playsound entity.zombie.attack_wooden_door player @a[tag=sunward] ~ ~ ~ 0.6 1.2 0
