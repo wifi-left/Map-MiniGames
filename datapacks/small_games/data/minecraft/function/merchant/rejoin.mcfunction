@@ -7,6 +7,7 @@ scoreboard players reset @s leave
 team join play.total @s
 tag @s add play.total
 tag @s add merchant.player
+tag @s[tag=!GLOBAL.SPEC] add merchant.alive
 scoreboard players operation @s globle.game = game.merchant globle.game
 execute if entity @s[tag=merchant.turn.now] run function minecraft:merchant/animation/dice_clean
 tag @s remove merchant.turn.now
