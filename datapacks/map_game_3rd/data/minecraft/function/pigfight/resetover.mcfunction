@@ -6,7 +6,7 @@ tellraw @s ["\n ",{bold:true,color:"aqua",text:"骑兵大作战"},{text:"：",co
 gamemode adventure @a[gamemode=spectator,team=pigfight,tag=!GLOBAL.SPEC]
 team modify pigfight friendlyFire false
 execute in minecraft:overworld run tp @a[gamemode=spectator,team=pigfight] 5 30 -201 0 90
-execute in minecraft:overworld as @a[gamemode=adventure,team=pigfight] run spreadplayers 5 -200 10 23 under 24 false @a[sort=nearest,limit=2]
+execute in minecraft:overworld as @a[gamemode=adventure,team=pigfight] run spreadplayers 5 -200 10 23 under 24 false @a[sort=nearest,limit=2,team=pigfight]
 
 execute as @a[gamemode=adventure,team=pigfight] run function player:full_health
 

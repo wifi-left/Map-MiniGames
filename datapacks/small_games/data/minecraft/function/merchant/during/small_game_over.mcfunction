@@ -5,7 +5,9 @@ tellraw @a[tag=merchant.player] ["\n§e§l本轮随机小游戏结束，即将�
 tag @a remove merchant.no_mini
 # 返回棋盘：恢复队伍标签/游戏ID/旁观模式/位置与侧边栏
 team join play.total @a[tag=merchant.player]
+team join play.total @a[tag=play.total]
 tag @a[tag=merchant.player] add play.total
+tag @a[tag=play.total] add merchant.player
 scoreboard players operation @a[tag=merchant.player] globle.game = game.merchant globle.game
 gamemode spectator @a[tag=merchant.player]
 execute as @a[tag=merchant.player] at @s run function minecraft:merchant/player/restore_pos
