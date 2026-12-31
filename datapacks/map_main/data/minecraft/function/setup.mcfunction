@@ -199,8 +199,6 @@ scoreboard objectives add killer.knife.z dummy "密室杀手飞刀上一tick Z"
 scoreboard objectives remove killer.knife.charge
 scoreboard objectives add killer.knife.charge dummy "密室杀手空剑可用次数"
 
-scoreboard objectives remove globle.game
-scoreboard players set globle globle.game 1
 scoreboard objectives add globle.game dummy "游戏ID，用于玩家重新加入"
 
 scoreboard objectives add old dummy "老玩家检测"
@@ -274,6 +272,9 @@ scoreboard players reset * bw.board
 # 队伍数量开关（bw.teamcount state：2 = 两队，其它值 / 没设过 = 四队）
 # bw.mode state 现在直接用到 0..7，旧存档的 4..7 迁移已删除（否则新模式一 reload 就被冲掉）
 
+# 如果小游戏派对没有启动，则删除计分板重建。
+execute unless score merchant.state state matches 1.. unless score gametotal state matches 1.. run scoreboard objectives remove globle.game
+execute unless score merchant.state state matches 1.. unless score gametotal state matches 1.. run scoreboard players set globle globle.game 1
 
 scoreboard players set GENERAL.dev_mode board 0
 function #minecraft:dev_on
