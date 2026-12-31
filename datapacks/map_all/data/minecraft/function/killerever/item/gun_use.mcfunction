@@ -1,8 +1,8 @@
 ##
-## 密室杀手：手枪射击（手动冷却 + actionbar 提示）
+## 密室杀手：手枪射击（tick 冷却 + 经验条显示）
 ##
-execute if score @s killer.cd matches 1.. run return run title @s actionbar ["§c手枪冷却中：",{"score":{"name":"@s","objective":"killer.cd"}},"s"]
-scoreboard players set @s killer.cd 5
-# 开枪后立即提示进入冷却
-title @s actionbar ["§c手枪进入冷却：",{"score":{"name":"@s","objective":"killer.cd"}},"s"]
+execute if score @s killer.cd matches 1.. run return run playsound block.chest.locked player @s ~ ~ ~ 1 2 1
+scoreboard players set @s killer.cd 100
+# 开枪后立即刷新经验条（100 tick = 5 秒）
+function minecraft:killerever/item/gun_cd_bar
 function minecraft:killerever/item/gun_shoot

@@ -32,6 +32,8 @@ scoreboard players operation killer.time tick = killer.settings.time state
 scoreboard players set 60 tick 60
 scoreboard players operation killer.time tick *= 60 tick
 scoreboard players set @a[team=play.killer] killer.cd 0
+xp set @a[team=play.killer] 0 points
+xp set @a[team=play.killer] 0 levels
 bossbar set killerever:timer name "§c§l密室杀手 §r§7· §e剩余时间"
 bossbar set killerever:timer color red
 execute if score killer.settings.time state matches 3 run bossbar set killerever:timer max 180

@@ -2,6 +2,7 @@
 ## 阳光守卫战：整场初始化（分配红/蓝阵营并进入第 1 轮准备）
 ##
 schedule clear minecraft:sunward/try_reset
+schedule clear minecraft:sunward/round/after_end
 function minecraft:sunward/setup
 function minecraft:sunward/cleanup/world
 

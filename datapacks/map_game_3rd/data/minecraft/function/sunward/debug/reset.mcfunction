@@ -2,6 +2,7 @@
 scoreboard players set sunward.state state 0
 schedule clear minecraft:sunward/try_reset
 schedule clear minecraft:sunward/over/tp
+schedule clear minecraft:sunward/round/after_end
 function minecraft:sunward/cleanup/world
 tag @a[team=sunward] add sunward.play
 execute as @a[tag=sunward.play] run function minecraft:sunward/cleanup/players

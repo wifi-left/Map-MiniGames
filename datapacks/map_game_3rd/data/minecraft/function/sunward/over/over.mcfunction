@@ -6,6 +6,7 @@ scoreboard players set sunward.state state 100
 # 结算开始时立即隐藏 BossBar，避免结束后仍显示在屏幕上方
 bossbar set minecraft:sunward players
 schedule clear minecraft:sunward/try_reset
+schedule clear minecraft:sunward/round/after_end
 schedule clear minecraft:sunward/over/tp
 
 # 结算胜负：sunward.winner（0=平局 1=红队 2=蓝队）

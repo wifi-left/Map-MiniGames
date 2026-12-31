@@ -18,6 +18,9 @@ execute if score killer.map.now board matches 4 as @a[team=play.killer,gamemode=
 
 # 老地图的隐形靴子已改到 second.mcfunction 里统一每秒补发（两张地图通用）
 
+# 手枪冷却（tick 制：100 tick = 5 秒）与经验条显示
+execute if score killer.state state matches 2 as @a[team=play.killer,scores={killer.cd=1..}] run function minecraft:killerever/item/gun_cd_tick
+
 # 飞刀（arrow）飞行 + 粒子轨迹
 execute as @e[type=arrow,tag=killer.knife.fly] at @s run function minecraft:killerever/item/knife_arrow_tick
 

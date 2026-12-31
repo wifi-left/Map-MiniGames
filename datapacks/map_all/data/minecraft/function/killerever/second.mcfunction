@@ -42,16 +42,7 @@ execute if score killer.map.now board matches 2 run function minecraft:killereve
 # 雪山村庄：寒冷机制（暖炉 / 雪地加速 / 饮品保温）
 execute if score killer.map.now board matches 3 if score killer.state state matches 2 as @a[team=play.killer,gamemode=adventure] at @s run function minecraft:killerever/special/cold_tick
 
-# 手枪冷却
-tag @a[team=play.killer,scores={killer.cd=1}] add killer.cd.ending
-scoreboard players remove @a[team=play.killer,scores={killer.cd=1..}] killer.cd 1
-# 手持手枪时每秒显示剩余冷却
-execute as @a[team=play.killer,gamemode=adventure,scores={killer.cd=1..}] if items entity @s weapon.mainhand carrot_on_a_stick[custom_data~{killer_item:"gun"}] run title @s actionbar ["§c手枪冷却中：",{"score":{"name":"@s","objective":"killer.cd"}},"s"]
-execute as @a[team=play.killer,gamemode=adventure,scores={killer.cd=1..}] if items entity @s weapon.offhand carrot_on_a_stick[custom_data~{killer_item:"gun"}] run title @s actionbar ["§c手枪冷却中：",{"score":{"name":"@s","objective":"killer.cd"}},"s"]
-# 冷却结束：手持手枪时提示一次
-execute as @a[team=play.killer,gamemode=adventure,tag=killer.cd.ending,scores={killer.cd=0}] if items entity @s weapon.mainhand carrot_on_a_stick[custom_data~{killer_item:"gun"}] run title @s actionbar ["§a手枪冷却结束"]
-execute as @a[team=play.killer,gamemode=adventure,tag=killer.cd.ending,scores={killer.cd=0}] if items entity @s weapon.offhand carrot_on_a_stick[custom_data~{killer_item:"gun"}] run title @s actionbar ["§a手枪冷却结束"]
-tag @a remove killer.cd.ending
+# 手枪冷却已移至 tick.mcfunction（tick 制 + 经验条显示）
 
 # 10 金锭自动兑换
 execute if score killer.state state matches 2 as @a[team=play.killer,gamemode=adventure] run function minecraft:killerever/game/exchange

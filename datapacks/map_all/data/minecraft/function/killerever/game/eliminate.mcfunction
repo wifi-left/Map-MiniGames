@@ -6,6 +6,8 @@ execute if entity @s[gamemode=spectator] run return 0
 # 死者的枪先掉在原地
 function minecraft:killerever/game/drop_guns
 scoreboard players set @s killer.cd 0
+xp set @s 0 points
+xp set @s 0 levels
 clear @s
 effect clear @s
 # 击中反馈：全玩家可见的粒子和声音

@@ -21,7 +21,7 @@
 ## 回合流程
 
 1. **准备阶段（默认 15 秒）**：所有装置与僵尸冻结（不移动、不攻击、不触发技能/产能，装置冷却不递减）；双方可花费初始资源布置装置与召唤僵尸；双方资源仍按被动收入设置增长。玩家可在整个场地自由活动。
-2. **战斗阶段（默认 4 分钟 = 240 秒）**：装置与僵尸解冻；核心血量归零或倒计时归零则该轮结束。
+2. **战斗阶段（默认 4 分钟 = 240 秒）**：装置与僵尸解冻；核心血量归零或倒计时归零则该轮结束，并进入 **5 秒失败提示过渡**（`sunward.state=4`，单位/倒计时/HUD 暂停，`sunward` 全体玩家原地变为旁观等待）：标题与聊天区明确区分失败原因——核心被击破为红色标题「核心被击破！」+ `block.beacon.deactivate`/`block.anvil.destroy` 音效，时间耗尽为黄色标题「时间耗尽！」+ `block.bell.use` 钟声，副标题与聊天播报同时标出轮次与防守队伍（超时并显示核心剩余血量）；5 秒后第 1 轮进入第 2 轮准备（`round/next`），第 2 轮进入整场结算（`over/over`）。
 3. **第 1 轮**：红队（A 队）防守、蓝队（B 队）进攻；记录红队防守核心剩余血量 `sunward.r1.defhp`、蓝队进攻累计伤害 `sunward.r1.dmg`，若核心被击破记录用时 `sunward.r1.break`。
 4. **第 2 轮**：自动清理上一轮全部实体并重置资源（各 50）、核心血量、塔位占用与路线状态，**蓝队防守、红队进攻**（攻防互换）；记录 `sunward.r2.defhp` / `sunward.r2.dmg` / `sunward.r2.break`。
 5. **整场结算**：①比较防守轮核心剩余血量（`r1.defhp` vs `r2.defhp`），高者胜；②若双方均击破核心（`defhp` 均为 0）直接比较破核心用时（红队 `r2.break` vs 蓝队 `r1.break`，短者胜，用时相同判平局，避免修复塔治疗造成的毛伤害差异干扰破核效率）；③双方都未破核且剩余血量相同时比进攻累计伤害（`r2.dmg` vs `r1.dmg`），高者胜，仍相同判平局。胜因会同步显示具体原因（`sunward.reason`）。展示结果并发放派对积分（胜方 +2；平局双方各 +1，仅带 `play.total` 的派对玩家生效），5 秒后返回等候大厅或触发派对下一局。
@@ -194,9 +194,9 @@
 - 新增资源包资产（`map_resourcepack/assets/minecraft/`）：
   - 38 个选择物品图标（16×16 像素风）与模型：`textures/item/sunward/selector_dev_1..18.png`、`selector_zombie_1..20.png`，模型 `models/item/sunward/selector_dev_1..18.json` / `selector_zombie_1..20.json`（`item/generated`）。
   - 18 个装置展示模型/贴图与核心模型/贴图：`models/item/sunward/device_1..18.json`、`base_core.json`，同名 32×32 `.png` 为分材质像素图集（立方体逐面 UV 采样 + 少量 22.5°/45° 旋转件 + `display.fixed`；底座下部在升级放大时自然嵌入金块平台而不悬空）。
-  - 物品模型定义 `items/sunward/*.json`（57 个：38 个选择物品 + 18 个装置展示 + 核心）通过 `item_model` 组件被 `paper` 引用，格式为 `{"model":{"type":"minecraft:model","model":"minecraft:item/sunward/<名称>"}}`；选择物品与展示实体均使用 `minecraft:paper[item_model="minecraft:sunward/<名称>"]`，不再使用原版基础物品及 `custom_model_data` 阈值，避免物品原始右键/使用逻辑。
-- **材质包依赖**：快捷栏与装置/核心的外观由 `item_model` 指向本图资源包内的模型定义，需加载 `map_resourcepack` 才能在客户端显示对应图标/模型；玩法与数值判定完全由服务端命令与计分板驱动。
-- 材质生成脚本（可重跑）：`debug/scripts/gen_sunward_assets.py`（默认只生成上述 19 个 3D 模型与 32×32 贴图；显式加 `--all-selectors` 才会额外重生成 38 个选择图标与 `items/sunward/*.json` 并清理旧阈值）。
+  - 物品模型切换：选择物品与展示实体均为 `minecraft:paper`，通过 `item_model="minecraft:<原版物品通道>"` + `custom_model_data={floats:[N]}` 指向 `models/item/sunward/<名称>`。57 个 sunward 模型各自独立占用一个原版物品通道（38 个选择物品 + 18 个装置展示 + 核心）；资源包在对应 `items/<原版物品>.json` 中用 `range_dispatch`（`property:"custom_model_data"`, `index:"0"`）按阈值接入 sunward 模型，`fallback` 保留原版模型定义（`iron_chestplate` 保留原版 trim `select` 回退）。阈值：新通道从 1 开始；已被其他游戏占用的通道（`tnt`→2、`fire_charge`→2、`spectral_arrow`→102、`snowball`→3、`firework_star`→2、`golden_carrot`→2）顺延到现有最大阈值 + 1 并保留原条目。完整 57 项通道/阈值映射见 `debug/scripts/gen_sunward_assets.py` 的 `SUNWARD_CHANNEL_MODELS`。
+- **无资源包兼容**：未加载 `map_resourcepack` 时，`item_model` 指向的原版物品通道直接回退显示原版物品/方块模型，不再出现缺失模型紫黑块；加载资源包后显示 sunward 自定义模型与贴图。玩法与数值判定完全由服务端命令与计分板驱动。
+- 材质生成脚本（可重跑）：`debug/scripts/gen_sunward_assets.py`（默认只生成上述 19 个 3D 模型与 32×32 贴图；显式加 `--all-selectors` 才会额外重生成 38 个选择图标、按映射表写入/合并 57 个原版通道 `items/<原版物品>.json`，并移除旧的 `items/sunward/*.json`）。
 
 ## 自检
 

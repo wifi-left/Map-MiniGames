@@ -5,6 +5,7 @@ execute unless score sunward.state state matches 100 run return 0
 scoreboard players set sunward.state state 0
 bossbar set minecraft:sunward players
 schedule clear minecraft:sunward/over/tp
+schedule clear minecraft:sunward/round/after_end
 
 function minecraft:sunward/cleanup/world
 tag @a[team=sunward] add sunward.play

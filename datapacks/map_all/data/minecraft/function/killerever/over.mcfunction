@@ -26,6 +26,10 @@ function minecraft:killerever/over/award
 schedule function minecraft:killerever/tp 5s
 gamemode spectator @a[team=wait.killer]
 gamemode spectator @a[team=play.killer]
+# 清空手枪冷却与经验条
+scoreboard players set @a[team=play.killer] killer.cd 0
+xp set @a[team=play.killer] 0 points
+xp set @a[team=play.killer] 0 levels
 tag @a remove killer.killer
 tag @a remove killer.saver
 tag @a remove killer.runner
