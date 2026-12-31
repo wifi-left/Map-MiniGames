@@ -24,7 +24,7 @@ execute as @a[team=parkour,gamemode=!spectator] at @s if items entity @s contain
 scoreboard players add @a[team=parkour] parkour.tick 5
 # 100 'tick' -> 's'
 
-execute as @a[team=parkour,gamemode=!creative] at @s as @s[y=-64,dy=-128] run function lpark/backpoint
+execute as @a[team=parkour,gamemode=!creative] at @s as @s[y=-64,dy=-168] run function lpark/backpoint
 execute as @a[team=parkour,gamemode=adventure] at @s if block ~ ~ ~ lava run function lpark/backpoint
 # execute as @a[team=parkour,gamemode=adventure] at @s if block ~ ~-0.2 ~ lava run function lpark/backpoint
 execute as @a[team=parkour,gamemode=survival] at @s run gamemode adventure @s
