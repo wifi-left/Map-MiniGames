@@ -7,6 +7,7 @@ execute if score hole.state state matches 2..99 run spawnpoint @a[team=hole] -72
 
 # 全场抗性提升 25 + 抗火：保护玩家不被环境/岩浆/摔落意外伤害（模拟扣命不使用原版血量）
 execute if score hole.state state matches 2..99 run effect give @a[team=hole] minecraft:resistance 2 25 true
+execute if score hole.state state matches 2..99 run effect give @a[team=hole] minecraft:invisibility 2 25 true
 execute if score hole.state state matches 2..99 run effect give @a[team=hole] minecraft:fire_resistance 2 0 true
 
 # 状态 1：场地加载中
