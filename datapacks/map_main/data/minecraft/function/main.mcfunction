@@ -257,6 +257,7 @@ execute if score tail_tag.state state matches 1.. in overworld run function mine
 execute if score memory.state state matches 1.. in overworld run function minecraft:memory/tick
 execute if score whack.state state matches 1.. in overworld run function minecraft:whack/tick
 execute if score hole.state state matches 1.. in overworld run function minecraft:hole/tick
+execute if score festival.state state matches 1.. in overworld run function minecraft:festival/tick
 
 execute as @e[type=ender_dragon,tag=!dragon.flagged] run function minecraft:lock_dragon
 

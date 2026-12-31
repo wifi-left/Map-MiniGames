@@ -484,3 +484,7 @@ function minecraft:whack/setup
 
 # ===== 洞洞墙（hole）：仅使用公共 state / board / number / temp，不新增计分项 =====
 function minecraft:hole/setup
+
+# ===== 节日游戏（festival）：仅使用公共 state / board / number / temp，不新增计分项 =====
+scoreboard players add festival.state state 0
+function minecraft:festival/setup

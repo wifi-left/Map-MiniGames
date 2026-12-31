@@ -52,3 +52,6 @@ execute if score sweeper.state state matches 1.. in overworld run function minec
 execute if score quizzer.state state matches 1.. in overworld run function minecraft:quizzer/second
 # 蓝图筑造：每秒逻辑（准备/过渡/波次倒计时 HUD、急迫 IV 与安全保护）
 execute if score blueprint.state state matches 1.. in overworld run function minecraft:blueprint/second
+
+# 节日游戏：每秒逻辑（准备/对局倒计时、HUD、红包雨节奏加速、抗性保护与结算）
+execute if score festival.state state matches 1.. in overworld run function minecraft:festival/second

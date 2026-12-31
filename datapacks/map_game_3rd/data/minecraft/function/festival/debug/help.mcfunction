@@ -1,0 +1,4 @@
+##
+## 节日游戏：调试入口说明
+##
+tellraw @s ["\n§6§l节日游戏 调试入口\n§e/function festival/debug/status §7- 查看状态/模式/时长/剩余时间/人数/自己的分数与生命\n§e/function festival/debug/set_mode {mode:0} §7- 设置模式（仅空闲；0 春节·红包雨 / 1 元旦·烟花大战）\n§e/function festival/debug/set_time_setting {setting:1} §7- 设置时长档位（仅空闲；0 短/1 中/2 长/3 超长）\n§e/function festival/debug/set_time {seconds:10} §7- 设置对局剩余秒数（对局中）\n§e以玩家执行：/execute as <玩家> run function festival/debug/set_score {score:5} §7- 设置玩家春节分数\n§e/function festival/debug/force_spawn {kind:1} §7- 春节强制生成掉落物（1 普通红包/2 金色福袋/3 炸弹，对局中）\n§e以玩家执行：/execute as <玩家> run function festival/debug/force_hit §7- 元旦强制命中扣 5 血/淘汰\n§e以玩家执行：/execute as <玩家> run function festival/debug/force_damage {amount:5} §7- 元旦强制 force_damage 扣血\n§e/function festival/debug/force_over §7- 强制整场结算\n§e/function festival/debug/reset §7- 清场重置并返回等候大厅\n"]

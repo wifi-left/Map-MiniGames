@@ -289,6 +289,7 @@ execute if score tmp.canset board matches 0 run return 0
 | `python debug/scripts/memory_check.py .` | 记忆配对：引用完整、全局接入、轮流上场/告示牌/排名公告、临时计分项生命周期、调试/队伍/编码 |
 | `python debug/scripts/whack_check.py .` | 打地鼠：引用完整、全局接入、场地/洞口/3 类目标与概率/左键计分/冷却/加速节奏/资源包回退/临时计分项/调试/队伍/编码 |
 | `python debug/scripts/hole_check.py .` | 洞洞墙：引用完整、全局接入、场地/墙体/洞形/速度/生命保护/结算给分/调试/编码 |
+| `python debug/scripts/festival_check.py .` | 节日游戏：引用完整、全局接入、双模式/共用场地/父入口、春节红包雨、元旦烟花大战、计分板/队伍/调试/编码 |
 
 `mcfunction_lint.py` 不带参数时**只查工作区改动过的文件**（`--all` 查全仓库；目前 3068 个文件 0 错）。
 

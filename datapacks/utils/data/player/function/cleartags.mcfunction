@@ -270,6 +270,9 @@ tag @s remove whack.clicker
 tag @s remove whack.play
 tag @s remove whack.tobecalc
 tag @s remove whack.win
+tag @s remove festival.play
+tag @s remove festival.win
+tag @s remove festival.tobecalc
 tag @s remove workshop.bingo.dbg
 tag @s remove workshop.clicker
 tag @s remove workshop.currank
@@ -434,3 +437,4 @@ advancement revoke @s only sculk/warden_melee
 advancement revoke @s only sculk/warden_sonic
 advancement revoke @s only tail_tag/hit_atk
 advancement revoke @s only tail_tag/hit_vic
+advancement revoke @s only festival/firework_hit

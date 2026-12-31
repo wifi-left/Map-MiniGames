@@ -1,0 +1,52 @@
+{
+    "criteria": {
+        "hit": {
+            "trigger": "minecraft:entity_hurt_player",
+            "conditions": {
+                "damage": {
+                    "type": {
+                        "tags": [
+                            {
+                                "expected": true,
+                                "id": "minecraft:fireworks"
+                            }
+                        ]
+                    },
+                    "source_entity": {
+                        "entity_type": "player",
+                        "entity_tags": {
+                            "any_of": [
+                                "festival.play"
+                            ]
+                        },
+                        "distance": {
+                            "absolute": {
+                                "min": 0.01
+                            }
+                        }
+                    }
+                },
+                "player": {
+                    "type": "entity_properties",
+                    "entity": "this",
+                    "predicate": {
+                        "entity_tags": {
+                            "any_of": [
+                                "festival.play"
+                            ]
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "requirements": [
+        [
+            "hit"
+        ]
+    ],
+    "rewards": {
+        "function": "festival/adv/firework_hit"
+    },
+    "sends_telemetry_event": false
+}
