@@ -2,7 +2,7 @@ execute as @a unless score @s old matches 1.. run function minecraft:check_renam
 
 # 登录进图 / 退出游戏重连 / 退出游戏回大厅：合并一次性标记后逐个进入大厅（玩家为执行体）
 tag @a[scores={leave=1..}] add NEWENTER
-execute as @a[gamemode=survival] if dimension overworld run tag @s add NEWENTER
+execute as @a[gamemode=survival] at @s if dimension overworld run tag @s add NEWENTER
 execute as @a[tag=NEWENTER] in overworld run function minecraft:lobby/enter
 
 # 全局副作用（留在调用方，保证每条只执行一次；早期 return 的玩家已自行移除标记）
