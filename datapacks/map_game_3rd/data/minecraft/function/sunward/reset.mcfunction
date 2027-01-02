@@ -7,19 +7,19 @@ function minecraft:sunward/setup
 function minecraft:sunward/cleanup/world
 
 # 清理参与者残留的阵营/身份标签
-tag @a[tag=sunward.play] remove sunward.red
-tag @a[tag=sunward.play] remove sunward.blue
-tag @a[tag=sunward.play] remove sunward.def
-tag @a[tag=sunward.play] remove sunward.atk
-tag @a[tag=sunward.play] remove sunward.clicker
+tag @a[team=sunward] remove sunward.red
+tag @a[team=sunward] remove sunward.blue
+tag @a[team=sunward] remove sunward.def
+tag @a[team=sunward] remove sunward.atk
+tag @a[team=sunward] remove sunward.clicker
 
 # 统计参与者；无人则中止
 scoreboard players set sunward.pcount board 0
-execute as @a[tag=sunward.play] run scoreboard players add sunward.pcount board 1
+execute as @a[team=sunward] run scoreboard players add sunward.pcount board 1
 execute if score sunward.pcount board matches ..0 run return run function minecraft:sunward/abort
 
 # 自动尽量平均地分到红/蓝两队（每队至少 1 人，不设硬上限）
-function utils:team/distribute_cmd {players:"@a[tag=sunward.play]",cmds:["function sunward/team/red","function sunward/team/blue"]}
+function utils:team/distribute_cmd {players:"@a[team=sunward]",cmds:["function sunward/team/red","function sunward/team/blue"]}
 
 # 重置整场统计
 scoreboard players set sunward.round board 1

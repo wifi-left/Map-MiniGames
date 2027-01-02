@@ -12,8 +12,8 @@ execute as @e[tag=sweeper.currentmark,limit=1] run scoreboard players operation 
 execute as @e[tag=sweeper.currentmark,limit=1] run scoreboard players operation @s sweeper.time = sweeper.cur.time board
 
 # 清理当前玩家物品与身份标签
-execute as @a[tag=sweeper.current] run function minecraft:sweeper/item/clear_self
-tag @a[tag=sweeper.current] remove sweeper.current
+execute as @a[team=sweeper,tag=sweeper.current] run function minecraft:sweeper/item/clear_self
+tag @a[team=sweeper,tag=sweeper.current] remove sweeper.current
 tag @e[tag=sweeper.currentmark] remove sweeper.currentmark
 
 # 进入回合间过渡

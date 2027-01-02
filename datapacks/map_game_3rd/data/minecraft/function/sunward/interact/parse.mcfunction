@@ -8,5 +8,5 @@ execute store result score UUID.target.1 temp run data get entity @s interaction
 execute store result score UUID.target.2 temp run data get entity @s interaction.player[2]
 execute store result score UUID.target.3 temp run data get entity @s interaction.player[3]
 data remove entity @s interaction
-tag @a remove sunward.clicker
-execute as @a[team=sunward] run function minecraft:sunward/interact/match
+tag @a[team=sunward] remove sunward.clicker
+execute as @a[team=sunward,gamemode=adventure] run function minecraft:sunward/interact/match

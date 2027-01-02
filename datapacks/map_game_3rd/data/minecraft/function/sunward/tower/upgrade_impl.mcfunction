@@ -4,7 +4,7 @@
 ## 每升 1 级生命与效果 +50%（Lv2=ceil(基础×1.5)，Lv3=基础×2），施法间隔 Lv2 ×3/4、Lv3 ×1/2，升级后回满生命
 ##
 execute store result score #sunward.d.lvl temp run data get entity @s data.sunward.lvl
-execute if score #sunward.d.lvl temp matches 3 run return run tellraw @a[tag=sunward.def] ["§c该装置已满级（Lv3）。"]
+execute if score #sunward.d.lvl temp matches 3 run return run tellraw @a[team=sunward,tag=sunward.def] ["§c该装置已满级（Lv3）。"]
 
 # 按装置类型取基础造价与基础生命
 execute store result score #sunward.d.dtype temp run data get entity @s data.sunward.dtype
@@ -51,7 +51,7 @@ execute if score #sunward.d.dtype temp matches 18 run scoreboard players operati
 scoreboard players operation #sunward.upcost temp = #sunward.basecost temp
 execute if score #sunward.d.lvl temp matches 2 run scoreboard players operation #sunward.upcost temp *= sunward.c.2 board
 
-execute if score sunward.sun state < #sunward.upcost temp run return run tellraw @a[tag=sunward.def] ["§c阳光不足，无法升级装置。"]
+execute if score sunward.sun state < #sunward.upcost temp run return run tellraw @a[team=sunward,tag=sunward.def] ["§c阳光不足，无法升级装置。"]
 scoreboard players operation sunward.sun state -= #sunward.upcost temp
 
 # 提升等级
@@ -72,5 +72,5 @@ execute if score #sunward.d.lvl temp matches 1 run data modify entity @e[type=it
 execute if score #sunward.d.lvl temp matches 2 run data modify entity @e[type=item_display,tag=sunward.device.disp,distance=..3,sort=nearest,limit=1] transformation.scale set value [1.65f,1.65f,1.65f]
 execute if score #sunward.d.lvl temp matches 3 run data modify entity @e[type=item_display,tag=sunward.device.disp,distance=..3,sort=nearest,limit=1] transformation.scale set value [1.95f,1.95f,1.95f]
 function minecraft:sunward/tower/refresh_text
-tellraw @a[tag=sunward.def] ["§a已升级一座装置！"]
-execute at @s run playsound block.anvil.use player @a[tag=sunward.def] ~ ~ ~ 1 1.2 0
+tellraw @a[team=sunward,tag=sunward.def] ["§a已升级一座装置！"]
+execute at @s run playsound block.anvil.use player @a[team=sunward,tag=sunward.def] ~ ~ ~ 1 1.2 0

@@ -11,5 +11,5 @@ function minecraft:auction/rank/step
 tellraw @a[team=auction] ["\n§7（仅展示前 5 名；你的名次与金币见下方）\n\n"]
 
 # 把档案 marker 中的最终名次同步回仍在场玩家（离场/掉线者仍以 marker 参与排名）
-execute as @a[tag=auction.play] run function minecraft:auction/rank/sync_self
-execute as @a[tag=auction.play] run function minecraft:auction/rank/self_msg
+execute as @a[team=auction] run function minecraft:auction/rank/sync_self
+execute as @a[team=auction] run function minecraft:auction/rank/self_msg

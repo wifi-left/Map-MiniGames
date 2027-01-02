@@ -8,6 +8,6 @@ execute store result score UUID.target.1 temp run data get entity @s interaction
 execute store result score UUID.target.2 temp run data get entity @s interaction.player[2]
 execute store result score UUID.target.3 temp run data get entity @s interaction.player[3]
 data remove entity @s interaction
-tag @a[tag=finder.play] remove finder.clicker
-tag @a[tag=finder.play] remove finder.click.ok
-execute as @a[tag=finder.play] run function minecraft:finder/collect/interact/match_uuid
+tag @a[team=finder,scores={finder.score=-2147483648..}] remove finder.clicker
+tag @a[team=finder,scores={finder.score=-2147483648..}] remove finder.click.ok
+execute as @a[team=finder,scores={finder.score=-2147483648..}] run function minecraft:finder/collect/interact/match_uuid

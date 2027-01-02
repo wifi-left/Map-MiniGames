@@ -11,3 +11,5 @@ team join play.total
 tag @s add merchant.rejoin
 function minecraft:small_games/total/spec
 tag @s remove merchant.rejoin
+# 返回值：1 = 重连成功；fail（上方）= 商贾接管，交给 merchant/rejoin
+return 1

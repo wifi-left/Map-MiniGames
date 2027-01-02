@@ -1,7 +1,7 @@
 ##
 ## 阳光守卫战：对话选择“拆除装置”（执行者 = 玩家 @s）
 ##
-execute unless entity @s[tag=sunward.play,tag=sunward.def] run return 0
+execute unless entity @s[team=sunward,tag=sunward.def] run return 0
 execute unless score @s sunward.sel matches 1.. run return 0
 scoreboard players operation #sunward.click.idx temp = @s sunward.sel
 tag @e[tag=sunward.device] remove sunward.dev.sel

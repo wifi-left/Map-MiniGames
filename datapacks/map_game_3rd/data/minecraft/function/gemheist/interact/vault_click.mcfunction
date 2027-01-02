@@ -4,7 +4,10 @@ function minecraft:gemheist/interact/parse_clicker
 execute unless entity @a[tag=gemheist.clicker] run return 0
 
 ## 空手、未持宝、未在读条/冷却、距槽位 3 格内
-execute if entity @a[tag=gemheist.clicker,gamemode=adventure,tag=gemheist.play,tag=!gemheist.carry,tag=!gemheist.channel,tag=!gemheist.stealcd,tag=!gemheist.dead,distance=..3] run tag @a[tag=gemheist.clicker] add gemheist.steal.ok
+execute if entity @a[tag=gemheist.clicker,gamemode=adventure,team=gemheist.red,tag=!gemheist.carry,tag=!gemheist.channel,tag=!gemheist.stealcd,tag=!gemheist.dead,distance=..3] run tag @a[tag=gemheist.clicker] add gemheist.steal.ok
+execute if entity @a[tag=gemheist.clicker,gamemode=adventure,team=gemheist.blue,tag=!gemheist.carry,tag=!gemheist.channel,tag=!gemheist.stealcd,tag=!gemheist.dead,distance=..3] run tag @a[tag=gemheist.clicker] add gemheist.steal.ok
+execute if entity @a[tag=gemheist.clicker,gamemode=adventure,team=gemheist.yellow,tag=!gemheist.carry,tag=!gemheist.channel,tag=!gemheist.stealcd,tag=!gemheist.dead,distance=..3] run tag @a[tag=gemheist.clicker] add gemheist.steal.ok
+execute if entity @a[tag=gemheist.clicker,gamemode=adventure,team=gemheist.green,tag=!gemheist.carry,tag=!gemheist.channel,tag=!gemheist.stealcd,tag=!gemheist.dead,distance=..3] run tag @a[tag=gemheist.clicker] add gemheist.steal.ok
 
 ## 排除偷自己队
 execute if entity @s[tag=gemheist.vault.red] run tag @a[tag=gemheist.steal.ok,team=gemheist.red] remove gemheist.steal.ok

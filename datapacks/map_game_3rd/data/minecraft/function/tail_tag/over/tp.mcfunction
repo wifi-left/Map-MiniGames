@@ -9,11 +9,11 @@ function minecraft:tail_tag/cleanup/world
 function minecraft:tail_tag/reset_board
 execute in minecraft:overworld run forceload remove 1 -340 53 -288
 
-# 小游戏派对：触发下一局（会把 party 玩家移回 play.total 队伍）
-execute if entity @a[tag=tail_tag.play,tag=play.total] run function minecraft:small_games/total/next_game_trigger
-
-# 清理所有玩家本模块状态（含已移至派对队伍的玩家）
+# 先清理仍在抢尾巴队伍里的玩家状态（不触碰已被移入 play.total 的玩家）
 function minecraft:tail_tag/cleanup/players
+
+# 小游戏派对：触发下一局（会把 party 玩家移回 play.total 队伍）
+execute if entity @a[team=tail_tag,tag=play.total] run function minecraft:small_games/total/next_game_trigger
 
 # 非派对玩家回到本游戏等候区
 execute as @a[team=tail_tag,gamemode=!creative] run function minecraft:tail_tag/join

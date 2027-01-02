@@ -6,7 +6,7 @@
 execute unless score rhythm.state state matches 100 run return 0
 
 # 先同步在线参与者当前成绩
-execute as @a[tag=rhythm.play] run function minecraft:rhythm/state/entry_snapshot
+execute as @a[team=rhythm,scores={rhythm.idx=0..}] run function minecraft:rhythm/state/entry_snapshot
 
 # 初始化遍历与顺序表，清空所有档案名次
 data modify storage rhythm:temp order set value []

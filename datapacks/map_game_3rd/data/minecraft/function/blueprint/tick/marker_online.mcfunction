@@ -5,7 +5,7 @@
 ##
 scoreboard players operation blueprint.dc.idx board = @s blueprint.idx
 scoreboard players set blueprint.dc.found board 0
-execute as @a[tag=blueprint.wave] if score @s blueprint.idx = blueprint.dc.idx board run scoreboard players set blueprint.dc.found board 1
+execute as @a[team=blueprint,scores={blueprint.slot=0..15}] if score @s blueprint.idx = blueprint.dc.idx board run scoreboard players set blueprint.dc.found board 1
 execute if score blueprint.dc.found board matches 1 run return 0
 
 scoreboard players set @s blueprint.active 0

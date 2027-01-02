@@ -6,7 +6,7 @@ execute store result score tmp.team.canjoin board run function minecraft:team/ap
 execute if score tmp.team.canjoin board matches 0 run return 0
 
 # 本场对局中的参与者再次执行 join 时不打断本场状态
-execute if score sunward.state state matches 1..99 if entity @s[tag=sunward.play] run return run tellraw @s ["§c阳光守卫战对局正在进行中，你已在本场对局中。"]
+execute if score sunward.state state matches 1..99 if entity @s[team=sunward] run return run tellraw @s ["§c阳光守卫战对局正在进行中，你已在本场对局中。"]
 execute if score sunward.state state matches 100 run return run tellraw @s ["§c上一场正在结算，请稍候再加入。"]
 
 team join sunward @s
@@ -20,7 +20,6 @@ execute in minecraft:overworld run spawnpoint @s -646 -42 14 0 0
 execute at @s run playsound entity.player.levelup player @s ~ ~ ~ 10 1 1
 
 # 清理本游戏残留标签/计分/物品
-tag @s remove sunward.play
 tag @s remove sunward.red
 tag @s remove sunward.blue
 tag @s remove sunward.def

@@ -14,4 +14,4 @@ scoreboard players operation bowl.acc.d temp *= bowl.acc.dx temp
 scoreboard players operation bowl.acc.d2 temp = bowl.acc.dz temp
 scoreboard players operation bowl.acc.d2 temp *= bowl.acc.dz temp
 scoreboard players operation bowl.acc.d temp += bowl.acc.d2 temp
-execute as @a[tag=bowl.current] run scoreboard players operation @s bowl.dist = bowl.acc.d temp
+execute as @a[team=ballgame,tag=bowl.current] run scoreboard players operation @s bowl.dist = bowl.acc.d temp

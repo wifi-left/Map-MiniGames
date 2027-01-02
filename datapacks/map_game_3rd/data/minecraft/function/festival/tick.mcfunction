@@ -4,7 +4,7 @@
 execute unless score festival.state state matches 1..100 run return 0
 
 # 准备/对局阶段无参与者：提前结算
-execute if score festival.state state matches 2..3 unless entity @a[tag=festival.play] run return run function minecraft:festival/over/over
+execute if score festival.state state matches 2..3 unless entity @a[team=festival] run return run function minecraft:festival/over/over
 
 # 仅对局进行中（状态 3）执行玩法逻辑
 execute unless score festival.state state matches 3 run return 0

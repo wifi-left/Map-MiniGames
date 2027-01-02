@@ -10,7 +10,8 @@ item replace block 0 -64 0 container.0 with minecraft:compass[lodestone_tracker=
 execute in overworld positioned 0 -64 0 run data modify block 0 -64 0 Items[0].components."minecraft:lodestone_tracker".target.pos set from entity @a[tag=job.sel,limit=1] Pos
 execute as @a[tag=job.sel,limit=1] in overworld positioned 0 -64 0 run data modify block 0 -64 0 Items[0].components."minecraft:lodestone_tracker".target.dimension set value "minecraft:overworld"
 execute as @a[tag=job.sel,limit=1] in overworld positioned 0 -64 0 run data modify block 0 -64 0 Items[0].components."minecraft:custom_name" set value "\u00a7f追踪指南针 \u00a78- \u00a7a已追踪到目标"
-execute in overworld run loot replace entity @s hotbar.8 mine 0 -64 0 command_block[custom_data={drop_contents:1b}]
+# 必须显式指定 count=1：潜影盒 contents 动态掉落含 27 个堆叠（含空堆叠），不指定会从 hotbar.8 起顺延清空后面槽位
+execute in overworld run loot replace entity @s hotbar.8 1 mine 0 -64 0 command_block[custom_data={drop_contents:1b}]
 
 tag @a remove job.sel
 

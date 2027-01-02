@@ -9,22 +9,22 @@ schedule clear minecraft:platform_drop/over/tp
 # 清理掉落物并把水池 fill 回水
 function minecraft:platform_drop/cleanup/world
 
-# 参与者转旁观并移到旁观位置（保留得分与 play 标签用于排名）
-tag @a[tag=platform_drop.play] remove platform_drop.rank.cur
-tag @a[tag=platform_drop.play] remove platform_drop.disp.done
-tag @a[tag=platform_drop.play] remove platform_drop.disp.pick
-gamemode spectator @a[tag=platform_drop.play]
-execute in minecraft:overworld run tp @a[tag=platform_drop.play] -367 10 365 0 90
+# 参与者转旁观并移到旁观位置（保留得分与颜色用于排名）
+tag @a[team=platform_drop,scores={platform_drop.color=1..16}] remove platform_drop.rank.cur
+tag @a[team=platform_drop,scores={platform_drop.color=1..16}] remove platform_drop.disp.done
+tag @a[team=platform_drop,scores={platform_drop.color=1..16}] remove platform_drop.disp.pick
+gamemode spectator @a[team=platform_drop,scores={platform_drop.color=1..16}]
+execute in minecraft:overworld run tp @a[team=platform_drop,scores={platform_drop.color=1..16}] -367 10 365 0 90
 
 # 计算并展示排名（同分并列）
 function minecraft:platform_drop/rank/calc
 
 # 小游戏派对积分：按最终名次发放（前 5 名依次 5/4/3/2/1，并列同名次）
-execute as @a[tag=platform_drop.play,scores={platform_drop.rank=1}] run function minecraft:small_games/total/win_score {score:5}
-execute as @a[tag=platform_drop.play,scores={platform_drop.rank=2}] run function minecraft:small_games/total/win_score {score:4}
-execute as @a[tag=platform_drop.play,scores={platform_drop.rank=3}] run function minecraft:small_games/total/win_score {score:3}
-execute as @a[tag=platform_drop.play,scores={platform_drop.rank=4}] run function minecraft:small_games/total/win_score {score:2}
-execute as @a[tag=platform_drop.play,scores={platform_drop.rank=5}] run function minecraft:small_games/total/win_score {score:1}
+execute as @a[team=platform_drop,scores={platform_drop.color=1..16,platform_drop.rank=1}] run function minecraft:small_games/total/win_score {score:5}
+execute as @a[team=platform_drop,scores={platform_drop.color=1..16,platform_drop.rank=2}] run function minecraft:small_games/total/win_score {score:4}
+execute as @a[team=platform_drop,scores={platform_drop.color=1..16,platform_drop.rank=3}] run function minecraft:small_games/total/win_score {score:3}
+execute as @a[team=platform_drop,scores={platform_drop.color=1..16,platform_drop.rank=4}] run function minecraft:small_games/total/win_score {score:2}
+execute as @a[team=platform_drop,scores={platform_drop.color=1..16,platform_drop.rank=5}] run function minecraft:small_games/total/win_score {score:1}
 function minecraft:platform_drop/rank/show_all
 
 title @a[team=platform_drop] title {"text":"游戏结束!","color":"gold","bold":true}

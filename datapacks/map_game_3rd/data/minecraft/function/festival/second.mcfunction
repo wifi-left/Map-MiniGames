@@ -24,9 +24,9 @@ execute if score festival.state state matches 3 run scoreboard players add festi
 execute if score festival.state state matches 3 if score festival.mode board matches 0 run function minecraft:festival/redpacket/second
 
 # 对局中 HUD
-execute if score festival.state state matches 3 as @a[tag=festival.play,gamemode=adventure] run function minecraft:festival/hud
-execute if score festival.state state matches 3 as @a[tag=festival.play,gamemode=spectator] run title @s actionbar {"color":"gray","text":"已淘汰，等待本场结束"}
-execute if score festival.state state matches 3 as @a[team=festival,tag=!festival.play,gamemode=spectator] run title @s actionbar {"color":"gray","text":"对局进行中 · 旁观中"}
+execute if score festival.state state matches 3 as @a[team=festival,gamemode=adventure] run function minecraft:festival/hud
+execute if score festival.state state matches 3 as @a[team=festival,tag=festival.elim,gamemode=spectator] run title @s actionbar {"color":"gray","text":"已淘汰，等待本场结束"}
+execute if score festival.state state matches 3 as @a[team=festival,tag=!festival.elim,gamemode=spectator] run title @s actionbar {"color":"gray","text":"对局进行中 · 旁观中"}
 
 # 状态 100：结算展示
 execute if score festival.state state matches 100 run title @a[team=festival] actionbar {"color":"gray","text":"最终排名展示中……"}

@@ -10,11 +10,11 @@ function minecraft:finder/collect/nodes/reset_all
 function minecraft:finder/collect/reset_board
 execute in minecraft:overworld run forceload remove 148 519 20 661
 
-# 小游戏派对：触发下一局（会把派对玩家移回 play.total 队伍）
-execute if entity @a[tag=finder.play,tag=play.total] run function minecraft:small_games/total/next_game_trigger
-
-# 清理所有玩家本模块状态（含已移至派对队伍的玩家）
+# 清理仍在本游戏队伍中的玩家状态（已移至 play.total 队伍者不在 team=finder，不会受影响）
 function minecraft:finder/collect/cleanup/players
+
+# 小游戏派对：触发下一局（会把派对玩家移回 play.total 队伍）
+execute if entity @a[team=finder,tag=play.total] run function minecraft:small_games/total/next_game_trigger
 
 # 非派对玩家回到本游戏等候区（沿用 finder 入口）
 execute as @a[team=finder,gamemode=!creative] run function minecraft:finder/join

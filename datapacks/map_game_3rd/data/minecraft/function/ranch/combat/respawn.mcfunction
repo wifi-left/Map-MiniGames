@@ -2,7 +2,7 @@
 ## 兽圈争霸：阶段一击倒 3 秒后在我方队伍出生点满血复活（执行者=玩家）
 ##
 execute unless score ranch.state state matches 3 run return 0
-execute unless entity @s[tag=ranch.play,tag=ranch.dead] run return 0
+execute unless entity @s[team=ranch.red,tag=ranch.dead] unless entity @s[team=ranch.blue,tag=ranch.dead] run return 0
 tag @s remove ranch.dead
 tag @s remove ranch.protect
 scoreboard players reset @s ranch.t

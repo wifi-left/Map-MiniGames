@@ -14,9 +14,9 @@ execute if score quizzer.state state matches 2 run title @a[team=quizzer] action
 execute if score quizzer.state state matches 3 run function minecraft:quizzer/display/status
 
 # 状态 3：题目进行中的个人 HUD
-execute if score quizzer.state state matches 3 as @a[tag=quizzer.play,tag=quizzer.answered] run title @s actionbar [{"text":"已提交","color":"green"},{"text":" | 总分 ","color":"gray"},{"score":{"name":"@s","objective":"quizzer.total"},"color":"yellow"},{"text":" | 剩余 ","color":"gray"},{"score":{"name":"quizzer.time_sec","objective":"board"},"color":"red"},{"text":"s","color":"gray"}]
-execute if score quizzer.state state matches 3 as @a[tag=quizzer.play,tag=!quizzer.answered] run title @s actionbar [{"text":"未作答","color":"yellow"},{"text":" | 总分 ","color":"gray"},{"score":{"name":"@s","objective":"quizzer.total"},"color":"yellow"},{"text":" | 剩余 ","color":"gray"},{"score":{"name":"quizzer.time_sec","objective":"board"},"color":"red"},{"text":"s","color":"gray"}]
-execute if score quizzer.state state matches 3 as @a[team=quizzer,tag=!quizzer.play] run title @s actionbar {text:"旁观中 · 下一场可参加",color:"gray"}
+execute if score quizzer.state state matches 3 as @a[team=quizzer,scores={quizzer.idx=0..},tag=quizzer.answered] run title @s actionbar [{"text":"已提交","color":"green"},{"text":" | 总分 ","color":"gray"},{"score":{"name":"@s","objective":"quizzer.total"},"color":"yellow"},{"text":" | 剩余 ","color":"gray"},{"score":{"name":"quizzer.time_sec","objective":"board"},"color":"red"},{"text":"s","color":"gray"}]
+execute if score quizzer.state state matches 3 as @a[team=quizzer,scores={quizzer.idx=0..},tag=!quizzer.answered] run title @s actionbar [{"text":"未作答","color":"yellow"},{"text":" | 总分 ","color":"gray"},{"score":{"name":"@s","objective":"quizzer.total"},"color":"yellow"},{"text":" | 剩余 ","color":"gray"},{"score":{"name":"quizzer.time_sec","objective":"board"},"color":"red"},{"text":"s","color":"gray"}]
+execute if score quizzer.state state matches 3 as @a[team=quizzer,gamemode=spectator] run title @s actionbar {text:"旁观中 · 下一场可参加",color:"gray"}
 
 # 状态 4：结算展示 HUD
 execute if score quizzer.state state matches 4 if score quizzer.qno board >= quizzer.total_q board run title @a[team=quizzer] actionbar {text:"即将公布最终排名……",color:"yellow"}

@@ -4,5 +4,5 @@ execute if score ballgame.type board matches 2 run function minecraft:ballgame/b
 scoreboard players set ballgame.state state 100
 gamemode spectator @a[team=ballgame,gamemode=!creative]
 schedule function minecraft:ballgame/over/tp 5s replace
-tag @a remove ball.teama
-tag @a remove ball.teamb
+tag @a[team=ballgame] remove ball.teama
+tag @a[team=ballgame] remove ball.teamb

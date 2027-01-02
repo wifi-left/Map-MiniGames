@@ -43,24 +43,11 @@ execute if score gemheist.player_count board matches ..1 run team join gemheist.
 execute if score gemheist.player_count board matches ..1 run scoreboard players set gemheist.teams board 1
 execute if score gemheist.player_count board matches ..1 run scoreboard players set gemheist.enabled.red board 1
 
-## 游戏玩家标记
-tag @a[team=gemheist.red,gamemode=adventure] add gemheist.play
-tag @a[team=gemheist.blue,gamemode=adventure] add gemheist.play
-tag @a[team=gemheist.yellow,gamemode=adventure] add gemheist.play
-tag @a[team=gemheist.green,gamemode=adventure] add gemheist.play
-
-## 清理状态
-execute as @a[tag=gemheist.play] run clear @s
-execute as @a[tag=gemheist.play] run effect clear @s
-execute as @a[tag=gemheist.play] run item replace entity @s weapon.offhand with air
-tag @a[tag=gemheist.play] remove gemheist.carry
-tag @a[tag=gemheist.play] remove gemheist.carry.stolen
-tag @a[tag=gemheist.play] remove gemheist.channel
-tag @a[tag=gemheist.play] remove gemheist.stealcd
-tag @a[tag=gemheist.play] remove gemheist.dead
-tag @a[tag=gemheist.play] remove gemheist.protect
-scoreboard players reset @a[tag=gemheist.play] gemheist.t
-scoreboard players reset @a[tag=gemheist.play] gemheist.code
+## 清理状态（参与者已分队至 4 个 play 队伍）
+execute as @a[team=gemheist.red] run function minecraft:gemheist/resetover/player
+execute as @a[team=gemheist.blue] run function minecraft:gemheist/resetover/player
+execute as @a[team=gemheist.yellow] run function minecraft:gemheist/resetover/player
+execute as @a[team=gemheist.green] run function minecraft:gemheist/resetover/player
 
 team modify gemheist.wait friendlyFire false
 team modify gemheist.red friendlyFire false
@@ -69,16 +56,16 @@ team modify gemheist.yellow friendlyFire false
 team modify gemheist.green friendlyFire false
 
 ## 传送到各自基地出生点并设置重生点
-execute as @a[tag=gemheist.play,team=gemheist.red] run function gemheist/team/tp_red
-execute as @a[tag=gemheist.play,team=gemheist.blue] run function gemheist/team/tp_blue
-execute as @a[tag=gemheist.play,team=gemheist.yellow] run function gemheist/team/tp_yellow
-execute as @a[tag=gemheist.play,team=gemheist.green] run function gemheist/team/tp_green
+execute as @a[team=gemheist.red] in minecraft:overworld run function minecraft:gemheist/team/tp_red
+execute as @a[team=gemheist.blue] in minecraft:overworld run function minecraft:gemheist/team/tp_blue
+execute as @a[team=gemheist.yellow] in minecraft:overworld run function minecraft:gemheist/team/tp_yellow
+execute as @a[team=gemheist.green] in minecraft:overworld run function minecraft:gemheist/team/tp_green
 
 ## 准备阶段：冻结为旁观者并 10 秒倒计时
-gamemode spectator @a[tag=gemheist.play]
 scoreboard players set gemheist.state state 2
 scoreboard players set gemheist.time board 10
 scoreboard players set gemheist.spawn.t board 0
-title @a[tag=gemheist.play] title {bold:true,color:"aqua",text:"宝石大劫案"}
-title @a[tag=gemheist.play] subtitle {text:"10 秒后开始",color:"yellow"}
-execute as @a[tag=gemheist.play] at @s run playsound entity.player.levelup player @s ~ ~ ~ 1 1 1
+execute as @a[team=gemheist.red] run function minecraft:gemheist/resetover/notify
+execute as @a[team=gemheist.blue] run function minecraft:gemheist/resetover/notify
+execute as @a[team=gemheist.yellow] run function minecraft:gemheist/resetover/notify
+execute as @a[team=gemheist.green] run function minecraft:gemheist/resetover/notify

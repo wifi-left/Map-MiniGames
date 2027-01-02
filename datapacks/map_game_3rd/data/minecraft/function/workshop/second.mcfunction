@@ -23,8 +23,8 @@ execute if score workshop.state state matches 1 run title @a[team=workshop] acti
 execute if score workshop.state state matches 2 run title @a[team=workshop] actionbar [{"text":"准备中 ","color":"yellow"},{"score":{"name":"workshop.hud.sec","objective":"board"},"color":"red"},{"text":" s 后开始 | 查看展示台当前订单与加工指引","color":"gray"}]
 
 # 状态 3：上场玩家 HUD（剩余时间 / 完成数 / 当前订单 / 下一单）与旁观 HUD
-execute if score workshop.state state matches 3 as @a[team=workshop,tag=workshop.wave] run function workshop/hud/player
-execute if score workshop.state state matches 3 as @a[team=workshop,tag=!workshop.wave] run title @s actionbar [{"text":"第 ","color":"gray"},{"score":{"name":"workshop.wave","objective":"board"},"color":"gold"},{"text":" 波进行中 | 剩余 ","color":"gray"},{"score":{"name":"workshop.hud.sec","objective":"board"},"color":"red"},{"text":"s | 旁观/等待中","color":"gray"}]
+execute if score workshop.state state matches 3 as @a[team=workshop] run title @s actionbar [{"text":"第 ","color":"gray"},{"score":{"name":"workshop.wave","objective":"board"},"color":"gold"},{"text":" 波进行中 | 剩余 ","color":"gray"},{"score":{"name":"workshop.hud.sec","objective":"board"},"color":"red"},{"text":"s | 旁观/等待中","color":"gray"}]
+execute if score workshop.state state matches 3 as @a[team=workshop,scores={workshop.slot=0..15}] run function workshop/hud/player
 
 # 状态 4：波次间过渡
 execute if score workshop.state state matches 4 run title @a[team=workshop] actionbar [{"text":"过渡阶段 ","color":"yellow"},{"score":{"name":"workshop.hud.sec","objective":"board"},"color":"red"},{"text":" s 后进入下一阶段","color":"gray"}]

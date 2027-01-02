@@ -1,4 +1,5 @@
 ## 商贾传奇：嵌套随机小游戏结束并返回商贾
+function minecraft:small_games/total/vote/reset_single
 # 统计已玩完的嵌套小游戏数量（无可用游戏时 minigame 不为 1，不计数）
 execute if score merchant.minigame state matches 1 run scoreboard players add merchant.cycle.played state 1
 tellraw @a[tag=merchant.player] ["\n§e§l本轮随机小游戏结束，即将返回商贾传奇\n"]

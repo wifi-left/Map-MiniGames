@@ -7,7 +7,7 @@ scoreboard players set sweeper.state state 0
 schedule clear minecraft:sweeper/over/tp
 
 # 小游戏派对：触发下一局
-execute if entity @a[tag=sweeper.play,tag=play.total] run function minecraft:small_games/total/next_game_trigger
+execute if entity @a[team=sweeper,scores={sweeper.idx=0..},tag=play.total] run function minecraft:small_games/total/next_game_trigger
 
 # 非派对玩家回本游戏等候区
 execute as @a[team=sweeper,gamemode=!creative] run function minecraft:sweeper/join

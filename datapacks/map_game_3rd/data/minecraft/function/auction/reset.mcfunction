@@ -14,12 +14,12 @@ execute in minecraft:overworld run kill @e[tag=auction.marker]
 execute in minecraft:overworld run forceload remove -452 376 -452 376
 
 # 清理玩家本模块临时标签
-tag @a remove auction.in
-tag @a remove auction.high
-tag @a remove auction.turn
-tag @a remove auction.ordered
-tag @a remove auction.rank.new
-tag @a remove auction.ranked
+tag @a[team=auction] remove auction.in
+tag @a[team=auction] remove auction.high
+tag @a[team=auction] remove auction.turn
+tag @a[team=auction] remove auction.ordered
+tag @a[team=auction] remove auction.rank.new
+tag @a[team=auction] remove auction.ranked
 execute as @a[team=auction] run scoreboard players reset @s auction.rnd
 
 # 清理共享数据与临时存储

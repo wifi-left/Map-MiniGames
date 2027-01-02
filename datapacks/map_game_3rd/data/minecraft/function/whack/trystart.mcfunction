@@ -5,8 +5,8 @@
 playsound ui.button.click player @s ~ ~ ~ 1 1 1
 
 # 对局进行中：参与者提示并返回；非参与者走加入/旁观流程
-execute if score whack.state state matches 1..99 if entity @s[tag=whack.play] run return run tellraw @s ["§c打地鼠对局正在进行中，你已在本场对局中。"]
-execute if score whack.state state matches 1..99 unless entity @s[tag=whack.play] run return run function minecraft:whack/join
+execute if score whack.state state matches 1..99 if entity @s[team=whack] run return run tellraw @s ["§c打地鼠对局正在进行中，你已在本场对局中。"]
+execute if score whack.state state matches 1..99 unless entity @s[team=whack] run return run function minecraft:whack/join
 execute if score whack.state state matches 100 run return run tellraw @s ["§c上一场正在结算，请稍候再开始。"]
 
 scoreboard players set wait.player tick 0

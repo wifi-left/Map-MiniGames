@@ -35,35 +35,19 @@ execute if score gemheist.win.blue board matches 1 run scoreboard players add ge
 execute if score gemheist.win.yellow board matches 1 run scoreboard players add gemheist.win.count board 1
 execute if score gemheist.win.green board matches 1 run scoreboard players add gemheist.win.count board 1
 
-title @a[tag=gemheist.play] title {text:"游戏结束!",color:"gold"}
-title @a[tag=gemheist.play] subtitle {text:"宝石大劫案",color:"aqua"}
-tellraw @a[tag=gemheist.play] ["\n§a§l[宝石大劫案]§r §a游戏结束！"]
+execute as @a[team=gemheist.red] run function minecraft:gemheist/over/notify
+execute as @a[team=gemheist.blue] run function minecraft:gemheist/over/notify
+execute as @a[team=gemheist.yellow] run function minecraft:gemheist/over/notify
+execute as @a[team=gemheist.green] run function minecraft:gemheist/over/notify
 
-## 单队获胜
-execute if score gemheist.win.count board matches 1 if score gemheist.win.red board matches 1 run tellraw @a[tag=gemheist.play] [{"text":"红队获胜！","color":"red","bold":true}]
-execute if score gemheist.win.count board matches 1 if score gemheist.win.blue board matches 1 run tellraw @a[tag=gemheist.play] [{"text":"蓝队获胜！","color":"blue","bold":true}]
-execute if score gemheist.win.count board matches 1 if score gemheist.win.yellow board matches 1 run tellraw @a[tag=gemheist.play] [{"text":"黄队获胜！","color":"yellow","bold":true}]
-execute if score gemheist.win.count board matches 1 if score gemheist.win.green board matches 1 run tellraw @a[tag=gemheist.play] [{"text":"绿队获胜！","color":"green","bold":true}]
-
-## 平局
-execute if score gemheist.win.count board matches 2.. run tellraw @a[tag=gemheist.play] [{"text":"平局！获胜队伍：","color":"yellow","bold":true}]
-execute if score gemheist.win.count board matches 2.. if score gemheist.win.red board matches 1 run tellraw @a[tag=gemheist.play] [{"text":"  红队","color":"red","bold":true}]
-execute if score gemheist.win.count board matches 2.. if score gemheist.win.blue board matches 1 run tellraw @a[tag=gemheist.play] [{"text":"  蓝队","color":"blue","bold":true}]
-execute if score gemheist.win.count board matches 2.. if score gemheist.win.yellow board matches 1 run tellraw @a[tag=gemheist.play] [{"text":"  黄队","color":"yellow","bold":true}]
-execute if score gemheist.win.count board matches 2.. if score gemheist.win.green board matches 1 run tellraw @a[tag=gemheist.play] [{"text":"  绿队","color":"green","bold":true}]
-
-## 本局仓库数
-tellraw @a[tag=gemheist.play] ["§7本局仓库：§c红 ",{"score":{"name":"gemheist.count.red","objective":"board"}},"§9 蓝 ",{"score":{"name":"gemheist.count.blue","objective":"board"}},"§e 黄 ",{"score":{"name":"gemheist.count.yellow","objective":"board"}},"§a 绿 ",{"score":{"name":"gemheist.count.green","objective":"board"}}]
-
-## 胜利队伍标题与派对积分
-execute if score gemheist.win.red board matches 1 as @a[tag=gemheist.play,team=gemheist.red] run title @s title {text:"你赢了！",color:"gold"}
-execute if score gemheist.win.blue board matches 1 as @a[tag=gemheist.play,team=gemheist.blue] run title @s title {text:"你赢了！",color:"gold"}
-execute if score gemheist.win.yellow board matches 1 as @a[tag=gemheist.play,team=gemheist.yellow] run title @s title {text:"你赢了！",color:"gold"}
-execute if score gemheist.win.green board matches 1 as @a[tag=gemheist.play,team=gemheist.green] run title @s title {text:"你赢了！",color:"gold"}
-
-execute if score gemheist.win.red board matches 1 as @a[tag=gemheist.play,team=gemheist.red] run function minecraft:small_games/total/win_score {score:2}
-execute if score gemheist.win.blue board matches 1 as @a[tag=gemheist.play,team=gemheist.blue] run function minecraft:small_games/total/win_score {score:2}
-execute if score gemheist.win.yellow board matches 1 as @a[tag=gemheist.play,team=gemheist.yellow] run function minecraft:small_games/total/win_score {score:2}
-execute if score gemheist.win.green board matches 1 as @a[tag=gemheist.play,team=gemheist.green] run function minecraft:small_games/total/win_score {score:2}
+## 胜利队伍标题与派对积分（仅对仍在各自 play 队伍中的玩家发放）
+execute if score gemheist.win.red board matches 1 as @a[team=gemheist.red] run title @s title {text:"你赢了！",color:"gold"}
+execute if score gemheist.win.blue board matches 1 as @a[team=gemheist.blue] run title @s title {text:"你赢了！",color:"gold"}
+execute if score gemheist.win.yellow board matches 1 as @a[team=gemheist.yellow] run title @s title {text:"你赢了！",color:"gold"}
+execute if score gemheist.win.green board matches 1 as @a[team=gemheist.green] run title @s title {text:"你赢了！",color:"gold"}
+execute if score gemheist.win.red board matches 1 as @a[team=gemheist.red] run function minecraft:small_games/total/win_score {score:2}
+execute if score gemheist.win.blue board matches 1 as @a[team=gemheist.blue] run function minecraft:small_games/total/win_score {score:2}
+execute if score gemheist.win.yellow board matches 1 as @a[team=gemheist.yellow] run function minecraft:small_games/total/win_score {score:2}
+execute if score gemheist.win.green board matches 1 as @a[team=gemheist.green] run function minecraft:small_games/total/win_score {score:2}
 
 function minecraft:gemheist/over/all

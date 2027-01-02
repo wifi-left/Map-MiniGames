@@ -28,7 +28,7 @@
 - 个人自由对战：除自己外所有其他参与者均为可命中目标，不依赖队伍标签。
 - 每人原版 20 点生命值（`Health` 20 点制）；全场每秒刷新抗性提升 25（`resistance 25`）抵消原版/环境/烟花爆炸本体伤害，模拟扣血统一用 `minecraft:force_damage`（抗性 25 不免疫 `force_damage`）。
 - 开局每人发放：**红色皮胸甲（`leather_chestplate[dyed_color=16711680,enchantments={binding_curse:1},attribute_modifiers=[{type:"attack_damage",amount:-1,operation:"add_multiplied_base"}]]`，绑定诅咒 + 攻击伤害 -100%）**、主手不毁弩（`crossbow[unbreakable={},enchantments={quick_charge:2},custom_data={festival:1}]`，快速装填 II）和副手带 1 个爆裂效果的烟花火箭（**必须放在副手才能装填**）；每 tick 检查存活玩家，用 `armor.chest` 检查红衣服、用 `items entity @s minecraft:player_inventory` 检测背包内是否有弩、用 `weapon.offhand` 检测副手烟花火箭，缺少时自动补发（常驻/不卡弹）。
-- 命中判定：进度 `festival/firework_hit`（`minecraft:entity_hurt_player`）过滤伤害类型 `minecraft:fireworks`、`source_entity` 为其他 `festival.play` 玩家（`distance.absolute.min=0.01` 排除自伤），撤销进度后由 `festival/adv/firework_hit` 调用 `festival/firework/hit`。
+- 命中判定：进度 `festival/firework_hit`（`minecraft:entity_hurt_player`）过滤伤害类型 `minecraft:fireworks`、`source_entity` 为其他 `team=festival` 玩家（`distance.absolute.min=0.01` 排除自伤），撤销进度后由 `festival/adv/firework_hit` 调用 `festival/firework/hit`。
 - 每命中一枪固定扣 5 点：读原版 `Health`，剩余 `<= 5` 时模拟淘汰（不直接 `damage` 致死），否则 `damage @s 5 minecraft:force_damage`。4 次命中（20 血）淘汰转旁观并回旁观位。
 - 淘汰时按淘汰时剩余存活冒险玩家人数发放积分（参考 `pigfight`）：剩余 1/2/3/4 人分别 `+4/+3/+2/+1`，剩余 0 人 `+5`。
 - 最后存活者（存活冒险玩家人数 `<= 1`）立即整场结算；时间到仍未分出时，仍存活者按剩余生命从高到低排名，同血量并列同名次，前 5 名依次 `+5/+4/+3/+2/+1`（最高血量并列即并列第一/平局）；若本场无人存活显示平局。
@@ -50,7 +50,7 @@
 |---|---|
 | 等候大厅出生点 | `27 32 -375`（yaw -90） |
 | 房间边界 | `x 1..53`、`y 6..30`、`z -401..-349` |
-| 开局随机出生 | `spreadplayers 27 -375 0 20 under 15 false @a[tag=festival.play,gamemode=adventure]` |
+| 开局随机出生 | `spreadplayers 27 -375 0 20 under 15 false @a[team=festival,gamemode=adventure]` |
 | 旁观位置 | `27 28 -375`（yaw 0、pitch 90） |
 | 春节红包空域生成区 | `x 2..52`、`y 29`、`z -400..-350` |
 | forceload / 区块检查点 | forceload `1 -401 53 -349`；loaded 检测 `27 15 -375` |

@@ -6,7 +6,7 @@ execute store result score tmp.team.canjoin board run function minecraft:team/ap
 execute if score tmp.team.canjoin board matches 0 run return 0
 
 # 本场对局中的参与者再次执行 join 时不打断本场状态
-execute if score sculk.state state matches 1..99 if entity @s[tag=sculk.play] run return run tellraw @s ["§c幽匿潜行对局正在进行中，你已在本场对局中。"]
+execute if score sculk.state state matches 1..99 if entity @s[team=sculk,scores={sculk.gems=0..}] run return run tellraw @s ["§c幽匿潜行对局正在进行中，你已在本场对局中。"]
 
 team join sculk @s
 team modify sculk friendlyFire false
@@ -25,7 +25,6 @@ effect clear @s
 function player:full_health
 
 # 清理本游戏残留标签、计分项与进度
-tag @s remove sculk.play
 tag @s remove sculk.escaped
 tag @s remove sculk.dead
 tag @s remove sculk.gem.owner

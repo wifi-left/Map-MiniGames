@@ -1,7 +1,6 @@
 ##
-## 抢尾巴：初始化一名本场玩家（保留 play 标签、计分清零并回到旁观位）
+## 抢尾巴：初始化一名本场玩家（清除旧状态、计分清零并回到旁观位）
 ##
-tag @s add tail_tag.play
 tag @s remove tail_tag.has
 tag @s remove tail_tag.prot
 tag @s remove tail_tag.hit.atk

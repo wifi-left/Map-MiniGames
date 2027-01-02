@@ -7,8 +7,14 @@ execute store result score UUID.target.2 temp run data get entity @s Thrower[2]
 execute store result score UUID.target.3 temp run data get entity @s Thrower[3]
 
 ## 找到丢弃者（仍处于持宝状态）
-tag @a[tag=gemheist.play] remove gemheist.clicker
-execute as @a[tag=gemheist.play,tag=gemheist.carry,gamemode=adventure] run function minecraft:gemheist/interact/match_uuid
+tag @a[team=gemheist.red] remove gemheist.clicker
+tag @a[team=gemheist.blue] remove gemheist.clicker
+tag @a[team=gemheist.yellow] remove gemheist.clicker
+tag @a[team=gemheist.green] remove gemheist.clicker
+execute as @a[team=gemheist.red,tag=gemheist.carry,gamemode=adventure] run function minecraft:gemheist/interact/match_uuid
+execute as @a[team=gemheist.blue,tag=gemheist.carry,gamemode=adventure] run function minecraft:gemheist/interact/match_uuid
+execute as @a[team=gemheist.yellow,tag=gemheist.carry,gamemode=adventure] run function minecraft:gemheist/interact/match_uuid
+execute as @a[team=gemheist.green,tag=gemheist.carry,gamemode=adventure] run function minecraft:gemheist/interact/match_uuid
 
 ## 在掉落物位置直接生成地面宝石（交互+展示）
 execute if entity @a[tag=gemheist.clicker] run summon minecraft:interaction ~ ~ ~ {width:1,height:1,Tags:["gemheist.gem","gemheist.gem.ground","gemheist.gem.new"],response:true}

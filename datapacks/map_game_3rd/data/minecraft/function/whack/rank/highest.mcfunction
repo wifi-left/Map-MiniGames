@@ -3,6 +3,6 @@
 ## 同分并列者都会获得 whack.win
 ##
 scoreboard players set whack.rank.max board 0
-execute as @a[tag=whack.tobecalc] run function minecraft:whack/rank/calc_max
-tag @a remove whack.win
-execute as @a[tag=whack.tobecalc] run function minecraft:whack/rank/is_me
+execute as @a[team=whack,tag=whack.tobecalc] run function minecraft:whack/rank/calc_max
+tag @a[team=whack] remove whack.win
+execute as @a[team=whack,tag=whack.tobecalc] run function minecraft:whack/rank/is_me

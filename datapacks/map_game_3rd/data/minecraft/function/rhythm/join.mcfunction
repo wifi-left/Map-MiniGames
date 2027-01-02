@@ -18,7 +18,6 @@ effect clear @s
 function player:full_health
 
 # 清理可能的残留标签与计分
-tag @s remove rhythm.play
 tag @s remove rhythm.alive
 tag @s remove rhythm.out
 tag @s remove rhythm.failed
@@ -27,9 +26,9 @@ tag @s remove rhythm.passed
 tag @s remove rhythm.ranked
 tag @s remove rhythm.rank.new
 tag @s remove rhythm.ordered
-tag @a remove rhythm.ranked
-tag @a remove rhythm.rank.new
-tag @a remove rhythm.ordered
+tag @a[team=rhythm] remove rhythm.ranked
+tag @a[team=rhythm] remove rhythm.rank.new
+tag @a[team=rhythm] remove rhythm.ordered
 scoreboard players reset @s rhythm.reached
 scoreboard players reset @s rhythm.progress
 scoreboard players reset @s rhythm.expect

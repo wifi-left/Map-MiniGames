@@ -10,8 +10,8 @@ execute if score sweeper.state state matches 1 unless loaded -445 -62 295 run re
 execute if score sweeper.state state matches 1 unless loaded -452 -44 288 run return 0
 execute if score sweeper.state state matches 1 run return run function minecraft:sweeper/resetover
 
-# 状态 2/3 期间若已无在线参与者则提前收尾
-execute if score sweeper.state state matches 2..3 unless entity @a[team=sweeper,tag=sweeper.play] run return run function minecraft:sweeper/over/over
+# 状态 2..4 期间若已无在线参与者则提前收尾
+execute if score sweeper.state state matches 2..4 unless entity @a[team=sweeper,scores={sweeper.idx=0..}] run return run function minecraft:sweeper/over/over
 
 execute if score sweeper.state state matches 2 run return run function minecraft:sweeper/tick/prepare
 execute if score sweeper.state state matches 3 run return run function minecraft:sweeper/tick/transition

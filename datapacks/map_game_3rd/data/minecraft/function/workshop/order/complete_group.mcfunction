@@ -10,5 +10,5 @@ scoreboard players operation workshop.sync.idx board = @s workshop.idx
 execute in minecraft:overworld as @e[tag=workshop.archive] if score @s workshop.idx = workshop.sync.idx board run function workshop/group/complete_order_marker
 execute in minecraft:overworld as @e[tag=workshop.archive] if score @s workshop.idx = workshop.sync.idx board run function workshop/group/mirror_marker
 
-execute as @a[tag=workshop.session] if score @s workshop.idx = workshop.sync.idx board run function workshop/group/order_feedback
+execute as @a[team=workshop] if score @s workshop.idx = workshop.sync.idx board run function workshop/group/order_feedback
 function workshop/display/refresh_self

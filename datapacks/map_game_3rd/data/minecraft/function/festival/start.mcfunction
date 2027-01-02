@@ -3,8 +3,7 @@
 ##
 scoreboard players set festival.state state 1
 function minecraft:festival/calc_limit
-# 先记录本场参与者（冒险模式玩家），再统一转旁观等待场地加载
-tag @a[team=festival,gamemode=adventure] add festival.play
+# 统一转旁观等待场地加载（festival 队伍成员即本场参与者）
 title @a[team=festival] title {"bold":true,"color":"gold","text":"节日游戏"}
 title @a[team=festival] subtitle {"color":"yellow","text":"场地加载中……"}
 execute in minecraft:overworld run gamemode spectator @a[team=festival]

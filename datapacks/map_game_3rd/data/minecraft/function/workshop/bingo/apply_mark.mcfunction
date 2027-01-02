@@ -30,4 +30,4 @@ execute store result storage workshop:tmp bfb.c int 1 run scoreboard players get
 data modify storage workshop:tmp bfb.name set from storage workshop:tmp bfound.name
 execute store result storage workshop:tmp bfb.done int 1 run scoreboard players get workshop.bingo.disp.done board
 
-execute as @a[tag=workshop.session] if score @s workshop.idx = workshop.bingo.gidx board run function workshop/bingo/fb_player
+execute as @a[team=workshop] if score @s workshop.idx = workshop.bingo.gidx board run function workshop/bingo/fb_player

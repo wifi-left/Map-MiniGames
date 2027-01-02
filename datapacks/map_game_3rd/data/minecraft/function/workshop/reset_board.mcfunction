@@ -23,6 +23,7 @@ scoreboard players set workshop.disp.sec board 0
 scoreboard players set workshop.disp.tenth board 0
 scoreboard players set workshop.disp.s10 board 0
 scoreboard players set workshop.find.idx board 0
+scoreboard players set workshop.find.ok board 0
 scoreboard players set workshop.setting.tmp board 0
 scoreboard players set workshop.setting.valid board 0
 scoreboard players set workshop.sync.idx board 0

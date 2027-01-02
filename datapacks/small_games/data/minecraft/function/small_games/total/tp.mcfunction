@@ -4,6 +4,9 @@
 ## 
 schedule clear small_games/total/wur/startgame/a
 schedule clear small_games/total/wur/startgame/b
+function minecraft:small_games/total/vote/reset_all
+data modify block 321 90 152 front_text.messages[2] set value {text:"暂无",color:"yellow",bold:true}
+data modify block 323 90 152 front_text.messages[2] set value {text:"暂无",color:"blue",bold:true}
 tag @a remove total.rank.pool
 tag @a remove total.rank.found
 tag @a remove total.rank.1

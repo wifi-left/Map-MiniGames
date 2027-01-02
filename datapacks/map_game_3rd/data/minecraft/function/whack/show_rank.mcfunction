@@ -5,9 +5,9 @@
 execute unless score whack.state state matches 3 run return 0
 scoreboard players operation whack.rank.timer board = whack.cfg.rank_interval board
 
-tag @a remove whack.tobecalc
-tag @a remove whack.win
-tag @a[tag=whack.play,gamemode=adventure] add whack.tobecalc
+tag @a[team=whack] remove whack.tobecalc
+tag @a[team=whack] remove whack.win
+tag @a[team=whack,scores={whack.cd=0..},gamemode=adventure] add whack.tobecalc
 tellraw @a[team=whack] ["\n§6§l当前排行榜（前 3 名）"]
 
 # 第一名
@@ -37,4 +37,4 @@ execute as @a[tag=whack.win] run tellraw @a[team=whack] ["§d第三名：",{"sel
 execute as @a[tag=whack.win] run team join whack @s
 tag @a[tag=whack.win] remove whack.win
 
-tag @a remove whack.tobecalc
+tag @a[team=whack] remove whack.tobecalc

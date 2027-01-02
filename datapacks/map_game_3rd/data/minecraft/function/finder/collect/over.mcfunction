@@ -10,11 +10,11 @@ schedule clear minecraft:finder/collect/over/tp
 # 清理场地实体、掉落物与交互点（保留玩家已交付分数）
 function minecraft:finder/collect/cleanup/world
 
-# 参与者转旁观并移到旁观位置（保留分数与 play 标签用于排名）
-tag @a[tag=finder.play] remove finder.dead
-scoreboard players reset @a[tag=finder.play] finder.respawn
-gamemode spectator @a[tag=finder.play]
-execute in minecraft:overworld run tp @a[tag=finder.play] 120 -20 545 180 90
+# 参与者转旁观并移到旁观位置（保留分数用于排名）
+tag @a[team=finder,scores={finder.score=-2147483648..}] remove finder.dead
+scoreboard players reset @a[team=finder,scores={finder.score=-2147483648..}] finder.respawn
+gamemode spectator @a[team=finder,scores={finder.score=-2147483648..}]
+execute in minecraft:overworld run tp @a[team=finder,scores={finder.score=-2147483648..}] 120 -20 545 180 90
 
 # 恢复蜂巢为空巢状态
 function minecraft:finder/collect/nodes/reset_all
@@ -23,11 +23,11 @@ function minecraft:finder/collect/nodes/reset_all
 function minecraft:finder/collect/rank/calc
 
 # 小游戏派对积分：按最终名次发放（前 5 名依次 5/4/3/2/1，并列同名次）
-execute as @a[tag=finder.play,tag=play.total,scores={finder.rank=1}] run function minecraft:small_games/total/win_score {score:5}
-execute as @a[tag=finder.play,tag=play.total,scores={finder.rank=2}] run function minecraft:small_games/total/win_score {score:4}
-execute as @a[tag=finder.play,tag=play.total,scores={finder.rank=3}] run function minecraft:small_games/total/win_score {score:3}
-execute as @a[tag=finder.play,tag=play.total,scores={finder.rank=4}] run function minecraft:small_games/total/win_score {score:2}
-execute as @a[tag=finder.play,tag=play.total,scores={finder.rank=5}] run function minecraft:small_games/total/win_score {score:1}
+execute as @a[team=finder,tag=play.total,scores={finder.rank=1}] run function minecraft:small_games/total/win_score {score:5}
+execute as @a[team=finder,tag=play.total,scores={finder.rank=2}] run function minecraft:small_games/total/win_score {score:4}
+execute as @a[team=finder,tag=play.total,scores={finder.rank=3}] run function minecraft:small_games/total/win_score {score:3}
+execute as @a[team=finder,tag=play.total,scores={finder.rank=4}] run function minecraft:small_games/total/win_score {score:2}
+execute as @a[team=finder,tag=play.total,scores={finder.rank=5}] run function minecraft:small_games/total/win_score {score:1}
 function minecraft:finder/collect/rank/show_all
 
 title @a[team=finder] title {"text":"游戏结束!","color":"gold","bold":true}

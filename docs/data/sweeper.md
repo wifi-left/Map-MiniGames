@@ -125,7 +125,7 @@
   /function dev/temp/sweeper_team
   ```
 - 队伍属性：`friendlyFire false`、`collisionRule never`、颜色 `aqua`、前缀 `[G] 方块扫雷 | `。
-- 玩家跨 tick 标签与计分项：`sweeper.play`、`sweeper.current`、`sweeper.self`、`sweeper.idx`、`sweeper.rank`、`sweeper.total`、`sweeper.time`；均在 `player:cleartags` 与 `cleanup_all` 中清理；操作工具与说明书（`sweeper_tool:1/2`、`sweeper_guide:1`）由 `item/clear_all` / `item/clear_self` 清理，玩家返回大厅时由大厅清包兜底。
+- 玩家跨 tick 标签与计分项：`sweeper.current`、`sweeper.self`、`sweeper.idx`、`sweeper.rank`、`sweeper.total`、`sweeper.time`；参与者以 `team=sweeper` 且 `scores={sweeper.idx=0..}` 定位（不再使用 `sweeper.play` 标签）；均在 `player:cleartags` 与 `cleanup_all` 中清理；操作工具与说明书（`sweeper_tool:1/2`、`sweeper_guide:1`）由 `item/clear_all` / `item/clear_self` 清理，玩家返回大厅时由大厅清包兜底。
 - 本游戏无生物计分板项；格子/档案/交互 marker 与数字 text_display 在整场结束/重置时清理。
 
 ## 八、调试入口

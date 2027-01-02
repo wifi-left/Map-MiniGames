@@ -20,4 +20,4 @@ tellraw @a[team=workshop] ["",{text:"[Bingo] ",color:"gold",bold:true},{text:"�
 
 # 向本队在线成员发送排名规则提示（按共享队伍 idx 匹配）
 scoreboard players operation workshop.sync.idx board = @s workshop.idx
-execute as @a[tag=workshop.session] if score @s workshop.idx = workshop.sync.idx board run function workshop/bingo/fl_team_msg
+execute as @a[team=workshop] if score @s workshop.idx = workshop.sync.idx board run function workshop/bingo/fl_team_msg

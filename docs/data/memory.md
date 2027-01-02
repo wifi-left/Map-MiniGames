@@ -76,8 +76,8 @@
 
 ## 玩家标签
 
-- `memory.play`：本场参与者快照（`start` 给冒险模式玩家打上，用于计分/清理/排名/在局判定）。
-- `memory.current`：当前轮到上场的玩家（冒险模式操作；其余 `memory.play` 玩家旁观模式）。
+- 参与者按 MC 队伍 `team=memory` 判定（计分/清理/排名/在局判定均使用队伍选择器，不再使用 `memory.play` 快照标签）。
+- `memory.current`：当前轮到上场的玩家（冒险模式操作；其余 `team=memory` 玩家旁观模式）。
 - `memory.cycle`：本次循环（每位玩家各出场一次）中已经出场过的玩家。
 - `memory.hasleft`：仍有剩余轮数的玩家标记（`memory.left.1/2/3` 缺失/存在时同步维护）。
 - `memory.left.1` / `memory.left.2` / `memory.left.3`：当前玩家剩余轮数（每完成一回合按 `.3 → .2 → .1 → 完成` 递减并同步 `memory.hasleft`）。
@@ -105,17 +105,17 @@
 
 流程要点：
 
-- 开局：`start` 创建临时计分项 `memory.sel` / `memory.cd`、给冒险模式参与者打 `memory.play`、forceload、等区块后 `reset`；`reset/prepare_player` 重置 `number=0`、`memory.sel/cd=0`，按 `memory.rounds` 给每位参与者发 `memory.left.1/2/3` 与 `memory.hasleft`；`reset` 进入准备倒计时（状态 2）。
-- 绑定下一位（`turn/bind_next`）：从在线 `memory.play`、有 `memory.hasleft` 且本轮循环 `!memory.cycle` 的玩家中随机选一位打 `memory.current`；若没有则清空所有人的 `memory.cycle` 后重选（开始本轮循环）；若仍无则 `memory.turn.ok=0` → 整场结算。绑定成功设置 `memory.turn.ok=1`，全员旁观并在 `(-452,-61,232)` 集合，仅 `memory.current` 冒险模式；清空参与者 `memory.sel` / `memory.cd`。
+- 开局：`start` 创建临时计分项 `memory.sel` / `memory.cd`、forceload、等区块后 `reset`；`reset/prepare_player` 重置 `number=0`、`memory.sel/cd=0`，按 `memory.rounds` 给每位参与者发 `memory.left.1/2/3` 与 `memory.hasleft`；`reset` 进入准备倒计时（状态 2）。
+- 绑定下一位（`turn/bind_next`）：从在线 `team=memory`、有 `memory.hasleft` 且本轮循环 `!memory.cycle` 的玩家中随机选一位打 `memory.current`；若没有则清空所有人的 `memory.cycle` 后重选（开始本轮循环）；若仍无则 `memory.turn.ok=0` → 整场结算。绑定成功设置 `memory.turn.ok=1`，全员旁观并在 `(-452,-61,232)` 集合，仅 `memory.current` 冒险模式；清空参与者 `memory.sel` / `memory.cd`。
 - `turn/next_turn`：调用 `turn/bind_next`，失败则 `over/over`；成功则状态 3、`phase=cfg.transition_seconds` 并展示下一位。
 - `round/start`（状态 3 倒计时结束）：确认当前玩家在线（否则重新 `turn/next_turn`）；`memory.round += 1`、`pairs_left=8`、`phase=cfg.show_seconds`、重置 `memory.sel/cd` 与 16 张牌状态、`uncover_all`、重新选物品/洗牌/刷新展示、状态 4。
 - `round/play`（状态 4 倒计时结束）：清除残留右键点击 NBT，状态 5，`time=memory.limit`，全体盖牌。
 - `round/finish`（状态 4/5）：当前玩家回合结束（全部配对 / 超时 / 当前玩家离场；也用于调试强制结束）。按 `left.1 → 完成、left.2 → left.1、left.3 → left.2` 升序扣减剩余轮数，移除 `memory.current`，调用 `turn/next_turn` 轮转下一位或结算。
-- 选牌（`tick`，仅状态 5）：解析 `memory.card` interaction 的 `interaction.player` → `click/handle`；点击者必须是 `memory.current`、`memory.play`、冒险模式；冷却 `memory.cd <= 0`、目标卡 `st=0`。第一张记录 `memory.sel` 并 `st=1` 翻开；第二张读取两张 `pair` 判定：相同 → `number +1`、`pairs_left -1`、两牌 `st=3`，若 `pairs_left <= 0` 立即 `round/finish`；不同 → `number -1`（最低 0）、两牌 `st=2`、`rev=cfg.rev_ticks`、`memory.cd=cfg.cd_ticks`。
+- 选牌（`tick`，仅状态 5）：解析 `memory.card` interaction 的 `interaction.player` → `click/handle`；点击者必须是 `memory.current`、属于 `team=memory`、冒险模式；冷却 `memory.cd <= 0`、目标卡 `st=0`。第一张记录 `memory.sel` 并 `st=1` 翻开；第二张读取两张 `pair` 判定：相同 → `number +1`、`pairs_left -1`、两牌 `st=3`，若 `pairs_left <= 0` 立即 `round/finish`；不同 → `number -1`（最低 0）、两牌 `st=2`、`rev=cfg.rev_ticks`、`memory.cd=cfg.cd_ticks`。
 - 每 tick 递减冷却（`memory.cd` 1..）与 `st=2` 卡牌 `rev`；`rev<=0` 盖回并 `st=0`。
-- 当前玩家离场：`tick` 在状态 3 无 `memory.current` 时重新 `turn/next_turn`；状态 4/5 无 `memory.current` 时 `round/finish`；状态 2..5 无任何 `memory.play` 玩家时提前 `over/over`。
-- 排名公告 `show_rank`：在 `round/finish` 当前玩家回合结束后（扣减剩余轮数并移除 `memory.current` 后，若仍有在线参与者带有 `memory.hasleft`）触发；给全部在线 `memory.play` 打 `memory.tobecalc`，反复调用 `rank/highest` 取最高分并列者，输出当前排行榜前 3 名（名次 + 分数 + 玩家），最后清空 `memory.tobecalc` / `memory.win`。
-- 结算 `over/over`：状态 100；清理实体/盖牌/掉落物与临时标签；按 `memory.play` 玩家累计 `number` 使用 `rank/highest` 逐轮取最高分并列者，输出第 1~5 名并对 `memory.win` 调用 `minecraft:small_games/total/win_score {score:5/4/3/2/1}`（fishing 式，不使用扫雷的档案 marker/竞争名次计算）；5 秒后 `over/tp` 复原场地、移除 forceload、派对触发下一局、清理玩家、删除临时计分项并让非派对玩家 `join` 回等候大厅。
+- 当前玩家离场：`tick` 在状态 3 无 `memory.current` 时重新 `turn/next_turn`；状态 4/5 无 `memory.current` 时 `round/finish`；状态 2..5 无任何 `team=memory` 玩家时提前 `over/over`。
+- 排名公告 `show_rank`：在 `round/finish` 当前玩家回合结束后（扣减剩余轮数并移除 `memory.current` 后，若仍有在线参与者带有 `memory.hasleft`）触发；给全部在线 `team=memory` 打 `memory.tobecalc`，反复调用 `rank/highest` 取最高分并列者，输出当前排行榜前 3 名（名次 + 分数 + 玩家），最后清空 `memory.tobecalc` / `memory.win`。
+- 结算 `over/over`：状态 100；清理实体/盖牌/掉落物与临时标签；按 `team=memory` 玩家累计 `number` 使用 `rank/highest` 逐轮取最高分并列者，输出第 1~5 名并对 `memory.win` 调用 `minecraft:small_games/total/win_score {score:5/4/3/2/1}`（fishing 式，不使用扫雷的档案 marker/竞争名次计算）；5 秒后 `over/tp` 复原场地、移除 forceload、派对触发下一局、清理玩家、删除临时计分项并让非派对玩家 `join` 回等候大厅。
 
 ## 排名与设置规则
 

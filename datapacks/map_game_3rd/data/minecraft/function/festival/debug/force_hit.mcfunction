@@ -4,6 +4,6 @@
 ##
 execute unless score festival.state state matches 3 run return run tellraw @s ["§c[节日游戏调试] 仅对局进行中可强制命中。"]
 execute unless score festival.mode board matches 1 run return run tellraw @s ["§c[节日游戏调试] 仅元旦·烟花大战模式可强制命中。"]
-execute unless entity @s[tag=festival.play,gamemode=adventure] run return run tellraw @s ["§c[节日游戏调试] 需要对局中的存活玩家执行。"]
+execute unless entity @s[team=festival,gamemode=adventure] run return run tellraw @s ["§c[节日游戏调试] 需要对局中的存活玩家执行。"]
 function minecraft:festival/firework/hit
 execute unless entity @s[gamemode=spectator] run tellraw @s ["§a[节日游戏调试] 已强制命中一次（-5 血）。"]

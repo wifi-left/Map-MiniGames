@@ -2,7 +2,7 @@
 ## 记忆配对：玩家点击一张可用牌（执行者 = 玩家；memory.tmp.i = 牌编号；memory.tmp.st = 0）
 ##
 execute unless score memory.state state matches 5 run return 0
-execute unless entity @s[tag=memory.current,tag=memory.play,gamemode=adventure] run return 0
+execute unless entity @s[team=memory,tag=memory.current,gamemode=adventure] run return 0
 execute if score @s memory.cd matches 1.. run return 0
 
 # 已有第一张牌 -> 选第二张并立即判定

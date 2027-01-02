@@ -1,11 +1,15 @@
 ##
 ## 工坊大师：向在线玩家输出自己的名次/积分/完成数/用时（执行者为玩家）
 ##
+execute unless entity @s[team=workshop] run return 0
 execute if score workshop.cfg.bingo board matches 1 run return run function workshop/rank/self_show_bingo
-execute unless entity @s[tag=workshop.played] run return run tellraw @s ["§7你尚未上场，正在等待下一波。"]
-tag @s add workshop.selftag
-scoreboard players operation workshop.find.idx board = @s workshop.idx
 scoreboard players set @s workshop.rank 0
+scoreboard players set workshop.find.idx board -1
+scoreboard players operation workshop.find.idx board = @s workshop.idx
+scoreboard players set workshop.find.ok board 0
+execute in minecraft:overworld as @e[tag=workshop.archive,tag=!workshop.pending] if score @s workshop.idx = workshop.find.idx board run scoreboard players set workshop.find.ok board 1
+execute if score workshop.find.ok board matches 0 run return run tellraw @s ["§7你尚未上场，正在等待下一波。"]
+tag @s add workshop.selftag
 execute in minecraft:overworld as @e[tag=workshop.archive,tag=!workshop.pending] if score @s workshop.idx = workshop.find.idx board run function workshop/rank/copy_to_self
 tag @s remove workshop.selftag
 execute unless score @s workshop.rank matches 1.. run return run tellraw @s ["§7暂无成绩。"]

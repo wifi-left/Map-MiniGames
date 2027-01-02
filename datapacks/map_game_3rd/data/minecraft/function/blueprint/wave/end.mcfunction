@@ -5,7 +5,7 @@ execute unless score blueprint.state state matches 3 run return 0
 scoreboard players set blueprint.state state 4
 
 # 当前波次玩家归档、停用档案并转为旁观
-execute as @a[tag=blueprint.wave] run function blueprint/wave/end_player
+execute as @a[team=blueprint,scores={blueprint.slot=0..15}] run function blueprint/wave/end_player
 
 # 同时清空全部 16 个建造台的建筑区与参考区
 function blueprint/station/clear_all

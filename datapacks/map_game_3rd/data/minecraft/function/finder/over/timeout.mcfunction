@@ -2,8 +2,9 @@ title @a[team=finder] title ["\u00a7c游戏结束"]
 title @a[team=finder] subtitle ["\u00a7f倒计时结束"]
 
 scoreboard players set finder.state state 100
+# 先给本场参与者打临时计算标记，再转旁观（排除等待/旁观者与已离开队伍的玩家）
+tag @a[team=finder,gamemode=adventure,tag=!GLOBAL.SPEC] add finder.tobecalc
 gamemode spectator @a[gamemode=adventure,team=finder]
-tag @a[team=finder,gamemode=spectator,tag=!GLOBAL.SPEC] add finder.tobecalc
 title @a[team=finder] title ["\u00a76游戏结束!"]
 title @a[team=finder] subtitle ["\u00a7e你将在\u00a7c5s\u00a7e后传送"]
 # 第一
@@ -42,8 +43,8 @@ execute as @a[tag=finder.win] run function minecraft:small_games/total/win_score
 execute as @a[tag=finder.win] run title @s title ["\u00a77你获得了第五名！"]
 tag @a[tag=finder.win] remove finder.win
 
-tag @a remove finder.tobecalc
-tag @a remove finder.win
+tag @a[team=finder] remove finder.tobecalc
+tag @a[team=finder] remove finder.win
 
 tellraw @a[team=finder] ["\u00a7e你将在\u00a7c5s\u00a7e后传送"]
 

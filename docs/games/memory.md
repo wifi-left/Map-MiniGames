@@ -78,7 +78,7 @@
 ## 清理
 
 - 每轮/整场结束/重开/退出：清理全部 `item_display` 与 `interaction` 实体、将 16 个卡位恢复为空气（移除盖牌方块）、清空存储 `memory:round`、清理玩家 `number` 与 `memory.*` 标签、物品与效果；结束时删除临时计分项 `memory.sel` / `memory.cd`（其分数随删除自动清除）；移除 forceload；静态场地不做 clone、不破坏其他方块。
-- 玩家中途离开（`/trigger hub`）由大厅流程切队并清理物品/效果，`player:cleartags` 兜底清理 `memory.clicker`、`memory.current`、`memory.cycle`、`memory.hasleft`、`memory.left.1/2/3`、`memory.play`、`memory.tobecalc`、`memory.win` 标签；当前玩家离场时 `tick` 自动结束其回合并轮转下一位；所有在线参与者都无剩余轮数时自动提前结算。
+- 玩家中途离开（`/trigger hub`）由大厅流程切队并清理物品/效果，`player:cleartags` 兜底清理 `memory.clicker`、`memory.current`、`memory.cycle`、`memory.hasleft`、`memory.left.1/2/3`、`memory.tobecalc`、`memory.win` 标签（参与者按 `team=memory` 判定，已废弃 `memory.play`）；当前玩家离场时 `tick` 自动结束其回合并轮转下一位；所有在线参与者都无剩余轮数时自动提前结算。
 - 全场抗性提升 25 由 `second` 每秒刷新，保护玩家不意外死亡。
 
 ## 调试入口（与正式流程隔离）

@@ -3,4 +3,4 @@
 ##
 scoreboard players operation workshop.group.qnum board = workshop.group.s board
 scoreboard players add workshop.group.qnum board 1
-execute as @a[tag=workshop.session] if score @s workshop.q = workshop.group.s board run function workshop/group/add_queue_member
+execute as @a[team=workshop] if score @s workshop.q = workshop.group.s board run function workshop/group/add_queue_member

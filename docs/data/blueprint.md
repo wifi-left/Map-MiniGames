@@ -59,27 +59,25 @@
 
 1. 加入：`blueprint/join` → `team join blueprint`、冒险模式、传送到等候大厅、发标题/简介、清物品/效果/本模块状态；若对局进行中则 `queue/add` 排入下一波并旁观。
 2. 开始：`trystart` 统计 `@a[team=blueprint,gamemode=adventure]` ≥1 且通过 `admin/play/canplay` → `start`（state=1、forceload add）→ 区块就绪后 `start/begin`。
-3. `start/begin`：清场 `cleanup/all` → 标记 `blueprint.session` → `wave/assign_initial` 分配前 16 人为第一波 → 其余 `queue/add` → `station/clear_all` → 第一波 `wave/prepare_player`（传送到站位并提前建立 `pending` 档案 marker）→ state=2、准备倒计时。
-4. 准备结束：`wave/start` → state=3、波次号 +1、`wave/start_player` 激活档案（`archive/activate` 登记 `played`、移除 `pending`）、发 8(+1) 格材料、急迫 IV。
+3. `start/begin`：清场 `cleanup/all` → 为队伍内冒险模式玩家初始化 `blueprint.slot=-1`、`blueprint.q=0` → `wave/assign_initial` 分配前 16 人为第一波 → 其余 `queue/add`（写 `blueprint.q>=1`）→ `station/clear_all` → 第一波 `wave/prepare_player`（传送到站位并提前建立 `pending` 档案 marker）→ state=2、准备倒计时。
+4. 准备结束：`wave/start` → state=3、波次号 +1、`wave/start_player` 激活档案（`archive/activate` 移除 `pending`）、发 8(+1) 格材料、急迫 IV。
 5. 波次中每 tick：`tick/play` 先执行 `marker_online` 停用离场/掉线档案并清空建造台、`prune` 移出重连残留玩家；再计时；无上场玩家提前 `wave/end`；`tick/check` 对 16 台执行 `if blocks <build> <ref> all`，相同则 `complete`。准备/过渡阶段由 `tick/reconcile` 每 tick 做同样的对账。
 6. `complete`：完成数 +1、记录 `blueprint.elapsed`、同步档案、音效+标题反馈、`station/load_sample`（同时清空建筑区与参考区后随机加载下一张）。
 7. 波次结束：`wave/end` → state=4；当前波次玩家 `end_player` 归档/停用档案并转为旁观；`station/clear_all` 清空 16 台建筑区与参考区；`rank/display_wave` 展示当前累计排名；`queue/prepare_batch` 按 q 先进先出取至多 16 人准备下一波。
 8. 过渡结束：`tick/transition` → 有下一波则 `wave/start`，否则 `over/over`。
-9. 最终结算：`over/over` → state=100；清场/归档/转旁观、`rank/display_over`、5 秒后 `over/tp`；`over/tp` 清理全部（含 forceload remove、档案 marker、玩家标签/计分/材料），非派对玩家 `join` 回等候大厅，派对玩家触发 `small_games/total/next_game_trigger`。
+9. 最终结算：`over/over` → state=100；清场/归档/转旁观、`rank/display_over`、5 秒后 `over/tp`；`over/tp` 清理全部（含 forceload remove、档案 marker、当前队伍玩家计分/材料），非派对玩家 `join` 回等候大厅，派对玩家触发 `small_games/total/next_game_trigger`。
+10. 跳过/全员离队：`tick.mcfunction` 在 state 2..4 检测到 `@a[team=blueprint]` 为空时立即走 `over/over`；所有结算/清理/排名/自查只作用于 `team=blueprint` 玩家，已通过派对移到 `play.total` 的玩家不会被发分、传送或清物品。
 
 ## 五、玩家标签与计分项
 
 | 类型 | 名称 | 用途 |
 |---|---|---|
-| 标签 | `blueprint.session` | 本场参与者 |
-| 标签 | `blueprint.wave` | 当前波次/下一波准备中的上场玩家 |
-| 标签 | `blueprint.queued` | 等待队列成员 |
-| 标签 | `blueprint.played` | 已正式上场（波次开始时由 `archive/activate` 打上） |
+| MC 队伍 | `team=blueprint` | 本场参与者（加入/等待/上场均在队伍中；跳过时由派对移出队伍即视为离队） |
+| 计分项 | `blueprint.slot` | 建造台槽位 0..15（玩家与 marker）；`0..15` 即当前波次/准备中的上场玩家，`-1` 为开局待分配，`reset` 为排队/非上场 |
+| 计分项 | `blueprint.q` | 等待队列顺序号；`>=1` 即队列成员，`0` 为开局待分配，`reset` 为非队列 |
 | 实体标签 | `blueprint.pending` | 档案 marker 已提前建立但尚未正式上场（不计入排名；`activate` 时移除） |
-| 标签 | `blueprint.pick` | 出队临时标记 |
-| 标签 | `blueprint.dc.found` | 掉线检测临时标记 |
-| 标签 | `blueprint.selftag` | 排名自查临时标记 |
-| 标签 | `blueprint.dbg.viewer` | 调试输出临时标记 |
+| 标签 | `blueprint.selftag` | 排名自查临时标记（调用内立即移除） |
+| 标签 | `blueprint.dbg.viewer` | 调试输出临时标记（调用内立即移除） |
 | 计分项 | `blueprint.idx` | 档案编号（玩家与 marker 对应） |
 | 计分项 | `blueprint.slot` | 建造台槽位 0..15（玩家与 marker） |
 | 计分项 | `blueprint.done` | 完成数 |
@@ -89,11 +87,11 @@
 | 计分项 | `blueprint.q` | 等待队列顺序号 |
 | 计分项 | `blueprint.active` | 档案 marker 当前是否在场（掉线检测用） |
 
-所有玩家跨 tick 标签与计分项均在 `player:cleartags` 与 `blueprint/cleanup/all` 中清理；档案 marker（`@e[tag=blueprint.archive]`）在整场清理时删除；无生物计分板项。
+不再使用跨 tick 的玩家定位/角色标签（`session`/`wave`/`queued`/`played` 已移除），参与者/波次/队列全部由 `team=blueprint` 与 `blueprint.slot`/`blueprint.q` 计分数值定位；跨 tick 玩家计分项在 `player:cleartags` 与 `blueprint/cleanup/all`（仅 `team=blueprint`）中清理；档案 marker（`@e[tag=blueprint.archive]`）在整场清理时删除；无生物计分板项。
 
-- 档案 marker 在 `wave/prepare_player` 分配到建造台时即建立（带 `blueprint.pending`，`active=1`），用于在准备/过渡/波次阶段识别离场/掉线玩家的建造台槽位；波次正式开始 `wave/start_player` 调 `archive/activate` 时登记 `blueprint.played` 并移除 `blueprint.pending`。
-- 离场/掉线自修复：每 tick（准备/过渡由 `tick/reconcile`，波次由 `tick/play`）以 `tick/marker_online` 核对 `active=1` 档案与 `@a[tag=blueprint.wave]`：对应玩家不在波次时停用档案、清空其建造台（成绩保留）；`tick/prune` 对残留 `blueprint.wave` 标签的重连玩家移出波次并转旁观。等待队列按 `blueprint.q` 连续号出队，缺失/离场/掉线的队列成员在 `queue/pop` 中直接跳过，不占名额也不阻塞后续波次。
-- 玩家中途返回大厅时，`player:cleartags` 会清理本模块的玩家标签与计分项；不调用任何游戏流程函数。
+- 档案 marker 在 `wave/prepare_player` 分配到建造台时即建立（带 `blueprint.pending`，`active=1`），用于在准备/过渡/波次阶段识别离场/掉线玩家的建造台槽位；波次正式开始 `wave/start_player` 调 `archive/activate` 时移除 `blueprint.pending`。
+- 离场/掉线自修复：每 tick（准备/过渡由 `tick/reconcile`，波次由 `tick/play`）以 `tick/marker_online` 核对 `active=1` 档案与 `@a[team=blueprint,scores={blueprint.slot=0..15}]`：对应玩家不在波次时停用档案、清空其建造台（成绩保留）；`tick/prune` 对残留槽位但档案已停用的重连玩家移出波次并转旁观。等待队列按 `blueprint.q` 连续号出队，缺失/离场/掉线的队列成员在 `queue/pop` 中直接跳过，不占名额也不阻塞后续波次。
+- 玩家中途返回大厅时，`player:cleartags` 会清理本模块的玩家计分项；不调用任何游戏流程函数。
 
 ## 六、配置键（共享计分板 `board`，`blueprint/setup` 只补默认值）
 
@@ -105,7 +103,7 @@
 | `blueprint.cfg.over_ticks` | `100` | 预留结算展示时长配置（实际调度 5s） |
 | `blueprint.cfg.max_players` | `16` | 单场同时上场人数上限（对应 16 台） |
 
-运行时键：`blueprint.state`（`state` 计分板）、`blueprint.wave`、`blueprint.phase`、`blueprint.time`、`blueprint.elapsed`、`blueprint.alloc`、`blueprint.qhead`、`blueprint.qtail`、`blueprint.assign.slot`、`blueprint.pcount` 等，整场清理时由 `blueprint/reset_board` 归零（保留 `limit`、`cfg.*` 与样板清单）。
+运行时键：`blueprint.state`（`state` 计分板）、`blueprint.wave`、`blueprint.phase`、`blueprint.time`、`blueprint.elapsed`、`blueprint.alloc`、`blueprint.qhead`、`blueprint.qtail`、`blueprint.assign.slot`、`blueprint.pcount`、`blueprint.find.ok`、`blueprint.queue.ok` 等，整场清理时由 `blueprint/reset_board` 归零（保留 `limit`、`cfg.*` 与样板清单）。
 
 ## 七、队伍与清理
 
@@ -115,7 +113,7 @@
   ```
 - 队伍属性：`friendlyFire false`、`collisionRule never`、颜色 `aqua`、前缀 `[G] 蓝图筑造 | `。
 - `player:cleartags` 仅清理本模块的玩家标签与计分项（fallback）：不调用游戏流程函数，也不清理 `blueprint_block` 物品（返回大厅时由大厅 `clear` 兜底）；离场/掉线后的档案停用、建造台清空与队列排除由游戏自身 tick 逻辑完成。
-- 整场清理 `cleanup/all`：删除档案 marker、清理掉落物与材料、重置所有玩家标签/计分项、重置共享板运行时值。
+- 整场清理 `cleanup/all`：删除档案 marker、清理掉落物与材料、仅重置 `team=blueprint` 玩家的标签/计分项与材料（不触碰已离队/被跳过的玩家）、重置共享板运行时值。
 
 ## 八、调试入口
 

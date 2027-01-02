@@ -3,8 +3,9 @@
 ##
 scoreboard players set finder.state state 1
 team modify finder friendlyFire true
-tag @a[team=finder,gamemode=adventure] add finder.play
-execute as @a[tag=finder.play] run function player:clear_effect_and_item
+# 用 finder.score 计分项是否存在标识本场参与者（join/cleanup 会清除等待旁观者的该项）
+scoreboard players set @a[team=finder,gamemode=adventure] finder.score 0
+execute as @a[team=finder,gamemode=adventure] run function player:clear_effect_and_item
 execute in minecraft:overworld run tp @a[team=finder,gamemode=!creative] 120 -44 545 180 0
 execute in minecraft:overworld run gamemode spectator @a[team=finder]
 title @a[team=finder] title {"bold":true,"color":"yellow","text":"采蜜大作战"}

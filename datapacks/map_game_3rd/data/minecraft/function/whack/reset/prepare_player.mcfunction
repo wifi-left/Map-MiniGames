@@ -1,7 +1,6 @@
 ##
-## 打地鼠：初始化一名本场玩家（保留 play 标签、计分清零并回到旁观位置）
+## 打地鼠：初始化一名本场玩家（保留 whack.cd 参与者标记、计分清零并回到旁观位置）
 ##
-tag @s add whack.play
 tag @s remove whack.clicker
 tag @s remove whack.win
 tag @s remove whack.tobecalc

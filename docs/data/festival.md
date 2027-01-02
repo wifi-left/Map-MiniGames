@@ -48,8 +48,8 @@
 - 保护：`second` 每秒 `effect give @a[team=festival] minecraft:resistance 2 25 true`；`force_damage` 自带 `bypasses_armor/bypasses_cooldown/bypasses_resistance`，仍能扣血。
 - 命中检测：`advancement/festival/firework_hit.json`（`entity_hurt_player`）：
   - `damage.type.tags`：`id:"minecraft:fireworks", expected:true`；
-  - `damage.source_entity`：`entity_type:"player"`、`entity_tags.any_of=["festival.play"]`、`distance.absolute.min=0.01`（排除自伤）；
-  - `player.predicate.entity_tags.any_of=["festival.play"]`；
+  - `damage.source_entity`：`entity_type:"player"`、`team:"festival"`、`distance.absolute.min=0.01`（排除自伤）；
+  - `player.predicate.team:"festival"`；
   - `rewards.function:"festival/adv/firework_hit"`（先 `advancement revoke @s only festival/firework_hit` 再调 `firework/hit`）。
 - 装备：红色皮胸甲 `leather_chestplate[dyed_color=16711680,enchantments={binding_curse:1},attribute_modifiers=[{type:"attack_damage",amount:-1,operation:"add_multiplied_base",id:"festival_no_attack"}],custom_data={festival:1,festival_armor:1}]`（绑定诅咒 + 攻击伤害 -100%，放 `armor.chest`）；主手弩 `crossbow[unbreakable={},enchantments={quick_charge:2},custom_data={festival:1}]`；副手烟花火箭 `firework_rocket[fireworks={flight_duration:1,explosions:[{shape:"small_ball",colors:[I;16711680],has_trail:0b,has_twinkle:0b}]},custom_data={festival:1}]`（必须副手，否则无法装填）。每 tick 对存活玩家用 `armor.chest` 检测胸甲、用 `execute unless items entity @s minecraft:player_inventory crossbow[custom_data~{festival:1}]` 检测弩并 `give` 补发、用 `weapon.offhand` 检测副手烟花并 `item replace ... weapon.offhand` 补发。
 - 友伤：元旦开局 `firework/start` 执行 `team modify festival friendlyFire true`；结算 `over/over`、清理/重开/返回大厅恢复 `friendlyFire false`（春节与等待区保持 `false`）。
@@ -63,7 +63,7 @@
 | 等待大厅 | `27 32 -375` yaw -90 |
 | 旁观位置 / 加载等待位置 | `27 28 -375` yaw 0 pitch 90 |
 | 场地 | `x 1..53`、`y 6..30`、`z -401..-349` |
-| 开局散布 | `spreadplayers 27 -375 0 20 under 15 false @a[tag=festival.play,gamemode=adventure]` |
+| 开局散布 | `spreadplayers 27 -375 0 20 under 15 false @a[team=festival,gamemode=adventure]` |
 | forceload | `1 -401 53 -349` |
 | 区块 loaded 检测 | `27 15 -375` |
 | 清理包围盒 | `x=1,y=6,z=-401,dx=52,dy=24,dz=52` |
@@ -87,7 +87,7 @@
 - `map_main/seconds/3.mcfunction`：`execute if score festival.state state matches 1.. in overworld run function minecraft:festival/second`。
 - `lobby/quickplay/quickplay_lists.mcfunction`：`category:"main"` 新增「节日游戏」入口，`join:"function festival/join"`。
 - `small_games/total/games/all_total_games.mcfunction`：新增两个条目（id 72 春节·红包雨、id 73 元旦·烟花大战），`prefix:"[节日游戏]"`、`state_var:"festival.state state"`，`start_func` 先设置 `festival.mode board` 0/1，再 `festival/join`、`festival/trystart`。
-- `utils/data/player/function/cleartags.mcfunction`：登记 `festival.play` / `festival.win` / `festival.tobecalc` 标签与 `advancement revoke @s only festival/firework_hit`（`number` 已有全局 reset）。
+- `utils/data/player/function/cleartags.mcfunction`：登记 `festival.win` / `festival.tobecalc`（及旧存档残留 `festival.play`）标签与 `advancement revoke @s only festival/firework_hit`（`number` 已有全局 reset）。
 - 自检：`python debug/scripts/festival_check.py .`。
 
 

@@ -19,7 +19,7 @@ scoreboard players operation workshop.group.rem board %= workshop.group.k board
 # 2. 逐组装箱：每个玩家的 workshop.q 暂存组号 0..K-1
 tag @a remove workshop.gpool
 tag @a remove workshop.gcur
-tag @a[tag=workshop.session] add workshop.gpool
+tag @a[team=workshop,gamemode=adventure] add workshop.gpool
 scoreboard players set workshop.group.g board 0
 function workshop/group/form_loop
 tag @a remove workshop.gpool

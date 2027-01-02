@@ -6,5 +6,5 @@
 function minecraft:finder/collect/nodes/step_all
 
 # 玩家 HUD
-execute as @a[tag=finder.play,tag=!finder.dead,gamemode=adventure] run function minecraft:finder/collect/hud
-execute as @a[tag=finder.play,tag=finder.dead] run title @s actionbar [{"text":"你已倒下，","color":"red"},{"text":"即将在起点满血复活","color":"yellow"}]
+execute as @a[team=finder,scores={finder.score=-2147483648..},tag=!finder.dead,gamemode=adventure] run function minecraft:finder/collect/hud
+execute as @a[team=finder,scores={finder.score=-2147483648..},tag=finder.dead] run title @s actionbar [{"text":"你已倒下，","color":"red"},{"text":"即将在起点满血复活","color":"yellow"}]

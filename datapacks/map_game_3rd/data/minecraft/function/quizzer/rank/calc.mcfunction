@@ -8,5 +8,5 @@ tellraw @a[team=quizzer] ["\n§6§l════ 最终排名（前 5 名） ═�
 scoreboard players set quizzer.rank.pos board 1
 function minecraft:quizzer/rank/show
 tellraw @a[team=quizzer] ["§7（仅展示前 5 名；你的名次与总分见下方）"]
-execute as @a[tag=quizzer.play] run function minecraft:quizzer/state/read_rank_self
-execute as @a[tag=quizzer.play] run function minecraft:quizzer/rank/self_msg
+execute as @a[team=quizzer,scores={quizzer.idx=0..}] run function minecraft:quizzer/state/read_rank_self
+execute as @a[team=quizzer,scores={quizzer.idx=0..}] run function minecraft:quizzer/rank/self_msg

@@ -5,7 +5,7 @@ execute unless score workshop.state state matches 3 run return 0
 scoreboard players set workshop.state state 4
 
 # 当前波次玩家归档、停用档案并转为旁观
-execute as @a[tag=workshop.wave] run function workshop/wave/end_player
+execute as @a[team=workshop,scores={workshop.slot=0..15}] run function workshop/wave/end_player
 
 # 清空全部 16 间工坊的工作站/篝火/自用箱/掉落物并补满资源
 function workshop/station/reset_all

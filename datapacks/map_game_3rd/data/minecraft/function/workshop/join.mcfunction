@@ -3,7 +3,7 @@
 ## 入口：/function workshop/join（或快捷开始「休闲类游戏」/小游戏派对）
 ##
 # 本场对局中的参与者再次执行 join 时不打断本场状态
-execute if score workshop.state state matches 1..99 if entity @s[tag=workshop.session] run return run tellraw @s ["§c工坊大师对局正在进行中，你已在本场对局中。"]
+execute if score workshop.state state matches 1..99 if entity @s[team=workshop] run return run tellraw @s ["§c工坊大师对局正在进行中，你已在本场对局中。"]
 execute if score workshop.state state matches 100 run return run tellraw @s ["§c上一场正在结算，请稍候再加入。"]
 
 team join workshop @s
@@ -23,13 +23,8 @@ recipe take @s *
 function player:full_health
 
 # 清理本游戏残留标签与计分项
-tag @s remove workshop.session
-tag @s remove workshop.wave
-tag @s remove workshop.queued
-tag @s remove workshop.played
 tag @s remove workshop.pick
 tag @s remove workshop.clicker
-function workshop/group/clear_gtags
 tag @s remove workshop.selftag
 scoreboard players reset @s workshop.idx
 scoreboard players reset @s workshop.slot

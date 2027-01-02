@@ -2,5 +2,5 @@
 scoreboard players operation bowl.sort.apid temp = @s bowl.pid
 scoreboard players operation bowl.sort.adist temp = @s bowl.dist
 scoreboard players set bowl.sort.arank temp 1
-execute as @a[tag=bowl.inplay] run function minecraft:ballgame/bowls/sort/better
-execute as @a[tag=bowl.inplay] if score @s bowl.pid = bowl.sort.apid temp run scoreboard players operation @s bowl.order = bowl.sort.arank temp
+execute as @a[team=ballgame,scores={bowl.order=1..}] run function minecraft:ballgame/bowls/sort/better
+execute as @a[team=ballgame,scores={bowl.order=1..}] if score @s bowl.pid = bowl.sort.apid temp run scoreboard players operation @s bowl.order = bowl.sort.arank temp

@@ -2,11 +2,11 @@
 ## 打地鼠：准备结束，正式开始（恢复冒险模式、回到起点、启动生成节奏）
 ##
 execute unless score whack.state state matches 2 run return 0
-execute unless entity @a[tag=whack.play] run return run function minecraft:whack/over/over
+execute unless entity @a[team=whack,scores={whack.cd=0..}] run return run function minecraft:whack/over/over
 
-gamemode adventure @a[tag=whack.play]
-execute in minecraft:overworld run tp @a[tag=whack.play] -452 -61 191 0 0
-execute as @a[tag=whack.play] run function player:full_health
+gamemode adventure @a[team=whack,scores={whack.cd=0..}]
+execute in minecraft:overworld run tp @a[team=whack,scores={whack.cd=0..}] -452 -61 191 0 0
+execute as @a[team=whack,scores={whack.cd=0..}] run function player:full_health
 
 # 初始化对局数据
 scoreboard players operation whack.time board = whack.limit board
@@ -24,4 +24,4 @@ function minecraft:whack/slot/clear_all
 scoreboard players set whack.state state 3
 title @a[team=whack] title {"bold":true,"color":"aqua","text":"打地鼠"}
 title @a[team=whack] subtitle {"text":"开始！","color":"green"}
-execute as @a[tag=whack.play] at @s run playsound entity.player.levelup player @s ~ ~ ~ 1 1.2
+execute as @a[team=whack,scores={whack.cd=0..}] at @s run playsound entity.player.levelup player @s ~ ~ ~ 1 1.2

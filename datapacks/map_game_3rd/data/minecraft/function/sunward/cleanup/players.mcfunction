@@ -6,7 +6,6 @@ clear @s
 effect clear @s
 experience set @s 0 levels
 experience set @s 0 points
-tag @s remove sunward.play
 tag @s remove sunward.red
 tag @s remove sunward.blue
 tag @s remove sunward.def

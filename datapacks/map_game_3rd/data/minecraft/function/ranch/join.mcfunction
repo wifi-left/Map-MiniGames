@@ -7,7 +7,10 @@ execute store result score tmp.team.canjoin board run function minecraft:team/ap
 execute if score tmp.team.canjoin board matches 0 run return 0
 
 # 本场对局中的参与者再次执行 join 时不打断本场状态
-execute if score ranch.state state matches 1..99 if entity @s[tag=ranch.play] run return run tellraw @s ["§c兽圈争霸对局正在进行中，你已在本场对局中。"]
+# 准备阶段参与者仍在 ranch 队伍（冒险模式），分队后为 ranch.red / ranch.blue 队伍成员
+execute if score ranch.state state matches 1 if entity @s[team=ranch,gamemode=adventure] run return run tellraw @s ["§c兽圈争霸对局正在进行中，你已在本场对局中。"]
+execute if score ranch.state state matches 2..99 if entity @s[team=ranch.red] run return run tellraw @s ["§c兽圈争霸对局正在进行中，你已在本场对局中。"]
+execute if score ranch.state state matches 2..99 if entity @s[team=ranch.blue] run return run tellraw @s ["§c兽圈争霸对局正在进行中，你已在本场对局中。"]
 
 team join ranch @s
 # 阶段一允许玩家互相击退（抗性 25 保证不掉血）；其余状态保持关闭互伤
@@ -27,7 +30,6 @@ function player:full_health
 
 # 清理本游戏残留标签、计分项与武器
 clear @s *[custom_data~{ranch_weapon:1}]
-tag @s remove ranch.play
 tag @s remove ranch.dead
 tag @s remove ranch.protect
 scoreboard players reset @s ranch.t

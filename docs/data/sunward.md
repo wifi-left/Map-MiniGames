@@ -152,9 +152,9 @@
 | `sunward.def.acc board` | 防守方伤害转化阳光累计余数（每 5 伤害 +1 阳光，每轮清零） |
 | `sunward.zcount board` | 当前僵尸/Boss 数量 |
 
-- HUD（`game/hud`）：BossBar `minecraft:sunward` 每秒设置 max/value/players，标题显示“第 x/2 轮 · ⏱剩余秒 · 核心 hp/max · ☀防守 sun · ☠进攻 corrupt”；`style` 为 `notched_10`；颜色按 `hp×10` 与 `max×3 / max×6` 比较变为红/黄/绿。`over/over`、`over/tp`、`cleanup/players` 使用 `bossbar set minecraft:sunward players` 清空显示玩家；`sunward/tick` 每 tick（准备/战斗阶段）与 `game/hud` 每秒用 `@a[tag=sunward.play]` 刷新当前可见参与者列表，中途离场/掉线玩家会自动移出，避免结束后或离场后残留。
+- HUD（`game/hud`）：BossBar `minecraft:sunward` 每秒设置 max/value/players，标题显示“第 x/2 轮 · ⏱剩余秒 · 核心 hp/max · ☀防守 sun · ☠进攻 corrupt”；`style` 为 `notched_10`；颜色按 `hp×10` 与 `max×3 / max×6` 比较变为红/黄/绿。`over/over`、`over/tp`、`cleanup/players` 使用 `bossbar set minecraft:sunward players` 清空显示玩家；`sunward/tick` 每 tick（准备/战斗阶段）与 `game/hud` 每秒用 `@a[team=sunward,gamemode=adventure]` 刷新当前可见参与者列表，中途离场/掉线玩家会自动移出，避免结束后或离场后残留。
 
-- 提前结束（`game/check_teams`，`tick` 在准备/战斗阶段每 tick 调用）：任一队无 `@a[tag=sunward.play,tag=sunward.red]` 或 `@a[tag=sunward.play,tag=sunward.blue]` 即调用 `over/over`；`over/over` 判定仅剩红队→`winner=1`、仅剩蓝队→`winner=2`，双方都在/都无人时按常规 `game/decide_winner`。仍走 `over/over` 完整流程（派对 `win_score` 得分、`over/tp` 5 秒后 `next_game_trigger` 返回/进入下一局、清理与重入），保持小游戏派对兼容。
+- 提前结束（`game/check_teams`，`tick` 在准备/战斗阶段每 tick 调用）：任一队无 `@a[team=sunward,tag=sunward.red]` 或 `@a[team=sunward,tag=sunward.blue]` 即调用 `over/over`；`over/over` 判定仅剩红队→`winner=1`、仅剩蓝队→`winner=2`，双方都在/都无人时按常规 `game/decide_winner`。仍走 `over/over` 完整流程（派对 `win_score` 得分、`over/tp` 5 秒后 `next_game_trigger` 返回/进入下一局、清理与重入），保持小游戏派对兼容。
 - 掉落物清理：`second_playing` 与 `cleanup/world` 仅清理场地盒 `x=-677,y=-49,z=31,dx=58,dy=30,dz=110`、等候大厅 `x=-646,y=-42,z=14,distance=..12`、以及参与者 `distance=..8` 内的 `type=item`，不做全局 `kill @e[type=item]`。
 - 结算判定 `game/decide_winner`：① `r1.defhp` vs `r2.defhp`（高者胜）→ ② 双方均破核（`r1.defhp` 与 `r2.defhp` 均为 0）直接比 `r2.break` vs `r1.break`（更短者胜，用时相同直接平局）→ ③ 双方都未破核且血量相同时比 `r2.dmg` vs `r1.dmg`（高者胜）→ ④ 其余平局。函数写入 `sunward.reason`（1=剩余血量更高 2=均破核用时更短 3=未破核同血量比伤害 0=平局），提前结束由 `over/over` 写 `4`（对方全员离场），结算播报按 `winner`+`reason` 显示具体胜因文案。
 - 派对积分（`over/over`）：红胜→红队成员 `win_score {score:2}`；蓝胜→蓝队成员 `{score:2}`；平局→双方成员各 `{score:1}`（`win_score` 仅对带 `play.total` 的派对玩家生效）。文档规则与代码一致。
@@ -163,7 +163,7 @@
 
 ## 队伍与实体标签
 
-- 单一 MC 队伍 `sunward`（`dev/temp/sunward_team.mcfunction` 创建）；玩家阵营标签：`sunward.red`、`sunward.blue`；每轮身份标签：`sunward.def`、`sunward.atk`；参与者：`sunward.play`。
+- 单一 MC 队伍 `sunward`（`dev/temp/sunward_team.mcfunction` 创建）；玩家阵营标签：`sunward.red`、`sunward.blue`；每轮身份标签：`sunward.def`、`sunward.atk`；参与者：`sunward` 队伍中的玩家（`@a[team=sunward]`；僵尸也在 `sunward` 队伍中，但 `@a` 只选择玩家，不构成干扰）。
 - 临时玩家标签：`sunward.clicker`（每次交互解析后清理；`cleartags` 兜底清理）。
 - 僵尸：`sunward.zombie`；路线 2 分支：`sunward.br.e` / `sunward.br.w`；临时选择：`sunward.z.hit`、`sunward.z.tgt`。
 - 塔位/装置/展示/核心：`sunward.site`、`sunward.device`、`sunward.device.disp`、`sunward.device.txt`、`sunward.core`、`sunward.core.disp`、`sunward.core.txt`、`sunward.zone`；临时：`sunward.dev.sel`、`sunward.damaged`。

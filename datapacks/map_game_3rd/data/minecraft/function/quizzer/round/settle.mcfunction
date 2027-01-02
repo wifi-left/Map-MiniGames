@@ -9,9 +9,9 @@ function minecraft:quizzer/item/clear_all
 
 # 统计本题已作答人数
 scoreboard players set quizzer.resp.done board 0
-execute as @a[tag=quizzer.play,tag=quizzer.answered] run scoreboard players add quizzer.resp.done board 1
+execute as @a[team=quizzer,scores={quizzer.idx=0..},tag=quizzer.answered] run scoreboard players add quizzer.resp.done board 1
 scoreboard players set quizzer.resp.active board 0
-execute as @a[tag=quizzer.play] run scoreboard players add quizzer.resp.active board 1
+execute as @a[team=quizzer,scores={quizzer.idx=0..}] run scoreboard players add quizzer.resp.active board 1
 
 # 展示区高亮正确答案并显示简短解析
 function minecraft:quizzer/display/reveal
@@ -21,5 +21,5 @@ tellraw @a[team=quizzer] [{"text":"\n§6§l════ 第 ","color":"gold"},{"
 
 title @a[team=quizzer] title {text:"正确答案公布",color:"green"}
 title @a[team=quizzer] subtitle {text:"请看展示区与聊天栏",color:"yellow"}
-execute as @a[tag=quizzer.play] run function minecraft:quizzer/round/reveal_player
+execute as @a[team=quizzer,scores={quizzer.idx=0..}] run function minecraft:quizzer/round/reveal_player
 playsound minecraft:block.note_block.bell player @a[team=quizzer] -451.5 -59.5 433.5 1 1 1

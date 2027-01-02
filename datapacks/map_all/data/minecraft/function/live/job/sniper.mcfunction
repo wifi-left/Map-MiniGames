@@ -1,0 +1,11 @@
+## 职业战争：神枪手（30 杀）
+## 皮甲 + 狙击枪（完整枪械引擎）+ 20 发狙击弹 + 木棒（3 伤）
+clear @s
+effect clear @s
+item replace entity @s armor.chest with minecraft:leather_chestplate[dyed_color=2832939,tooltip_display={hidden_components:[unbreakable,enchantments]},unbreakable={},enchantments={"minecraft:protection":1s}]
+item replace entity @s armor.head with minecraft:leather_helmet[dyed_color=3821370,tooltip_display={hidden_components:[unbreakable,enchantments]},unbreakable={},enchantments={"minecraft:protection":1s}]
+item replace entity @s armor.feet with minecraft:leather_boots[dyed_color=2832939,unbreakable={}]
+item replace entity @s armor.legs with minecraft:leather_leggings[dyed_color=3821370,unbreakable={}]
+item replace entity @s container.0 with minecraft:diamond_hoe[!minecraft:attribute_modifiers,minecraft:consumable={sound:"minecraft:item.brush.brushing.gravel",has_consume_particles:false,animation:"spear",consume_seconds:0.1,on_consume_effects:[]},minecraft:custom_data={gun_data:{status:"ok",is_gun:1b,cooldown:20,cooldown_shoot:0.1,bullet_type:2,max_stack_size:5,damage:10,speed:320,distance:64,fire_mode:"semi",fire_rate:6,profile:"line",block_tag:"#minecraft:gunblock",ignore_walls:0b,basic_damage:1b,hit_effect:"none",hit_hook:"",damage_type:"minecraft:player_gun",projectile_type:"fireball",scatter_count:1,scatter_angle:0,aoe_radius:4,target_filter:"job_pvp",filter_id:4,team_id:0}},!minecraft:damage,!minecraft:max_damage,minecraft:max_stack_size=5,minecraft:unbreakable={},minecraft:use_cooldown={seconds:4,cooldown_group:"gun:2"},minecraft:item_name="§6§l狙击枪",minecraft:lore=["§7远程高伤害，单发狙击","§b弹夹：§e5 发  §b换弹：§e1s"],minecraft:custom_model_data={floats:[1f]}] 5
+item replace entity @s container.1 with minecraft:stick[tooltip_display={hidden_components:[unbreakable,attribute_modifiers]},unbreakable={},custom_name="§e木棒",lore=["§f3§c♥"],attribute_modifiers=[{type:"attack_damage",slot:"mainhand",id:"uuid_sniper_stick_dmg",amount:3d,operation:"add_value"},{type:"attack_speed",slot:"mainhand",id:"uuid_sniper_stick_spd",amount:-3.3d,operation:"add_value"}]] 1
+item replace entity @s container.2 with minecraft:stone_button[custom_data={gun_data:{is_bullet:1b,type:2}},max_stack_size=99,item_name="§6狙击枪子弹",lore=["§7狙击枪弹药"]] 20

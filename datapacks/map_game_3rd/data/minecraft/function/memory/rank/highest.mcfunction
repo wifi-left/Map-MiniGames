@@ -3,6 +3,6 @@
 ## 参考 fishing/calc/highest：同分并列者都会获得 memory.win
 ##
 scoreboard players set memory.rank.max board 0
-execute as @a[tag=memory.tobecalc] run function minecraft:memory/rank/calc_max
-tag @a remove memory.win
-execute as @a[tag=memory.tobecalc] run function minecraft:memory/rank/is_me
+execute as @a[team=memory,tag=memory.tobecalc] run function minecraft:memory/rank/calc_max
+tag @a[team=memory] remove memory.win
+execute as @a[team=memory,tag=memory.tobecalc] run function minecraft:memory/rank/is_me

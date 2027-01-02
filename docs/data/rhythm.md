@@ -103,7 +103,7 @@
 - 音符方块配置存于 `storage rhythm:config notes`（8 条，下标 0..7 对应编号 1..8，字段 `id/x/y/z/note/pitch/sound/color`，其中 `y=-58` 为音符盒上方一格）。
 - 预制旋律池存于 `storage rhythm:config melodies`（共 65 条；数组，每条 `{name:"曲名",notes:[8 个 1..8 整数]}`），由 `rhythm/setup` 每次重载重建，可直接增删条目；每轮 50% 概率随机选一条，8 音模板按当前长度循环补齐（如长度 10 时为前 8 音 + 前 2 音）。
 - 当前对局数据存于 `storage rhythm:state`（`seq` 当前序列、`players` 玩家档案数组）；临时数据存于 `storage rhythm:temp`，由 `rhythm/clean_temp` 清理。
-- 玩家标签：`rhythm.play`（本场参与者）、`rhythm.alive`（存活答题中）、`rhythm.out`（已淘汰）、`rhythm.finished`（已通关 10 音）、`rhythm.passed`（本轮已通过）、`rhythm.failed`（本轮新淘汰，仅用于本轮结果播报，每轮开始清理）、`rhythm.ordered`/`rhythm.ranked`/`rhythm.rank.new`（初始化与排名临时标签）。
+- 参与者定位：以 `team=rhythm` 且 `scores={rhythm.idx=0..}`（state 2 起由档案下标标记）判定本场参与者，不再使用 `rhythm.play` 标签；玩家标签：`rhythm.alive`（存活答题中）、`rhythm.out`（已淘汰）、`rhythm.finished`（已通关 10 音）、`rhythm.passed`（本轮已通过）、`rhythm.failed`（本轮新淘汰，仅用于本轮结果播报，每轮开始清理）、`rhythm.ordered`/`rhythm.ranked`/`rhythm.rank.new`（初始化与排名临时标签）。
 - 玩家计分项：`rhythm.reached`（到达轮次）、`rhythm.progress`（本轮正确输入数）、`rhythm.expect`（当前待输入音符 1..8）、`rhythm.finish`（通关用时 tick）、`rhythm.rank`（最终名次）、`rhythm.idx`（档案下标）。
 
 ## 七、最终命令表
@@ -113,7 +113,7 @@
 | `/function rhythm/join` | 加入《节奏回响》等候区（也用于快捷开始/派对入口；本命令等价 `minecraft:rhythm/join`） |
 | `/function rhythm/trystart` | 开始告示牌点击命令：至少 1 名冒险模式玩家 + 管理员可开始校验，通过后调用 `rhythm/start` |
 | `/function dev/temp/rhythm_team` | **首次使用前由管理员执行一次**：创建并配置预建 MC 队伍 `rhythm`（`friendlyFire false`、`collisionRule never`、`color gold`、前缀 `[G] 节奏回响` 加竖线分隔符）；游戏函数不会 `team add/remove` |
-| `/function rhythm/start` | 内部开局初始化（登记 `rhythm.play`、清理并进入 5 秒准备倒计时） |
+| `/function rhythm/start` | 内部开局初始化（参与者保持冒险模式等待加载，`resetover` 按队伍+冒险模式识别并分配 `rhythm.idx`、清理并进入 5 秒准备倒计时） |
 | `/function rhythm/tick` | 每 tick 逻辑（由 `map_main/main.mcfunction` 在 `rhythm.state` 为 `1..` 时调用） |
 | `/function rhythm/second` | 每秒逻辑/HUD（由 `map_main/second.mcfunction` 在 `rhythm.state` 为 `1..` 时调用） |
 | `/function rhythm/reset` / `rhythm/resetover` / `rhythm/abort` | 开局清理、放置玩家/建档、人数不足取消 |
@@ -145,7 +145,7 @@
 - **每轮**：`rhythm/round/start` 清除 `rhythm.passed`、重置存活玩家 `progress/expect` 并补发 8 件音符物品；状态 2..6 每 tick 由 `rhythm/input/process` 执行 `input/detect`（缺失音符识别）→ `item/kill_drops`（清理音符掉落与场地掉落物）→ `item/ensure`（精确补发快捷栏 0..7 物品）。淘汰/通关立即清空该玩家音符物品并转旁观；本轮结果展示后保留存活玩家与物品进入下一轮。
 - **整场结算**：`rhythm/over/over` 清除 `rhythm.alive/passed` 等临时标签、清理掉落物与全队音符物品并调用 `rhythm/item/clear_all` 清理全部玩家的 8 种 `rhythm_note` 物品、同步在线参与者档案、计算竞争排名并展示前 5 名（并列一并展示）与个人成绩；5 秒后 `rhythm/over/tp` 再次调用 `rhythm/item/clear_all`，触发派对下一局（如有 `play.total`）、其余成员 `rhythm/join` 回等候厅，并移除全部 `rhythm.*` 玩家标签、重置全部玩家 `rhythm.*` 计分项，清空 `storage rhythm:state players/seq` 与 `storage rhythm:temp`，调用 `rhythm/reset_board` 重置共享板值（保留 `rhythm.cfg.*` 配置）。
 - **玩家离场/掉线（不监听退出）**：`player:cleartags` 不包含任何 rhythm 逻辑，也不保留离场监听入口；玩家中途离场/掉线时不做额外清理。其档案在每轮开始、淘汰与通关时已同步 `reached/finished/time`，仍参与最终排名；整场结束时由 `rhythm/over/over` 与 `rhythm/over/tp` 统一自动清理全部在线玩家的 rhythm 标签、计分项、音符物品与掉落物，以及档案、序列与临时数据。
-- **仅监听存活**：对局中 `rhythm/tick` 只监听存活玩家（`team=rhythm` 且 `tag=rhythm.alive`）；有存活继续游戏，无存活（全员淘汰/离场/掉线）立即结束整场进入结算；不再监听 `rhythm.play` 参与者标签。
+- **仅监听存活**：对局中 `rhythm/tick` 只监听存活玩家（`team=rhythm` 且 `tag=rhythm.alive`）；有存活继续游戏，无存活（全员淘汰/离场/掉线/被移出队伍）立即结束整场进入结算；不再监听 `rhythm.play` 参与者标签。
 - **重载**：`rhythm/setup` 只补配置默认值，不 `remove`/重建计分项；`map_main/setup` 只 `scoreboard objectives add` 不 `remove rhythm.*`，保留进行中对局数据。
 - **队伍**：预建队伍 `rhythm` 只由管理员执行 `dev/temp/rhythm_team` 手动创建/配置；所有 rhythm 游戏函数与 `setup` 均不执行 `team add`/`team remove`，只 `team join rhythm` 与 `team modify rhythm ...` 属性。
 

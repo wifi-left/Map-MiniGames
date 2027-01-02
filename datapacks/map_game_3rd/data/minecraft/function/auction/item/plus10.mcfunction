@@ -13,7 +13,7 @@ execute if score @s auction.gold < auction.need board run return run function mi
 function minecraft:auction/item/consume
 scoreboard players add auction.price board 10
 scoreboard players set auction.time board 10
-tag @a[tag=auction.high] remove auction.high
+tag @a[team=auction,tag=auction.high] remove auction.high
 tag @s add auction.high
 tellraw @a[team=auction] [{"selector":"@s","color":"yellow"}," §6加价 +10，当前价 §e",{"score":{"name":"auction.price","objective":"board"},"color":"gold"}," §6金币！"]
 execute in minecraft:overworld run playsound minecraft:ui.button.click player @a[team=auction] -452 -59 389 1 1.2 1

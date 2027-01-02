@@ -7,8 +7,9 @@ scoreboard players set wait.player tick 0
 execute as @a[team=sweeper,gamemode=adventure] run scoreboard players add wait.player tick 1
 
 # 对局进行中：参与者提示对局进行中并返回；非参与者走加入流程（team join + 旁观）
-execute if score sweeper.state state matches 1..99 if entity @s[tag=sweeper.play] run return run tellraw @s ["\u00a7c方块扫雷对局正在进行中，你已在本场对局中。"]
-execute if score sweeper.state state matches 1..99 unless entity @s[tag=sweeper.play] run return run function minecraft:sweeper/join
+execute if score sweeper.state state matches 1..99 if entity @s[team=sweeper,scores={sweeper.idx=0..}] run return run tellraw @s ["\u00a7c方块扫雷对局正在进行中，你已在本场对局中。"]
+execute if score sweeper.state state matches 1 if entity @s[team=sweeper,gamemode=adventure] run return run tellraw @s ["\u00a7c方块扫雷对局正在进行中，你已在本场对局中。"]
+execute if score sweeper.state state matches 1..99 unless entity @s[team=sweeper,scores={sweeper.idx=0..}] unless entity @s[team=sweeper,gamemode=adventure] run return run function minecraft:sweeper/join
 execute if score sweeper.state state matches 100 run return run tellraw @s ["\u00a7c上一场正在结算，请稍候再开始。"]
 
 ## 检测是否禁止启动

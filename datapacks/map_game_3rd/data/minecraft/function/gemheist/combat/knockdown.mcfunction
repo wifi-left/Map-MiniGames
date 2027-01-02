@@ -7,7 +7,10 @@ execute if entity @s[tag=gemheist.carry.stolen] run function minecraft:gemheist/
 execute if entity @s[tag=gemheist.carry] run function minecraft:gemheist/gem/drop_token
 
 ## 击杀提示（击杀者与全场）
-execute if entity @a[tag=gemheist.hit.atk,distance=..4.5,sort=nearest,limit=1] run tellraw @a[tag=gemheist.play] ["§c",{"selector":"@a[tag=gemheist.hit.atk,distance=..4.5,sort=nearest,limit=1]"}," §c击倒了 ",{"selector":"@s"},"§c！"]
+execute if entity @a[tag=gemheist.hit.atk,distance=..4.5,sort=nearest,limit=1] run tellraw @a[team=gemheist.red] ["§c",{"selector":"@a[tag=gemheist.hit.atk,distance=..4.5,sort=nearest,limit=1]"}," §c击倒了 ",{"selector":"@s"},"§c！"]
+execute if entity @a[tag=gemheist.hit.atk,distance=..4.5,sort=nearest,limit=1] run tellraw @a[team=gemheist.blue] ["§c",{"selector":"@a[tag=gemheist.hit.atk,distance=..4.5,sort=nearest,limit=1]"}," §c击倒了 ",{"selector":"@s"},"§c！"]
+execute if entity @a[tag=gemheist.hit.atk,distance=..4.5,sort=nearest,limit=1] run tellraw @a[team=gemheist.yellow] ["§c",{"selector":"@a[tag=gemheist.hit.atk,distance=..4.5,sort=nearest,limit=1]"}," §c击倒了 ",{"selector":"@s"},"§c！"]
+execute if entity @a[tag=gemheist.hit.atk,distance=..4.5,sort=nearest,limit=1] run tellraw @a[team=gemheist.green] ["§c",{"selector":"@a[tag=gemheist.hit.atk,distance=..4.5,sort=nearest,limit=1]"}," §c击倒了 ",{"selector":"@s"},"§c！"]
 execute as @a[tag=gemheist.hit.atk,distance=..4.5,sort=nearest,limit=1] run tellraw @s ["§a成功击倒一名敌人！"]
 execute as @a[tag=gemheist.hit.atk,distance=..4.5,sort=nearest,limit=1] at @s run playsound minecraft:entity.experience_orb.pickup player @s ~ ~ ~ 1 1.2 1
 

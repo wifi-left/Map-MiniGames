@@ -2,3 +2,4 @@
 gamemode spectator @s
 execute in lobby at @s run function minecraft:merchant/player/restore_pos
 tellraw @s ["§7你已重新连接到游戏（旁观）。"]
+return 1

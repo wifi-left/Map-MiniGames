@@ -17,8 +17,8 @@ execute if score platform_drop.state state matches 2 if score platform_drop.phas
 # 状态 3..99：倒计时与 HUD
 execute if score platform_drop.state state matches 3..99 run scoreboard players remove platform_drop.time board 1
 execute if score platform_drop.state state matches 3..99 if score platform_drop.time board matches ..0 run return run function minecraft:platform_drop/over/over
-execute if score platform_drop.state state matches 3..99 as @a[tag=platform_drop.play,gamemode=adventure] run function minecraft:platform_drop/color/hud_play
-execute if score platform_drop.state state matches 3..99 as @a[team=platform_drop,tag=!platform_drop.play] run title @s actionbar {"color":"gray","text":"对局进行中 · 旁观中"}
+execute if score platform_drop.state state matches 3..99 as @a[team=platform_drop,scores={platform_drop.color=1..16},gamemode=adventure] run function minecraft:platform_drop/color/hud_play
+execute if score platform_drop.state state matches 3..99 as @a[team=platform_drop,gamemode=spectator] run title @s actionbar {"color":"gray","text":"对局进行中 · 旁观中"}
 
 # 状态 100：结算展示
 execute if score platform_drop.state state matches 100 run title @a[team=platform_drop] actionbar {"color":"gray","text":"最终排名展示中……"}

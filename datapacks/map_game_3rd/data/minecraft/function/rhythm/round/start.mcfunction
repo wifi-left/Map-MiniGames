@@ -14,8 +14,8 @@ execute if score rhythm.round_no board matches 2.. if score rhythm.len board > r
 execute if score rhythm.round_no board matches 0 run scoreboard players set rhythm.round_no board 1
 
 # 清理本轮临时标签（passed 通过本轮；failed 本轮新淘汰，均只保留当轮）
-tag @a[tag=rhythm.play] remove rhythm.passed
-tag @a[tag=rhythm.play] remove rhythm.failed
+tag @a[team=rhythm] remove rhythm.passed
+tag @a[team=rhythm] remove rhythm.failed
 
 # 为存活玩家更新到达轮次并同步档案
 execute as @a[team=rhythm,tag=rhythm.alive] run scoreboard players operation @s rhythm.reached = rhythm.round_no board

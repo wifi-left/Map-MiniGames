@@ -6,8 +6,9 @@ scoreboard players set wait.player tick 0
 execute as @a[team=quizzer,gamemode=adventure] run scoreboard players add wait.player tick 1
 
 # 对局进行中：参与者提示并返回；非参与者走加入流程（team join + 旁观）
-execute if score quizzer.state state matches 1..99 if entity @s[tag=quizzer.play] run return run tellraw @s ["§c方块问答王对局正在进行中，你已在本场对局中。"]
-execute if score quizzer.state state matches 1..99 unless entity @s[tag=quizzer.play] run return run function minecraft:quizzer/join
+execute if score quizzer.state state matches 1..99 if entity @s[team=quizzer,scores={quizzer.idx=0..}] run return run tellraw @s ["§c方块问答王对局正在进行中，你已在本场对局中。"]
+execute if score quizzer.state state matches 1 if entity @s[team=quizzer,gamemode=adventure] run return run tellraw @s ["§c方块问答王对局正在进行中，你已在本场对局中。"]
+execute if score quizzer.state state matches 1..99 unless entity @s[team=quizzer,scores={quizzer.idx=0..}] unless entity @s[team=quizzer,gamemode=adventure] run return run function minecraft:quizzer/join
 execute if score quizzer.state state matches 100 run return run tellraw @s ["§c上一场正在结算，请稍候再开始。"]
 
 ## 检测是否禁止启动

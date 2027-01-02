@@ -10,4 +10,4 @@ function minecraft:memory/board/cover_all
 
 title @a[team=memory] title {"color":"gold","bold":true,"text":"开始配对吧！"}
 title @a[team=memory] subtitle [{"text":"限时 ","color":"yellow"},{"score":{"name":"memory.limit","objective":"board"},"color":"red"},{"text":" 秒","color":"yellow"}]
-execute as @a[tag=memory.current] at @s run playsound minecraft:entity.player.levelup player @s ~ ~ ~ 1 1.2
+execute as @a[team=memory,tag=memory.current] at @s run playsound minecraft:entity.player.levelup player @s ~ ~ ~ 1 1.2

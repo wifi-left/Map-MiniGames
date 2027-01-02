@@ -66,7 +66,7 @@
 ## 清理
 
 - 每场结束/重开/退出：清理全部 `whack.disp` `item_display`、`whack.target` `interaction` 实体、16 个洞口状态与在场计数、游玩区域掉落物、玩家 `number` 分数、`whack.*` 标签、物品与效果；结束时删除临时计分项 `whack.cd`（分数随删除自动清除）；移除 forceload；静态场地方块不变、不做 clone。
-- 玩家中途离开（`/trigger hub`）由大厅流程切队并清理物品/效果，`player:cleartags` 兜底清理 `whack.clicker`、`whack.play`、`whack.tobecalc`、`whack.win` 标签；`tick` 在玩家全离场（准备/对局阶段）时自动提前结算。
+- 玩家中途离开（`/trigger hub`）由大厅流程切队并清理物品/效果，`player:cleartags` 兜底清理 `whack.clicker`、`whack.tobecalc`、`whack.win` 标签；`tick` 在玩家全离场（准备/对局阶段）时自动提前结算；参与者以 `team=whack` 与 `whack.cd=0..` 定位，不再使用 `whack.play` 标签。
 - 全场抗性提升 25 由 `second` 每秒刷新，保护玩家不意外死亡。
 
 ## 调试入口（与正式流程隔离）

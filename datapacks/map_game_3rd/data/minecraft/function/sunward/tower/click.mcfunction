@@ -4,8 +4,7 @@
 ##
 execute unless data entity @s interaction.player run return 0
 function minecraft:sunward/interact/parse
-execute unless entity @a[tag=sunward.clicker] run return 0
-execute unless entity @a[tag=sunward.clicker,tag=sunward.play] run return 0
+execute unless entity @a[team=sunward,tag=sunward.clicker] run return 0
 execute unless score sunward.state state matches 2..3 run return 0
 
 # 查找该塔位上是否已有装置

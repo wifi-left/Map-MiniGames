@@ -7,7 +7,8 @@
                     "type": "entity_properties",
                     "entity": "this",
                     "predicate": {
-                        "entity_type": "player"
+                        "entity_type": "player",
+                        "team": "tail_tag"
                     }
                 },
                 "damage": {
@@ -27,11 +28,7 @@
                     "type": "entity_properties",
                     "entity": "this",
                     "predicate": {
-                        "entity_tags": {
-                            "any_of": [
-                                "tail_tag.play"
-                            ]
-                        }
+                        "team": "tail_tag"
                     }
                 }
             }

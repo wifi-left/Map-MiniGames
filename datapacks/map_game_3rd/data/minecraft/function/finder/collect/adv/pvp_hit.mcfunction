@@ -4,5 +4,5 @@
 ##
 advancement revoke @s only finder/collect/pvp_hit
 execute unless score finder.state state matches 3..99 run return 0
-execute unless entity @s[tag=finder.play,tag=!finder.dead,gamemode=adventure] run return 0
+execute unless entity @s[team=finder,scores={finder.score=-2147483648..},tag=!finder.dead,gamemode=adventure] run return 0
 tag @s add finder.hit.atk

@@ -3,7 +3,7 @@
 ## 执行者 = 被命中的玩家 @s
 ##
 execute unless score hole.state state matches 3 run return 0
-execute unless entity @s[tag=hole.play,gamemode=adventure] run return 0
+execute unless entity @s[team=hole,gamemode=adventure] run return 0
 execute if score @s number matches 1.. run return 0
 
 # 记录当前生命并移除旧生命标签

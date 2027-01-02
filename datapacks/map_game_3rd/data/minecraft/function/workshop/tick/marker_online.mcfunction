@@ -5,7 +5,7 @@
 ##
 scoreboard players operation workshop.dc.idx board = @s workshop.idx
 scoreboard players set workshop.dc.found board 0
-execute as @a[tag=workshop.wave] if score @s workshop.idx = workshop.dc.idx board run scoreboard players set workshop.dc.found board 1
+execute as @a[team=workshop,scores={workshop.slot=0..15}] if score @s workshop.idx = workshop.dc.idx board run scoreboard players set workshop.dc.found board 1
 execute if score workshop.dc.found board matches 1 run return 0
 
 scoreboard players set @s workshop.active 0

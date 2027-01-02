@@ -1,7 +1,6 @@
 ##
-## 掉落：初始化一名本场玩家（分配 play 标签、出生点轮换初值、头饰与旁观位置）
+## 掉落：初始化一名本场玩家（出生点轮换初值、头饰与旁观位置）
 ##
-tag @s add platform_drop.play
 tag @s remove platform_drop.rank.cur
 tag @s remove platform_drop.disp.done
 tag @s remove platform_drop.disp.pick

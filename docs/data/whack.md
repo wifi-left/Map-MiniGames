@@ -46,7 +46,7 @@
 
 ## 玩家标签
 
-- `whack.play`：本场参与者快照（`start` 给冒险模式玩家打上，用于在局判定/排名/清理）。
+- `whack.cd` 参与者标记：`start` 将非参与者设为 `-1`、本场冒险模式参与者设为 `0`，对局中 0.. 即本场参与者；不再使用 `whack.play` 标签。
 - `whack.clicker`：本 tick 解析出的 interaction 左键攻击者（临时，每次解析前清空）。
 - `whack.tobecalc`：尚未结算排名的候选者（结算时逐个取最高分后移除）。
 - `whack.win`：本轮取出的最高分并列者（结算发分后移除）。
@@ -85,7 +85,7 @@
   - `state=100`：结算展示。
 - 每 tick 对局逻辑（`tick`）：
   1. 玩家 `whack.cd` 1.. 递减 1；
-  2. 遍历 `whack.target` interaction，若存在 `attack.player` → `click/handle` 解析 UUID、读取 `data.whack.{slot,type}`，仅在 `state=3` 且攻击者为 `whack.play` 冒险玩家、`whack.cd <= 0` 时结算计分并立即 `slot/despawn`；冷却中/旁观/非参与者攻击被消费但无效；
+  2. 遍历 `whack.target` interaction，若存在 `attack.player` → `click/handle` 解析 UUID、读取 `data.whack.{slot,type}`，仅在 `state=3` 且攻击者为 `team=whack`、`whack.cd=0..` 的冒险玩家、`whack.cd <= 0` 时结算计分并立即 `slot/despawn`；冷却中/旁观/非参与者攻击被消费但无效；
   3. `slot/tick`：16 个在场目标 `rev` 递减，归零 → `slot/despawn`；
   4. `spawn/tick`：统计在局冒险玩家人数决定并发上限（`<8` → 1，`>=8` → 2）；已满则暂停；否则递减 `spawn.timer`，到 0 时随机选空置洞口（`pick_slot`）→ 随机类型（75% 普通 / 10% 金色 / 15% 炸弹）→ 创建展示与交互实体（`spawn/target` → `spawn/make`），随后按 `lo..hi` 随机设置下一次 `spawn.timer`。
 - 生成间隔公式（`second`，`state=3`）：
@@ -96,8 +96,8 @@
   - 普通：`number +1`、经验球音效 + happy_villager 粒子；
   - 金色：`number +2`、升级音效 + totem_of_undying 粒子；
   - 炸弹：`number -1`（仅当 `>=1`，最低 0）、`whack.cd = 20`、爆炸音效 + smoke 粒子。
-- 排行榜公告（`show_rank`）：对局中每 15 秒（以及 `debug/show_rank`）执行；给 `whack.play` 冒险玩家打 `whack.tobecalc`，反复用 `rank/highest` 取当前最高分并列者输出第 1~3 名（名次 + 分数 + 玩家；使用 `team leave`/`team join` 临时离队避免队伍前缀），结束后清理 `whack.tobecalc`/`whack.win` 并重置 `whack.rank.timer`。
-- 结算（`over/over`）：先 `cleanup/world` 清目标实体与洞口状态；`whack.play` 转旁观并 tp 到旁观位；用 `rank/highest` 逐轮取 `number` 最高分并列者，输出第 1~5 名并对 `whack.win` 调用 `minecraft:small_games/total/win_score {score:5/4/3/2/1}`（仅带 `play.total` 的派对玩家生效）；5 秒后 `over/tp` 复原状态、移除 forceload、派对触发下一局、清理玩家、删除 `whack.cd` 并让非派对玩家回等候大厅。
+- 排行榜公告（`show_rank`）：对局中每 15 秒（以及 `debug/show_rank`）执行；给 `team=whack` 且 `whack.cd=0..` 的冒险玩家打 `whack.tobecalc`，反复用 `rank/highest` 取当前最高分并列者输出第 1~3 名（名次 + 分数 + 玩家；使用 `team leave`/`team join` 临时离队避免队伍前缀），结束后清理 `whack.tobecalc`/`whack.win` 并重置 `whack.rank.timer`。
+- 结算（`over/over`）：先 `cleanup/world` 清目标实体与洞口状态；队伍内 `whack.cd=0..` 参与者转旁观并 tp 到旁观位；用 `rank/highest` 逐轮取 `number` 最高分并列者，输出第 1~5 名并对 `whack.win` 调用 `minecraft:small_games/total/win_score {score:5/4/3/2/1}`（仅带 `play.total` 的派对玩家生效）；5 秒后 `over/tp` 复原状态、移除 forceload、派对触发下一局、清理玩家、删除 `whack.cd` 并让非派对玩家回等候大厅。
 
 ## 资源包资产
 

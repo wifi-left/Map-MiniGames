@@ -6,8 +6,8 @@ scoreboard players set wait.player tick 0
 execute as @a[team=sculk,gamemode=adventure] run scoreboard players add wait.player tick 1
 
 # 对局进行中：参与者提示并返回；非参与者走加入流程（自动旁观）
-execute if score sculk.state state matches 1..99 if entity @s[tag=sculk.play] run return run tellraw @s ["§c幽匿潜行对局正在进行中，你已在本场对局中。"]
-execute if score sculk.state state matches 1..99 unless entity @s[tag=sculk.play] run return run function minecraft:sculk/join
+execute if score sculk.state state matches 1..99 if entity @s[team=sculk,scores={sculk.gems=0..}] run return run tellraw @s ["§c幽匿潜行对局正在进行中，你已在本场对局中。"]
+execute if score sculk.state state matches 1..99 unless entity @s[team=sculk,scores={sculk.gems=0..}] run return run function minecraft:sculk/join
 execute if score sculk.state state matches 100 run return run tellraw @s ["§c上一场正在结算，请稍候再开始。"]
 
 ## 检测是否禁止启动

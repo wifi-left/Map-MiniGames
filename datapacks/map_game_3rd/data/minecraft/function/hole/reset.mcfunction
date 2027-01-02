@@ -6,7 +6,7 @@ function minecraft:hole/setup
 function minecraft:hole/cleanup/world
 function minecraft:hole/reset_board
 
-# 清理本游戏队伍残留临时状态（保留 start 打上的 hole.play）
+# 清理本游戏队伍残留临时状态标签
 tag @a[team=hole] remove hole.tobecalc
 tag @a[team=hole] remove hole.win
 tag @a[team=hole] remove hole.out
@@ -15,7 +15,7 @@ tag @a[team=hole] remove hole.hit2
 tag @a[team=hole] remove hole.hit3
 scoreboard players reset @a[team=hole] number
 scoreboard players set hole.pcount board 0
-execute as @a[tag=hole.play] run function minecraft:hole/reset/prepare_player
+execute as @a[team=hole] run function minecraft:hole/reset/prepare_player
 execute if score hole.pcount board < hole.cfg.min_players board run return run function minecraft:hole/abort
 
 # 全员（含旁观者）集合在玩家/旁观位置
@@ -31,4 +31,4 @@ scoreboard players set hole.state state 2
 
 title @a[team=hole] title {"bold":true,"color":"aqua","text":"洞洞墙"}
 title @a[team=hole] subtitle [{"score":{"name":"hole.phase","objective":"tick"},"color":"yellow"},{"text":" 秒后开始！","color":"yellow"}]
-tellraw @a[tag=hole.play] ["\n ",{"bold":true,"color":"aqua","text":"洞洞墙"},"§6：每轮出现一面 7×5 方块墙横穿平台，站进墙上的洞穿过去！撞墙或掉落扣 1 命并回到出生点（1.5 秒保护），生命耗尽淘汰；只剩 1 人或 180 秒结束时按剩余生命排名（同命并列）！\n"]
+tellraw @a[team=hole] ["\n ",{"bold":true,"color":"aqua","text":"洞洞墙"},"§6：每轮出现一面 7×5 方块墙横穿平台，站进墙上的洞穿过去！撞墙或掉落扣 1 命并回到出生点（1.5 秒保护），生命耗尽淘汰；只剩 1 人或 180 秒结束时按剩余生命排名（同命并列）！\n"]

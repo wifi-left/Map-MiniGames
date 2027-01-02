@@ -7,5 +7,5 @@ execute if data storage quizzer:cur data.id run tellraw @s ["§7当前题：§e"
 tag @a remove quizzer.dbg.viewer
 tag @s add quizzer.dbg.viewer
 execute as @e[tag=quizzer.marker] run tellraw @a[tag=quizzer.dbg.viewer] [{"nbt":"data.name","entity":"@s","color":"yellow","interpret":true}," §7idx=",{"score":{"name":"@s","objective":"quizzer.idx"}}," §7total=",{"score":{"name":"@s","objective":"quizzer.total"}}," §7rank=",{"score":{"name":"@s","objective":"quizzer.rank"}}]
-execute as @a[tag=quizzer.play] run tellraw @a[tag=quizzer.dbg.viewer] [{"selector":"@s","color":"green"}," §7idx=",{"score":{"name":"@s","objective":"quizzer.idx"}}," §7total=",{"score":{"name":"@s","objective":"quizzer.total"}}," §7ans=",{"score":{"name":"@s","objective":"quizzer.ans"}}," §7qscore=",{"score":{"name":"@s","objective":"quizzer.qscore"}}]
+execute as @a[team=quizzer,scores={quizzer.idx=0..}] run tellraw @a[tag=quizzer.dbg.viewer] [{"selector":"@s","color":"green"}," §7idx=",{"score":{"name":"@s","objective":"quizzer.idx"}}," §7total=",{"score":{"name":"@s","objective":"quizzer.total"}}," §7ans=",{"score":{"name":"@s","objective":"quizzer.ans"}}," §7qscore=",{"score":{"name":"@s","objective":"quizzer.qscore"}}]
 tag @a remove quizzer.dbg.viewer

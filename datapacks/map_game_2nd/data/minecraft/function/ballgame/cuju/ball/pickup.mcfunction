@@ -1,7 +1,7 @@
 # 蹴鞠：玩家触碰自由球后获得持弓（执行者=拾球玩家，位置=球位置）
 # 只允许合法参赛者、无现持球者、且球仍存在时拾取，保证全局只有一名玩家得到球
-execute unless entity @s[team=ballgame,gamemode=adventure,tag=cuju.player] run return 0
-execute if entity @a[tag=cuju.holder] run return 0
+execute unless entity @s[team=ballgame,gamemode=adventure] run return 0
+execute if entity @a[team=ballgame,tag=cuju.holder] run return 0
 execute unless entity @e[type=armor_stand,tag=cuju.ball,distance=..2] run return 0
 function minecraft:ballgame/cuju/ball/clear
 function minecraft:ballgame/cuju/player/give_ball

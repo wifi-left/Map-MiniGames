@@ -5,4 +5,4 @@ scoreboard players operation workshop.sync.idx board = @s workshop.idx
 scoreboard players operation workshop.sync.done board = @s workshop.done
 scoreboard players operation workshop.sync.score board = @s workshop.score
 scoreboard players operation workshop.sync.time board = @s workshop.time
-execute as @a[tag=workshop.session] if score @s workshop.idx = workshop.sync.idx board run function workshop/group/apply_mirror
+execute as @a[team=workshop] if score @s workshop.idx = workshop.sync.idx board run function workshop/group/apply_mirror

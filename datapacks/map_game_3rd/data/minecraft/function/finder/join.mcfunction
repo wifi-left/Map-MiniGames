@@ -19,7 +19,6 @@ xp set @s 0 points
 execute at @s run playsound entity.player.levelup player @s ~ ~ ~ 10 1 1
 clear @s
 effect clear @s
-tag @s remove finder.play
 tag @s remove finder.dead
 tag @s remove finder.clicker
 tag @s remove finder.click.ok

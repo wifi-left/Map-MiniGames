@@ -21,5 +21,5 @@ scoreboard players operation @s sculk.respawn_sec = sculk.cfg.respawn_seconds bo
 gamemode spectator @s
 title @s title {text:"你已倒下",color:"red",bold:true}
 title @s subtitle {text:"3 秒后在起点复活",color:"yellow"}
-tellraw @a[tag=sculk.play] [{"selector":"@s"}," §c被击倒了，掉落了全部物品与携带宝石！"]
+tellraw @a[team=sculk,scores={sculk.gems=0..}] [{"selector":"@s"}," §c被击倒了，掉落了全部物品与携带宝石！"]
 execute at @s run playsound minecraft:entity.player.hurt player @s ~ ~ ~ 1 1 1

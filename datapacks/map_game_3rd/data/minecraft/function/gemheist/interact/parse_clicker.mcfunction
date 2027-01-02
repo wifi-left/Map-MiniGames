@@ -5,5 +5,11 @@ execute store result score UUID.target.1 temp run data get entity @s interaction
 execute store result score UUID.target.2 temp run data get entity @s interaction.player[2]
 execute store result score UUID.target.3 temp run data get entity @s interaction.player[3]
 data remove entity @s interaction
-tag @a[tag=gemheist.play] remove gemheist.clicker
-execute as @a[tag=gemheist.play] run function minecraft:gemheist/interact/match_uuid
+tag @a[team=gemheist.red] remove gemheist.clicker
+tag @a[team=gemheist.blue] remove gemheist.clicker
+tag @a[team=gemheist.yellow] remove gemheist.clicker
+tag @a[team=gemheist.green] remove gemheist.clicker
+execute as @a[team=gemheist.red] run function minecraft:gemheist/interact/match_uuid
+execute as @a[team=gemheist.blue] run function minecraft:gemheist/interact/match_uuid
+execute as @a[team=gemheist.yellow] run function minecraft:gemheist/interact/match_uuid
+execute as @a[team=gemheist.green] run function minecraft:gemheist/interact/match_uuid

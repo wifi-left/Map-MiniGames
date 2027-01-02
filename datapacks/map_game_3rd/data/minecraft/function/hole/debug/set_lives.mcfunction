@@ -18,7 +18,6 @@ execute if score hole.set.lives board matches 3 run tag @s add hole.life3
 execute if score hole.set.lives board matches 2 run tag @s add hole.life2
 execute if score hole.set.lives board matches 1 run tag @s add hole.life1
 execute if score hole.set.lives board matches 0 run function minecraft:hole/eliminate
-execute if score hole.set.lives board matches 1..3 run tag @s add hole.play
 execute if score hole.set.lives board matches 1..3 run gamemode adventure @s
 execute if score hole.set.lives board matches 1..3 run return run tellraw @s ["§a[洞洞墙调试] 剩余生命已设为 ",{"score":{"name":"hole.set.lives","objective":"board"}},"。"]
 tellraw @s ["§a[洞洞墙调试] 已设为淘汰（0 命旁观）。"]

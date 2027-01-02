@@ -9,4 +9,4 @@ function minecraft:hole/speed/apply
 function minecraft:hole/wall/build_current
 title @a[team=hole] title {"text":"找洞穿过墙！","color":"aqua","bold":true}
 title @a[team=hole] subtitle [{"text":"第 ","color":"yellow"},{"score":{"name":"hole.round","objective":"board"},"color":"gold"},{"text":" 轮 · 速度 ","color":"yellow"},{"nbt":"hud.speed","storage":"minecraft:hole","interpret":true,"color":"yellow"},{"text":" 格/秒","color":"yellow"}]
-execute as @a[tag=hole.play,gamemode=adventure] at @s run playsound entity.experience_orb.pickup player @s ~ ~ ~ 1 1.2
+execute as @a[team=hole,gamemode=adventure] at @s run playsound entity.experience_orb.pickup player @s ~ ~ ~ 1 1.2

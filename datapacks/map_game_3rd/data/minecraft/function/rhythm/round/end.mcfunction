@@ -9,7 +9,7 @@ title @a[team=rhythm] title [{"text":"第 ","color":"gold"},{"score":{"name":"rh
 title @a[team=rhythm] subtitle [{"text":"序列长度 ","color":"yellow"},{"score":{"name":"rhythm.len","objective":"board"},"color":"yellow"},{"text":" 音","color":"yellow"}]
 tellraw @a[team=rhythm] ["\n§6§l[节奏回响]§r §e第 ",{"score":{"name":"rhythm.round_no","objective":"board"}},{"text":" 轮结束（序列长度 "},{"score":{"name":"rhythm.len","objective":"board"}},{"text":" 音）"}]
 execute if entity @a[team=rhythm,tag=rhythm.alive,tag=rhythm.passed] run tellraw @a[team=rhythm] ["§a通过：",{"selector":"@a[team=rhythm,tag=rhythm.alive,tag=rhythm.passed]"}]
-execute if entity @a[tag=rhythm.failed] run tellraw @a[team=rhythm] ["§c本轮淘汰：",{"selector":"@a[tag=rhythm.failed]"}]
+execute if entity @a[team=rhythm,tag=rhythm.failed] run tellraw @a[team=rhythm] ["§c本轮淘汰：",{"selector":"@a[team=rhythm,tag=rhythm.failed]"}]
 
 # 仍有存活（已通过本轮）则继续下一轮，否则整场结算
 scoreboard players set rhythm.next board 0

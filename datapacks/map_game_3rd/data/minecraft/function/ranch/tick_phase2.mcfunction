@@ -1,8 +1,8 @@
 ##
 ## 兽圈争霸：阶段二每 tick 逻辑
 ##
-# 双方玩家均已离场/掉线时按当前存活怪物立即结算（避免卡局）
-execute unless entity @a[tag=ranch.play] run return run function minecraft:ranch/over/force
+# 双方玩家均已离场/掉线或被跳局移出 play 队伍时按当前存活怪物立即结算（避免卡局）
+execute unless entity @a[team=ranch.red] unless entity @a[team=ranch.blue] run return run function minecraft:ranch/over/force
 
 # 越界怪物拉回对应队伍释放点
 function minecraft:ranch/bounds/check_arena

@@ -6,7 +6,7 @@ execute store result score tmp.team.canjoin board run function minecraft:team/ap
 execute if score tmp.team.canjoin board matches 0 run return 0
 
 # 本场对局中的参与者再次执行 join 时不打断本场状态
-execute if score platform_drop.state state matches 1..99 if entity @s[tag=platform_drop.play] run return run tellraw @s ["§c掉落对局正在进行中，你已在本场对局中。"]
+execute if score platform_drop.state state matches 1..99 if entity @s[team=platform_drop,scores={platform_drop.color=1..16}] run return run tellraw @s ["§c掉落对局正在进行中，你已在本场对局中。"]
 execute if score platform_drop.state state matches 100 run return run tellraw @s ["§c上一场正在结算，请稍候再加入。"]
 
 team join platform_drop @s
@@ -26,7 +26,6 @@ effect clear @s
 function player:full_health
 
 # 清理本游戏残留标签与计分
-tag @s remove platform_drop.play
 tag @s remove platform_drop.rank.cur
 tag @s remove platform_drop.disp.done
 tag @s remove platform_drop.disp.pick

@@ -11,4 +11,4 @@ execute as @a[team=finder,gamemode=adventure] run gamemode spectator @s
 schedule clear minecraft:finder/map/reset_m
 forceload remove 148 519 20 661
 
-tag @a remove finder.win
+tag @a[team=finder] remove finder.win

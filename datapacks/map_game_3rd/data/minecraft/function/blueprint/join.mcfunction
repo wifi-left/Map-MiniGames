@@ -3,7 +3,7 @@
 ## 入口：/function blueprint/join（或快捷开始「休闲类游戏」/小游戏派对）
 ##
 # 本场对局中的参与者再次执行 join 时不打断本场状态
-execute if score blueprint.state state matches 1..100 if entity @s[tag=blueprint.session] run return run tellraw @s ["§c蓝图筑造对局正在进行中，你已在本场对局中。"]
+execute if score blueprint.state state matches 1..100 if entity @s[team=blueprint] run return run tellraw @s ["§c蓝图筑造对局正在进行中，你已在本场对局中。"]
 
 team join blueprint @s
 team modify blueprint friendlyFire false
@@ -20,15 +20,8 @@ clear @s
 effect clear @s
 function player:full_health
 
-# 清理本游戏残留标签、计分项与材料
+# 清理本游戏残留计分项与材料
 clear @s *[custom_data~{blueprint_block:1}]
-tag @s remove blueprint.session
-tag @s remove blueprint.wave
-tag @s remove blueprint.queued
-tag @s remove blueprint.played
-tag @s remove blueprint.pick
-tag @s remove blueprint.dc.found
-tag @s remove blueprint.selftag
 scoreboard players reset @s blueprint.idx
 scoreboard players reset @s blueprint.slot
 scoreboard players reset @s blueprint.done

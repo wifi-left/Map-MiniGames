@@ -1,14 +1,13 @@
-## 偷取冷却
-execute as @a[tag=gemheist.stealcd] run scoreboard players remove @s gemheist.t 1
-execute as @a[tag=gemheist.stealcd,scores={gemheist.t=..0}] run tag @s remove gemheist.stealcd
+##
+## 宝石大劫案：偷取冷却/重生保护/击倒重生倒计时（仅 4 个 play 队伍中的在线玩家）
+##
+execute as @a[team=gemheist.red] run function minecraft:gemheist/combat/timers_one
+execute as @a[team=gemheist.blue] run function minecraft:gemheist/combat/timers_one
+execute as @a[team=gemheist.yellow] run function minecraft:gemheist/combat/timers_one
+execute as @a[team=gemheist.green] run function minecraft:gemheist/combat/timers_one
 
-## 重生保护
-execute as @a[tag=gemheist.protect] run scoreboard players remove @s gemheist.t 1
-execute as @a[tag=gemheist.protect,scores={gemheist.t=..0}] run tag @s remove gemheist.protect
-
-## 击倒重生倒计时（3 秒 = 60 tick）
-execute as @a[tag=gemheist.dead] run scoreboard players remove @s gemheist.t 1
-execute as @a[tag=gemheist.dead,team=gemheist.red,scores={gemheist.t=..0}] at @s run function minecraft:gemheist/combat/respawn_red
-execute as @a[tag=gemheist.dead,team=gemheist.blue,scores={gemheist.t=..0}] at @s run function minecraft:gemheist/combat/respawn_blue
-execute as @a[tag=gemheist.dead,team=gemheist.yellow,scores={gemheist.t=..0}] at @s run function minecraft:gemheist/combat/respawn_yellow
-execute as @a[tag=gemheist.dead,team=gemheist.green,scores={gemheist.t=..0}] at @s run function minecraft:gemheist/combat/respawn_green
+## 击倒重生（3 秒 = 60 tick）
+execute as @a[team=gemheist.red,tag=gemheist.dead,scores={gemheist.t=..0}] at @s run function minecraft:gemheist/combat/respawn_red
+execute as @a[team=gemheist.blue,tag=gemheist.dead,scores={gemheist.t=..0}] at @s run function minecraft:gemheist/combat/respawn_blue
+execute as @a[team=gemheist.yellow,tag=gemheist.dead,scores={gemheist.t=..0}] at @s run function minecraft:gemheist/combat/respawn_yellow
+execute as @a[team=gemheist.green,tag=gemheist.dead,scores={gemheist.t=..0}] at @s run function minecraft:gemheist/combat/respawn_green

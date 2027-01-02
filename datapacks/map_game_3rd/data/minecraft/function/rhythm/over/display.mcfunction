@@ -11,4 +11,4 @@ function minecraft:rhythm/over/loop_top
 tellraw @a[team=rhythm] ["\n§7（仅展示前 5 名；你的名次与成绩见下方）\n"]
 
 # 每位在线参与者自己的名次与成绩
-execute as @a[tag=rhythm.play] run function minecraft:rhythm/over/show_self
+execute as @a[team=rhythm,scores={rhythm.idx=0..}] run function minecraft:rhythm/over/show_self

@@ -21,7 +21,6 @@ effect clear @s
 attribute @s minecraft:attack_damage base reset
 item replace entity @s weapon.offhand with air
 execute if entity @s[tag=gemheist.carry.stolen] if score gemheist.state state matches 3..99 run function minecraft:gemheist/gem/recover_logout
-tag @s remove gemheist.play
 tag @s remove gemheist.carry
 tag @s remove gemheist.carry.stolen
 tag @s remove gemheist.channel

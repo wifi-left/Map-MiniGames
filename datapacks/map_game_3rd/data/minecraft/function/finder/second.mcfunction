@@ -3,6 +3,7 @@ effect give @a[team=finder] water_breathing 2 25 true
 
 execute if score finder.mode board matches 1 run function minecraft:finder/collect/second
 execute if score finder.mode board matches 1 run return 0
+execute if score finder.state state matches 2 unless entity @a[team=finder,gamemode=adventure] run return run function minecraft:finder/over/timeout
 execute if score finder.state state matches 2 run function minecraft:finder/step/wait_start
 execute if score finder.state state matches 3 run function minecraft:finder/step/wait_time
 execute if score finder.state state matches 3 run function minecraft:finder/testfor

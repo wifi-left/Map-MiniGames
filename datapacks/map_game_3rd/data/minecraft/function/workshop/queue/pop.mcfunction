@@ -5,8 +5,8 @@
 execute if score workshop.assign.slot board matches 16.. run return 0
 execute if score workshop.qhead board > workshop.qtail board run return 0
 
-tag @a[tag=workshop.queued] remove workshop.pick
-execute as @a[tag=workshop.queued] if score @s workshop.q = workshop.qhead board run tag @s add workshop.pick
+tag @a[team=workshop,scores={workshop.q=1..}] remove workshop.pick
+execute as @a[team=workshop,scores={workshop.q=1..}] if score @s workshop.q = workshop.qhead board run tag @s add workshop.pick
 scoreboard players add workshop.qhead board 1
 
 execute unless entity @a[tag=workshop.pick] run return run function workshop/queue/pop

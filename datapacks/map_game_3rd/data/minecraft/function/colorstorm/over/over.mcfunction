@@ -1,3 +1,4 @@
+execute if score colorstorm.state state matches 100 run return 0
 scoreboard players set colorstorm.state state 100
 
 ## 比较四队染色面积，找出最高占比
@@ -48,15 +49,15 @@ execute if score colorstorm.win.count board matches 2.. if score colorstorm.win.
 execute if score colorstorm.win.count board matches 2.. if score colorstorm.win.green board matches 1 run tellraw @a[team=colorstorm] [{"text":"  绿队","color":"green","bold":true}]
 
 ## 胜利队伍标题（平局时获胜队都显示）
-execute if score colorstorm.win.red board matches 1 as @a[tag=colorstorm.red,gamemode=adventure] run title @s title {text:"你赢了！",color:"gold"}
-execute if score colorstorm.win.blue board matches 1 as @a[tag=colorstorm.blue,gamemode=adventure] run title @s title {text:"你赢了！",color:"gold"}
-execute if score colorstorm.win.yellow board matches 1 as @a[tag=colorstorm.yellow,gamemode=adventure] run title @s title {text:"你赢了！",color:"gold"}
-execute if score colorstorm.win.green board matches 1 as @a[tag=colorstorm.green,gamemode=adventure] run title @s title {text:"你赢了！",color:"gold"}
+execute if score colorstorm.win.red board matches 1 as @a[team=colorstorm,gamemode=adventure,scores={number=0}] run title @s title {text:"你赢了！",color:"gold"}
+execute if score colorstorm.win.blue board matches 1 as @a[team=colorstorm,gamemode=adventure,scores={number=1}] run title @s title {text:"你赢了！",color:"gold"}
+execute if score colorstorm.win.yellow board matches 1 as @a[team=colorstorm,gamemode=adventure,scores={number=2}] run title @s title {text:"你赢了！",color:"gold"}
+execute if score colorstorm.win.green board matches 1 as @a[team=colorstorm,gamemode=adventure,scores={number=3}] run title @s title {text:"你赢了！",color:"gold"}
 
 ## 派对积分：获胜队每人 +2（仅 play.total 玩家生效）
-execute if score colorstorm.win.red board matches 1 as @a[tag=colorstorm.red,gamemode=adventure] run function minecraft:small_games/total/win_score {score:2}
-execute if score colorstorm.win.blue board matches 1 as @a[tag=colorstorm.blue,gamemode=adventure] run function minecraft:small_games/total/win_score {score:2}
-execute if score colorstorm.win.yellow board matches 1 as @a[tag=colorstorm.yellow,gamemode=adventure] run function minecraft:small_games/total/win_score {score:2}
-execute if score colorstorm.win.green board matches 1 as @a[tag=colorstorm.green,gamemode=adventure] run function minecraft:small_games/total/win_score {score:2}
+execute if score colorstorm.win.red board matches 1 as @a[team=colorstorm,gamemode=adventure,scores={number=0}] run function minecraft:small_games/total/win_score {score:2}
+execute if score colorstorm.win.blue board matches 1 as @a[team=colorstorm,gamemode=adventure,scores={number=1}] run function minecraft:small_games/total/win_score {score:2}
+execute if score colorstorm.win.yellow board matches 1 as @a[team=colorstorm,gamemode=adventure,scores={number=2}] run function minecraft:small_games/total/win_score {score:2}
+execute if score colorstorm.win.green board matches 1 as @a[team=colorstorm,gamemode=adventure,scores={number=3}] run function minecraft:small_games/total/win_score {score:2}
 
 function minecraft:colorstorm/over/all

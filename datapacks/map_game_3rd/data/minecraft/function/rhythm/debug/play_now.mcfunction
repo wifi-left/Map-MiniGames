@@ -3,7 +3,7 @@
 ##
 # 先确保处于第 1 轮之后，并同步存活玩家到达轮次
 execute if score rhythm.round_no board matches ..0 run scoreboard players set rhythm.round_no board 1
-tag @a[tag=rhythm.play] remove rhythm.passed
+tag @a[team=rhythm] remove rhythm.passed
 execute as @a[team=rhythm,tag=rhythm.alive] run scoreboard players operation @s rhythm.reached = rhythm.round_no board
 execute as @a[team=rhythm,tag=rhythm.alive] run function minecraft:rhythm/state/entry_snapshot
 

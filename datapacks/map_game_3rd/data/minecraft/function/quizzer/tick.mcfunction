@@ -12,7 +12,7 @@ execute if score quizzer.state state matches 1 unless loaded -451 -59 433 run re
 execute if score quizzer.state state matches 1 run return run function minecraft:quizzer/resetover
 
 # 准备/出题/结算期间若已无在线参与者，直接进入最终结算
-execute if score quizzer.state state matches 2..4 unless entity @a[tag=quizzer.play] run return run function minecraft:quizzer/over/over
+execute if score quizzer.state state matches 2..4 unless entity @a[team=quizzer,scores={quizzer.idx=0..}] run return run function minecraft:quizzer/over/over
 
 execute if score quizzer.state state matches 2 run return run function minecraft:quizzer/tick_prepare
 execute if score quizzer.state state matches 3 run return run function minecraft:quizzer/tick_question

@@ -19,10 +19,10 @@ title @a[team=festival] title {"text":"游戏结束!","color":"gold","bold":true
 execute if score festival.mode board matches 0 run title @a[team=festival] subtitle {"color":"gold","text":"春节·红包雨"}
 execute if score festival.mode board matches 1 run title @a[team=festival] subtitle {"color":"aqua","text":"元旦·烟花大战"}
 
-gamemode spectator @a[tag=festival.play]
-execute in minecraft:overworld run tp @a[tag=festival.play] 27 28 -375 0 90
-clear @a[tag=festival.play]
-effect clear @a[tag=festival.play]
+gamemode spectator @a[team=festival]
+execute in minecraft:overworld run tp @a[team=festival] 27 28 -375 0 90
+clear @a[team=festival]
+effect clear @a[team=festival]
 
 tellraw @a[team=festival] ["§e你将在 §c5s §e后返回等候大厅。"]
 schedule function minecraft:festival/over/tp 5s replace

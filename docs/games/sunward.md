@@ -16,7 +16,7 @@
 - 等候大厅：overworld `(-646, -42, 14)`。
 - 开始：至少 2 名冒险模式玩家后由管理员/开始告示牌执行 `/function sunward/trystart`（沿用 `admin/play/canplay` 校验）。
 - 开始后先加载场地（`forceload add -677 31 -619 141`），随后自动均分红/蓝两队并进入 **第 1 轮准备阶段**（默认 15 秒，可由准备时间牌调整）。
-- 对局进行中加入者自动旁观（`sunward/spec`），下一场可参加。中途离开（`/trigger hub`）由大厅流程切换队伍并清理物品/效果，`player:cleartags` 兜底清理 `sunward.*` 标签、计分与经验；掉线玩家下一 tick 起不再属于 `@a`。`sunward/tick` 每 tick 按 `@a[tag=sunward.play]` 刷新 BossBar 可见玩家，`sunward/game/check_teams` 自动处理队伍/参与状态并提前结算。
+- 对局进行中加入者自动旁观（`sunward/spec`），下一场可参加。中途离开（`/trigger hub`）由大厅流程切换队伍并清理物品/效果，`player:cleartags` 兜底清理 `sunward.*` 标签、计分与经验；掉线玩家下一 tick 起不再属于 `@a`。`sunward/tick` 每 tick 按 `@a[team=sunward,gamemode=adventure]` 刷新 BossBar 可见玩家，`sunward/game/check_teams` 自动处理队伍/参与状态并提前结算。
 
 ## 回合流程
 

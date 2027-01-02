@@ -1,7 +1,6 @@
 ##
-## 洞洞墙：初始化一名本场玩家（保留 play 标签、生命置 3、计分归零并回到旁观位置）
+## 洞洞墙：初始化一名本场玩家（清旧状态、生命置 3、计分归零并回到旁观位置）
 ##
-tag @s add hole.play
 tag @s remove hole.life1
 tag @s remove hole.life2
 tag @s remove hole.life3

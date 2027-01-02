@@ -83,7 +83,7 @@
 - 展示前 5 名（并列一并展示），并向每位在线参与者输出自己的名次与总分；约 5 秒（`quizzer.cfg.over`，默认 100 tick）后所有玩家返回等候大厅（派对模式进入下一局）。
 - 派对模式下按最终名次发放小游戏积分：第 1~5 名依次 `+5/+4/+3/+2/+1`（并列同名次；仅前 5 名得分）。
 - **中途离场/掉线保留成绩**：开局时在 overworld 建立玩家档案 marker（`data.name` 记录玩家名，计分板记录总分）；每次提交答案即把总分同步到档案 marker（`answer/commit` → `state/archive_self`），离场/掉线者不再计入在线人数与作答统计、不再获得回答物品或反馈，流程自动继续；其档案仍参与最终排名且保留名次。
-- **流程修复不依赖 cleartags**：`player:cleartags` 仅作为 fallback 清理玩家标签与计分（玩家回大厅或掉线重连时不调用任何游戏流程函数）；各 tick/结算函数只统计仍在线的 `@a[tag=quizzer.play]`。整场结束由 `quizzer/cleanup/all` 统一清理展示实体、档案实体、回答物品、玩家状态与共享板值。
+- **流程修复不依赖 cleartags**：`player:cleartags` 仅作为 fallback 清理玩家标签与计分（玩家回大厅或掉线重连时不调用任何游戏流程函数）；各 tick/结算函数只统计仍在线的 `@a[team=quizzer,scores={quizzer.idx=0..}]` 参与者。整场结束由 `quizzer/cleanup/all` 统一清理展示实体、档案实体、回答物品、玩家状态与共享板值。
 
 ## 设置与命令
 

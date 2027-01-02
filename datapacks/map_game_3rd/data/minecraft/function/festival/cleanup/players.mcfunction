@@ -1,15 +1,12 @@
 ##
-## 节日游戏：清理全部玩家的本游戏物品、效果、标签与计分
-## 注意：先清理计分（此时 play 标签仍在），再移除标签
+## 节日游戏：清理本游戏队伍玩家的物品、效果、标签与计分
+## 注意：只作用于 team=festival 的玩家，避免影响已移至派对下一局（play.total）的玩家
 ##
-clear @a[tag=festival.play]
 clear @a[team=festival]
-effect clear @a[tag=festival.play]
 effect clear @a[team=festival]
-scoreboard players reset @a[tag=festival.play] number
 scoreboard players reset @a[team=festival] number
-tag @a remove festival.play
-tag @a remove festival.win
-tag @a remove festival.tobecalc
+tag @a[team=festival] remove festival.elim
+tag @a[team=festival] remove festival.win
+tag @a[team=festival] remove festival.tobecalc
 team modify festival friendlyFire false
 team modify festival collisionRule never

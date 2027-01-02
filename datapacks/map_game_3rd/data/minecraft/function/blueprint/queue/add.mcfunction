@@ -1,9 +1,7 @@
 ##
 ## 蓝图筑造：加入下一波等待队列并旁观（执行者为玩家）
 ##
-tag @s add blueprint.session
-tag @s add blueprint.queued
-tag @s remove blueprint.wave
+scoreboard players reset @s blueprint.slot
 scoreboard players add blueprint.qtail board 1
 scoreboard players operation @s blueprint.q = blueprint.qtail board
 clear @s

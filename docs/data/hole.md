@@ -20,7 +20,7 @@
     - `hole.cfg.wall_end`：墙终点 `z=285` → `114000`（旧默认 `113200` 会在 `/reload` 时自动迁移为 `114000`）。
   - 运行时：
     - `hole.round`：当前轮次（第 1 轮起，每轮穿越后 +1）；
-    - `hole.alive`：当前存活人数（每 tick 统计 `tag=hole.play,gamemode=adventure` 的人数，≤1 立即结算）；
+    - `hole.alive`：当前存活人数（每 tick 统计 `team=hole,gamemode=adventure` 的人数，≤1 立即结算）；
     - `hole.pcount`：本场参与者人数；
     - `hole.speed`：当前墙速（单位 0.01 格/秒；由轮次公式计算或调试设置）；
     - `hole.wall.dz`：每 tick 墙体 z 推进量（1/400 格单位 = `hole.speed / 5`，对应 24..240）；
@@ -64,10 +64,11 @@
 
 ## 玩家标签
 
-- `hole.play`：本场参与者快照（`start` 给冒险模式玩家打上，用于在局判定/清理/排名）。
+- 参与者按 MC 队伍 `team=hole` 判定（在局判定/清理/排名均使用队伍选择器，不再使用 `hole.play` 快照标签）。
 - `hole.life3` / `hole.life2` / `hole.life1`：当前剩余生命（存活玩家恰好持有其中一个；初始 `life3`；命中按 3→2→1→移除 递减）。
 - `hole.tobecalc` / `hole.win`：结算排名候选者与当前最高剩余生命并列者（fishing 式逐批取前 5 名）。
-- `hole.out` / `hole.hit1` / `hole.hit2` / `hole.hit3`：`hit` 内部用于枚举当前生命并判定淘汰的瞬时标签（每次命中后清空）。
+- `hole.out`：已被淘汰的旁观者标记（淘汰时打上，准备/清理/加入时清除，用于区分淘汰者与中途加入的旁观者）。
+- `hole.hit1` / `hole.hit2` / `hole.hit3`：`hit` 内部用于枚举当前生命并判定淘汰的瞬时标签（每次命中后清空）。
 - 全部登记到 `player:cleartags` 兜底清理。
 
 ## 实体数据（墙体）

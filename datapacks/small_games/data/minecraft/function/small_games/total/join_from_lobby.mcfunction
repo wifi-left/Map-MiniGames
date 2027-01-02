@@ -1,4 +1,3 @@
-tag @s remove NEWENTER
 gamemode adventure @s
 function lobby/cleartags
 function minecraft:small_games/total/join

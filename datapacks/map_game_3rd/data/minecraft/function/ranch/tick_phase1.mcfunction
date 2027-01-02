@@ -1,9 +1,8 @@
 ##
 ## 兽圈争霸：阶段一每 tick 逻辑
 ##
-# 全员掉线/离场时按现有捕获怪状态直接进入阶段二（避免卡局）
-# say phase 1
-execute unless entity @a[tag=ranch.play] run return run function minecraft:ranch/phase2/start
+# 全员掉线/离场或被跳局移出 play 队伍时按现有捕获怪状态直接进入阶段二（避免卡局）
+execute unless entity @a[team=ranch.red] unless entity @a[team=ranch.blue] run return run function minecraft:ranch/phase2/start
 
 # 区域边界检查（越界怪物拉回生成点）
 function minecraft:ranch/bounds/check_field
@@ -13,15 +12,20 @@ function minecraft:ranch/capture/check_blue
 function minecraft:ranch/capture/check_red
 
 # 玩家击倒/保护倒计时
-execute as @a[tag=ranch.play,tag=ranch.protect] run scoreboard players remove @s ranch.t 1
-execute as @a[tag=ranch.play,tag=ranch.protect,scores={ranch.t=..0}] run tag @s remove ranch.protect
-execute as @a[tag=ranch.play,tag=ranch.dead] run scoreboard players remove @s ranch.t 1
-execute as @a[tag=ranch.play,tag=ranch.dead,team=ranch.red,scores={ranch.t=..0}] run function minecraft:ranch/combat/respawn
-execute as @a[tag=ranch.play,tag=ranch.dead,team=ranch.blue,scores={ranch.t=..0}] run function minecraft:ranch/combat/respawn
+execute as @a[team=ranch.red,tag=ranch.protect] run scoreboard players remove @s ranch.t 1
+execute as @a[team=ranch.blue,tag=ranch.protect] run scoreboard players remove @s ranch.t 1
+execute as @a[team=ranch.red,tag=ranch.protect,scores={ranch.t=..0}] run tag @s remove ranch.protect
+execute as @a[team=ranch.blue,tag=ranch.protect,scores={ranch.t=..0}] run tag @s remove ranch.protect
+execute as @a[team=ranch.red,tag=ranch.dead] run scoreboard players remove @s ranch.t 1
+execute as @a[team=ranch.blue,tag=ranch.dead] run scoreboard players remove @s ranch.t 1
+execute as @a[team=ranch.red,tag=ranch.dead,scores={ranch.t=..0}] run function minecraft:ranch/combat/respawn
+execute as @a[team=ranch.blue,tag=ranch.dead,scores={ranch.t=..0}] run function minecraft:ranch/combat/respawn
 
 # 武器丢失补发
-execute as @a[tag=ranch.play,tag=!ranch.dead,gamemode=adventure] unless items entity @s minecraft:player_inventory minecraft:iron_sword run function minecraft:ranch/items/give_weapon
-execute as @a[tag=ranch.play,tag=!ranch.dead,gamemode=adventure] unless items entity @s armor.chest minecraft:leather_chestplate[custom_data~{ranch_stealth:1}] run function minecraft:ranch/items/give_stealth_armor
+execute as @a[team=ranch.red,tag=!ranch.dead,gamemode=adventure] unless items entity @s minecraft:player_inventory minecraft:iron_sword run function minecraft:ranch/items/give_weapon
+execute as @a[team=ranch.blue,tag=!ranch.dead,gamemode=adventure] unless items entity @s minecraft:player_inventory minecraft:iron_sword run function minecraft:ranch/items/give_weapon
+execute as @a[team=ranch.red,tag=!ranch.dead,gamemode=adventure] unless items entity @s armor.chest minecraft:leather_chestplate[custom_data~{ranch_stealth:1}] run function minecraft:ranch/items/give_stealth_armor
+execute as @a[team=ranch.blue,tag=!ranch.dead,gamemode=adventure] unless items entity @s armor.chest minecraft:leather_chestplate[custom_data~{ranch_stealth:1}] run function minecraft:ranch/items/give_stealth_armor
 
 # 清理区域内掉落物（投射物保留以免影响怪物远程攻击）
 function minecraft:ranch/cleanup/kill_field_items

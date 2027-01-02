@@ -23,7 +23,6 @@ effect clear @s
 function player:full_health
 
 # 清理可能的残留标签与计分
-tag @s remove auction.play
 tag @s remove auction.in
 tag @s remove auction.high
 tag @s remove auction.turn

@@ -13,25 +13,12 @@ execute in minecraft:overworld run kill @e[type=item,nbt={Item:{components:{"min
 execute in minecraft:overworld run kill @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{gemheist_carry_banner:1}}}}]
 execute in minecraft:overworld run kill @e[type=marker,tag=gemheist.stolen.track]
 
-## 清理所有玩家的本模块标签与计分
-execute as @a[tag=gemheist.play] run attribute @s minecraft:attack_damage base reset
-tag @a remove gemheist.play
-tag @a remove gemheist.carry
-tag @a remove gemheist.carry.stolen
-tag @a remove gemheist.channel
-tag @a remove gemheist.stealcd
-tag @a remove gemheist.dead
-tag @a remove gemheist.protect
-tag @a remove gemheist.clicker
-tag @a remove gemheist.pick.ok
-tag @a remove gemheist.hit.atk
-tag @a remove gemheist.hit.vic
-tag @a remove gemheist.hit.choose
-tag @a remove gemheist.stolen.holder
-scoreboard players reset @a gemheist.t
-scoreboard players reset @a gemheist.code
-advancement revoke @a only gemheist/melee_hit
-advancement revoke @a only gemheist/hurt_player
+## 清理本模块队伍玩家的标签、属性与计分（team=wait 与 4 个 play 队伍，不含 play.total 等外部队伍）
+execute as @a[team=gemheist.wait] run function minecraft:gemheist/cleanup/one
+execute as @a[team=gemheist.red] run function minecraft:gemheist/cleanup/one
+execute as @a[team=gemheist.blue] run function minecraft:gemheist/cleanup/one
+execute as @a[team=gemheist.yellow] run function minecraft:gemheist/cleanup/one
+execute as @a[team=gemheist.green] run function minecraft:gemheist/cleanup/one
 
 ## 清理等待区玩家副手的宝石/物品
 item replace entity @a[team=gemheist.wait] weapon.offhand with air

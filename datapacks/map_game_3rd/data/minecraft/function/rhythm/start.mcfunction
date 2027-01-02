@@ -2,9 +2,8 @@
 ## 节奏回响：开始初始化
 ##
 scoreboard players set rhythm.state state 1
-# 先记录当前等待区的上场玩家，再把所有人切到旁观准备传送
-tag @a[team=rhythm,gamemode=adventure] add rhythm.play
-execute in minecraft:overworld run gamemode spectator @a[team=rhythm]
+# 参与者保持冒险模式等待区块加载，其余队伍成员（旁观者）统一为旁观模式（resetover 以队伍+冒险模式识别参与者）
+execute in minecraft:overworld run gamemode spectator @a[team=rhythm,gamemode=!adventure]
 execute as @a[team=rhythm] run function player:clear_effect_and_item
 
 title @a[team=rhythm] title "§a游戏准备中..."

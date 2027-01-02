@@ -4,8 +4,7 @@ schedule clear minecraft:sunward/try_reset
 schedule clear minecraft:sunward/over/tp
 schedule clear minecraft:sunward/round/after_end
 function minecraft:sunward/cleanup/world
-tag @a[team=sunward] add sunward.play
-execute as @a[tag=sunward.play] run function minecraft:sunward/cleanup/players
+execute as @a[team=sunward] run function minecraft:sunward/cleanup/players
 scoreboard players set sunward.round board 0
 scoreboard players set sunward.time board 0
 scoreboard players set sunward.zcount board 0

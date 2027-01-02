@@ -2,7 +2,7 @@
 ## 工坊大师：交付台右键处理（执行者为点击玩家）
 ##
 execute unless score workshop.state state matches 3 run return 0
-execute unless entity @s[tag=workshop.wave] run return 0
+execute unless entity @s[team=workshop,scores={workshop.slot=0..15}] run return 0
 execute unless score @s workshop.slot matches 0..15 run return 0
 execute if score @s workshop.cd matches 1.. run return 0
 execute if score workshop.cfg.bingo board matches 1 run return run function workshop/bingo/click

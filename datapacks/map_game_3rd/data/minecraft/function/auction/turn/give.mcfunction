@@ -3,4 +3,4 @@
 ##
 execute unless score auction.state state matches 3 run return 0
 function minecraft:auction/item/clear_team
-execute as @a[tag=auction.in,tag=!auction.high] run function minecraft:auction/turn/give_one
+execute as @a[team=auction,tag=auction.in,tag=!auction.high] run function minecraft:auction/turn/give_one

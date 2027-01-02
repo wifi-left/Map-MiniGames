@@ -9,11 +9,11 @@ function minecraft:festival/cleanup/world
 function minecraft:festival/reset_board
 execute in minecraft:overworld run forceload remove 1 -401 53 -349
 
-# 小游戏派对：触发下一局（会把 party 玩家移回 play.total 队伍）
-execute if entity @a[tag=festival.play,tag=play.total] run function minecraft:small_games/total/next_game_trigger
-
-# 清理所有玩家本模块状态（含已移至派对队伍的玩家）
+# 先清理仍在节日游戏队伍里的玩家状态（不触碰已被移入 play.total 的玩家）
 function minecraft:festival/cleanup/players
+
+# 小游戏派对：触发下一局（会把 party 玩家移回 play.total 队伍）
+execute if entity @a[team=festival,tag=play.total] run function minecraft:small_games/total/next_game_trigger
 
 # 非派对玩家回到本游戏等候区
 execute as @a[team=festival,gamemode=!creative] run function minecraft:festival/join

@@ -31,16 +31,16 @@ scoreboard players operation quizzer.time board = quizzer.cfg.limit board
 function minecraft:quizzer/hud_time
 
 # 重置本题作答状态
-tag @a remove quizzer.answered
-scoreboard players set @a[tag=quizzer.play] quizzer.ans 0
-scoreboard players set @a[tag=quizzer.play] quizzer.qscore 0
+tag @a[team=quizzer] remove quizzer.answered
+scoreboard players set @a[team=quizzer,scores={quizzer.idx=0..}] quizzer.ans 0
+scoreboard players set @a[team=quizzer,scores={quizzer.idx=0..}] quizzer.qscore 0
 scoreboard players set quizzer.resp.active board 0
 scoreboard players set quizzer.resp.done board 0
-execute as @a[tag=quizzer.play] run scoreboard players add quizzer.resp.active board 1
+execute as @a[team=quizzer,scores={quizzer.idx=0..}] run scoreboard players add quizzer.resp.active board 1
 
 # 重新发放回答物品
 function minecraft:quizzer/item/clear_all
-execute as @a[tag=quizzer.play] run function minecraft:quizzer/item/give_self
+execute as @a[team=quizzer,scores={quizzer.idx=0..}] run function minecraft:quizzer/item/give_self
 
 # 最高分（含已离场档案）
 scoreboard players set quizzer.top board 0

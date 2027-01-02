@@ -8,15 +8,15 @@ function minecraft:ranch/setup
 ## 清理残留怪物、怪物队伍归属、掉落物与投射物
 function minecraft:ranch/cleanup/all_entities
 
-## 清理玩家残留标签与计分（保留本局已标记的 ranch.play）
-tag @a remove ranch.dead
-tag @a remove ranch.protect
-scoreboard players reset @a ranch.t
-advancement revoke @a only ranch/player_hurt_by_mob_heavy
-advancement revoke @a only ranch/player_hurt_by_mob_light
-clear @a *[custom_data~{ranch_weapon:1}]
-clear @a *[custom_data~{ranch_peace:1}]
-clear @a *[custom_data~{ranch_stealth:1}]
+## 清理玩家残留标签与计分（上场参与者仍为 team=ranch 冒险模式玩家）
+tag @a[team=ranch] remove ranch.dead
+tag @a[team=ranch] remove ranch.protect
+scoreboard players reset @a[team=ranch] ranch.t
+advancement revoke @a[team=ranch] only ranch/player_hurt_by_mob_heavy
+advancement revoke @a[team=ranch] only ranch/player_hurt_by_mob_light
+clear @a[team=ranch] *[custom_data~{ranch_weapon:1}]
+clear @a[team=ranch] *[custom_data~{ranch_peace:1}]
+clear @a[team=ranch] *[custom_data~{ranch_stealth:1}]
 
 ## 运行时共享计分板重置
 scoreboard players set ranch.time board 0

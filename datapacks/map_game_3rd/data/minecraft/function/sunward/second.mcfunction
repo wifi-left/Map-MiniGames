@@ -8,7 +8,7 @@ execute if score sunward.state state matches 1 run title @a[team=sunward] action
 
 # 仅准备/战斗阶段：持续保护与增益、快捷栏补齐、场地抛射物/掉落物清理
 execute if score sunward.state state matches 2..3 run function minecraft:sunward/second_playing
-execute if score sunward.state state matches 2..3 run scoreboard players enable @a[tag=sunward.play] sunward.trigger
+execute if score sunward.state state matches 2..3 run scoreboard players enable @a[team=sunward,gamemode=adventure] sunward.trigger
 
 # 状态 2：准备倒计时（15 秒，单位冻结）
 execute if score sunward.state state matches 2 run scoreboard players remove sunward.time board 1

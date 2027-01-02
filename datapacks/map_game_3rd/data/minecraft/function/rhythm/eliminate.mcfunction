@@ -1,6 +1,6 @@
 ##
 ## 节奏回响：淘汰执行者玩家（执行者为被淘汰玩家）
-## 保留 rhythm.play 与 rhythm.reached 供排名与清理
+## 保留 rhythm.idx 与 rhythm.reached 供排名与清理
 ##
 execute unless entity @s[team=rhythm,tag=rhythm.alive] run return 0
 

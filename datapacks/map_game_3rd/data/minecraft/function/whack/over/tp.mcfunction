@@ -10,9 +10,9 @@ function minecraft:whack/reset_board
 execute in minecraft:overworld run forceload remove -471 185 -433 223
 
 # 小游戏派对：触发下一局（会把 party 玩家移回 play.total 队伍）
-execute if entity @a[tag=whack.play,tag=play.total] run function minecraft:small_games/total/next_game_trigger
+execute if entity @a[team=whack,scores={whack.cd=0..},tag=play.total] run function minecraft:small_games/total/next_game_trigger
 
-# 清理所有玩家本模块状态（含已移至派对队伍的玩家）
+# 清理仍在 whack 队伍中的玩家本模块状态（已移至派对队伍的玩家由派对流程清理）
 function minecraft:whack/cleanup/players
 # 结束删除本游戏临时计分项
 scoreboard objectives remove whack.cd

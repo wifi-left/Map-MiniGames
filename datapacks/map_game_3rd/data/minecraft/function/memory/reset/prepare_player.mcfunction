@@ -1,7 +1,6 @@
 ##
-## 记忆配对：初始化一名本场玩家（保留 play 标签、计分清零、按每人轮数发放剩余轮数标签并回到旁观位置）
+## 记忆配对：初始化一名本场玩家（清除旧临时状态、计分清零、按每人轮数发放剩余轮数标签并回到旁观位置）
 ##
-tag @s add memory.play
 tag @s remove memory.clicker
 tag @s remove memory.win
 tag @s remove memory.tobecalc

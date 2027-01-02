@@ -22,7 +22,7 @@
 
 ## 玩家标签
 
-- `tail_tag.play`：本场参与者（开局快照，用于结算排名与清理）。
+- 参与者按 MC 队伍 `team=tail_tag` 判定（结算排名与清理均使用队伍选择器，不再使用 `tail_tag.play` 快照标签）。
 - `tail_tag.has`：当前持有尾巴。
 - `tail_tag.prot`：处于 2 秒保护期（不可被再次抢夺）。
 - `tail_tag.hit.atk`：本 tick 攻击者已命中玩家（进度标记）。
@@ -35,15 +35,15 @@
 
 ## 进度
 
-- `tail_tag/hit_atk`（`player_hurt_entity`，攻击者带 `tail_tag.play`，`dealt.min=1.0`，排除 `force_damage`）→ `tail_tag/adv/hit_atk`
-- `tail_tag/hit_vic`（`entity_hurt_player`，伤害来源为带 `tail_tag.play` 的玩家，排除 `force_damage`）→ `tail_tag/adv/hit_vic`
+- `tail_tag/hit_atk`（`player_hurt_entity`，攻击者属于 `team=tail_tag`，`dealt.min=1.0`，排除 `force_damage`）→ `tail_tag/adv/hit_atk`
+- `tail_tag/hit_vic`（`entity_hurt_player`，伤害来源为 `team=tail_tag` 的玩家，排除 `force_damage`）→ `tail_tag/adv/hit_vic`
 
 进度在每次触发后立即 `advancement revoke`；`hit_vic` 函数内再检查受害者持尾且未保护。
 
 ## 玩法关键规则
 
-- 开局：所有 `tail_tag.play` 玩家获得 `tail_tag.has`，颜色 1..16 循环，`number = 0`。
-- 抢夺：攻击者命中持尾且未保护的受害者 → 受害者移除 `tail_tag.has`、加 `tail_tag.prot`、`@s board = 40`；攻击者若无尾则加 `tail_tag.has`（已有尾保持 1 条）。尾巴总数可减少，但场上由 `tick` 兜底至少保留 1 条；唯一持尾者离场/掉线后，`ensure_one` 仅从在线 `@a[tag=tail_tag.play,gamemode=adventure]` 中随机补 1 条；全部离场/掉线（含准备阶段）由 `tick`/`resetover` 自动提前结算。
+- 开局：所有 `team=tail_tag` 玩家获得 `tail_tag.has`，颜色 1..16 循环，`number = 0`。
+- 抢夺：攻击者命中持尾且未保护的受害者 → 受害者移除 `tail_tag.has`、加 `tail_tag.prot`、`@s board = 40`；攻击者若无尾则加 `tail_tag.has`（已有尾保持 1 条）。尾巴总数可减少，但场上由 `tick` 兜底至少保留 1 条；唯一持尾者离场/掉线后，`ensure_one` 仅从在线 `@a[team=tail_tag,gamemode=adventure]` 中随机补 1 条；全部离场/掉线（含准备阶段）由 `tick`/`resetover` 自动提前结算。
 - 保护：`tick` 每 tick 对 `tail_tag.prot` 玩家 `@s board -1`，到 0 移除保护并重置 `board = 0`。
 - 计分：`second` 每秒对 `tag=tail_tag.has,gamemode=adventure` 的参与者 `number +1`；先计分再扣时间，因此 120 秒正好累计 120 次。
 - 结算：参考 `fishing/calc/highest` 与 `fishing/over/timeout`。全体参与者打 `tail_tag.tobecalc`，`rank/highest` 逐轮找出尚未结算者中的最高分并列者并打 `tail_tag.win`，`over/over` 依次输出第 1~5 名排名行、对 `tail_tag.win` 调用 `win_score` 5/4/3/2/1（是否 `play.total` 由 `win_score` 内部判断，非派对且开启调试模式时会输出 `[调试] 能获得 N 积分`），并把本轮 `win` 从 `tobecalc` 移除后继续下一名。

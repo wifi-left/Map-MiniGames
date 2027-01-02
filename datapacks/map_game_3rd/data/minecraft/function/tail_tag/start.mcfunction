@@ -2,8 +2,7 @@
 ## 抢尾巴：新开一场（加载场地区块，等待区块就绪后初始化）
 ##
 scoreboard players set tail_tag.state state 1
-# 先记录本场参与者（冒险模式玩家），再统一转旁观等待场地加载
-tag @a[team=tail_tag,gamemode=adventure] add tail_tag.play
+# 统一转旁观等待场地加载（tail_tag 队伍成员即本场参与者）
 title @a[team=tail_tag] title {"bold":true,"color":"aqua","text":"抢尾巴"}
 title @a[team=tail_tag] subtitle {"color":"yellow","text":"场地加载中……"}
 execute in minecraft:overworld run gamemode spectator @a[team=tail_tag]

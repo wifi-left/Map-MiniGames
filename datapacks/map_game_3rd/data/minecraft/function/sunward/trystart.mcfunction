@@ -3,8 +3,8 @@
 ## 开始告示牌点击命令：/function sunward/trystart
 ##
 playsound ui.button.click player @s ~ ~ ~ 1 1 1
-execute if score sunward.state state matches 1..99 if entity @s[tag=sunward.play] run return run tellraw @s ["§c阳光守卫战对局正在进行中，你已在本场对局中。"]
-execute if score sunward.state state matches 1..99 unless entity @s[tag=sunward.play] run return run function minecraft:sunward/join
+execute if score sunward.state state matches 1..99 if entity @s[team=sunward] run return run tellraw @s ["§c阳光守卫战对局正在进行中，你已在本场对局中。"]
+execute if score sunward.state state matches 1..99 unless entity @s[team=sunward] run return run function minecraft:sunward/join
 execute if score sunward.state state matches 100 run return run tellraw @s ["§c上一场正在结算，请稍候再开始。"]
 
 scoreboard players set wait.player tick 0

@@ -10,9 +10,9 @@ function minecraft:platform_drop/reset_board
 execute in minecraft:overworld run forceload remove -383 349 -351 381
 
 # 小游戏派对：触发下一局（会把 party 玩家移回 play.total 队伍）
-execute if entity @a[tag=platform_drop.play,tag=play.total] run function minecraft:small_games/total/next_game_trigger
+execute if entity @a[team=platform_drop,scores={platform_drop.color=1..16},tag=play.total] run function minecraft:small_games/total/next_game_trigger
 
-# 清理所有玩家本模块状态（含已移至派对队伍的玩家）
+# 清理仍在队伍中的玩家本模块状态（已移至派对队伍的玩家由派对流程清理）
 function minecraft:platform_drop/cleanup/players
 scoreboard players set platform_drop.next_color board 1
 

@@ -5,6 +5,6 @@ tellraw @a ["§e[工坊大师调试] 重置全部 16 间工坊并补满资源。
 function workshop/station/ensure_markers
 function workshop/station/reset_all
 function workshop/display/spawn_all
-execute as @a[tag=workshop.wave] run clear @s
-execute as @a[tag=workshop.wave] run effect clear @s
-execute as @a[tag=workshop.wave] run function workshop/display/refresh_self
+execute as @a[team=workshop,scores={workshop.slot=0..15}] run clear @s
+execute as @a[team=workshop,scores={workshop.slot=0..15}] run effect clear @s
+execute as @a[team=workshop,scores={workshop.slot=0..15}] run function workshop/display/refresh_self

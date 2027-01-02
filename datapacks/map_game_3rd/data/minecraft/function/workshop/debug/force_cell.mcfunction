@@ -5,7 +5,7 @@
 $scoreboard players set workshop.bingo.found.i board $(index)
 execute unless score workshop.bingo.found.i board matches 1..25 run return run tellraw @s ["§c[工坊大师调试] index 必须为 1..25 的整数。"]
 execute unless score workshop.state state matches 3 run return run tellraw @s ["§c[工坊大师调试] 仅波次进行中（state=3）可点亮格子。"]
-execute unless entity @s[tag=workshop.wave] run return run tellraw @s ["§c[工坊大师调试] 只有当前波次上场玩家可以执行。"]
+execute unless entity @s[team=workshop,scores={workshop.slot=0..15}] run return run tellraw @s ["§c[工坊大师调试] 只有当前波次上场玩家可以执行。"]
 
 scoreboard players remove workshop.bingo.found.i board 1
 scoreboard players operation workshop.bingo.gidx board = @s workshop.idx

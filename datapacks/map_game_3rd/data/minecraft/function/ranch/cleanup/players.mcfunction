@@ -1,12 +1,7 @@
 ##
-## 兽圈争霸：清理全部玩家的本游戏标签、计分项、武器与进度
+## 兽圈争霸：清理本游戏玩家的标签、计分项、武器与进度
+## 仅清理仍在 ranch / ranch.red / ranch.blue 队伍的玩家，不触碰已移至 play.total 的玩家
 ##
-clear @a *[custom_data~{ranch_weapon:1}]
-clear @a *[custom_data~{ranch_peace:1}]
-clear @a *[custom_data~{ranch_stealth:1}]
-tag @a remove ranch.play
-tag @a remove ranch.dead
-tag @a remove ranch.protect
-scoreboard players reset @a ranch.t
-advancement revoke @a only ranch/player_hurt_by_mob_light
-advancement revoke @a only ranch/player_hurt_by_mob_heavy
+execute as @a[team=ranch] run function minecraft:ranch/cleanup/one
+execute as @a[team=ranch.red] run function minecraft:ranch/cleanup/one
+execute as @a[team=ranch.blue] run function minecraft:ranch/cleanup/one

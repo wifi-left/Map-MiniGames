@@ -1,15 +1,12 @@
 ##
 ## 工坊大师：组队模式下中途加入的玩家排队（优先补进人数未满 per_team 的排队队伍，否则自成新队）
-## 必须在给加入者打 workshop.queued 之前扫描队列，避免把自己计入人数
+## 必须在给加入者写入 workshop.q 之前扫描队列，避免把自己计入人数
 ##
 scoreboard players set workshop.group.qfound board -1
 scoreboard players operation workshop.group.qscan board = workshop.qhead board
 function workshop/group/queue_scan
 
-tag @s add workshop.session
-tag @s add workshop.queued
-tag @s remove workshop.wave
-scoreboard players reset @s workshop.slot
+scoreboard players set @s workshop.slot -1
 scoreboard players reset @s workshop.idx
 
 # 找到未满队伍：使用其组 q；未找到：新开一个队列组号（队列为空时先把指针归位，避免新 q 小于 qhead）

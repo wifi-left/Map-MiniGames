@@ -5,7 +5,9 @@
 playsound ui.button.click player @s ~ ~ ~ 1 1 1
 
 # 对局进行中：参与者提示并返回；非参与者转为旁观
-execute if score finder.state state matches 1..99 if entity @s[tag=finder.play] run return run tellraw @s ["§c对局正在进行中，你已在本场对局中。"]
+# 采蜜模式用 finder.score 计分项标识本场参与者；彩蛋模式参与者为冒险模式玩家
+execute if score finder.state state matches 1..99 if entity @s[team=finder,scores={finder.score=-2147483648..}] run return run tellraw @s ["§c对局正在进行中，你已在本场对局中。"]
+execute if score finder.state state matches 1..99 if entity @s[team=finder,gamemode=adventure] run return run tellraw @s ["§c对局正在进行中，你已在本场对局中。"]
 execute if score finder.state state matches 100 run return run tellraw @s ["§c上一场正在结算，请稍候再开始。"]
 execute if score finder.state state matches 1..99 run return run function minecraft:finder/spec
 

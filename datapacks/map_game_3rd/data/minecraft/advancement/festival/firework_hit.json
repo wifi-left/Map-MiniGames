@@ -14,11 +14,7 @@
                     },
                     "source_entity": {
                         "entity_type": "player",
-                        "entity_tags": {
-                            "any_of": [
-                                "festival.play"
-                            ]
-                        },
+                        "team": "festival",
                         "distance": {
                             "absolute": {
                                 "min": 0.01
@@ -30,11 +26,7 @@
                     "type": "entity_properties",
                     "entity": "this",
                     "predicate": {
-                        "entity_tags": {
-                            "any_of": [
-                                "festival.play"
-                            ]
-                        }
+                        "team": "festival"
                     }
                 }
             }

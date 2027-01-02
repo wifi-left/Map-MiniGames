@@ -1309,7 +1309,7 @@
 | D | `hotbar.7`（第 8 格） | `minecraft:light_blue_dye` | `§bD · 蓝色回答` | `{quizzer_ans:4}` | `minecraft:quizzer/ans_d` → `quizzer/answer/d` |
 
 - 四件物品均带 `consumable={consume_seconds:0,animation:"none",has_consume_particles:false,on_consume_effects:[],sound:"minecraft:item.book.page_turn"}`；进度的 `consume_item` 条件为 `team: "quizzer"`，物品 `custom_data` 用带引号的 NBT 字符串匹配（`"{quizzer_ans: N}"`）。
-- 提交处理：`advancement revoke @s only minecraft:quizzer/ans_<x>` → 检查 `quizzer.state == 3`、`tag quizzer.play`、`tag !quizzer.answered` → 加 `quizzer.answered` → 设置 `quizzer.ans`（1..4）→ `answer/commit`。
+- 提交处理：`advancement revoke @s only minecraft:quizzer/ans_<x>` → 检查 `quizzer.state == 3`、`team=quizzer` 且 `scores={quizzer.idx=0..}`、`tag !quizzer.answered` → 加 `quizzer.answered` → 设置 `quizzer.ans`（1..4）→ `answer/commit`。
 - `answer/commit`：清除所有回答物品 → 若选择正确且 `quizzer.time >= 1` 则按 `>20%/>40%/>60%/>80%` 阈值依次设置为 `qscore` 2/3/4/5（至少 1 分）→ 加到 `quizzer.total` → 同步到档案实体 → 刷新状态栏并反馈。
 - 阈值以配置限时计算：`th.80 = limit*4/5`、`th.60 = limit*3/5`、`th.40 = limit*2/5`、`th.20 = limit/5`；条件为严格大于，`time=0` 时不计分。
 - **回答物品掉落清理与补发**：题目进行中每 tick 执行 `item/kill_drops`（清理 `custom_data.quizzer_ans` 为 1..4 的掉落物）；随后对未作答的在场玩家执行 `item/ensure_self`，若快捷栏 `hotbar.1/3/5/7` 任一件缺失则调用 `item/restore_self`（清除残余并重新发放四件）；已作答玩家不再补发。
@@ -1386,11 +1386,11 @@
 
 ## 九、清理与代码组织
 
-- **每场开始**：`quizzer/reset` 清理展示实体、掉落物、回答物品、旧档案 marker（`data.name` 保存玩家名）、玩家临时标签/计分、`storage quizzer:cur/state/temp` 与运行时板值（保留 `quizzer.play` 与配置）。
+- **每场开始**：`quizzer/reset` 清理展示实体、掉落物、回答物品、旧档案 marker（`data.name` 保存玩家名）、玩家临时标签/计分、`storage quizzer:cur/state/temp` 与运行时板值（参与者以 `team=quizzer` 且 `scores={quizzer.idx=0..}` 标记，不再保留 `quizzer.play`；配置保留）。
 - **每题开始**：`round/apply_core` 随机选择选项排列（`state/shuffle` → `shuffle_0..23`）并重算正确答案位置，重置 `answered`/`ans`/`qscore`、清理并发放四件回答物品、计算阈值与最高分；`round/apply` 再刷新展示与播报。
 - **每题结算**：清除全部回答物品、展示答案与解析、反馈每人结果；5 秒后下一题。
 - **整场结束**：`over/over` 归档在线参与者总分（离场/掉线档案已由 `answer/commit` 每次提交时同步）并按档案 marker 计算排名；`over/tp` 触发派对下一局、非派对成员回等候区，再调用 `cleanup/all` 清理全部状态。
-- **玩家离场/掉线**：流程各函数只统计仍在线（`@a`）的 `quizzer.play` 参与者；每次提交答案已在 `answer/commit` 把总分同步到档案 marker，离场/掉线后不再计入 `resp.active/done`、不再补发回答物品或反馈，不会卡住本题结算与最终结算，档案 marker 继续参与最终排名。`player:cleartags` 仅按 fallback 清理玩家标签与计分（玩家回大厅/掉线重连时不调用任何游戏函数）。
+- **玩家离场/掉线**：流程各函数只统计仍在线（`@a`）且 `team=quizzer`、`scores={quizzer.idx=0..}` 的参与者；每次提交答案已在 `answer/commit` 把总分同步到档案 marker，离场/掉线后不再计入 `resp.active/done`、不再补发回答物品或反馈，不会卡住本题结算与最终结算，档案 marker 继续参与最终排名。`player:cleartags` 仅按 fallback 清理玩家标签与计分（玩家回大厅/掉线重连时不调用任何游戏函数）。
 - **重载**：`map_main/setup` 只 `add` 计分项不 `remove quizzer.*`；`quizzer/setup` 只补默认配置，保留进行中对局；每次 reload 重新加载题库。
 - **宏与数据生成**：核心函数（除 `debug/show`、`debug/set_count`）不使用 macro；题库与索引/档案分发函数由 `debug/scripts/gen_quizzer_bank.py` 自动生成（`bank/load_*.mcfunction`、`bank/select`、`state/check_dup`、`state/archive_self`、`state/read_rank_self`、`state/shuffle` 与 `state/shuffle_0..23`；当前共 123 个函数文件）。
 - **静态自检**：`python debug/scripts/quizzer_check.py datapacks` 校验接入点、题库/抽题/物品/计分/展示/排名/清理/调试与文件编码。

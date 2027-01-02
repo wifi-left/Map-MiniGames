@@ -10,23 +10,23 @@ schedule clear minecraft:sculk/over/tp
 function minecraft:sculk/cleanup/world
 
 # 全员转为旁观并移动到旁观位置
-tag @a[tag=sculk.play] remove sculk.dead
-scoreboard players reset @a[tag=sculk.play] sculk.respawn
-scoreboard players reset @a[tag=sculk.play] sculk.respawn_sec
-gamemode spectator @a[tag=sculk.play]
-execute in minecraft:overworld run tp @a[tag=sculk.play] -359 -30 259 0 0
+tag @a[team=sculk,scores={sculk.gems=0..}] remove sculk.dead
+scoreboard players reset @a[team=sculk,scores={sculk.gems=0..}] sculk.respawn
+scoreboard players reset @a[team=sculk,scores={sculk.gems=0..}] sculk.respawn_sec
+gamemode spectator @a[team=sculk,scores={sculk.gems=0..}]
+execute in minecraft:overworld run tp @a[team=sculk,scores={sculk.gems=0..}] -359 -30 259 0 0
 
 # 统计人数并计算排名（逃离者按逃离顺序在前，未逃离者按携带宝石数降序，同分并列）
 scoreboard players set sculk.pcount board 0
-execute as @a[tag=sculk.play] run scoreboard players add sculk.pcount board 1
+execute as @a[team=sculk,scores={sculk.gems=0..}] run scoreboard players add sculk.pcount board 1
 function minecraft:sculk/rank/calc
 
 # 小游戏派对积分：按最终名次发放（前 5 名依次 5/4/3/2/1，并列同名次）
-execute as @a[tag=sculk.play,tag=play.total,scores={sculk.rank=1}] run function minecraft:small_games/total/win_score {score:5}
-execute as @a[tag=sculk.play,tag=play.total,scores={sculk.rank=2}] run function minecraft:small_games/total/win_score {score:4}
-execute as @a[tag=sculk.play,tag=play.total,scores={sculk.rank=3}] run function minecraft:small_games/total/win_score {score:3}
-execute as @a[tag=sculk.play,tag=play.total,scores={sculk.rank=4}] run function minecraft:small_games/total/win_score {score:2}
-execute as @a[tag=sculk.play,tag=play.total,scores={sculk.rank=5}] run function minecraft:small_games/total/win_score {score:1}
+execute as @a[team=sculk,tag=play.total,scores={sculk.rank=1,sculk.gems=0..}] run function minecraft:small_games/total/win_score {score:5}
+execute as @a[team=sculk,tag=play.total,scores={sculk.rank=2,sculk.gems=0..}] run function minecraft:small_games/total/win_score {score:4}
+execute as @a[team=sculk,tag=play.total,scores={sculk.rank=3,sculk.gems=0..}] run function minecraft:small_games/total/win_score {score:3}
+execute as @a[team=sculk,tag=play.total,scores={sculk.rank=4,sculk.gems=0..}] run function minecraft:small_games/total/win_score {score:2}
+execute as @a[team=sculk,tag=play.total,scores={sculk.rank=5,sculk.gems=0..}] run function minecraft:small_games/total/win_score {score:1}
 function minecraft:sculk/rank/show_all
 
 title @a[team=sculk] title {text:"游戏结束!",color:"gold",bold:true}

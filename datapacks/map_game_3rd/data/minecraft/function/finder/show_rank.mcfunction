@@ -24,4 +24,4 @@ execute as @a[tag=finder.win] run tellraw @s ["\u00a7d第三名（你）：",{se
 execute as @a[tag=finder.win] run tellraw @a[team=finder] ["\u00a7d第三名：",{selector:"@s",color:aqua},{text:" (",color:green,extra:["",{score:{name:"finder.max",objective:board},color:"light_purple"},"个彩蛋)"]}]
 execute as @a[tag=finder.win] run team join finder @s
 tag @a[tag=finder.win] remove finder.win
-tag @a[tag=finder.tobecalc] remove finder.tobecalc
+tag @a[team=finder,tag=finder.tobecalc] remove finder.tobecalc

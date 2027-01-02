@@ -1,7 +1,7 @@
 ##
-## 节日游戏：初始化一名本场玩家（保留 play 标签、清分并回到旁观等待位置）
+## 节日游戏：初始化一名本场玩家（清除旧状态、清分并回到旁观等待位置）
 ##
-tag @s add festival.play
+tag @s remove festival.elim
 tag @s remove festival.win
 tag @s remove festival.tobecalc
 scoreboard players add festival.pcount board 1

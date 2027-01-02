@@ -1,7 +1,7 @@
 # 采蜜大作战模式：走采蜜独立开始流程
 execute if score finder.mode board matches 1 run return run function minecraft:finder/collect/start
 
-tag @a[tag=finder.win] remove finder.win
+tag @a[team=finder] remove finder.win
 
 # /setblock -96 153 610
 tp @a[gamemode=!creative,team=finder] 74 -44 633 180 0

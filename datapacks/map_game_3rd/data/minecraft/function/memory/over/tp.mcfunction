@@ -9,14 +9,14 @@ function minecraft:memory/cleanup/world
 function minecraft:memory/reset_board
 execute in minecraft:overworld run forceload remove -458 232 -446 251
 
-# 小游戏派对：触发下一局（会把 party 玩家移回 play.total 队伍）
-execute if entity @a[tag=memory.play,tag=play.total] run function minecraft:small_games/total/next_game_trigger
-
-# 清理所有玩家本模块状态（含已移至派对队伍的玩家）
+# 先清理仍在记忆配对队伍里的玩家状态（含本场参与者；不触碰已被移入 play.total 的玩家）
 function minecraft:memory/cleanup/players
 # 结束删除本游戏临时计分项
 scoreboard objectives remove memory.sel
 scoreboard objectives remove memory.cd
+
+# 小游戏派对：触发下一局（会把 party 玩家移回 play.total 队伍）
+execute if entity @a[team=memory,tag=play.total] run function minecraft:small_games/total/next_game_trigger
 
 # 非派对玩家回到本游戏等候区
 execute as @a[team=memory,gamemode=!creative] run function minecraft:memory/join

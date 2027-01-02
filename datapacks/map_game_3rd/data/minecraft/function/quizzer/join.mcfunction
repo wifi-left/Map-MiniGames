@@ -6,7 +6,8 @@ execute store result score tmp.team.canjoin board run function minecraft:team/ap
 execute if score tmp.team.canjoin board matches 0 run return 0
 
 # 本场对局中的参与者再次执行 join 时不打断本场状态
-execute if score quizzer.state state matches 1..99 if entity @s[tag=quizzer.play] run return run tellraw @s ["§c方块问答王对局正在进行中，你已在本场对局中。"]
+execute if score quizzer.state state matches 1..99 if entity @s[team=quizzer,scores={quizzer.idx=0..}] run return run tellraw @s ["§c方块问答王对局正在进行中，你已在本场对局中。"]
+execute if score quizzer.state state matches 1 if entity @s[team=quizzer,gamemode=adventure] run return run tellraw @s ["§c方块问答王对局正在进行中，你已在本场对局中。"]
 
 team join quizzer @s
 team modify quizzer friendlyFire false
@@ -26,7 +27,6 @@ function player:full_health
 
 # 清理可能的残留标签、计分与回答物品
 function minecraft:quizzer/item/clear_self
-tag @s remove quizzer.play
 tag @s remove quizzer.answered
 scoreboard players reset @s quizzer.idx
 scoreboard players reset @s quizzer.total

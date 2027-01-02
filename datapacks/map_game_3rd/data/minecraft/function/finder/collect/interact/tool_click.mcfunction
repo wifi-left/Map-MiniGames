@@ -5,7 +5,7 @@
 execute unless data entity @s interaction.player run return 0
 function minecraft:finder/collect/interact/parse_clicker
 execute unless entity @a[tag=finder.clicker] run return 0
-execute if entity @a[tag=finder.clicker,gamemode=adventure,tag=finder.play,tag=!finder.dead,distance=..4] run tag @a[tag=finder.clicker] add finder.click.ok
+execute if entity @a[tag=finder.clicker,gamemode=adventure,team=finder,scores={finder.score=-2147483648..},tag=!finder.dead,distance=..4] run tag @a[tag=finder.clicker] add finder.click.ok
 tag @a[tag=finder.clicker] remove finder.clicker
 execute unless entity @a[tag=finder.click.ok] run return 0
 

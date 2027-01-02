@@ -1,4 +1,8 @@
 execute if score merchant.minigame state matches 2 run return 0
+function minecraft:small_games/total/vote/reset_all
+data modify storage minecraft:temp total_game set value {id:0,name:"等待选择游戏",prefix:"",desc:""}
+execute unless score total.game_mode state matches 2 run data modify block 321 90 152 front_text.messages[2] set value {text:"等待选择游戏",color:"yellow",bold:true}
+execute unless score total.game_mode state matches 2 run data modify block 323 90 152 front_text.messages[2] set value {text:"等待选择游戏",color:"blue",bold:true}
 tag @a remove total.sel.a
 tag @a remove total.sel.b
 

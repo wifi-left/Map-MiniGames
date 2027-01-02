@@ -1,9 +1,13 @@
 ##
 ## 工坊大师：向在线玩家输出自己所在队伍的 Bingo 名次与成绩（玩家执行）
 ##
-execute unless entity @s[tag=workshop.played] run return run tellraw @s ["§7你尚未上场，正在等待下一波。"]
-tag @s add workshop.selftag
+execute unless entity @s[team=workshop] run return 0
+scoreboard players set workshop.find.idx board -1
 scoreboard players operation workshop.find.idx board = @s workshop.idx
+scoreboard players set workshop.find.ok board 0
+execute in minecraft:overworld as @e[tag=workshop.archive,tag=!workshop.pending] if score @s workshop.idx = workshop.find.idx board run scoreboard players set workshop.find.ok board 1
+execute if score workshop.find.ok board matches 0 run return run tellraw @s ["§7你尚未上场，正在等待下一波。"]
+tag @s add workshop.selftag
 scoreboard players set @s workshop.rank 0
 scoreboard players set workshop.bingo.lasttime board 0
 scoreboard players set workshop.bingo.linked board 0

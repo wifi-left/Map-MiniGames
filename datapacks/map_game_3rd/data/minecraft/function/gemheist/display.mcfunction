@@ -1,1 +1,4 @@
-title @a[tag=gemheist.play] actionbar [{"text":"剩余 ","color":"gray"},{"score":{"name":"gemheist.time","objective":"board"},"color":"yellow"},{"text":"s  ","color":"gray"},{"text":"中央 ","color":"aqua"},{"score":{"name":"gemheist.center.count","objective":"board"},"color":"aqua"},{"text":"/3  ","color":"gray"},{"text":"红 ","color":"red"},{"score":{"name":"gemheist.count.red","objective":"board"},"color":"red"},{"text":"/9  ","color":"gray"},{"text":"蓝 ","color":"blue"},{"score":{"name":"gemheist.count.blue","objective":"board"},"color":"blue"},{"text":"/9  ","color":"gray"},{"text":"黄 ","color":"yellow"},{"score":{"name":"gemheist.count.yellow","objective":"board"},"color":"yellow"},{"text":"/9  ","color":"gray"},{"text":"绿 ","color":"green"},{"score":{"name":"gemheist.count.green","objective":"board"},"color":"green"},{"text":"/9","color":"gray"}]
+execute as @a[team=gemheist.red] run function minecraft:gemheist/display/hud
+execute as @a[team=gemheist.blue] run function minecraft:gemheist/display/hud
+execute as @a[team=gemheist.yellow] run function minecraft:gemheist/display/hud
+execute as @a[team=gemheist.green] run function minecraft:gemheist/display/hud

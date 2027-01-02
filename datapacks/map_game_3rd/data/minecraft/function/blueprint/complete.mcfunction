@@ -2,7 +2,7 @@
 ## 蓝图筑造：完成当前样板（执行者为波次玩家；由 tick/check 或调试入口调用）
 ##
 execute unless score blueprint.state state matches 3 run return 0
-execute unless entity @s[tag=blueprint.wave] run return 0
+execute unless entity @s[team=blueprint,scores={blueprint.slot=0..15}] run return 0
 execute unless score @s blueprint.slot matches 0..15 run return 0
 execute unless score @s blueprint.sample matches 1.. run return 0
 execute unless score @s blueprint.idx matches 1.. run return 0

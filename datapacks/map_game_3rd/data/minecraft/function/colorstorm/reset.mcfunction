@@ -13,6 +13,7 @@ scoreboard players set colorstorm.teams board 0
 scoreboard players set colorstorm.display_cd board 0
 scoreboard players set colorstorm.active.teams board 0
 scoreboard players set colorstorm.player_count board 0
+scoreboard players reset @a[team=colorstorm] number
 scoreboard players set colorstorm.100 board 100
 scoreboard players set colorstorm.2601 board 2601
 scoreboard players set colorstorm.1000 board 1000

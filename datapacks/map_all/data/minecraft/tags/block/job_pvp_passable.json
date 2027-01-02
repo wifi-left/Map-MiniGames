@@ -1,0 +1,27 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:air",
+    "#minecraft:replaceable",
+    "#minecraft:small_flowers",
+    "#minecraft:crops",
+    "#minecraft:can_glide_through",
+    "minecraft:sunflower",
+    "minecraft:lilac",
+    "minecraft:rose_bush",
+    "minecraft:peony",
+    "minecraft:pitcher_plant",
+    "minecraft:pink_petals",
+    "minecraft:wildflowers",
+    "minecraft:cactus_flower",
+    "minecraft:spore_blossom",
+    "minecraft:sugar_cane",
+    "minecraft:kelp",
+    "minecraft:kelp_plant",
+    "minecraft:lily_pad",
+    "minecraft:brown_mushroom",
+    "minecraft:red_mushroom",
+    "minecraft:crimson_fungus",
+    "minecraft:warped_fungus"
+  ]
+}

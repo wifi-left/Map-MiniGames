@@ -6,8 +6,8 @@
 playsound ui.button.click player @s ~ ~ ~ 1 1 1
 
 # 对局进行中：参与者提示并返回；非参与者走加入/旁观流程
-execute if score festival.state state matches 1..99 if entity @s[tag=festival.play] run return run tellraw @s ["§c节日游戏对局正在进行中，你已在本场对局中。"]
-execute if score festival.state state matches 1..99 unless entity @s[tag=festival.play] run return run function minecraft:festival/join
+execute if score festival.state state matches 1..99 if entity @s[team=festival] run return run tellraw @s ["§c节日游戏对局正在进行中，你已在本场对局中。"]
+execute if score festival.state state matches 1..99 unless entity @s[team=festival] run return run function minecraft:festival/join
 execute if score festival.state state matches 100 run return run tellraw @s ["§c上一场正在结算，请稍候再开始。"]
 
 scoreboard players set wait.player tick 0

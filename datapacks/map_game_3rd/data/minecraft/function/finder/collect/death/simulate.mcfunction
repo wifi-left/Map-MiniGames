@@ -14,5 +14,5 @@ scoreboard players set @s finder.respawn 60
 gamemode spectator @s
 title @s title {text:"你已倒下",color:red,bold:true}
 title @s subtitle {text:"3 秒后在起点复活",color:yellow}
-tellraw @a[tag=finder.play] [{"selector":"@s"}," §c被击倒了，掉落了全部携带蜂蜜！"]
+tellraw @a[team=finder,scores={finder.score=-2147483648..}] [{"selector":"@s"}," §c被击倒了，掉落了全部携带蜂蜜！"]
 execute at @s run playsound minecraft:entity.player.hurt player @s ~ ~ ~ 1 1 1

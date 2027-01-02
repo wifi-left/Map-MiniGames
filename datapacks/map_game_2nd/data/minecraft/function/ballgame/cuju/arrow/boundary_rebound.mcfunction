@@ -1,7 +1,7 @@
 # 蹴鞠：命中边界墙时优先把球从边界附近掉回场内，而不是传给对方（执行者=箭矢）
 kill @e[type=marker,tag=cuju.arrow.trail]
-tag @a remove cuju.shooter
-tag @a remove cuju.holder
+tag @a[team=ballgame] remove cuju.shooter
+tag @a[team=ballgame] remove cuju.holder
 execute store result score cuju.ax board run data get entity @s Pos[0] 100
 execute store result score cuju.az board run data get entity @s Pos[2] 100
 execute positioned ~ ~ ~ run function minecraft:ballgame/cuju/ball/spawn

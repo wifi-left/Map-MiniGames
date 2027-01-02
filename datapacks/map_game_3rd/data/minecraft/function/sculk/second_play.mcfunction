@@ -16,10 +16,10 @@ execute if score sculk.mob.t board matches ..0 run function minecraft:sculk/mob/
 execute if score sculk.mob.t board matches ..0 run scoreboard players operation sculk.mob.t board = sculk.cfg.mob_interval board
 
 # 玩家 HUD
-execute as @a[tag=sculk.play,tag=!sculk.escaped,tag=!sculk.dead,gamemode=adventure] run title @s actionbar [{"text":"宝石 ","color":"aqua"},{"score":{"name":"@s","objective":"sculk.gems"},"color":"yellow"},{"text":"/","color":"gray"},{"score":{"name":"sculk.cfg.gem_need","objective":"board"},"color":"aqua"},{"text":" | 剩余 ","color":"gray"},{"score":{"name":"sculk.time","objective":"board"},"color":"red"},{"text":"s | 已逃离 ","color":"gray"},{"score":{"name":"sculk.escaped_count","objective":"board"},"color":"green"}]
-execute as @a[tag=sculk.play,tag=sculk.escaped] run title @s actionbar [{"text":"已逃离（第 ","color":"green"},{"score":{"name":"@s","objective":"sculk.order"},"color":"yellow"},{"text":" 名）| 剩余 ","color":"green"},{"score":{"name":"sculk.time","objective":"board"},"color":"red"},{"text":"s","color":"green"}]
-execute as @a[tag=sculk.play,tag=sculk.dead] run function minecraft:sculk/death/hud_update
-execute as @a[tag=sculk.play,tag=sculk.dead] run title @s actionbar [{"text":"你已倒下，","color":"red"},{"score":{"name":"@s","objective":"sculk.respawn_sec"},"color":"yellow"},{"text":" 秒后在起点复活","color":"gray"}]
+execute as @a[team=sculk,scores={sculk.gems=0..},tag=!sculk.escaped,tag=!sculk.dead,gamemode=adventure] run title @s actionbar [{"text":"宝石 ","color":"aqua"},{"score":{"name":"@s","objective":"sculk.gems"},"color":"yellow"},{"text":"/","color":"gray"},{"score":{"name":"sculk.cfg.gem_need","objective":"board"},"color":"aqua"},{"text":" | 剩余 ","color":"gray"},{"score":{"name":"sculk.time","objective":"board"},"color":"red"},{"text":"s | 已逃离 ","color":"gray"},{"score":{"name":"sculk.escaped_count","objective":"board"},"color":"green"}]
+execute as @a[team=sculk,scores={sculk.gems=0..},tag=sculk.escaped] run title @s actionbar [{"text":"已逃离（第 ","color":"green"},{"score":{"name":"@s","objective":"sculk.order"},"color":"yellow"},{"text":" 名）| 剩余 ","color":"green"},{"score":{"name":"sculk.time","objective":"board"},"color":"red"},{"text":"s","color":"green"}]
+execute as @a[team=sculk,scores={sculk.gems=0..},tag=sculk.dead] run function minecraft:sculk/death/hud_update
+execute as @a[team=sculk,scores={sculk.gems=0..},tag=sculk.dead] run title @s actionbar [{"text":"你已倒下，","color":"red"},{"score":{"name":"@s","objective":"sculk.respawn_sec"},"color":"yellow"},{"text":" 秒后在起点复活","color":"gray"}]
 
 # 全员逃离则立即结束
-execute if score sculk.state state matches 3..99 unless entity @a[tag=sculk.play,tag=!sculk.escaped] run function minecraft:sculk/over/over
+execute if score sculk.state state matches 3..99 unless entity @a[team=sculk,scores={sculk.gems=0..},tag=!sculk.escaped] run function minecraft:sculk/over/over

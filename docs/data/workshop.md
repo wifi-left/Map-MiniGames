@@ -65,7 +65,7 @@
 | 简单 | 木棍 | `minecraft:stick` | **1.** 从资源箱拿原木<br>**2.** 把原木在工作台或背包分解成木板<br>**3.** 用 2 木板合 4 木棍 |
 | 简单 | 面包 | `minecraft:bread` | **1.** 用 3 小麦（资源箱）在工作台合成 |
 | 简单 | 火把 | `minecraft:torch` | **1.** 原木→木板→木棍<br>**2.** 镐挖煤矿石得煤炭<br>**3.** 用 1 木棍+1 煤炭在工作台合成 4 个火把 |
-| 简单 | 工作台 | `minecraft:crafting_table` | **1.** 准备1 原木<br>**2.** 用 4 木板，4 木板在背包或工作台合成工作台 |
+| 简单 | 工作台 | `minecraft:crafting_table` | **1.** 从资源箱拿 1 块原木<br>**2.** 把原木分解成 4 块木板，再用 4 块木板在背包或工作台合成工作台 |
 | 简单 | 木镐 | `minecraft:wooden_pickaxe` | **1.** 原木→木板→木棍<br>**2.** 用 3 木板+2 木棍在工作台按镐形合成 |
 | 简单 | 箱子 | `minecraft:chest` | **1.** 准备原木→木板<br>**2.** 用 8 木板在工作台围一圈合成 |
 | 简单 | 玻璃 | `minecraft:glass` | **1.** 沙子（资源箱）放入熔炉烧炼，木板或煤炭作燃料 |
@@ -105,7 +105,7 @@
 | 中等 | 探测铁轨 | `minecraft:detector_rail` | **1.** 镐挖粗铁块→拆粗铁→熔炉或高炉烧 6 铁锭（木板或煤炭作燃料）<br>**2.** 镐挖石头节点得圆石→熔炉烧 2 石头合石质压力板<br>**3.** 镐挖红石矿得红石粉<br>**4.** 用 6 铁锭+1 石质压力板+1 红石粉在工作台合成 |
 | 中等 | 阳光探测器 | `minecraft:daylight_detector` | **1.** 沙子（资源箱）熔炉烧成玻璃（木板或煤炭作燃料）<br>**2.** 用 3 玻璃+3 下界石英（资源箱）+3 橡木台阶（3 木板合成 6 台阶）在工作台合成 |
 | 简单 | 拉杆 ×4 | `minecraft:lever[count~{min:4}]` | **1.** 镐挖石头节点得圆石<br>**2.** 木棍（木板合成）+圆石在工作台合成 1 个拉杆，需制作 4 个并叠放交付 |
-| 简单 | 红石块 | `minecraft:redstone_block` | **1.** 镐挖红石矿得 9 个红石粉，9 红石粉在工作台合成 |
+| 简单 | 红石块 | `minecraft:redstone_block` | **1.** 反复用镐挖红石矿节点凑齐 9 个红石粉（每次掉 4~5 个，节点每秒恢复）<br>**2.** 用 9 个红石粉在工作台按 3×3 摆满合成红石块 |
 | 中等 | 红石灯 | `minecraft:redstone_lamp` | **1.** 镐挖红石矿得红石粉<br>**2.** 用 4 荧石粉（资源箱）合成 1 荧石<br>**3.** 用 4 红石粉+1 荧石在工作台合成 |
 | 简单 | 红石火把 ×8 | `minecraft:redstone_torch[count~{min:8}]` | **1.** 镐挖红石矿得红石粉<br>**2.** 木棍（木板合成）+红石粉在工作台合成 1 个红石火把，需制作 8 个并叠放交付 |
 | 简单 | 绊线钩 ×2 | `minecraft:tripwire_hook[count~{min:2}]` | **1.** 镐挖粗铁块→拆粗铁→熔炉或高炉烧铁锭<br>**2.** 木棍（木板合成）+木板<br>**3.** 铁锭+木棍+木板在工作台合成 2 个绊线钩 |
@@ -119,14 +119,14 @@
 | 困难 | 弩 | `minecraft:crossbow` | **1.** 用 3 木棍+1 铁锭（烧粗铁）+2 线（资源箱）+1 绊线钩（铁锭+木棍+木板）在工作台合成 |
 | 简单 | 铁镐 | `minecraft:iron_pickaxe[!custom_data~{workshop_tool:1}]` | **1.** 镐挖粗铁块→拆粗铁→熔炉或高炉烧 3 铁锭（木板或煤炭作燃料）<br>**2.** 用 3 铁锭+2 木棍在工作台合成（不可用工具箱的镐） |
 | 中等 | 钻石剑 | `minecraft:diamond_sword` | **1.** 镐挖钻石矿得 2 钻石<br>**2.** 用 2 钻石+1 木棍在工作台合成 |
-| 中等 | 铁头盔（铁锭哨兵纹饰） | `minecraft:iron_helmet[trim~{material:"minecraft:iron",pattern:"minecraft:sentry"}]` | **1.** 用 5 铁锭（烧粗铁）合成铁头盔<br>**2.** 锻造台放入铁头盔+哨兵盔甲纹饰模板（模板箱），材料槽放铁锭 1 个（烧粗铁获得）<br>提示：纹饰材料固定为铁锭，不能用其他宝石或材料代替 |
-| 中等 | 铁胸甲（金锭沙丘纹饰） | `minecraft:iron_chestplate[trim~{material:"minecraft:gold",pattern:"minecraft:dune"}]` | **1.** 用 8 铁锭（烧粗铁）合成铁胸甲<br>**2.** 锻造台放入铁胸甲+沙丘盔甲纹饰模板（模板箱），材料槽放金锭 1 个（资源箱或烧粗金获得）<br>提示：纹饰材料固定为金锭，不能用其他宝石或材料代替 |
-| 中等 | 铁护腿（红石粉海岸纹饰） | `minecraft:iron_leggings[trim~{material:"minecraft:redstone",pattern:"minecraft:coast"}]` | **1.** 用 7 铁锭（烧粗铁）合成铁护腿<br>**2.** 锻造台放入铁护腿+海岸盔甲纹饰模板（模板箱），材料槽放红石粉 1 个（挖红石矿获得）<br>提示：纹饰材料固定为红石粉，不能用其他宝石或材料代替 |
-| 中等 | 铁靴子（绿宝石荒野纹饰） | `minecraft:iron_boots[trim~{material:"minecraft:emerald",pattern:"minecraft:wild"}]` | **1.** 用 4 铁锭（烧粗铁）合成铁靴子<br>**2.** 锻造台放入铁靴子+荒野盔甲纹饰模板（模板箱），材料槽放绿宝石 1 个（挖绿宝石矿获得）<br>提示：纹饰材料固定为绿宝石，不能用其他宝石或材料代替 |
-| 困难 | 钻石头盔（紫水晶碎片监守纹饰） | `minecraft:diamond_helmet[trim~{material:"minecraft:amethyst",pattern:"minecraft:ward"}]` | **1.** 用 5 钻石（挖钻石矿）合成钻石头盔<br>**2.** 锻造台放入钻石头盔+监守盔甲纹饰模板（模板箱），材料槽放紫水晶碎片 1 个（挖紫水晶簇获得）<br>提示：纹饰材料固定为紫水晶碎片，不能用其他宝石或材料代替 |
-| 困难 | 钻石胸甲（青金石潮汐纹饰） | `minecraft:diamond_chestplate[trim~{material:"minecraft:lapis",pattern:"minecraft:tide"}]` | **1.** 用 8 钻石（挖钻石矿）合成钻石胸甲<br>**2.** 锻造台放入钻石胸甲+潮汐盔甲纹饰模板（模板箱），材料槽放青金石 1 个（挖青金石矿获得）<br>提示：纹饰材料固定为青金石，不能用其他宝石或材料代替 |
-| 困难 | 钻石护腿（钻石眼眸纹饰） | `minecraft:diamond_leggings[trim~{material:"minecraft:diamond",pattern:"minecraft:eye"}]` | **1.** 用 7 钻石（挖钻石矿）合成钻石护腿<br>**2.** 锻造台放入钻石护腿+眼眸盔甲纹饰模板（模板箱），材料槽放钻石 1 个（挖钻石矿获得）<br>提示：纹饰材料固定为钻石，不能用其他宝石或材料代替 |
-| 困难 | 钻石靴子（下界合金锭猪鼻纹饰） | `minecraft:diamond_boots[trim~{material:"minecraft:netherite",pattern:"minecraft:snout"}]` | **1.** 用 4 钻石（挖钻石矿）合成钻石靴子<br>**2.** 锻造台放入钻石靴子+猪鼻盔甲纹饰模板（模板箱），材料槽放下界合金锭 1 个（资源箱获取）<br>提示：纹饰材料固定为下界合金锭，不能用其他宝石或材料代替 |
+| 中等 | 铁头盔（铁锭哨兵纹饰） | `minecraft:iron_helmet[trim~{material:"minecraft:iron",pattern:"minecraft:sentry"}]` | **1.** 用 5 铁锭（烧粗铁）合成铁头盔<br>**2.** 锻造台放入铁头盔+哨兵盔甲纹饰模板（模板箱），材料槽放铁锭 1 个（烧粗铁获得）<br>提示：本单要求纹饰材料为铁锭，使用其他材料将无法交付 |
+| 中等 | 铁胸甲（金锭沙丘纹饰） | `minecraft:iron_chestplate[trim~{material:"minecraft:gold",pattern:"minecraft:dune"}]` | **1.** 用 8 铁锭（烧粗铁）合成铁胸甲<br>**2.** 锻造台放入铁胸甲+沙丘盔甲纹饰模板（模板箱），材料槽放金锭 1 个（资源箱或烧粗金获得）<br>提示：本单要求纹饰材料为金锭，使用其他材料将无法交付 |
+| 中等 | 铁护腿（红石粉海岸纹饰） | `minecraft:iron_leggings[trim~{material:"minecraft:redstone",pattern:"minecraft:coast"}]` | **1.** 用 7 铁锭（烧粗铁）合成铁护腿<br>**2.** 锻造台放入铁护腿+海岸盔甲纹饰模板（模板箱），材料槽放红石粉 1 个（挖红石矿获得）<br>提示：本单要求纹饰材料为红石粉，使用其他材料将无法交付 |
+| 中等 | 铁靴子（绿宝石荒野纹饰） | `minecraft:iron_boots[trim~{material:"minecraft:emerald",pattern:"minecraft:wild"}]` | **1.** 用 4 铁锭（烧粗铁）合成铁靴子<br>**2.** 锻造台放入铁靴子+荒野盔甲纹饰模板（模板箱），材料槽放绿宝石 1 个（挖绿宝石矿获得）<br>提示：本单要求纹饰材料为绿宝石，使用其他材料将无法交付 |
+| 困难 | 钻石头盔（紫水晶碎片监守纹饰） | `minecraft:diamond_helmet[trim~{material:"minecraft:amethyst",pattern:"minecraft:ward"}]` | **1.** 用 5 钻石（挖钻石矿）合成钻石头盔<br>**2.** 锻造台放入钻石头盔+监守盔甲纹饰模板（模板箱），材料槽放紫水晶碎片 1 个（挖紫水晶簇获得）<br>提示：本单要求纹饰材料为紫水晶碎片，使用其他材料将无法交付 |
+| 困难 | 钻石胸甲（青金石潮汐纹饰） | `minecraft:diamond_chestplate[trim~{material:"minecraft:lapis",pattern:"minecraft:tide"}]` | **1.** 用 8 钻石（挖钻石矿）合成钻石胸甲<br>**2.** 锻造台放入钻石胸甲+潮汐盔甲纹饰模板（模板箱），材料槽放青金石 1 个（挖青金石矿获得）<br>提示：本单要求纹饰材料为青金石，使用其他材料将无法交付 |
+| 困难 | 钻石护腿（钻石眼眸纹饰） | `minecraft:diamond_leggings[trim~{material:"minecraft:diamond",pattern:"minecraft:eye"}]` | **1.** 用 7 钻石（挖钻石矿）合成钻石护腿<br>**2.** 锻造台放入钻石护腿+眼眸盔甲纹饰模板（模板箱），材料槽放钻石 1 个（挖钻石矿获得）<br>提示：本单要求纹饰材料为钻石，使用其他材料将无法交付 |
+| 困难 | 钻石靴子（下界合金锭猪鼻纹饰） | `minecraft:diamond_boots[trim~{material:"minecraft:netherite",pattern:"minecraft:snout"}]` | **1.** 用 4 钻石（挖钻石矿）合成钻石靴子<br>**2.** 锻造台放入钻石靴子+猪鼻盔甲纹饰模板（模板箱），材料槽放下界合金锭 1 个（资源箱获取）<br>提示：本单要求纹饰材料为下界合金锭，使用其他材料将无法交付 |
 | 中等 | 力量药水 | `minecraft:potion[potion_contents={potion:"minecraft:strength"}]` | **1.** 玻璃瓶（工具箱）右键水炼药锅得水瓶<br>**2.** 酿造台放烈焰粉燃料，3 水瓶+下界疣（资源箱）酿成粗制<br>**3.** 粗制+烈焰粉（资源箱，也作燃料）酿 20 秒 |
 | 中等 | 再生药水 | `minecraft:potion[potion_contents={potion:"minecraft:regeneration"}]` | **1.** 玻璃瓶（工具箱）右键水炼药锅得水瓶<br>**2.** 酿造台放烈焰粉燃料，3 水瓶+下界疣（资源箱）酿成粗制<br>**3.** 粗制+恶魂之泪（资源箱）酿 20 秒 |
 | 中等 | 跳跃药水 | `minecraft:potion[potion_contents={potion:"minecraft:leaping"}]` | **1.** 玻璃瓶（工具箱）右键水炼药锅得水瓶<br>**2.** 酿造台放烈焰粉燃料，3 水瓶+下界疣（资源箱）酿成粗制<br>**3.** 粗制+兔子脚（资源箱）酿 20 秒 |
@@ -145,7 +145,7 @@
 | 困难 | 滞留型迅捷药水 | `minecraft:lingering_potion[potion_contents={potion:"minecraft:swiftness"}]` | **1.** 玻璃瓶（工具箱）右键水炼药锅得水瓶<br>**2.** 酿造台放烈焰粉燃料，3 水瓶+下界疣（资源箱）→粗制<br>**3.** 粗制+糖（甘蔗合成）→迅捷<br>**4.** 迅捷+火药（资源箱）→喷溅型<br>**5.** 喷溅型+龙息（资源箱）→滞留型 |
 | 困难 | 滞留型夜视药水 | `minecraft:lingering_potion[potion_contents={potion:"minecraft:night_vision"}]` | **1.** 玻璃瓶（工具箱）右键水炼药锅得水瓶<br>**2.** 酿造台放烈焰粉燃料，3 水瓶+下界疣（资源箱）→粗制<br>**3.** 粗制+金胡萝卜（资源箱）→夜视<br>**4.** 夜视+火药（资源箱）→喷溅型<br>**5.** 喷溅型+龙息（资源箱）→滞留型 |
 | 困难 | 治疗之箭 ×8 | `minecraft:tipped_arrow[potion_contents={potion:"minecraft:healing"},count~{min:8}]` | **1.** 玻璃瓶（工具箱）右键水炼药锅得水瓶<br>**2.** 酿造台放烈焰粉燃料，3 水瓶+下界疣（资源箱）→粗制<br>**3.** 粗制+闪烁的西瓜片（资源箱）→治疗<br>**4.** 治疗+火药（资源箱）→喷溅型<br>**5.** 喷溅型+龙息（资源箱）→滞留型<br>**6.** 滞留型治疗药水+8 支箭（资源箱）在工作台合成 8 支治疗之箭 |
-| 简单 | 曲奇 ×8 | `minecraft:cookie[count~{min:8}]` | **1.** 用 3 小麦（资源箱）+1 可可豆（资源箱）在工作台合成 8 个曲奇，全部叠放交付 |
+| 简单 | 曲奇 ×8 | `minecraft:cookie[count~{min:8}]` | **1.** 用 2 小麦（资源箱）+1 可可豆（资源箱）在工作台横排合成 8 个曲奇，全部叠放交付 |
 | 简单 | 南瓜派 | `minecraft:pumpkin_pie` | **1.** 南瓜（资源箱）+糖（甘蔗资源箱合成）+鸡蛋（资源箱）在工作台合成 |
 | 中等 | 甜菜汤 | `minecraft:beetroot_soup` | **1.** 用 3 木板合成 4 木碗<br>**2.** 用 1 木碗+6 甜菜根（资源箱）在工作台合成 |
 | 简单 | 熟鸡肉 | `minecraft:cooked_chicken` | **1.** 生鸡肉（资源箱）放入熔炉或烟熏炉烤制，木板或煤炭作燃料 |
@@ -162,31 +162,31 @@
 | 中等 | 黑色旗帜 ×4 | `minecraft:black_banner[count~{min:4}]` | **1.** 白色羊毛（4 线合成）+黑色染料（资源箱）合成黑色羊毛<br>**2.** 用 6 黑色羊毛+1 木棍合成 1 面黑色旗帜，需制作 4 面并叠放交付 |
 | 简单 | 制图台 | `minecraft:cartography_table` | **1.** 用 2 纸（资源箱）+4 木板（原木合成）在工作台合成 |
 | 困难 | 书架 | `minecraft:bookshelf` | **1.** 用 6 木板（原木合成）+3 本书<br>**2.** 每本书=3 纸（资源箱）+1 皮革（资源箱）在工作台合成<br>**3.** 用 6 木板+3 书在工作台合成书架 |
-| 中等 | 铁头盔（铜锭镶铆纹饰） | `minecraft:iron_helmet[trim~{material:"minecraft:copper",pattern:"minecraft:bolt"}]` | **1.** 用 5 铁锭（烧粗铁）合成铁头盔<br>**2.** 锻造台放入铁头盔+镶铆盔甲纹饰模板（模板箱），材料槽放铜锭 1 个（挖粗铜块节点，粗铜块拆粗铜后熔炼成铜锭）<br>提示：纹饰材料固定为铜锭，不能用其他宝石或材料代替 |
-| 中等 | 铁护腿（下界石英涡流纹饰） | `minecraft:iron_leggings[trim~{material:"minecraft:quartz",pattern:"minecraft:flow"}]` | **1.** 用 7 铁锭（烧粗铁）合成铁护腿<br>**2.** 锻造台放入铁护腿+涡流盔甲纹饰模板（模板箱），材料槽放下界石英 1 个（资源箱获取）<br>提示：纹饰材料固定为下界石英，不能用其他宝石或材料代替 |
-| 中等 | 铁护腿（金锭雇主纹饰） | `minecraft:iron_leggings[trim~{material:"minecraft:gold",pattern:"minecraft:host"}]` | **1.** 用 7 铁锭（烧粗铁）合成铁护腿<br>**2.** 锻造台放入铁护腿+雇主盔甲纹饰模板（模板箱），材料槽放金锭 1 个（资源箱或烧粗金获得）<br>提示：纹饰材料固定为金锭，不能用其他宝石或材料代替 |
-| 中等 | 铁靴子（红石粉牧民纹饰） | `minecraft:iron_boots[trim~{material:"minecraft:redstone",pattern:"minecraft:raiser"}]` | **1.** 用 4 铁锭（烧粗铁）合成铁靴子<br>**2.** 锻造台放入铁靴子+牧民盔甲纹饰模板（模板箱），材料槽放红石粉 1 个（挖红石矿获得）<br>提示：纹饰材料固定为红石粉，不能用其他宝石或材料代替 |
-| 困难 | 钻石头盔（绿宝石肋骨纹饰） | `minecraft:diamond_helmet[trim~{material:"minecraft:emerald",pattern:"minecraft:rib"}]` | **1.** 用 5 钻石（挖钻石矿）合成钻石头盔<br>**2.** 锻造台放入钻石头盔+肋骨盔甲纹饰模板（模板箱），材料槽放绿宝石 1 个（挖绿宝石矿获得）<br>提示：纹饰材料固定为绿宝石，不能用其他宝石或材料代替 |
-| 困难 | 钻石胸甲（铜锭塑造纹饰） | `minecraft:diamond_chestplate[trim~{material:"minecraft:copper",pattern:"minecraft:shaper"}]` | **1.** 用 8 钻石（挖钻石矿）合成钻石胸甲<br>**2.** 锻造台放入钻石胸甲+塑造盔甲纹饰模板（模板箱），材料槽放铜锭 1 个（挖粗铜块节点，粗铜块拆粗铜后熔炼成铜锭）<br>提示：纹饰材料固定为铜锭，不能用其他宝石或材料代替 |
-| 困难 | 钻石护腿（青金石尖塔纹饰） | `minecraft:diamond_leggings[trim~{material:"minecraft:lapis",pattern:"minecraft:spire"}]` | **1.** 用 7 钻石（挖钻石矿）合成钻石护腿<br>**2.** 锻造台放入钻石护腿+尖塔盔甲纹饰模板（模板箱），材料槽放青金石 1 个（挖青金石矿获得）<br>提示：纹饰材料固定为青金石，不能用其他宝石或材料代替 |
-| 中等 | 铁头盔（钻石恼鬼纹饰） | `minecraft:iron_helmet[trim~{material:"minecraft:diamond",pattern:"minecraft:vex"}]` | **1.** 用 5 铁锭（烧粗铁）合成铁头盔<br>**2.** 锻造台放入铁头盔+恼鬼盔甲纹饰模板（模板箱），材料槽放钻石 1 个（挖钻石矿获得）<br>提示：纹饰材料固定为钻石，不能用其他宝石或材料代替 |
-| 中等 | 铁靴子（紫水晶碎片向导纹饰） | `minecraft:iron_boots[trim~{material:"minecraft:amethyst",pattern:"minecraft:wayfinder"}]` | **1.** 用 4 铁锭（烧粗铁）合成铁靴子<br>**2.** 锻造台放入铁靴子+向导盔甲纹饰模板（模板箱），材料槽放紫水晶碎片 1 个（挖紫水晶簇获得）<br>提示：纹饰材料固定为紫水晶碎片，不能用其他宝石或材料代替 |
-| 困难 | 钻石靴子（下界石英幽静纹饰） | `minecraft:diamond_boots[trim~{material:"minecraft:quartz",pattern:"minecraft:silence"}]` | **1.** 用 4 钻石（挖钻石矿）合成钻石靴子<br>**2.** 锻造台放入钻石靴子+幽静盔甲纹饰模板（模板箱），材料槽放下界石英 1 个（资源箱获取）<br>提示：纹饰材料固定为下界石英，不能用其他宝石或材料代替 |
-| 中等 | 铁靴子（金锭哨兵纹饰） | `minecraft:iron_boots[trim~{material:"minecraft:gold",pattern:"minecraft:sentry"}]` | **1.** 用 4 铁锭（烧粗铁）合成铁靴子<br>**2.** 锻造台放入铁靴子+哨兵盔甲纹饰模板（模板箱），材料槽放金锭 1 个（资源箱或烧粗金获得）<br>提示：纹饰材料固定为金锭，不能用其他宝石或材料代替 |
-| 中等 | 铁头盔（绿宝石沙丘纹饰） | `minecraft:iron_helmet[trim~{material:"minecraft:emerald",pattern:"minecraft:dune"}]` | **1.** 用 5 铁锭（烧粗铁）合成铁头盔<br>**2.** 锻造台放入铁头盔+沙丘盔甲纹饰模板（模板箱），材料槽放绿宝石 1 个（挖绿宝石矿获得）<br>提示：纹饰材料固定为绿宝石，不能用其他宝石或材料代替 |
-| 中等 | 铁护腿（铜锭海岸纹饰） | `minecraft:iron_leggings[trim~{material:"minecraft:copper",pattern:"minecraft:coast"}]` | **1.** 用 7 铁锭（烧粗铁）合成铁护腿<br>**2.** 锻造台放入铁护腿+海岸盔甲纹饰模板（模板箱），材料槽放铜锭 1 个（挖粗铜块节点，粗铜块拆粗铜后熔炼成铜锭）<br>提示：纹饰材料固定为铜锭，不能用其他宝石或材料代替 |
-| 中等 | 铁靴子（下界石英荒野纹饰） | `minecraft:iron_boots[trim~{material:"minecraft:quartz",pattern:"minecraft:wild"}]` | **1.** 用 4 铁锭（烧粗铁）合成铁靴子<br>**2.** 锻造台放入铁靴子+荒野盔甲纹饰模板（模板箱），材料槽放下界石英 1 个（资源箱获取）<br>提示：纹饰材料固定为下界石英，不能用其他宝石或材料代替 |
-| 困难 | 钻石头盔（金锭监守纹饰） | `minecraft:diamond_helmet[trim~{material:"minecraft:gold",pattern:"minecraft:ward"}]` | **1.** 用 5 钻石（挖钻石矿）合成钻石头盔<br>**2.** 锻造台放入钻石头盔+监守盔甲纹饰模板（模板箱），材料槽放金锭 1 个（资源箱或烧粗金获得）<br>提示：纹饰材料固定为金锭，不能用其他宝石或材料代替 |
-| 困难 | 钻石胸甲（红石粉潮汐纹饰） | `minecraft:diamond_chestplate[trim~{material:"minecraft:redstone",pattern:"minecraft:tide"}]` | **1.** 用 8 钻石（挖钻石矿）合成钻石胸甲<br>**2.** 锻造台放入钻石胸甲+潮汐盔甲纹饰模板（模板箱），材料槽放红石粉 1 个（挖红石矿获得）<br>提示：纹饰材料固定为红石粉，不能用其他宝石或材料代替 |
-| 困难 | 钻石护腿（绿宝石眼眸纹饰） | `minecraft:diamond_leggings[trim~{material:"minecraft:emerald",pattern:"minecraft:eye"}]` | **1.** 用 7 钻石（挖钻石矿）合成钻石护腿<br>**2.** 锻造台放入钻石护腿+眼眸盔甲纹饰模板（模板箱），材料槽放绿宝石 1 个（挖绿宝石矿获得）<br>提示：纹饰材料固定为绿宝石，不能用其他宝石或材料代替 |
-| 困难 | 铁头盔（下界合金锭猪鼻纹饰） | `minecraft:iron_helmet[trim~{material:"minecraft:netherite",pattern:"minecraft:snout"}]` | **1.** 用 5 铁锭（烧粗铁）合成铁头盔<br>**2.** 锻造台放入铁头盔+猪鼻盔甲纹饰模板（模板箱），材料槽放下界合金锭 1 个（资源箱获取）<br>提示：纹饰材料固定为下界合金锭，不能用其他宝石或材料代替 |
-| 困难 | 钻石头盔（青金石镶铆纹饰） | `minecraft:diamond_helmet[trim~{material:"minecraft:lapis",pattern:"minecraft:bolt"}]` | **1.** 用 5 钻石（挖钻石矿）合成钻石头盔<br>**2.** 锻造台放入钻石头盔+镶铆盔甲纹饰模板（模板箱），材料槽放青金石 1 个（挖青金石矿获得）<br>提示：纹饰材料固定为青金石，不能用其他宝石或材料代替 |
-| 中等 | 铁护腿（紫水晶碎片涡流纹饰） | `minecraft:iron_leggings[trim~{material:"minecraft:amethyst",pattern:"minecraft:flow"}]` | **1.** 用 7 铁锭（烧粗铁）合成铁护腿<br>**2.** 锻造台放入铁护腿+涡流盔甲纹饰模板（模板箱），材料槽放紫水晶碎片 1 个（挖紫水晶簇获得）<br>提示：纹饰材料固定为紫水晶碎片，不能用其他宝石或材料代替 |
-| 困难 | 铁靴子（钻石肋骨纹饰） | `minecraft:iron_boots[trim~{material:"minecraft:diamond",pattern:"minecraft:rib"}]` | **1.** 用 4 铁锭（烧粗铁）合成铁靴子<br>**2.** 锻造台放入铁靴子+肋骨盔甲纹饰模板（模板箱），材料槽放钻石 1 个（挖钻石矿获得）<br>提示：纹饰材料固定为钻石，不能用其他宝石或材料代替 |
-| 困难 | 钻石头盔（下界石英雇主纹饰） | `minecraft:diamond_helmet[trim~{material:"minecraft:quartz",pattern:"minecraft:host"}]` | **1.** 用 5 钻石（挖钻石矿）合成钻石头盔<br>**2.** 锻造台放入钻石头盔+雇主盔甲纹饰模板（模板箱），材料槽放下界石英 1 个（资源箱获取）<br>提示：纹饰材料固定为下界石英，不能用其他宝石或材料代替 |
-| 困难 | 钻石胸甲（铁锭牧民纹饰） | `minecraft:diamond_chestplate[trim~{material:"minecraft:iron",pattern:"minecraft:raiser"}]` | **1.** 用 8 钻石（挖钻石矿）合成钻石胸甲<br>**2.** 锻造台放入钻石胸甲+牧民盔甲纹饰模板（模板箱），材料槽放铁锭 1 个（烧粗铁获得）<br>提示：纹饰材料固定为铁锭，不能用其他宝石或材料代替 |
-| 困难 | 钻石护腿（下界合金锭尖塔纹饰） | `minecraft:diamond_leggings[trim~{material:"minecraft:netherite",pattern:"minecraft:spire"}]` | **1.** 用 7 钻石（挖钻石矿）合成钻石护腿<br>**2.** 锻造台放入钻石护腿+尖塔盔甲纹饰模板（模板箱），材料槽放下界合金锭 1 个（资源箱获取）<br>提示：纹饰材料固定为下界合金锭，不能用其他宝石或材料代替 |
-| 中等 | 铁头盔（树脂砖塑造纹饰） | `minecraft:iron_helmet[trim~{material:"minecraft:resin",pattern:"minecraft:shaper"}]` | **1.** 用 5 铁锭（烧粗铁）合成铁头盔<br>**2.** 锻造台放入铁头盔+塑造盔甲纹饰模板（模板箱），材料槽放树脂砖 1 个（资源箱新增槽位获取）<br>提示：纹饰材料固定为树脂砖，不能用其他宝石或材料代替 |
+| 中等 | 铁头盔（铜锭镶铆纹饰） | `minecraft:iron_helmet[trim~{material:"minecraft:copper",pattern:"minecraft:bolt"}]` | **1.** 用 5 铁锭（烧粗铁）合成铁头盔<br>**2.** 锻造台放入铁头盔+镶铆盔甲纹饰模板（模板箱），材料槽放铜锭 1 个（挖粗铜块节点，粗铜块拆粗铜后熔炼成铜锭）<br>提示：本单要求纹饰材料为铜锭，使用其他材料将无法交付 |
+| 中等 | 铁护腿（下界石英涡流纹饰） | `minecraft:iron_leggings[trim~{material:"minecraft:quartz",pattern:"minecraft:flow"}]` | **1.** 用 7 铁锭（烧粗铁）合成铁护腿<br>**2.** 锻造台放入铁护腿+涡流盔甲纹饰模板（模板箱），材料槽放下界石英 1 个（资源箱获取）<br>提示：本单要求纹饰材料为下界石英，使用其他材料将无法交付 |
+| 中等 | 铁护腿（金锭雇主纹饰） | `minecraft:iron_leggings[trim~{material:"minecraft:gold",pattern:"minecraft:host"}]` | **1.** 用 7 铁锭（烧粗铁）合成铁护腿<br>**2.** 锻造台放入铁护腿+雇主盔甲纹饰模板（模板箱），材料槽放金锭 1 个（资源箱或烧粗金获得）<br>提示：本单要求纹饰材料为金锭，使用其他材料将无法交付 |
+| 中等 | 铁靴子（红石粉牧民纹饰） | `minecraft:iron_boots[trim~{material:"minecraft:redstone",pattern:"minecraft:raiser"}]` | **1.** 用 4 铁锭（烧粗铁）合成铁靴子<br>**2.** 锻造台放入铁靴子+牧民盔甲纹饰模板（模板箱），材料槽放红石粉 1 个（挖红石矿获得）<br>提示：本单要求纹饰材料为红石粉，使用其他材料将无法交付 |
+| 困难 | 钻石头盔（绿宝石肋骨纹饰） | `minecraft:diamond_helmet[trim~{material:"minecraft:emerald",pattern:"minecraft:rib"}]` | **1.** 用 5 钻石（挖钻石矿）合成钻石头盔<br>**2.** 锻造台放入钻石头盔+肋骨盔甲纹饰模板（模板箱），材料槽放绿宝石 1 个（挖绿宝石矿获得）<br>提示：本单要求纹饰材料为绿宝石，使用其他材料将无法交付 |
+| 困难 | 钻石胸甲（铜锭塑造纹饰） | `minecraft:diamond_chestplate[trim~{material:"minecraft:copper",pattern:"minecraft:shaper"}]` | **1.** 用 8 钻石（挖钻石矿）合成钻石胸甲<br>**2.** 锻造台放入钻石胸甲+塑造盔甲纹饰模板（模板箱），材料槽放铜锭 1 个（挖粗铜块节点，粗铜块拆粗铜后熔炼成铜锭）<br>提示：本单要求纹饰材料为铜锭，使用其他材料将无法交付 |
+| 困难 | 钻石护腿（青金石尖塔纹饰） | `minecraft:diamond_leggings[trim~{material:"minecraft:lapis",pattern:"minecraft:spire"}]` | **1.** 用 7 钻石（挖钻石矿）合成钻石护腿<br>**2.** 锻造台放入钻石护腿+尖塔盔甲纹饰模板（模板箱），材料槽放青金石 1 个（挖青金石矿获得）<br>提示：本单要求纹饰材料为青金石，使用其他材料将无法交付 |
+| 中等 | 铁头盔（钻石恼鬼纹饰） | `minecraft:iron_helmet[trim~{material:"minecraft:diamond",pattern:"minecraft:vex"}]` | **1.** 用 5 铁锭（烧粗铁）合成铁头盔<br>**2.** 锻造台放入铁头盔+恼鬼盔甲纹饰模板（模板箱），材料槽放钻石 1 个（挖钻石矿获得）<br>提示：本单要求纹饰材料为钻石，使用其他材料将无法交付 |
+| 中等 | 铁靴子（紫水晶碎片向导纹饰） | `minecraft:iron_boots[trim~{material:"minecraft:amethyst",pattern:"minecraft:wayfinder"}]` | **1.** 用 4 铁锭（烧粗铁）合成铁靴子<br>**2.** 锻造台放入铁靴子+向导盔甲纹饰模板（模板箱），材料槽放紫水晶碎片 1 个（挖紫水晶簇获得）<br>提示：本单要求纹饰材料为紫水晶碎片，使用其他材料将无法交付 |
+| 困难 | 钻石靴子（下界石英幽静纹饰） | `minecraft:diamond_boots[trim~{material:"minecraft:quartz",pattern:"minecraft:silence"}]` | **1.** 用 4 钻石（挖钻石矿）合成钻石靴子<br>**2.** 锻造台放入钻石靴子+幽静盔甲纹饰模板（模板箱），材料槽放下界石英 1 个（资源箱获取）<br>提示：本单要求纹饰材料为下界石英，使用其他材料将无法交付 |
+| 中等 | 铁靴子（金锭哨兵纹饰） | `minecraft:iron_boots[trim~{material:"minecraft:gold",pattern:"minecraft:sentry"}]` | **1.** 用 4 铁锭（烧粗铁）合成铁靴子<br>**2.** 锻造台放入铁靴子+哨兵盔甲纹饰模板（模板箱），材料槽放金锭 1 个（资源箱或烧粗金获得）<br>提示：本单要求纹饰材料为金锭，使用其他材料将无法交付 |
+| 中等 | 铁头盔（绿宝石沙丘纹饰） | `minecraft:iron_helmet[trim~{material:"minecraft:emerald",pattern:"minecraft:dune"}]` | **1.** 用 5 铁锭（烧粗铁）合成铁头盔<br>**2.** 锻造台放入铁头盔+沙丘盔甲纹饰模板（模板箱），材料槽放绿宝石 1 个（挖绿宝石矿获得）<br>提示：本单要求纹饰材料为绿宝石，使用其他材料将无法交付 |
+| 中等 | 铁护腿（铜锭海岸纹饰） | `minecraft:iron_leggings[trim~{material:"minecraft:copper",pattern:"minecraft:coast"}]` | **1.** 用 7 铁锭（烧粗铁）合成铁护腿<br>**2.** 锻造台放入铁护腿+海岸盔甲纹饰模板（模板箱），材料槽放铜锭 1 个（挖粗铜块节点，粗铜块拆粗铜后熔炼成铜锭）<br>提示：本单要求纹饰材料为铜锭，使用其他材料将无法交付 |
+| 中等 | 铁靴子（下界石英荒野纹饰） | `minecraft:iron_boots[trim~{material:"minecraft:quartz",pattern:"minecraft:wild"}]` | **1.** 用 4 铁锭（烧粗铁）合成铁靴子<br>**2.** 锻造台放入铁靴子+荒野盔甲纹饰模板（模板箱），材料槽放下界石英 1 个（资源箱获取）<br>提示：本单要求纹饰材料为下界石英，使用其他材料将无法交付 |
+| 困难 | 钻石头盔（金锭监守纹饰） | `minecraft:diamond_helmet[trim~{material:"minecraft:gold",pattern:"minecraft:ward"}]` | **1.** 用 5 钻石（挖钻石矿）合成钻石头盔<br>**2.** 锻造台放入钻石头盔+监守盔甲纹饰模板（模板箱），材料槽放金锭 1 个（资源箱或烧粗金获得）<br>提示：本单要求纹饰材料为金锭，使用其他材料将无法交付 |
+| 困难 | 钻石胸甲（红石粉潮汐纹饰） | `minecraft:diamond_chestplate[trim~{material:"minecraft:redstone",pattern:"minecraft:tide"}]` | **1.** 用 8 钻石（挖钻石矿）合成钻石胸甲<br>**2.** 锻造台放入钻石胸甲+潮汐盔甲纹饰模板（模板箱），材料槽放红石粉 1 个（挖红石矿获得）<br>提示：本单要求纹饰材料为红石粉，使用其他材料将无法交付 |
+| 困难 | 钻石护腿（绿宝石眼眸纹饰） | `minecraft:diamond_leggings[trim~{material:"minecraft:emerald",pattern:"minecraft:eye"}]` | **1.** 用 7 钻石（挖钻石矿）合成钻石护腿<br>**2.** 锻造台放入钻石护腿+眼眸盔甲纹饰模板（模板箱），材料槽放绿宝石 1 个（挖绿宝石矿获得）<br>提示：本单要求纹饰材料为绿宝石，使用其他材料将无法交付 |
+| 困难 | 铁头盔（下界合金锭猪鼻纹饰） | `minecraft:iron_helmet[trim~{material:"minecraft:netherite",pattern:"minecraft:snout"}]` | **1.** 用 5 铁锭（烧粗铁）合成铁头盔<br>**2.** 锻造台放入铁头盔+猪鼻盔甲纹饰模板（模板箱），材料槽放下界合金锭 1 个（资源箱获取）<br>提示：本单要求纹饰材料为下界合金锭，使用其他材料将无法交付 |
+| 困难 | 钻石头盔（青金石镶铆纹饰） | `minecraft:diamond_helmet[trim~{material:"minecraft:lapis",pattern:"minecraft:bolt"}]` | **1.** 用 5 钻石（挖钻石矿）合成钻石头盔<br>**2.** 锻造台放入钻石头盔+镶铆盔甲纹饰模板（模板箱），材料槽放青金石 1 个（挖青金石矿获得）<br>提示：本单要求纹饰材料为青金石，使用其他材料将无法交付 |
+| 中等 | 铁护腿（紫水晶碎片涡流纹饰） | `minecraft:iron_leggings[trim~{material:"minecraft:amethyst",pattern:"minecraft:flow"}]` | **1.** 用 7 铁锭（烧粗铁）合成铁护腿<br>**2.** 锻造台放入铁护腿+涡流盔甲纹饰模板（模板箱），材料槽放紫水晶碎片 1 个（挖紫水晶簇获得）<br>提示：本单要求纹饰材料为紫水晶碎片，使用其他材料将无法交付 |
+| 困难 | 铁靴子（钻石肋骨纹饰） | `minecraft:iron_boots[trim~{material:"minecraft:diamond",pattern:"minecraft:rib"}]` | **1.** 用 4 铁锭（烧粗铁）合成铁靴子<br>**2.** 锻造台放入铁靴子+肋骨盔甲纹饰模板（模板箱），材料槽放钻石 1 个（挖钻石矿获得）<br>提示：本单要求纹饰材料为钻石，使用其他材料将无法交付 |
+| 困难 | 钻石头盔（下界石英雇主纹饰） | `minecraft:diamond_helmet[trim~{material:"minecraft:quartz",pattern:"minecraft:host"}]` | **1.** 用 5 钻石（挖钻石矿）合成钻石头盔<br>**2.** 锻造台放入钻石头盔+雇主盔甲纹饰模板（模板箱），材料槽放下界石英 1 个（资源箱获取）<br>提示：本单要求纹饰材料为下界石英，使用其他材料将无法交付 |
+| 困难 | 钻石胸甲（铁锭牧民纹饰） | `minecraft:diamond_chestplate[trim~{material:"minecraft:iron",pattern:"minecraft:raiser"}]` | **1.** 用 8 钻石（挖钻石矿）合成钻石胸甲<br>**2.** 锻造台放入钻石胸甲+牧民盔甲纹饰模板（模板箱），材料槽放铁锭 1 个（烧粗铁获得）<br>提示：本单要求纹饰材料为铁锭，使用其他材料将无法交付 |
+| 困难 | 钻石护腿（下界合金锭尖塔纹饰） | `minecraft:diamond_leggings[trim~{material:"minecraft:netherite",pattern:"minecraft:spire"}]` | **1.** 用 7 钻石（挖钻石矿）合成钻石护腿<br>**2.** 锻造台放入钻石护腿+尖塔盔甲纹饰模板（模板箱），材料槽放下界合金锭 1 个（资源箱获取）<br>提示：本单要求纹饰材料为下界合金锭，使用其他材料将无法交付 |
+| 中等 | 铁头盔（树脂砖塑造纹饰） | `minecraft:iron_helmet[trim~{material:"minecraft:resin",pattern:"minecraft:shaper"}]` | **1.** 用 5 铁锭（烧粗铁）合成铁头盔<br>**2.** 锻造台放入铁头盔+塑造盔甲纹饰模板（模板箱），材料槽放树脂砖 1 个（资源箱新增槽位获取）<br>提示：本单要求纹饰材料为树脂砖，使用其他材料将无法交付 |
 | 中等 | 虚弱药水 | `minecraft:potion[potion_contents={potion:"minecraft:weakness"}]` | **1.** 水瓶（玻璃瓶右键水炼药锅）+发酵蛛眼（资源箱）在酿造台直接酿 20 秒得虚弱药水（烈焰粉作燃料） |
 | 困难 | 延长版虚弱药水 | `minecraft:potion[potion_contents={potion:"minecraft:long_weakness"}]` | **1.** 先做虚弱药水（水瓶+发酵蛛眼）<br>**2.** 虚弱药水+红石粉（挖红石矿）在酿造台酿 20 秒延长（烈焰粉燃料） |
 | 中等 | 迟缓药水 | `minecraft:potion[potion_contents={potion:"minecraft:slowness"}]` | **1.** 粗制药水（水瓶+下界疣，烈焰粉燃料）+糖（甘蔗合成糖）酿迅捷<br>**2.** 迅捷药水+发酵蛛眼（资源箱）腐化酿 20 秒得迟缓药水 |
@@ -221,14 +221,14 @@
 | 困难 | 滞留型再生药水 | `minecraft:lingering_potion[potion_contents={potion:"minecraft:regeneration"}]` | **1.** 先酿出再生药水（粗制药水+恶魂之泪）<br>**2.** 该药水+火药（资源箱）变喷溅<br>**3.** 喷溅型再生药水+龙息（资源箱）在酿造台酿 20 秒得滞留型 |
 | 困难 | 伤害之箭 ×8 | `minecraft:tipped_arrow[potion_contents={potion:"minecraft:harming"},count~{min:8}]` | **1.** 先酿出伤害药水（治疗药水+发酵蛛眼腐化）<br>**2.** 加火药变喷溅<br>**3.** 喷溅药水+龙息（资源箱）变滞留（烈焰粉燃料）<br>**4.** 用 1 个滞留型伤害药水+8 支箭（资源箱）在工作台合成 8 支伤害之箭 ×8，主手叠满 8 支交付 |
 | 困难 | 剧毒之箭 ×8 | `minecraft:tipped_arrow[potion_contents={potion:"minecraft:poison"},count~{min:8}]` | **1.** 先酿出剧毒药水（粗制药水+蜘蛛眼）<br>**2.** 加火药变喷溅<br>**3.** 喷溅药水+龙息（资源箱）变滞留（烈焰粉燃料）<br>**4.** 用 1 个滞留型剧毒药水+8 支箭（资源箱）在工作台合成 8 支剧毒之箭 ×8，主手叠满 8 支交付 |
-| 中等 | 铁块 | `minecraft:iron_block` | **1.** 铁锭（烧粗铁）或铁块相关配方已解锁：9 个铁锭在工作台围成 3×3 合成铁块 |
+| 中等 | 铁块 | `minecraft:iron_block` | **1.** 用镐挖粗铁块节点，过工作台拆成 9 个粗铁，再逐个用熔炉烧成铁锭（木板或煤炭作燃料）<br>**2.** 用 9 个铁锭在工作台按 3×3 摆满合成铁块 |
 | 简单 | 金块 | `minecraft:gold_block` | **1.** 用 9 个金锭（资源箱金锭或粗金熔炼）在工作台按 3×3 摆满合成金块 |
 | 中等 | 青金石块 | `minecraft:lapis_block` | **1.** 镐挖青金石矿得青金石<br>**2.** 用 9 个青金石在工作台按 3×3 合成青金石块 |
 | 中等 | 紫水晶块 | `minecraft:amethyst_block` | **1.** 镐挖紫水晶簇节点得紫水晶碎片（节点自动恢复）<br>**2.** 用 4 个紫水晶碎片在工作台 2×2 合成紫水晶块 |
 | 中等 | 煤炭块 | `minecraft:coal_block` | **1.** 镐挖煤矿石节点得煤炭（节点自动恢复）<br>**2.** 用 9 块煤炭在工作台按 3×3 合成煤炭块 |
 | 中等 | 铜块 | `minecraft:copper_block` | **1.** 粗铜块节点用铁镐采集粗铜块<br>**2.** 拆成粗铜<br>**3.** 熔炉烧成铜锭（或资源直接熔炼链）<br>**4.** 用 9 个铜锭在工作台 3×3 合成铜块 |
 | 中等 | 切制铜块 | `minecraft:cut_copper` | **1.** 先做铜块（9 铜锭合成）<br>**2.** 用 4 个铜块在工作台 2×2 合成 4 个切制铜块（或用切石机切铜块），交 1 个即可 |
-| 中等 | 雕纹石砖 | `minecraft:chiseled_stone_bricks` | **1.** 准备石头（圆石烧炼）<br>**2.** 切石机/工作台做成石砖台阶<br>**3.** 用 2 个石砖台阶在工作台上下叠放合成雕纹石砖（也可用切石机直接切石头/石砖） |
+| 中等 | 雕纹石砖 | `minecraft:chiseled_stone_bricks` | **1.** 准备石头（圆石烧炼）<br>**2.** 切石机/工作台做成石砖台阶<br>**3.** 用 2 个石砖台阶在工作台上下叠放合成雕纹石砖（也可用切石机直接切石砖） |
 | 简单 | 石砖墙 | `minecraft:stone_brick_wall` | **1.** 圆石烧炼成石头<br>**2.** 做成石砖（4 石头 2×2 合成或切石机切）<br>**3.** 石砖在工作台/切石机做成石砖墙 |
 | 简单 | 石砖台阶 | `minecraft:stone_brick_slab` | **1.** 圆石烧炼成石头再做成石砖<br>**2.** 石砖在工作台 3 块横排合成 6 个石砖台阶（或切石机切石砖直接得石砖台阶） |
 | 中等 | 石砖楼梯 | `minecraft:stone_brick_stairs` | **1.** 圆石烧炼成石头再做成石砖<br>**2.** 石砖在工作台按楼梯形合成石砖楼梯（或切石机切石砖） |
@@ -236,7 +236,7 @@
 | 简单 | 圆石楼梯 | `minecraft:cobblestone_stairs` | **1.** 镐挖石头节点得圆石<br>**2.** 圆石在工作台按楼梯形摆 6 个合成 4 个圆石楼梯（或切石机切圆石） |
 | 简单 | 圆石墙 | `minecraft:cobblestone_wall` | **1.** 镐挖石头节点得圆石<br>**2.** 用 6 个圆石在工作台分两行各 3 个合成圆石墙 |
 | 简单 | 石英块 | `minecraft:quartz_block` | **1.** 资源箱取出下界石英<br>**2.** 用 4 个下界石英在工作台 2×2 合成石英块 |
-| 中等 | 雕纹石英块 | `minecraft:chiseled_quartz_block` | **1.** 下界石英合成石英块<br>**2.** 2 个石英块竖排（或石英台阶配方）做成雕纹石英块（也可切石机切石英块/石砖类） |
+| 中等 | 雕纹石英块 | `minecraft:chiseled_quartz_block` | **1.** 用 4 个下界石英在工作台 2×2 合成石英块<br>**2.** 用 3 个石英块横排合成 6 个石英台阶（或用切石机切石英块）<br>**3.** 用 2 个石英台阶上下叠放合成雕纹石英块（也可用切石机直接切石英块） |
 | 中等 | 石英砖 | `minecraft:quartz_bricks` | **1.** 下界石英在工作台合成石英块（4 石英 2×2）<br>**2.** 用 4 个石英块在工作台 2×2 摆满合成 4 个石英砖 |
 | 中等 | 平滑石英块 | `minecraft:smooth_quartz` | **1.** 下界石英在工作台合成石英块<br>**2.** 把石英块放进熔炉用木板/煤炭作燃料烧炼成平滑石英块 |
 | 简单 | 干草捆 | `minecraft:hay_block` | **1.** 资源箱取小麦<br>**2.** 用 9 个小麦在工作台按 3×3 摆满合成干草捆 |
@@ -249,23 +249,23 @@
 | 中等 | 铜格栅 | `minecraft:copper_grate` | **1.** 铜锭合成铜块<br>**2.** 铜块用切石机切成铜格栅（或按铜格栅配方合成） |
 | 简单 | 石头台阶 | `minecraft:stone_slab` | **1.** 镐挖石头节点得圆石<br>**2.** 圆石入熔炉用木板/煤炭作燃料烧成石头<br>**3.** 用 3 个石头横排合成 6 个石头台阶（或切石机切石头） |
 | 中等 | 平滑石头台阶 | `minecraft:smooth_stone_slab` | **1.** 圆石入熔炉烧成石头<br>**2.** 石头再入熔炉复烧成平滑石头（或切石机处理）<br>**3.** 平滑石头做成平滑石头台阶 |
-| 中等 | TNT | `minecraft:tnt` | **1.** 沙（资源箱）与火药（资源箱）在工作台交错摆放合成 TNT（配方已解锁，3 火药 2 沙间隔摆） |
+| 中等 | TNT | `minecraft:tnt` | **1.** 在工作台合成 TNT：四角与中心共 5 格放火药（资源箱），四条边共 4 格放沙（资源箱），棋盘格交错摆满 |
 | 中等 | 炼药锅 | `minecraft:cauldron` | **1.** 粗铁烧铁锭<br>**2.** 用 7 个铁锭在工作台围成 U 形（左 3 中底 1 右 3）合成炼药锅 |
 | 简单 | 音符盒 | `minecraft:note_block` | **1.** 原木做木板<br>**2.** 用 8 块木板围一圈中间放红石粉（挖红石矿）合成音符盒 |
 | 中等 | 唱片机 | `minecraft:jukebox` | **1.** 原木做木板<br>**2.** 用 8 块木板围一圈中间放 1 颗钻石（挖钻石矿）合成唱片机 |
 | 中等 | 指南针 | `minecraft:compass` | **1.** 铁锭（烧粗铁）+红石粉（挖红石矿）：4 个铁锭菱形围住中央 1 个红石粉在工作台合成指南针 |
 | 中等 | 时钟 | `minecraft:clock` | **1.** 金锭（资源箱）+红石粉（挖红石矿）：4 个金锭围一圈中央放 1 个红石粉在工作台合成时钟 |
-| 中等 | 激活铁轨 | `minecraft:activator_rail` | **1.** 铁锭做铁条、木棍+红石粉合红石火把<br>**2.** 按激活铁轨配方在工作台合成（配方已解锁） |
+| 中等 | 激活铁轨 | `minecraft:activator_rail` | **1.** 用木棍（木板合成）+红石粉（挖红石矿）合成红石火把<br>**2.** 用 6 铁锭（烧粗铁）+2 木棍+1 红石火把在工作台按配方合成 6 个激活铁轨，交 1 个即可 |
 | 困难 | 漏斗矿车 | `minecraft:hopper_minecart` | **1.** 先做漏斗（铁锭+箱子）和矿车（5 铁锭 U 形）<br>**2.** 漏斗+矿车在工作台/背包直接合成漏斗矿车 |
 | 困难 | 运输矿车 | `minecraft:chest_minecart` | **1.** 先做箱子（8 木板围圈）和矿车（5 铁锭 U 形）<br>**2.** 箱子+矿车直接合成运输矿车 |
 | 中等 | 剪刀 | `minecraft:shears` | **1.** 准备铁锭（烧粗铁）<br>**2.** 用 2 个铁锭斜放（左下右上）在工作台或背包合成剪刀 |
-| 中等 | 钓鱼竿 | `minecraft:fishing_rod` | **1.** 木棍（木板合成）+线（资源箱）：3 木棍斜排加线按配方合成钓鱼竿（配方已解锁） |
+| 中等 | 钓鱼竿 | `minecraft:fishing_rod` | **1.** 在工作台合成钓鱼竿：3 木棍从右上到左下斜排，最右列中、下两格放 2 条线（资源箱） |
 | 中等 | 铁斧 | `minecraft:iron_axe` | **1.** 铁锭（烧粗铁）+木棍：3 铁锭+2 木棍在工作台按斧形合成铁斧 |
-| 中等 | 铁锹 | `minecraft:iron_shovel` | **1.** 铁锭（烧粗铁）+木棍：1 铁锭上中下竖放棍柄按铲形合成铁锹 |
+| 中等 | 铁锹 | `minecraft:iron_shovel` | **1.** 在工作台合成铁锹：中间一列从上到下依次放 1 个铁锭（烧粗铁）和 2 根木棍 |
 | 中等 | 铜镐 | `minecraft:copper_pickaxe` | **1.** 铜锭（粗铜熔炼）+木棍：3 铜锭+2 木棍按镐形合成铜镐（配方已解锁） |
 | 中等 | 铜剑 | `minecraft:copper_sword` | **1.** 铜锭（粗铜熔炼）+木棍：2 铜锭+1 木棍按剑形竖排合成铜剑（配方已解锁） |
 | 中等 | 切石机 | `minecraft:stonecutter` | **1.** 石头（圆石烧炼）+铁锭（烧粗铁）：3 石头横排+上方中央 1 铁锭在工作台合成切石机 |
-| 中等 | 烟熏炉 | `minecraft:smoker` | **1.** 先做熔炉（8 圆石围圈留中）<br>**2.** 熔炉+4 块原木在工作台按外围一圈合成烟熏炉 |
+| 中等 | 烟熏炉 | `minecraft:smoker` | **1.** 先用 8 个圆石在工作台围一圈留中合成熔炉<br>**2.** 熔炉放中间，上下左右各放 1 块原木（共 4 块，十字形）合成烟熏炉 |
 | 简单 | 熔炉 | `minecraft:furnace` | **1.** 镐挖石头节点得圆石<br>**2.** 用 8 个圆石在工作台围一圈中间留空合成熔炉 |
 | 困难 | 锋利 III 下界合金斧 | `minecraft:netherite_axe[enchantments~[{enchantments:"minecraft:sharpness",levels:{min:3,max:255}}]]` | **1.** 底材：2 钻石+1 木棍合成钻石斧（钻石斧配方已解锁）<br>**2.** 锻造台用钻石斧+下界合金锭（资源箱）+下界合金升级模板（模板箱）升级为下界合金斧<br>**3.** 铁砧把底材与模板箱的锋利 III 附魔书敲合（经验不够可投掷经验瓶箱经验瓶，允许额外附魔） |
 | 困难 | 效率 III 下界合金镐 | `minecraft:netherite_pickaxe[enchantments~[{enchantments:"minecraft:efficiency",levels:{min:3,max:255}}]]` | **1.** 底材：3 钻石+2 木棍合成钻石镐，锻造台加下界合金锭与下界合金升级模板（模板箱）升级为下界合金镐<br>**2.** 铁砧把底材与模板箱的效率 III 附魔书敲合（经验不够可投掷经验瓶箱经验瓶，允许额外附魔） |
@@ -303,12 +303,12 @@
 | 中等 | 青色蜡烛 | `minecraft:cyan_candle` | **1.** 先用 2 铁锭合成剪刀<br>**2.** 剪刀右键满蜂蜜蜂箱得蜜脾（蜂箱每秒恢复）<br>**3.** 用 1 蜜脾+1 线（资源箱）合成普通蜡烛<br>**4.** 普通蜡烛+1 个青色染料合成青色蜡烛 |
 | 中等 | 粉红色蜡烛 | `minecraft:pink_candle` | **1.** 先用 2 铁锭合成剪刀<br>**2.** 剪刀右键满蜂蜜蜂箱得蜜脾（蜂箱每秒恢复）<br>**3.** 用 1 蜜脾+1 线（资源箱）合成普通蜡烛<br>**4.** 普通蜡烛+1 个粉红色染料合成粉红色蜡烛 |
 | 中等 | 棕色蜡烛 | `minecraft:brown_candle` | **1.** 先用 2 铁锭合成剪刀<br>**2.** 剪刀右键满蜂蜜蜂箱得蜜脾（蜂箱每秒恢复）<br>**3.** 用 1 蜜脾+1 线（资源箱）合成普通蜡烛<br>**4.** 普通蜡烛+1 个棕色染料合成棕色蜡烛 |
-| 中等 | 红色苦力怕旗帜 | `minecraft:red_banner[banner_patterns=[{pattern:"minecraft:creeper",color:"white"}]]` | **1.** 染底色：把白色旗帜（资源箱）和红色染料（染料箱）放进织布机，不选图案直接染成红色旗底色（或用 3 块红色羊毛+1 木棍按旗帜形合成红色旗帜）<br>**2.** 印图案：底色旗放回织布机，加白色染料和苦力怕旗帜图案（资源箱），选苦力怕图案 |
-| 中等 | 蓝色苦力怕旗帜 | `minecraft:blue_banner[banner_patterns=[{pattern:"minecraft:creeper",color:"white"}]]` | **1.** 染底色：把白色旗帜（资源箱）和蓝色染料（染料箱）放进织布机，不选图案直接染成蓝色旗底色（或用 3 块蓝色羊毛+1 木棍按旗帜形合成蓝色旗帜）<br>**2.** 印图案：底色旗放回织布机，加白色染料和苦力怕旗帜图案（资源箱），选苦力怕图案 |
-| 中等 | 黄色苦力怕旗帜 | `minecraft:yellow_banner[banner_patterns=[{pattern:"minecraft:creeper",color:"white"}]]` | **1.** 染底色：把白色旗帜（资源箱）和黄色染料（染料箱）放进织布机，不选图案直接染成黄色旗底色（或用 3 块黄色羊毛+1 木棍按旗帜形合成黄色旗帜）<br>**2.** 印图案：底色旗放回织布机，加白色染料和苦力怕旗帜图案（资源箱），选苦力怕图案 |
-| 中等 | 绿色苦力怕旗帜 | `minecraft:green_banner[banner_patterns=[{pattern:"minecraft:creeper",color:"white"}]]` | **1.** 染底色：把白色旗帜（资源箱）和绿色染料（染料箱）放进织布机，不选图案直接染成绿色旗底色（或用 3 块绿色羊毛+1 木棍按旗帜形合成绿色旗帜）<br>**2.** 印图案：底色旗放回织布机，加白色染料和苦力怕旗帜图案（资源箱），选苦力怕图案 |
-| 中等 | 紫色苦力怕旗帜 | `minecraft:purple_banner[banner_patterns=[{pattern:"minecraft:creeper",color:"white"}]]` | **1.** 染底色：把白色旗帜（资源箱）和紫色染料（染料箱）放进织布机，不选图案直接染成紫色旗底色（或用 3 块紫色羊毛+1 木棍按旗帜形合成紫色旗帜）<br>**2.** 印图案：底色旗放回织布机，加白色染料和苦力怕旗帜图案（资源箱），选苦力怕图案 |
-| 中等 | 青色苦力怕旗帜 | `minecraft:cyan_banner[banner_patterns=[{pattern:"minecraft:creeper",color:"white"}]]` | **1.** 染底色：把白色旗帜（资源箱）和青色染料（染料箱）放进织布机，不选图案直接染成青色旗底色（或用 3 块青色羊毛+1 木棍按旗帜形合成青色旗帜）<br>**2.** 印图案：底色旗放回织布机，加白色染料和苦力怕旗帜图案（资源箱），选苦力怕图案 |
+| 中等 | 红色苦力怕旗帜 | `minecraft:red_banner[banner_patterns=[{pattern:"minecraft:creeper",color:"white"}]]` | **1.** 做底色旗：先用工作台把白色羊毛（4 线合成）和红色染料（染料箱）合成红色羊毛，攒 6 块红色羊毛+1 木棍按旗帜形合成红色旗帜（制图台不能给旗帜染色；织布机不选图案也不能只放旗帜+染料染色）<br>**2.** 印图案：红色旗帜放织布机，加白色染料（染料箱）和苦力怕旗帜图案（资源箱），选择苦力怕图案 |
+| 中等 | 蓝色苦力怕旗帜 | `minecraft:blue_banner[banner_patterns=[{pattern:"minecraft:creeper",color:"white"}]]` | **1.** 做底色旗：先用工作台把白色羊毛（4 线合成）和蓝色染料（染料箱）合成蓝色羊毛，攒 6 块蓝色羊毛+1 木棍按旗帜形合成蓝色旗帜（制图台不能给旗帜染色；织布机不选图案也不能只放旗帜+染料染色）<br>**2.** 印图案：蓝色旗帜放织布机，加白色染料（染料箱）和苦力怕旗帜图案（资源箱），选择苦力怕图案 |
+| 中等 | 黄色苦力怕旗帜 | `minecraft:yellow_banner[banner_patterns=[{pattern:"minecraft:creeper",color:"white"}]]` | **1.** 做底色旗：先用工作台把白色羊毛（4 线合成）和黄色染料（染料箱）合成黄色羊毛，攒 6 块黄色羊毛+1 木棍按旗帜形合成黄色旗帜（制图台不能给旗帜染色；织布机不选图案也不能只放旗帜+染料染色）<br>**2.** 印图案：黄色旗帜放织布机，加白色染料（染料箱）和苦力怕旗帜图案（资源箱），选择苦力怕图案 |
+| 中等 | 绿色苦力怕旗帜 | `minecraft:green_banner[banner_patterns=[{pattern:"minecraft:creeper",color:"white"}]]` | **1.** 做底色旗：先用工作台把白色羊毛（4 线合成）和绿色染料（染料箱）合成绿色羊毛，攒 6 块绿色羊毛+1 木棍按旗帜形合成绿色旗帜（制图台不能给旗帜染色；织布机不选图案也不能只放旗帜+染料染色）<br>**2.** 印图案：绿色旗帜放织布机，加白色染料（染料箱）和苦力怕旗帜图案（资源箱），选择苦力怕图案 |
+| 中等 | 紫色苦力怕旗帜 | `minecraft:purple_banner[banner_patterns=[{pattern:"minecraft:creeper",color:"white"}]]` | **1.** 做底色旗：先用工作台把白色羊毛（4 线合成）和紫色染料（染料箱）合成紫色羊毛，攒 6 块紫色羊毛+1 木棍按旗帜形合成紫色旗帜（制图台不能给旗帜染色；织布机不选图案也不能只放旗帜+染料染色）<br>**2.** 印图案：紫色旗帜放织布机，加白色染料（染料箱）和苦力怕旗帜图案（资源箱），选择苦力怕图案 |
+| 中等 | 青色苦力怕旗帜 | `minecraft:cyan_banner[banner_patterns=[{pattern:"minecraft:creeper",color:"white"}]]` | **1.** 做底色旗：先用工作台把白色羊毛（4 线合成）和青色染料（染料箱）合成青色羊毛，攒 6 块青色羊毛+1 木棍按旗帜形合成青色旗帜（制图台不能给旗帜染色；织布机不选图案也不能只放旗帜+染料染色）<br>**2.** 印图案：青色旗帜放织布机，加白色染料（染料箱）和苦力怕旗帜图案（资源箱），选择苦力怕图案 |
 
 ## 四、流程与状态机
 
@@ -323,31 +323,31 @@
 
 1. 加入：`workshop/join` → `team join workshop`、冒险模式、传送等候大厅、发标题/简介、清物品/效果/本模块状态；若对局进行中（state 2..99）则 `queue/add` 排入下一波并旁观。
 2. 开始：`trystart` 统计 `@a[team=workshop,gamemode=adventure]` ≥1 且通过 `admin/play/canplay` → `start`（state=1、forceload add）→ 区块就绪后 `start/begin`。
-3. `start/begin`：`cleanup/all` → `workshop/shuffle/run`（三档各抽 10 张并打乱本场序列 30 张；Bingo 取前 25 张作 5×5 表） → 生成工坊锚点/复位全部工坊/生成展示、查看与交付实体 → 标记 `workshop.session` → 计算 `workshop.team.cap`（`team_size` 为 1 则 1，2/3/4 取设定，auto(0) 由 `group/calc_auto_cap` 算 `ceil(N/16)`）：
+3. `start/begin`：`cleanup/all` → `workshop/shuffle/run`（三档各抽 10 张并打乱本场序列 30 张；Bingo 取前 25 张作 5×5 表） → 生成工坊锚点/复位全部工坊/生成展示、查看与交付实体 → 为队伍内冒险模式玩家初始化 `workshop.slot=-1`、`workshop.q=0` → 计算 `workshop.team.cap`（`team_size` 为 1 则 1，2/3/4 取设定，auto(0) 由 `group/calc_auto_cap` 算 `ceil(N/16)`）：
    - `team.cap == 1`（不组队）：原 `wave/assign_initial` 前 16 人分槽位、其余 `queue/add`；`prepare_player` 走原个人建档逻辑。
    - `team.cap > 1`（组队）：`group/form_all` 用 `party_pick`（`team.room` 传该队剩余容量）按 `base/base+1` 均分容量装箱（每组成员 `workshop.q` 暂存组号 `0..K-1`）→ 前 16 组直接占 slot 0..15、第 17 组起按原组 `q = 组号+1` 整组入等待队列（`qhead=17`，`qtail=max(16,K)`）→ 每个 wave 玩家执行 `group/prepare_player`（`group/ensure_marker` 按 slot 共用 1 个 active marker、同组共享 `idx`、名字追加 `roster`，站位 `station/tp_spread` 散开 ±2 格）。
    → 进入 state=2、准备倒计时。
-4. 准备结束：`wave/start` → state=3、波次号 +1、`wave/start_player` 激活档案（`archive/activate` 登记 `played`、移除 `pending`）并刷新展示。
+4. 准备结束：`wave/start` → state=3、波次号 +1、`wave/start_player` 激活档案（`archive/activate` 移除 `pending`）并刷新展示。
 5. 波次中每 tick：`tick/play` 先执行 `marker_online` 停用离场/掉线档案、复位展示并清理其工坊，`prune` 移出重连残留玩家；再计时；无上场玩家提前 `wave/end`；交付冷却递减；`tick` 顶部每 tick 检测交付台交互实体。准备/过渡阶段由 `tick/reconcile` 每 tick 做同样的对账。
 6. 交付：`deliver/detect` 读取 `interaction.player` UUID → `deliver/click` → `order/load_self`（加载当前/下一单）→ `order/match` 检查主手谓词与数量并消耗 `count` 个 → 失败 `deliver/reject`（不消耗）→ 成功 `order/complete`（完成数 +1、按 `cur.score` 累加 `workshop.score`、记录 elapsed、同步档案、反馈、刷新展示）。
 7. 波次结束：`wave/end` → state=4；当前波次玩家 `end_player` 归档/停用档案并转为旁观；`station/reset_all` 复位 16 间工坊；`display/spawn_all` 重置展示实体；`rank/display_wave` 按总积分展示当前累计排名（前 5 + 自己，含积分/完成数/用时）；`queue/prepare_batch` 按 q 先进先出取至多 16 人准备下一波。
 8. 过渡结束：`tick/transition` → 有下一波则 `wave/start`，否则 `over/over`。
-9. 最终结算：`over/over` → state=100；归档/清场/转旁观、`rank/display_over`、5 秒后 `over/tp`；`over/tp` 清理全部（含 forceload remove、锚点、档案 marker、玩家标签/计分/物品），非派对玩家 `join` 回等候大厅，派对玩家触发 `small_games/total/next_game_trigger`。
+9. 最终结算：`over/over` → state=100；归档/清场/转旁观、`rank/display_over`、5 秒后 `over/tp`；`over/tp` 清理全部（含 forceload remove、锚点、档案 marker、当前队伍玩家计分/物品），非派对玩家 `join` 回等候大厅，派对玩家触发 `small_games/total/next_game_trigger`。
+10. 跳过/全员离队：`tick.mcfunction` 在 state 2..4 检测到 `@a[team=workshop]` 为空时立即走 `over/over`；所有结算/清理/排名/自查只作用于 `team=workshop` 玩家，已通过派对移到 `play.total` 的玩家不会被发分、传送或清物品。
 
 ## 五、玩家标签与计分项
 
 | 类型 | 名称 | 用途 |
 |---|---|---|
-| 标签 | `workshop.session` | 本场参与者 |
-| 标签 | `workshop.wave` | 当前波次/下一波准备中的上场玩家 |
-| 标签 | `workshop.queued` | 等待队列成员 |
-| 标签 | `workshop.played` | 已正式上场（波次开始时由 `archive/activate` 打上） |
+| MC 队伍 | `team=workshop` | 本场参与者（加入/等待/上场均在队伍中；跳过时由派对移出队伍即视为离队） |
+| 计分项 | `workshop.slot` | 工坊槽位 0..15（玩家与 marker）；`0..15` 即当前波次/准备中的上场玩家，`-1` 为开局待分配/排队/非上场 |
+| 计分项 | `workshop.q` | 等待队列顺序号；`>=1` 即队列成员（个人模式为个人序号，组队模式为组号+1），`0` 为开局待分配，`reset` 为已上场/非队列 |
 | 实体标签 | `workshop.pending` | 档案 marker 已提前建立但尚未正式上场（不计入排名；`activate` 时移除） |
-| 标签 | `workshop.pick` | 出队临时标记 |
-| 标签 | `workshop.clicker` | 交互 UUID 匹配临时标记 |
-| 标签 | `workshop.selftag` | 排名自查临时标记 |
-| 标签 | `workshop.currank` | 排名计算临时标记（档案 marker） |
-| 标签 | `workshop.dbg.viewer` | 调试输出临时标记 |
+| 标签 | `workshop.pick` | 出队临时标记（调用内立即移除） |
+| 标签 | `workshop.clicker` | 交互 UUID 匹配临时标记（检测内立即移除） |
+| 标签 | `workshop.selftag` | 排名自查临时标记（调用内立即移除） |
+| 标签 | `workshop.currank` | 排名计算临时标记（档案 marker，调用内立即移除） |
+| 标签 | `workshop.dbg.viewer` | 调试输出临时标记（调用内立即移除） |
 | 计分项 | `workshop.idx` | 档案编号（玩家与 marker 对应） |
 | 计分项 | `workshop.slot` | 工坊槽位 0..15（玩家与 marker） |
 | 计分项 | `workshop.done` | 完成数（同时即当前订单 0 起始下标） |
@@ -358,12 +358,12 @@
 | 计分项 | `workshop.active` | 档案 marker 当前是否在场（掉线检测用） |
 | 计分项 | `workshop.cd` | 交付台防抖冷却（tick） |
 
-所有玩家跨 tick 标签与计分项在 `player:cleartags` 与 `workshop/cleanup/all` 中清理；档案 marker（`@e[tag=workshop.archive]`）与工坊锚点（`@e[tag=workshop.station]`）在整场清理时删除；无生物计分板项，**也未新增任何 scoreboard objective**（复用现有 9 个 `workshop.*` 计分项）。
+不再使用跨 tick 的玩家定位/角色标签（`session`/`wave`/`queued`/`played`/`workshop.g0~g15` 已移除），参与者/波次/队列全部由 `team=workshop` 与 `workshop.slot`/`workshop.q` 计分数值定位；跨 tick 玩家计分项在 `player:cleartags` 与 `workshop/cleanup/all`（仅 `team=workshop`）中清理；档案 marker（`@e[tag=workshop.archive]`）与工坊锚点（`@e[tag=workshop.station]`）在整场清理时删除；无生物计分板项，**也未新增任何 scoreboard objective**（复用现有 `workshop.*` 计分项）。
 
 ### 组队与 Bingo 的存储扩展（零新增计分板）
 
 - **组队模式（`team.cap > 1`）**：每支上场的队伍（占 1 个 `slot`）对应 **1 个队伍档案 marker**（复用 `tag=workshop.archive`）；同一组所有队友的 `workshop.idx` 都设为该 marker 的 `workshop.idx`，`workshop.slot` 都为该槽位号。因此：
-  - 现有 `tick/marker_online` 以“该 `idx` 是否还有 `workshop.wave` 玩家”判断在场——天然实现“只要还有队友在场就不清工坊，最后一名队友离场才停用档案 marker、复位展示并清理工坊”；
+  - 现有 `tick/marker_online` 以“该 `idx` 是否还有 `team=workshop,scores={workshop.slot=0..15}` 玩家”判断在场——天然实现“只要还有队友在场就不清工坊，最后一名队友离场才停用档案 marker、复位展示并清理工坊”；
   - `tick/prune`、`wave/end_player`、`rank/self_show`、`over/over` 按 `idx` 查找 marker 与镜像成绩均无需分裂逻辑；`rank/calc` 直接对每组 1 个的 marker 排队伍名次，`self_show` 把队伍 `rank` 复制给个人供派对 `win_score` 使用。
 - **镜像同步**：队伍成绩（`workshop.done/score/time`）权威存在队伍 marker 上，每次交付后由 `workshop/group/mirror_marker` 镜像到同 `idx` 的在线成员身上，保证 HUD/展示台/个人计分读取一致。
 - **marker NBT `data` 新增字段**（`archive/create` 统一初始化）：
@@ -374,11 +374,11 @@
   - `data.lasttime`：最后一次点亮格子的波次内用时（tick，Bingo 未连线同分决胜用）；
   - `data.msize`：队伍实际人数（创建时为 1，追加队友时 +1）。
 - **Bingo 中 `workshop.time` 语义**：对队伍 marker 与镜像成员表示**首次连线用时（tick）**（未连线为 0；未连线决胜用 `data.lasttime` 与 `workshop.score`，不依赖 `time`）。非 Bingo 仍表示完成最后一单的用时。
-- **新增玩家标签**：`workshop.g0`~`workshop.g15`（槽位/队伍标识，`workshop/group/tag_slot` 维护、`clear_gtags` 清理）、`workshop.gpool` / `workshop.gcur`（开局装箱同步临时标签）、`workshop.bingo.dbg`（调试按组去重临时标签）；均已登记到 `player:cleartags`、`join` 与 `cleanup/all`。
-- **关键运行时 `board` 键**（仅全局值/临时缓存，不存玩家实体数据）：`workshop.team.cap`、`workshop.group.k/base/rem/g/curcap/cnt/s/qnum/qfound/qscan/qcnt/qreset`、`workshop.bingo.*`（扫描/连线/展示缓存）、`workshop.bcmp.*`（Bingo 比较缓存），均在 `workshop/reset_board` 归零。
+- **玩家标签现状**：不再使用 `workshop.g0`~`workshop.g15` 槽位标签（`group/tag_slot` 与 `group/clear_gtags` 已移除，槽位统一读 `workshop.slot`）；仅保留开局装箱同步临时标签 `workshop.gpool` / `workshop.gcur`（`start/begin` 内用完即清）与调试按组去重临时标签 `workshop.bingo.dbg`（`bingo/force_all` 内立即清）。`player:cleartags` 中对应的旧标签清理行保留为无害兜底。
+- **关键运行时 `board` 键**（仅全局值/临时缓存，不存玩家实体数据）：`workshop.team.cap`、`workshop.group.k/base/rem/g/curcap/cnt/s/qnum/qfound/qscan/qcnt/qreset`、`workshop.bingo.*`（扫描/连线/展示缓存）、`workshop.bcmp.*`（Bingo 比较缓存）、`workshop.find.ok`（自查命中的存档判断缓存），均在 `workshop/reset_board` 归零。
 
-- 档案 marker 在 `wave/prepare_player` 分配到工坊时即建立（带 `workshop.pending`，`active=1`），用于在准备/过渡/波次阶段识别离场/掉线玩家的工坊槽位；波次正式开始 `wave/start_player` 调 `archive/activate` 时登记 `workshop.played` 并移除 `workshop.pending`。
-- 离场/掉线自修复：每 tick（准备/过渡由 `tick/reconcile`，波次由 `tick/play`）以 `tick/marker_online` 核对 `active=1` 档案与 `@a[tag=workshop.wave]`：对应玩家不在波次时停用档案、复位展示台并清理其工坊（成绩保留）；`tick/prune` 对残留 `workshop.wave` 标签的重连玩家移出波次、回收配方并转旁观。等待队列按 `workshop.q` 连续号出队，缺失/离场/掉线的队列成员在 `queue/pop` 中直接跳过，不占名额也不阻塞后续波次。
+- 档案 marker 在 `wave/prepare_player` 分配到工坊时即建立（带 `workshop.pending`，`active=1`），用于在准备/过渡/波次阶段识别离场/掉线玩家的工坊槽位；波次正式开始 `wave/start_player` 调 `archive/activate` 时移除 `workshop.pending`。
+- 离场/掉线自修复：每 tick（准备/过渡由 `tick/reconcile`，波次由 `tick/play`）以 `tick/marker_online` 核对 `active=1` 档案与 `@a[team=workshop,scores={workshop.slot=0..15}]`：对应玩家不在波次时停用档案、复位展示台并清理其工坊（成绩保留）；`tick/prune` 对残留槽位但档案已停用的重连玩家移出波次、回收配方并转旁观。等待队列按 `workshop.q` 连续号出队，缺失/离场/掉线的队列成员在 `queue/pop` 中直接跳过，不占名额也不阻塞后续波次。
 
 ## 六、配置键（共享计分板 `board`，`workshop/setup` 只补默认值）
 
@@ -395,7 +395,7 @@
 | `workshop.cfg.team_size` | `1` | 组队人数档配置（1=不组队，2/3/4=每队人数上限，0=auto；`workshop/sign/team` 仅空闲切换；`reset_board` 不清除） |
 | `workshop.team.cap` | `1` | 本场运行时实际每队人数上限（`start/begin` 由 `team_size` 与人数计算；>1 走组队共享逻辑；`reset_board` 归 1） |
 
-运行时键：`workshop.state`（`state` 计分板）、`workshop.wave`、`workshop.phase`、`workshop.time`、`workshop.elapsed`、`workshop.alloc`、`workshop.qhead`、`workshop.qtail`、`workshop.assign.slot`、`workshop.pcount`、`workshop.hud.*` 等，整场清理时由 `workshop/reset_board` 归零（保留 `limit`、`cfg.*` 与订单库）。
+运行时键：`workshop.state`（`state` 计分板）、`workshop.wave`、`workshop.phase`、`workshop.time`、`workshop.elapsed`、`workshop.alloc`、`workshop.qhead`、`workshop.qtail`、`workshop.assign.slot`、`workshop.pcount`、`workshop.hud.*`、`workshop.find.ok` 等，整场清理时由 `workshop/reset_board` 归零（保留 `limit`、`cfg.*` 与订单库）。
 
 ## 七、队伍与清理
 
@@ -407,7 +407,7 @@
 - 配方：世界开启 `limited_crafting`；`wave/prepare_player` 调用 `workshop/recipes/give` 仅解锁订单所需 236 个配方（含基础、扩充的建筑/切石/铜链/机械工具、染色羊毛地毯玻璃床蜡烛旗帜与附魔底材前置配方，不含全配方书），`join`/`wave/end_player`/离场/结算回收配方。
 - `player:cleartags` 仅清理本模块的玩家标签与计分项（fallback）：不调用游戏流程函数；离场/掉线后的档案停用、工坊清理、展示复位与队列排除由游戏自身 tick 逻辑完成。
 - 工坊复位 `station/reset`：清空酿造台、熔炉、高炉、烟熏炉、两处篝火、玩家自用双箱与掉落物/经验球；补满资源节点、水炼药锅、蜂箱、铁砧、工具箱、模板箱、经验瓶箱与资源箱。
-- 整场清理 `cleanup/all`：清理锚点/档案/展示实体、掉落物、玩家标签/计分项、重置共享板运行时值。
+- 整场清理 `cleanup/all`：清理锚点/档案/展示实体、掉落物、仅重置 `team=workshop` 玩家的标签/计分项与材料（不触碰已离队/被跳过的玩家）、重置共享板运行时值。
 
 ## 八、调试入口
 
@@ -442,5 +442,5 @@
   - 匹配循环 `bingo/scan_tier`（tier 3→2→1）+ `bingo/scan_loop`（下标 0..24）：先读 `orders[i]` 到 `bcell`、用 `bingo/read_cell`（宏读 marker `data.cells[i]`）查本队是否已点亮，再用 `bingo/pred_check`（`if items ... $(pred)` 只检测不消耗）判断主手；第一格「未完成且匹配」写入 `bfound` 与 `workshop.bingo.found.i` 并终止扫描。匹配已点亮格只记 `matched_done` 供拒绝文案区分。
   - 成功走 `bingo/complete_found`（`workshop.cd=5`、`bingo/consume_cell` 按 `count` 清物品）→ `bingo/apply_mark`（防重后写格 `1b`，由 marker 执行 `bingo/after_cell` 更新 `done/score/lasttime`，跑 `bingo/count_lines` 统计 12 条线，首次连线置 `data.linked=1b` 并把 `workshop.time = workshop.elapsed`；随后 `group/mirror_marker` 镜像队友、刷新展示、全队标题反馈）。调试 `force_cell`/`force_next` 跳过 `consume` 直接复用 `apply_mark`。
 - **排名分流**：`rank/cmp` → `rank/cmp_bingo`（比较 `data.linked` → 首次连线 `time` → `done` → `score` → `data.lasttime`，竞争排名 1,2,2,4）；`rank/show_row` → `show_row_normal` 或 `show_row_bingo`（`rank/show` 递归不变）；`rank/self_show` → 原逻辑或 `self_show_bingo`（`rank/bingo_copy` 同步队伍 `rank` 到个人供派对发分）。
-- **展示台查看交互**：`display/spawn_all` 为每槽位在原物品展示坐标 `(x, -52, z)`（图标中心 x/z 处，如 s0 为 `-536.5 -52 414.5`）生成 `interaction`（`Tags:["workshop.display","workshop.view","workshop.view.sN"]`，`width:1.4f,height:2.2f`），随 `display/kill_all` 的 `tag=workshop.display` 一并清理。`tick` 调用 `view/detect` 按 `interaction.player` UUID 匹配点击者 → `view/open`（仅 `state=2..3` 且 `workshop.session`）：Bingo 下打开 `bingo/panel`，普通下打开 `view/normal_panel`（当前订单 `notice` 详情）。
+- **展示台查看交互**：`display/spawn_all` 为每槽位在原物品展示坐标 `(x, -52, z)`（图标中心 x/z 处，如 s0 为 `-536.5 -52 414.5`）生成 `interaction`（`Tags:["workshop.display","workshop.view","workshop.view.sN"]`，`width:1.4f,height:2.2f`），随 `display/kill_all` 的 `tag=workshop.display` 一并清理。`tick` 调用 `view/detect` 按 `interaction.player` UUID 匹配点击者 → `view/open`（仅 `state=2..3` 且 `team=workshop`）：Bingo 下打开 `bingo/panel`，普通下打开 `view/normal_panel`（当前订单 `notice` 详情）。
 - **Bingo dialog 格式**：`storage workshop:tmp dialog_tmp` 构造 `type:"minecraft:multi_action"`、`columns:5`、`pause:false`、`after_action:"none"`（点击不关闭）、`actions` 25 个按钮（`width:73`——由 ESC 菜单 PauseScreen 最长按钮宽 `204` 推算：`floor(204×1.8/5)=73`；label 为完整 `name` 文本（长名由 MC 按钮自动滚动显示），颜色按难度档区分（简单绿 / 中等黄 / 困难红），已点亮的在名称前加绿色 `✔` 且名称变为灰色带删除线与下划线，详细要求/状态/指引在悬停 tooltip 显示；关闭按钮为默认颜色与宽度；`tooltip` 多行文本组件含行列/难度/目标/指引/状态，**不写 `action` 字段**；`body` 文本宽度 340），最后通过 `bingo/open_dialog`（宏 `$dialog show @s $(dialog_tmp)`，调用须写 `with storage workshop:tmp` 传含 `dialog_tmp` 字段的根，不能传 `workshop:tmp dialog_tmp` 本身，否则找不到宏键被静默跳过）打开。

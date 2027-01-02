@@ -15,10 +15,26 @@ execute if entity @s[nbt={SelectedItem:{components:{"minecraft:custom_data":{job
 execute if entity @s[nbt={SelectedItem:{components:{"minecraft:custom_data":{job:5}}}}] run tag @s add skill.5
 execute if entity @s[nbt={SelectedItem:{components:{"minecraft:custom_data":{job:6}}}}] run tag @s add skill.6
 execute if entity @s[nbt={SelectedItem:{components:{"minecraft:custom_data":{job:9}}}}] run tag @s add skill.9
+execute if entity @s[nbt={SelectedItem:{components:{"minecraft:custom_data":{job:"berserk"}}}}] run tag @s add skill.berserk
+execute if entity @s[nbt={SelectedItem:{components:{"minecraft:custom_data":{job:"vampire"}}}}] run tag @s add skill.vampire
+execute if entity @s[nbt={SelectedItem:{components:{"minecraft:custom_data":{job:"thunder"}}}}] run tag @s add skill.thunder
+execute if entity @s[nbt={SelectedItem:{components:{"minecraft:custom_data":{job:"monk"}}}}] run tag @s add skill.monk
+execute if entity @s[nbt={SelectedItem:{components:{"minecraft:custom_data":{job:"frost"}}}}] run tag @s add skill.frost
+execute if entity @s[nbt={SelectedItem:{components:{"minecraft:custom_data":{job:"breaker"}}}}] run tag @s add skill.breaker
+execute if entity @s[nbt={SelectedItem:{components:{"minecraft:custom_data":{job:"icebringer"}}}}] run tag @s add skill.icebringer
 
 execute as @s[tag=skill.7] at @s run function skills/gun/freeze_shoot
 execute as @s[tag=skill.6] at @s run function skills/gun/swap_shoot
 execute as @s[tag=skill.9] at @s run function skills/haerkala
+
+# 新增职业技能
+execute as @s[tag=skill.berserk] at @s run function minecraft:job_pvp/jobs/berserk
+execute as @s[tag=skill.vampire] at @s run function minecraft:job_pvp/jobs/vampire
+execute as @s[tag=skill.thunder] at @s run function minecraft:job_pvp/jobs/thunder
+execute as @s[tag=skill.monk] at @s run function minecraft:job_pvp/jobs/monk
+execute as @s[tag=skill.frost] at @s run function minecraft:job_pvp/jobs/frost
+execute as @s[tag=skill.breaker] at @s run function minecraft:job_pvp/jobs/breaker
+execute as @s[tag=skill.icebringer] at @s run function minecraft:job_pvp/jobs/icebringer
 
 playsound minecraft:entity.ender_dragon.flap player @s[tag=skill.5] ~ ~ ~ 0.5 1 0.5
 effect give @s[tag=skill.5] levitation 4 10 true
@@ -56,6 +72,13 @@ xp set @s[tag=skill.creeper] 20 levels
 xp set @s[tag=skill.6] 20 levels
 xp set @s[tag=skill.9] 45 levels
 xp set @s[tag=skill.5] 30 levels
+xp set @s[tag=skill.berserk] 30 levels
+xp set @s[tag=skill.vampire] 30 levels
+xp set @s[tag=skill.thunder] 40 levels
+xp set @s[tag=skill.monk] 15 levels
+xp set @s[tag=skill.frost] 35 levels
+xp set @s[tag=skill.breaker] 25 levels
+xp set @s[tag=skill.icebringer] 35 levels
 
 tag @s remove skill.old
 tag @s remove skill.7
@@ -65,5 +88,12 @@ tag @s remove skill.scientist
 tag @s remove skill.tp
 tag @s remove skill.creeper
 tag @s remove skill.9
+tag @s remove skill.berserk
+tag @s remove skill.vampire
+tag @s remove skill.thunder
+tag @s remove skill.monk
+tag @s remove skill.frost
+tag @s remove skill.breaker
+tag @s remove skill.icebringer
 
 

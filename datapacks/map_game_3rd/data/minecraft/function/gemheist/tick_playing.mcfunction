@@ -1,7 +1,16 @@
-## 清理本 tick 临时标签
-tag @a remove gemheist.clicker
-tag @a remove gemheist.pick.ok
-tag @a remove gemheist.steal.ok
+## 清理本 tick 临时标签（仅 4 个 play 队伍）
+tag @a[team=gemheist.red] remove gemheist.clicker
+tag @a[team=gemheist.blue] remove gemheist.clicker
+tag @a[team=gemheist.yellow] remove gemheist.clicker
+tag @a[team=gemheist.green] remove gemheist.clicker
+tag @a[team=gemheist.red] remove gemheist.pick.ok
+tag @a[team=gemheist.blue] remove gemheist.pick.ok
+tag @a[team=gemheist.yellow] remove gemheist.pick.ok
+tag @a[team=gemheist.green] remove gemheist.pick.ok
+tag @a[team=gemheist.red] remove gemheist.steal.ok
+tag @a[team=gemheist.blue] remove gemheist.steal.ok
+tag @a[team=gemheist.yellow] remove gemheist.steal.ok
+tag @a[team=gemheist.green] remove gemheist.steal.ok
 
 ## 交互点击（中央宝石 / 敌方仓库槽位 / 地面宝石）
 execute as @e[type=interaction,tag=gemheist.gem.center] at @s run function minecraft:gemheist/interact/center_click
@@ -16,7 +25,10 @@ execute as @e[type=interaction,tag=gemheist.gem.ground,scores={board=200..}] at 
 function minecraft:gemheist/gem/track_tick
 
 ## 偷取读条与玩家计时/重生
-execute as @a[tag=gemheist.channel,gamemode=adventure] at @s run function minecraft:gemheist/steal/channel_tick
+execute as @a[team=gemheist.red,tag=gemheist.channel,gamemode=adventure] at @s run function minecraft:gemheist/steal/channel_tick
+execute as @a[team=gemheist.blue,tag=gemheist.channel,gamemode=adventure] at @s run function minecraft:gemheist/steal/channel_tick
+execute as @a[team=gemheist.yellow,tag=gemheist.channel,gamemode=adventure] at @s run function minecraft:gemheist/steal/channel_tick
+execute as @a[team=gemheist.green,tag=gemheist.channel,gamemode=adventure] at @s run function minecraft:gemheist/steal/channel_tick
 function minecraft:gemheist/combat/timers
 
 ## 近战命中处理

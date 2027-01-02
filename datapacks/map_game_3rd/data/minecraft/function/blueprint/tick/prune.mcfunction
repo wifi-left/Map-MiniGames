@@ -7,7 +7,6 @@ scoreboard players set blueprint.complete.ok board 0
 scoreboard players operation blueprint.complete.idx board = @s blueprint.idx
 execute in minecraft:overworld as @e[tag=blueprint.archive] if score @s blueprint.idx = blueprint.complete.idx board if score @s blueprint.active matches 1 run scoreboard players set blueprint.complete.ok board 1
 execute if score blueprint.complete.ok board matches 1 run return 0
-tag @s remove blueprint.wave
 scoreboard players reset @s blueprint.slot
 scoreboard players reset @s blueprint.sample
 clear @s

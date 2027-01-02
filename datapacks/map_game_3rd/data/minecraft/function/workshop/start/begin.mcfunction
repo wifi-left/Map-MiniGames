@@ -1,7 +1,7 @@
 ##
 ## 工坊大师：区块就绪后初始化第一波、等待队列、工坊与展示实体
 ##
-# 清理上一场残留与全服玩家本模块状态（保留本场等待区玩家在队伍中）
+# 清理上一场残留与当前队伍玩家本模块状态（保留本场等待区玩家在队伍中）
 function workshop/cleanup/all
 
 # 每场新开局随机打乱本场共享订单顺序
@@ -12,10 +12,11 @@ function workshop/station/spawn_markers
 function workshop/station/reset_all
 function workshop/display/spawn_all
 
-# 记录当前等待区的冒险模式玩家为本场参与者
-tag @a[team=workshop,gamemode=adventure] add workshop.session
+# 记录当前等待区的冒险模式玩家为本场参与者（slot=-1/q=0 表示尚未分配）
+scoreboard players set @a[team=workshop,gamemode=adventure] workshop.slot -1
+scoreboard players set @a[team=workshop,gamemode=adventure] workshop.q 0
 scoreboard players set workshop.pcount board 0
-execute as @a[tag=workshop.session] run scoreboard players add workshop.pcount board 1
+execute as @a[team=workshop,gamemode=adventure] run scoreboard players add workshop.pcount board 1
 
 # 计算本场实际每队人数上限 team.cap（1=不组队；2/3/4=设定上限；auto(0)=ceil(人数/16)）
 scoreboard players set workshop.team.cap board 1
@@ -25,11 +26,11 @@ execute if score workshop.cfg.team_size board matches 0 run function workshop/gr
 # 不组队（team.cap=1）：走原有个人分配与队列；组队（team.cap>1）：按队装箱并整队分配波次
 scoreboard players set workshop.assign.slot board 0
 execute if score workshop.team.cap board matches 1 run function workshop/wave/assign_initial
-execute if score workshop.team.cap board matches 1 as @a[tag=workshop.session,tag=!workshop.wave,tag=!workshop.queued] run function workshop/queue/add
+execute if score workshop.team.cap board matches 1 as @a[team=workshop,scores={workshop.slot=-1,workshop.q=0}] run function workshop/queue/add
 execute if score workshop.team.cap board matches 2.. run function workshop/group/form_all
 
 # 初始化第一波玩家（清物品、传送站位、刷新订单展示）
-execute as @a[tag=workshop.wave] run function workshop/wave/prepare_player
+execute as @a[team=workshop,scores={workshop.slot=0..15}] run function workshop/wave/prepare_player
 
 # 初始化波次状态与准备倒计时
 scoreboard players set workshop.wave board 0

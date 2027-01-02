@@ -4,7 +4,7 @@
 ##
 execute unless score festival.state state matches 3 run return 0
 execute unless score festival.mode board matches 1 run return 0
-execute unless entity @s[tag=festival.play,gamemode=adventure] run return 0
+execute unless entity @s[team=festival,gamemode=adventure] run return 0
 execute store result score festival.hp temp run data get entity @s Health
 execute if score festival.hp temp matches ..5 run return run function minecraft:festival/firework/eliminate
 damage @s 5 minecraft:force_damage

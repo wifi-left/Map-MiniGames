@@ -4,11 +4,11 @@
 execute unless score memory.state state matches 1..100 run return 0
 
 # 准备/过渡/亮牌/对局阶段无人参与：提前结算
-execute if score memory.state state matches 2..5 unless entity @a[tag=memory.play] run return run function minecraft:memory/over/over
+execute if score memory.state state matches 2..5 unless entity @a[team=memory] run return run function minecraft:memory/over/over
 
 # 过渡/亮牌/对局阶段当前玩家不在线/离场：跳过他（回合进行中则提前结束其回合）
-execute if score memory.state state matches 3 unless entity @a[tag=memory.current] run return run function minecraft:memory/turn/next_turn
-execute if score memory.state state matches 4..5 unless entity @a[tag=memory.current] run return run function minecraft:memory/round/finish
+execute if score memory.state state matches 3 unless entity @a[team=memory,tag=memory.current] run return run function minecraft:memory/turn/next_turn
+execute if score memory.state state matches 4..5 unless entity @a[team=memory,tag=memory.current] run return run function minecraft:memory/round/finish
 
 # 非配对进行中（状态 5）消费卡牌 interaction 右键 NBT，避免残留点击在进入配对阶段时补触发
 execute in minecraft:overworld unless score memory.state state matches 5 as @e[type=interaction,tag=memory.card] at @s if data entity @s interaction.player run data remove entity @s interaction
@@ -17,7 +17,7 @@ execute in minecraft:overworld unless score memory.state state matches 5 as @e[t
 execute unless score memory.state state matches 5 run return 0
 
 # 选牌冷却逐 tick 递减（40 刻 = 2 秒）
-scoreboard players remove @a[tag=memory.play,scores={memory.cd=1..}] memory.cd 1
+scoreboard players remove @a[team=memory,scores={memory.cd=1..}] memory.cd 1
 
 # 答错展示倒计时（30 刻 = 1.5 秒）：逐 tick 递减，归零后盖回并解除锁定
 execute if score memory.card.1.st board matches 2 run scoreboard players remove memory.card.1.rev board 1

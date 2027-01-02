@@ -64,10 +64,11 @@ execute as @s[tag=bw.fhing,team=bw.pink] if score bw.respawn.pink board matches 
 execute as @s[tag=bw.fhing,team=bw.green] if score bw.respawn.green board matches 1 run scoreboard players set @s player.board 4
 execute as @s[tag=bw.fhing,team=bw.green] if score bw.respawn.green board matches 2 run scoreboard players set @s player.board 2
 
+tag @s[tag=bw.fhing] add bw.play
+
+execute if score #bw.rejoin.success temp matches 1 as @s[tag=!bw.fhing,tag=bw.play] run tellraw @a[tag=bw.player] [{"selector":"@s"},"\u00a77 死了。§b§l最终击杀！"]
 execute as @s[tag=!bw.fhing] at @s run tag @s remove bw.play
 # execute as @s[tag=!bw.play] run tellraw @a[tag=bw.player] ["§b§l最终击杀！"]
 execute as @s[tag=!bw.fhing] at @s run tellraw @s ["§c你已被淘汰！"]
 execute as @s[tag=!bw.fhing] at @s run function minecraft:bedwars/during/player/out
 execute as @s[tag=!bw.play] run function minecraft:bedwars/during/updateinfo/update
-
-# execute as @s[]

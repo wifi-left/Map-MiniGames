@@ -23,6 +23,8 @@ scoreboard players set blueprint.disp.sec board 0
 scoreboard players set blueprint.disp.tenth board 0
 scoreboard players set blueprint.disp.s10 board 0
 scoreboard players set blueprint.find.idx board 0
+scoreboard players set blueprint.find.ok board 0
+scoreboard players set blueprint.queue.ok board 0
 scoreboard players set blueprint.setting.tmp board 0
 scoreboard players set blueprint.setting.valid board 0
 scoreboard players set blueprint.sync.idx board 0

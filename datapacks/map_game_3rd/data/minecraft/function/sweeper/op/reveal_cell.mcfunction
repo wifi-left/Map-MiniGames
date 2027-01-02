@@ -3,8 +3,8 @@
 ## 方块扫雷：揭开格子（执行者为格子 marker，位置=格子中心）
 ##
 execute unless entity @s[tag=sweeper.cell] run return 0
-execute if entity @s[tag=sweeper.rev] run return run tellraw @a[tag=sweeper.current] ["\u00a7c该格已经揭开了。"]
-execute if entity @s[tag=sweeper.flag] run return run tellraw @a[tag=sweeper.current] ["\u00a7c该格已插旗，请先用标记工具取消旗。"]
+execute if entity @s[tag=sweeper.rev] run return run tellraw @a[team=sweeper,tag=sweeper.current] ["\u00a7c该格已经揭开了。"]
+execute if entity @s[tag=sweeper.flag] run return run tellraw @a[team=sweeper,tag=sweeper.current] ["\u00a7c该格已插旗，请先用标记工具取消旗。"]
 execute unless block ~ ~ ~ pale_oak_log run return 0
 
 # 首次揭开保护：点击格及周围 3×3 无雷，首格必为 0 并自动扩散

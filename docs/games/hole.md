@@ -73,7 +73,7 @@
 ## 清理
 
 - 每轮/整场结束/重开/退出：`cleanup/world` → `wall/clear` 清除全部 `block_display`、载具盔甲架（`hole.wall.carrier`）、潜影盒（`hole.wall`）及场地掉落物（潜影盒 `DeathLootTable:"minecraft:empty"` 不掉落物品），`reset_board` 重置共享运行时值（保留 `cfg.*`、`limit`、`state`）；`over/tp`、`abort`、`debug/reset` 移除 forceload；静态场地方块完全不修改、不做 clone。
-- 玩家状态：`cleanup/players` 清理物品、效果、`number` 与全部 `hole.*` 标签；`player:cleartags` 兜底清理 `hole.play`、`hole.tobecalc`、`hole.win`、`hole.life1/2/3`、`hole.out`、`hole.hit1/2/3`（`number` 已在 cleartags 清理）；不自动创建/删除任何计分项。
+- 玩家状态：`cleanup/players` 清理物品、效果、`number` 与全部 `hole.*` 标签；`player:cleartags` 兜底清理旧存档 `hole.play` 与 `hole.tobecalc`、`hole.win`、`hole.life1/2/3`、`hole.out`、`hole.hit1/2/3`（`number` 已在 cleartags 清理）；不自动创建/删除任何计分项。
 - 全场抗性提升 25 + 抗火由 `second` 每秒刷新，保护玩家不被环境/岩浆/摔落意外伤害；120 秒后 PvP 只造成击退（抗性 25 抵消伤害）；不提供跳跃提升或跳跃靴子。扣命只通过标签/计分逻辑，不使用原版血量伤害。
 
 ## 调试入口（与正式流程隔离）

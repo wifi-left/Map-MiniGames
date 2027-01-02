@@ -79,4 +79,4 @@ execute as @e[tag=sunward.new,limit=1] at @s run function minecraft:sunward/towe
 tag @e[tag=sunward.new] remove sunward.new
 tag @e[tag=sunward.new.disp] remove sunward.new.disp
 tag @e[tag=sunward.new.txt] remove sunward.new.txt
-execute as @a[tag=sunward.clicker] at @s run playsound block.note_block.pling player @s ~ ~ ~ 1 1.4 1
+execute as @a[team=sunward,tag=sunward.clicker] at @s run playsound block.note_block.pling player @s ~ ~ ~ 1 1.4 1

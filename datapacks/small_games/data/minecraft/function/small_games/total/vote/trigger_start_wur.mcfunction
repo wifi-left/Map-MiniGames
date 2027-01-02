@@ -1,0 +1,3 @@
+## 你宁愿模式：按玩家当前所属 A/B 组派发
+execute if entity @s[tag=total.sel.a] run function minecraft:small_games/total/vote/start_a
+execute if entity @s[tag=total.sel.b] run function minecraft:small_games/total/vote/start_b

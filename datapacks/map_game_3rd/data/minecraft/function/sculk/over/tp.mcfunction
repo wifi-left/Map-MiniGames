@@ -14,7 +14,7 @@ function minecraft:sculk/reset_board
 execute in minecraft:overworld run forceload remove -410 186 -325 337
 
 # 小游戏派对：触发下一局（会把 party 玩家移回 play.total 队伍）
-execute if entity @a[tag=sculk.play,tag=play.total] run function minecraft:small_games/total/next_game_trigger
+execute if entity @a[team=sculk,scores={sculk.gems=0..},tag=play.total] run function minecraft:small_games/total/next_game_trigger
 
 # 清理所有玩家本模块状态（含已移至派对队伍的玩家）
 function minecraft:sculk/cleanup/players

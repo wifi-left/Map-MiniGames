@@ -1,6 +1,6 @@
 ##
 ## 清空自己的组队邀请记录（以“重新加入游戏的玩家”为执行者调用）
-## 调用点：map_main 的 lobby/lobby_enter 里 scores={leave=1..} 那一段
+## 调用点：map_main 的 lobby/enter 里 leave≥1 的断线重连那一段
 ##   1) 别人发给我的邀请：键就是我的 park.uuid
 ##   2) 我发出去的邀请：邀请记录里 from 等于我的名字
 ##

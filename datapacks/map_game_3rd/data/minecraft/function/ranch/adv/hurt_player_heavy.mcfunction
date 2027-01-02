@@ -4,7 +4,7 @@
 ##
 advancement revoke @s only ranch/player_hurt_by_mob_heavy
 execute unless score ranch.state state matches 3 run return 0
-execute unless entity @s[tag=ranch.play,tag=!ranch.dead,tag=!ranch.protect,gamemode=adventure] run return 0
+execute unless entity @s[team=ranch.red,tag=!ranch.dead,tag=!ranch.protect,gamemode=adventure] unless entity @s[team=ranch.blue,tag=!ranch.dead,tag=!ranch.protect,gamemode=adventure] run return 0
 execute store result score ranch.hp temp run data get entity @s Health 100
 scoreboard players set ranch.cfg.hit_hp board 500
 execute if score ranch.hp temp <= ranch.cfg.hit_hp board run return run function minecraft:ranch/combat/knockdown

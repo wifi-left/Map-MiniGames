@@ -13,6 +13,7 @@ scoreboard players set gametotal state 1
 team join play.total @a[team=wait.total]
 tag @a[team=play.total] add play.total
 function small_games/total/reset
+function minecraft:small_games/total/vote/reset_all
 # 桌游模式：复用以上派对初始化后交给商贾传奇，不进入随机选局
 execute if score total.game_mode state matches 2 run return run function minecraft:small_games/total/send_to_desk
 scoreboard objectives setdisplay sidebar.team.black score

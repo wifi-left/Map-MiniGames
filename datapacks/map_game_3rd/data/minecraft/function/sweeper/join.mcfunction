@@ -21,7 +21,6 @@ function player:full_health
 # 清理可能的残留标签与计分
 clear @s *[custom_data~{sweeper_tool:1}]
 clear @s *[custom_data~{sweeper_tool:2}]
-tag @s remove sweeper.play
 tag @s remove sweeper.current
 tag @s remove sweeper.self
 scoreboard players reset @s sweeper.idx

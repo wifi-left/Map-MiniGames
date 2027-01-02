@@ -17,7 +17,7 @@ execute if score memory.state state matches 2 if score memory.phase board matche
 # 状态 3：回合间过渡（默认 3 秒）
 execute if score memory.state state matches 3 run scoreboard players remove memory.phase board 1
 execute if score memory.state state matches 3 if score memory.phase board matches ..0 run return run function minecraft:memory/round/start
-execute if score memory.state state matches 3 if score memory.phase board matches 1.. run title @a[team=memory] actionbar [{"text":"下一位：","color":"yellow"},{"selector":"@a[tag=memory.current,limit=1]","color":"yellow"},{"text":"  |  ","color":"gray"},{"score":{"name":"memory.phase","objective":"board"},"color":"red"},{"text":"s 后开始","color":"gray"}]
+execute if score memory.state state matches 3 if score memory.phase board matches 1.. run title @a[team=memory] actionbar [{"text":"下一位：","color":"yellow"},{"selector":"@a[team=memory,tag=memory.current,limit=1]","color":"yellow"},{"text":"  |  ","color":"gray"},{"score":{"name":"memory.phase","objective":"board"},"color":"red"},{"text":"s 后开始","color":"gray"}]
 
 # 状态 4：亮牌展示（默认 3 秒）
 execute if score memory.state state matches 4 run scoreboard players remove memory.phase board 1

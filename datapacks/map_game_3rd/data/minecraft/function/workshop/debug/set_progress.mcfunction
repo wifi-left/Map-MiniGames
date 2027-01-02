@@ -2,7 +2,7 @@
 ## 工坊大师：调试——设置执行者订单进度（仅调试用，正式流程不允许跳单）
 ## 用法（以当前上场玩家身份执行）：/function workshop/debug/set_progress {value:5}
 ##
-execute unless entity @s[tag=workshop.wave] run return run tellraw @s ["§c[工坊大师调试] 只有当前波次上场玩家可以设置订单进度。"]
+execute unless entity @s[team=workshop,scores={workshop.slot=0..15}] run return run tellraw @s ["§c[工坊大师调试] 只有当前波次上场玩家可以设置订单进度。"]
 execute unless score @s workshop.slot matches 0..15 run return run tellraw @s ["§c[工坊大师调试] 当前玩家没有有效工坊。"]
 execute if score workshop.cfg.bingo board matches 1 run return run tellraw @s ["§c[工坊大师调试] Bingo 模式请使用 workshop/debug/force_cell {index:1..25} 或 force_complete 点亮格子。"]
 $scoreboard players set @s workshop.done $(value)

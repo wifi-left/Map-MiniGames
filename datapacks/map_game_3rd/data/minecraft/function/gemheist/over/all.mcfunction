@@ -2,8 +2,14 @@ scoreboard players set gemheist.state state 100
 schedule function minecraft:gemheist/over/tp 5s replace
 
 tellraw @a ["§a§l[MESSAGE]§r ",{bold:true,color:"aqua",text:"宝石大劫案"},"§c游戏结束。"]
-tellraw @a[tag=gemheist.play] ["\u00a7e你将在 \u00a7c5s \u00a7e后传送。"]
-execute as @a[tag=gemheist.play,gamemode=adventure] run gamemode spectator @s
+tellraw @a[team=gemheist.red] ["\u00a7e你将在 \u00a7c5s \u00a7e后传送。"]
+tellraw @a[team=gemheist.blue] ["\u00a7e你将在 \u00a7c5s \u00a7e后传送。"]
+tellraw @a[team=gemheist.yellow] ["\u00a7e你将在 \u00a7c5s \u00a7e后传送。"]
+tellraw @a[team=gemheist.green] ["\u00a7e你将在 \u00a7c5s \u00a7e后传送。"]
+execute as @a[team=gemheist.red,gamemode=adventure] run gamemode spectator @s
+execute as @a[team=gemheist.blue,gamemode=adventure] run gamemode spectator @s
+execute as @a[team=gemheist.yellow,gamemode=adventure] run gamemode spectator @s
+execute as @a[team=gemheist.green,gamemode=adventure] run gamemode spectator @s
 
 ## 清理场上宝石与掉落物
 execute in minecraft:overworld run kill @e[tag=gemheist.gem]
@@ -13,19 +19,9 @@ execute in minecraft:overworld run kill @e[type=item,nbt={Item:{components:{"min
 execute in minecraft:overworld run kill @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{gemheist_carry_banner:1}}}}]
 execute in minecraft:overworld run kill @e[type=marker,tag=gemheist.stolen.track]
 
-## 清理玩家携带与临时状态（保留 gemheist.play 到 over/tp 处理派对/回到等待区）
-tag @a[tag=gemheist.play] remove gemheist.carry
-tag @a[tag=gemheist.play] remove gemheist.carry.stolen
-tag @a[tag=gemheist.play] remove gemheist.channel
-tag @a[tag=gemheist.play] remove gemheist.stealcd
-tag @a[tag=gemheist.play] remove gemheist.dead
-tag @a[tag=gemheist.play] remove gemheist.protect
-scoreboard players reset @a[tag=gemheist.play] gemheist.t
-scoreboard players reset @a[tag=gemheist.play] gemheist.code
-item replace entity @a[tag=gemheist.play] weapon.offhand with air
-item replace entity @a[tag=gemheist.play] armor.head with air
-item replace entity @a[tag=gemheist.play] hotbar.7 with air
-item replace entity @a[tag=gemheist.play] hotbar.8 with air
-execute as @a[tag=gemheist.play] run attribute @s minecraft:attack_damage base reset
-effect clear @a[tag=gemheist.play]
+## 清理玩家携带与临时状态（仅 4 个 play 队伍中的玩家，不触碰已移至 play.total 的玩家）
+execute as @a[team=gemheist.red] run function minecraft:gemheist/over/cleanup_one
+execute as @a[team=gemheist.blue] run function minecraft:gemheist/over/cleanup_one
+execute as @a[team=gemheist.yellow] run function minecraft:gemheist/over/cleanup_one
+execute as @a[team=gemheist.green] run function minecraft:gemheist/over/cleanup_one
 schedule clear minecraft:gemheist/try_reset

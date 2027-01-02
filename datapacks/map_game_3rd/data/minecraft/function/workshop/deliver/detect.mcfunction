@@ -8,7 +8,7 @@ execute store result score UUID.target.1 temp run data get entity @s interaction
 execute store result score UUID.target.2 temp run data get entity @s interaction.player[2]
 execute store result score UUID.target.3 temp run data get entity @s interaction.player[3]
 data remove entity @s interaction
-tag @a[tag=workshop.wave] remove workshop.clicker
-execute as @a[tag=workshop.wave] run function workshop/deliver/match_uuid
+tag @a[team=workshop,scores={workshop.slot=0..15}] remove workshop.clicker
+execute as @a[team=workshop,scores={workshop.slot=0..15}] run function workshop/deliver/match_uuid
 execute as @a[tag=workshop.clicker] run function workshop/deliver/click
 tag @a[tag=workshop.clicker] remove workshop.clicker

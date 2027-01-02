@@ -6,9 +6,9 @@
 scoreboard players set workshop.bingo.gidx board -1
 scoreboard players set workshop.bingo.m_done board 0
 scoreboard players set workshop.bingo.lines board 0
-execute if entity @s[tag=workshop.wave] run scoreboard players operation workshop.bingo.gidx board = @s workshop.idx
-execute if entity @s[tag=workshop.wave] run scoreboard players operation workshop.sync.idx board = @s workshop.idx
-execute if entity @s[tag=workshop.wave] in minecraft:overworld as @e[tag=workshop.archive] if score @s workshop.idx = workshop.sync.idx board run function workshop/bingo/panel_sum_marker
+execute if entity @s[team=workshop,scores={workshop.slot=0..15}] run scoreboard players operation workshop.bingo.gidx board = @s workshop.idx
+execute if entity @s[team=workshop,scores={workshop.slot=0..15}] run scoreboard players operation workshop.sync.idx board = @s workshop.idx
+execute if entity @s[team=workshop,scores={workshop.slot=0..15}] in minecraft:overworld as @e[tag=workshop.archive] if score @s workshop.idx = workshop.sync.idx board run function workshop/bingo/panel_sum_marker
 
 execute store result storage workshop:tmp bp.done int 1 run scoreboard players get workshop.bingo.m_done board
 execute store result storage workshop:tmp bp.lines int 1 run scoreboard players get workshop.bingo.lines board

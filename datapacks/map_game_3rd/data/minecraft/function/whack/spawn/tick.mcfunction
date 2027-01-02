@@ -4,7 +4,7 @@
 ##
 # 统计在局冒险玩家并确定并发上限
 scoreboard players set whack.tmp.pcount board 0
-execute as @a[tag=whack.play,gamemode=adventure] run scoreboard players add whack.tmp.pcount board 1
+execute as @a[team=whack,scores={whack.cd=0..},gamemode=adventure] run scoreboard players add whack.tmp.pcount board 1
 scoreboard players set whack.tmp.cap board 1
 execute if score whack.tmp.pcount board matches 8.. run scoreboard players set whack.tmp.cap board 2
 

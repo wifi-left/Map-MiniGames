@@ -24,3 +24,5 @@ gamemode spectator @s
 execute if score merchant.state state matches 6 run function minecraft:merchant/rejoin/during_mini
 execute in lobby at @s run function minecraft:merchant/player/restore_pos
 tellraw @s ["§7你已重新连接到游戏，金币与位置进度已保留。"]
+# 返回值：1 = 重连成功；fail（上方）= 不在本局游戏/非商贾玩家
+return 1

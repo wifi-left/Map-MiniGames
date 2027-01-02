@@ -2,16 +2,16 @@
 ## 记忆配对：当前玩家回合开始——重置翻牌板、重新洗牌并进入亮牌展示阶段（state=4）
 ##
 execute unless score memory.state state matches 3 run return 0
-execute unless entity @a[tag=memory.current] run return run function minecraft:memory/turn/next_turn
+execute unless entity @a[team=memory,tag=memory.current] run return run function minecraft:memory/turn/next_turn
 scoreboard players add memory.round board 1
 scoreboard players set memory.pairs_left board 8
 scoreboard players set memory.time board 0
 scoreboard players operation memory.phase board = memory.cfg.show_seconds board
 
 # 清理上一位玩家的选牌与冷却、全部卡牌状态（保留 number 累计总分）
-tag @a[tag=memory.play] remove memory.clicker
-scoreboard players set @a[tag=memory.play] memory.sel 0
-scoreboard players set @a[tag=memory.play] memory.cd 0
+tag @a[team=memory] remove memory.clicker
+scoreboard players set @a[team=memory] memory.sel 0
+scoreboard players set @a[team=memory] memory.cd 0
 scoreboard players set memory.card.1.st board 0
 scoreboard players set memory.card.2.st board 0
 scoreboard players set memory.card.3.st board 0
@@ -52,7 +52,7 @@ function minecraft:memory/gen/cards_start
 function minecraft:memory/display/set_all
 
 scoreboard players set memory.state state 4
-title @a[team=memory] title [{"text":"轮到 ","color":"aqua","bold":true},{"selector":"@a[tag=memory.current,limit=1]","color":"gold","bold":true}]
+title @a[team=memory] title [{"text":"轮到 ","color":"aqua","bold":true},{"selector":"@a[team=memory,tag=memory.current,limit=1]","color":"gold","bold":true}]
 title @a[team=memory] subtitle [{"text":"亮牌 ","color":"yellow"},{"score":{"name":"memory.cfg.show_seconds","objective":"board"},"color":"red"},{"text":" 秒，记住牌面！","color":"yellow"}]
-tellraw @a[tag=memory.play] [{"selector":"@a[tag=memory.current,limit=1]"},"§e 的回合开始！亮牌 ",{"score":{"name":"memory.cfg.show_seconds","objective":"board"}},"§e 秒，记住牌面！"]
-execute as @a[tag=memory.current] at @s run playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 0.5 1.2
+tellraw @a[team=memory] [{"selector":"@a[team=memory,tag=memory.current,limit=1]"},"§e 的回合开始！亮牌 ",{"score":{"name":"memory.cfg.show_seconds","objective":"board"}},"§e 秒，记住牌面！"]
+execute as @a[team=memory,tag=memory.current] at @s run playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 0.5 1.2

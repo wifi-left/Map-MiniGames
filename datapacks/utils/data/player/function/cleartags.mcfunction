@@ -21,11 +21,6 @@ advancement grant @s only unbelievable
 # 配方清理
 recipe take @s *
 
-# Boss栏重置
-bossbar set minecraft:golf players @a[team=golf]
-bossbar set stronghold players @a[team=stronghold]
-bossbar set stronghold.boss players @a[team=stronghold]
-
 # 末影箱清理
 function player:empty_enderchest
 
@@ -255,6 +250,8 @@ tag @s remove tntwars.a
 tag @s remove tntwars.b
 tag @s remove total.sel.a
 tag @s remove total.sel.b
+tag @s remove total.skip.panel
+tag @s remove total.skip.support
 tag @s remove touzi.team.a
 tag @s remove touzi.team.b
 tag @s remove wolf.acting
@@ -400,6 +397,7 @@ scoreboard players reset @s sculk.rank
 scoreboard players reset @s sculk.respawn
 scoreboard players reset @s sculk.respawn_sec
 scoreboard players reset @s state
+scoreboard players reset @s total.skip
 scoreboard players reset @s sunward.sel
 scoreboard players reset @s sunward.trigger
 scoreboard players reset @s sweeper.idx

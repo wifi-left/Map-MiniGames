@@ -7,7 +7,8 @@ execute if score ball.time board matches ..0 run scoreboard players operation ba
 scoreboard players set ballgame.state state 1
 # 先从旁观回出生点，再切回冒险
 function minecraft:ballgame/cuju/teleport_spawns
-gamemode adventure @a[team=ballgame,tag=cuju.player]
+gamemode adventure @a[team=ballgame,tag=ball.teama]
+gamemode adventure @a[team=ballgame,tag=ball.teamb]
 function minecraft:ballgame/cuju/ball/clear
 execute in overworld positioned 985 -54 -173 run function minecraft:ballgame/cuju/ball/spawn
 title @a[team=ballgame] title ["\u00a7a比赛开始！"]

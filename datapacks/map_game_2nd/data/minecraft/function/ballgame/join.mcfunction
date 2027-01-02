@@ -7,14 +7,24 @@ execute if score tmp.team.canjoin board matches 0 run return 0
 team join ballgame @s
 tag @s remove ball.teama
 tag @s remove ball.teamb
-# 蹴鞠：中途加入者清除参赛/持球/抢断标签
-tag @s remove cuju.player
+# 蹴鞠：中途加入者清除持球/抢断临时标签
 tag @s remove cuju.holder
 tag @s remove cuju.hit.atk
 tag @s remove cuju.shooter
 tag @s remove cuju.tackle.last
 tag @s remove cuju.tackle.victim
 tag @s remove cuju.pass.target
+# 室内滚球：中途加入/跨局残留清理（避免旧编号/顺序/得分被当作本场参赛数据）
+tag @s remove bowl.current
+tag @s remove bowl.win
+tag @s remove bowl.roundpt
+tag @s remove bowl.ranknow
+tag @s remove bowl.rankpt
+tag @s remove bowl.ranked
+scoreboard players reset @s bowl.score
+scoreboard players reset @s bowl.pid
+scoreboard players reset @s bowl.order
+scoreboard players reset @s bowl.dist
 xp set @s 0 levels
 xp set @s 0 points
 clear @s

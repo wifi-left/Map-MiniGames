@@ -5,3 +5,4 @@ execute as @a[team=random_parkour,gamemode=adventure] at @s if block ~ ~-0.5 ~ m
 execute as @a[team=random_parkour,gamemode=adventure] at @s if block ~ ~-1 ~ gold_block run function minecraft:random_parkour/checkpoint/setpoint
 # 跑酷区域里掉进水里的末影珍珠会卡在水面/残留，直接清掉
 execute as @e[type=ender_pearl,x=8,y=-62,z=211,dx=97,dy=71,dz=36] at @s if block ~ ~ ~ water run kill @s
+clear @a[team=random_parkour,gamemode=adventure] glass_bottle

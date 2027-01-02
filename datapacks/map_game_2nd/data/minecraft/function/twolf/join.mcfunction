@@ -15,5 +15,7 @@ team join wait.wolfpeople
 execute as @s[tag=GLOBAL.SPEC] run function player:spec_mode/tip
 
 execute if score twolf.state state matches 1.. run function minecraft:twolf/spec
+# 返回值：1 = 加入成功；0（上方）= can_join 拦截
+return 1
 
 
