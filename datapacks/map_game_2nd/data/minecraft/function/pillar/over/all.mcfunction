@@ -1,5 +1,7 @@
 
 scoreboard players set pillar.state state 100
+scoreboard players set pillar.phase board 0
+tag @a[team=pillar] remove pillar.border.outside
 forceload remove -57 574 -135 652
 schedule function minecraft:pillar/over/tp 5s replace
 recipe take @a[team=pillar] *

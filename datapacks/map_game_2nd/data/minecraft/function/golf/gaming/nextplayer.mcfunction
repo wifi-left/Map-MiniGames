@@ -34,3 +34,4 @@ scoreboard players set golf.state state 2
 
 scoreboard players set golf.time tick 421
 bossbar set minecraft:golf players @a[team=golf]
+execute as @a[gamemode=adventure,team=golf] run scoreboard players set @s golf.nowroundscore 0

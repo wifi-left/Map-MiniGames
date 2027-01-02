@@ -51,28 +51,28 @@ execute if score bw.sharpness.pink board matches 4 run give @a[tag=bwneeds,gamem
 tag @a remove bwneeds
 
 # 剪刀
-give @a[tag=bw.shears,gamemode=!spectator,tag=bw.play,nbt=!{Inventory:[{id:"minecraft:shears"}]}] shears[tooltip_display={hidden_components:[unbreakable,can_place_on,can_break]},unbreakable={},custom_data={bw:1},can_place_on=[{blocks:"#minecraft:bwplace"}],can_break=[{blocks:"#minecraft:bedblocks"}],enchantments={sharpness:1}]
+execute as @a[tag=bw.shears,gamemode=!spectator,tag=bw.play] unless items entity @s player_inventory shears run give @s shears[tooltip_display={hidden_components:[unbreakable,can_place_on,can_break]},unbreakable={},custom_data={bw:1},can_place_on=[{blocks:"#minecraft:bwplace"}],can_break=[{blocks:"#minecraft:bedblocks"}],enchantments={sharpness:1}]
 
 # 镐子、斧子
-give @a[scores={bw.pickaxe=1..1},gamemode=!spectator,tag=bw.play,nbt=!{Inventory:[{id:"minecraft:wooden_pickaxe"}]}] wooden_pickaxe[enchantments={"minecraft:efficiency":1s},tooltip_display={hidden_components:[enchantments,unbreakable,can_place_on,can_break]},unbreakable={},custom_data={bw:1},can_place_on=[{blocks:"#minecraft:bwplace"}],can_break=[{blocks:"#minecraft:bedblocks"}]]
-give @a[scores={bw.axe=1..1},gamemode=!spectator,tag=bw.play,nbt=!{Inventory:[{id:"minecraft:wooden_axe"}]}] wooden_axe[attribute_modifiers=[{type:"attack_damage",slot:"any",id:"uuid_7777842599633879",amount:1d,operation:"add_value"}],tooltip_display={hidden_components:[attribute_modifiers,enchantments,unbreakable,can_place_on,can_break]},enchantments={"minecraft:efficiency":1s},unbreakable={},custom_data={bw:1},can_place_on=[{blocks:"#minecraft:bwplace"}],can_break=[{blocks:"#minecraft:bedblocks"}]]
+execute as @a[scores={bw.pickaxe=1..1},gamemode=!spectator,tag=bw.play] unless items entity @s player_inventory wooden_pickaxe run give @s wooden_pickaxe[enchantments={"minecraft:efficiency":1s},tooltip_display={hidden_components:[enchantments,unbreakable,can_place_on,can_break]},unbreakable={},custom_data={bw:1},can_place_on=[{blocks:"#minecraft:bwplace"}],can_break=[{blocks:"#minecraft:bedblocks"}]]
+execute as @a[scores={bw.axe=1..1},gamemode=!spectator,tag=bw.play] unless items entity @s player_inventory wooden_axe run give @s wooden_axe[attribute_modifiers=[{type:"attack_damage",slot:"any",id:"uuid_7777842599633879",amount:1d,operation:"add_value"}],tooltip_display={hidden_components:[attribute_modifiers,enchantments,unbreakable,can_place_on,can_break]},enchantments={"minecraft:efficiency":1s},unbreakable={},custom_data={bw:1},can_place_on=[{blocks:"#minecraft:bwplace"}],can_break=[{blocks:"#minecraft:bedblocks"}]]
 
-give @a[scores={bw.pickaxe=2..2},gamemode=!spectator,tag=bw.play,nbt=!{Inventory:[{id:"minecraft:iron_pickaxe"}]}] iron_pickaxe[enchantments={"minecraft:efficiency":1s},tooltip_display={hidden_components:[enchantments,unbreakable,can_place_on,can_break]},unbreakable={},custom_data={bw:1},can_place_on=[{blocks:"#minecraft:bwplace"}],can_break=[{blocks:"#minecraft:bedblocks"}]]
-give @a[scores={bw.axe=2..2},gamemode=!spectator,tag=bw.play,nbt=!{Inventory:[{id:"minecraft:iron_axe"}]}] iron_axe[attribute_modifiers=[{type:"attack_damage",slot:"any",id:"uuid_7777842599633879",amount:2d,operation:"add_value"}],tooltip_display={hidden_components:[attribute_modifiers,enchantments,unbreakable,can_place_on,can_break]},enchantments={"minecraft:efficiency":1s},unbreakable={},custom_data={bw:1},can_place_on=[{blocks:"#minecraft:bwplace"}],can_break=[{blocks:"#minecraft:bedblocks"}]]
+execute as @a[scores={bw.pickaxe=2..2},gamemode=!spectator,tag=bw.play] unless items entity @s player_inventory iron_pickaxe run give @s iron_pickaxe[enchantments={"minecraft:efficiency":1s},tooltip_display={hidden_components:[enchantments,unbreakable,can_place_on,can_break]},unbreakable={},custom_data={bw:1},can_place_on=[{blocks:"#minecraft:bwplace"}],can_break=[{blocks:"#minecraft:bedblocks"}]]
+execute as @a[scores={bw.axe=2..2},gamemode=!spectator,tag=bw.play] unless items entity @s player_inventory iron_axe run give @s iron_axe[attribute_modifiers=[{type:"attack_damage",slot:"any",id:"uuid_7777842599633879",amount:2d,operation:"add_value"}],tooltip_display={hidden_components:[attribute_modifiers,enchantments,unbreakable,can_place_on,can_break]},enchantments={"minecraft:efficiency":1s},unbreakable={},custom_data={bw:1},can_place_on=[{blocks:"#minecraft:bwplace"}],can_break=[{blocks:"#minecraft:bedblocks"}]]
 
-give @a[scores={bw.pickaxe=3..3},gamemode=!spectator,tag=bw.play,nbt=!{Inventory:[{id:"minecraft:diamond_pickaxe"}]}] diamond_pickaxe[enchantments={"minecraft:efficiency":1s},tooltip_display={hidden_components:[enchantments,unbreakable,can_place_on,can_break]},unbreakable={},custom_data={bw:1},can_place_on=[{blocks:"#minecraft:bwplace"}],can_break=[{blocks:"#minecraft:bedblocks"}]]
-give @a[scores={bw.axe=3..3},gamemode=!spectator,tag=bw.play,nbt=!{Inventory:[{id:"minecraft:diamond_axe"}]}] diamond_axe[attribute_modifiers=[{type:"attack_damage",slot:"any",id:"uuid_7777842599633879",amount:3d,operation:"add_value"}],tooltip_display={hidden_components:[attribute_modifiers,enchantments,unbreakable,can_place_on,can_break]},enchantments={"minecraft:efficiency":1s},unbreakable={},custom_data={bw:1},can_place_on=[{blocks:"#minecraft:bwplace"}],can_break=[{blocks:"#minecraft:bedblocks"}]]
+execute as @a[scores={bw.pickaxe=3..3},gamemode=!spectator,tag=bw.play] unless items entity @s player_inventory diamond_pickaxe run give @s diamond_pickaxe[enchantments={"minecraft:efficiency":1s},tooltip_display={hidden_components:[enchantments,unbreakable,can_place_on,can_break]},unbreakable={},custom_data={bw:1},can_place_on=[{blocks:"#minecraft:bwplace"}],can_break=[{blocks:"#minecraft:bedblocks"}]]
+execute as @a[scores={bw.axe=3..3},gamemode=!spectator,tag=bw.play] unless items entity @s player_inventory diamond_axe run give @s diamond_axe[attribute_modifiers=[{type:"attack_damage",slot:"any",id:"uuid_7777842599633879",amount:3d,operation:"add_value"}],tooltip_display={hidden_components:[attribute_modifiers,enchantments,unbreakable,can_place_on,can_break]},enchantments={"minecraft:efficiency":1s},unbreakable={},custom_data={bw:1},can_place_on=[{blocks:"#minecraft:bwplace"}],can_break=[{blocks:"#minecraft:bedblocks"}]]
 
-clear @a[scores={bw.pickaxe=..2},gamemode=!spectator,tag=bw.play,nbt={Inventory:[{id:"minecraft:diamond_pickaxe"}]}] diamond_pickaxe
-clear @a[scores={bw.axe=..2},gamemode=!spectator,tag=bw.play,nbt={Inventory:[{id:"minecraft:diamond_axe"}]}] diamond_axe
+execute as @a[scores={bw.pickaxe=..2},gamemode=!spectator,tag=bw.play] if items entity @s player_inventory diamond_pickaxe run clear @s diamond_pickaxe
+execute as @a[scores={bw.axe=..2},gamemode=!spectator,tag=bw.play] if items entity @s player_inventory diamond_axe run clear @s diamond_axe
 
-clear @a[scores={bw.pickaxe=..1},gamemode=!spectator,tag=bw.play,nbt={Inventory:[{id:"minecraft:iron_pickaxe"}]}] iron_pickaxe
-clear @a[scores={bw.axe=..1},gamemode=!spectator,tag=bw.play,nbt={Inventory:[{id:"minecraft:iron_axe"}]}] iron_axe
+execute as @a[scores={bw.pickaxe=..1},gamemode=!spectator,tag=bw.play] if items entity @s player_inventory iron_pickaxe run clear @s iron_pickaxe
+execute as @a[scores={bw.axe=..1},gamemode=!spectator,tag=bw.play] if items entity @s player_inventory iron_axe run clear @s iron_axe
 
-clear @a[scores={bw.pickaxe=..0},gamemode=!spectator,tag=bw.play,nbt={Inventory:[{id:"minecraft:wooden_pickaxe"}]}] wooden_pickaxe
-clear @a[scores={bw.axe=..0},gamemode=!spectator,tag=bw.play,nbt={Inventory:[{id:"minecraft:wooden_axe"}]}] wooden_axe
+execute as @a[scores={bw.pickaxe=..0},gamemode=!spectator,tag=bw.play] if items entity @s player_inventory wooden_pickaxe run clear @s wooden_pickaxe
+execute as @a[scores={bw.axe=..0},gamemode=!spectator,tag=bw.play] if items entity @s player_inventory wooden_axe run clear @s wooden_axe
 
-clear @a[tag=!bw.shears,gamemode=!spectator,tag=bw.play,nbt={Inventory:[{id:"minecraft:shears"}]}] shears
+execute as @a[tag=!bw.shears,gamemode=!spectator,tag=bw.play] if items entity @s player_inventory shears run clear @s shears
 
 execute as @a[tag=bw.play] if items entity @s hotbar.* glass_bottle run clear @s glass_bottle
 execute as @a[tag=bw.play] if items entity @s weapon.* glass_bottle run clear @s glass_bottle

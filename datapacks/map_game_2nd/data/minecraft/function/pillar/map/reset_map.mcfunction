@@ -14,6 +14,8 @@ execute in airworld positioned -57 -62 652 run kill @e[type=item,dx=-80,dy=105,d
 execute in airworld positioned -57 -62 652 run kill @e[type=falling_block,dx=-80,dy=105,dz=-80]
 execute in airworld positioned -57 -62 652 run kill @e[type=fireball,dx=-80,dy=105,dz=-80]
 execute in airworld positioned -57 -62 652 run kill @e[type=#minecraft:have_spawn_eggs,dx=-80,dy=105,dz=-80]
+execute in airworld positioned -57 -62 652 run kill @e[tag=pillar.event.wither,dx=-80,dy=105,dz=-80]
+execute in airworld run kill @e[type=minecraft:block_display,tag=pillar.border.display]
 execute in airworld positioned -57 -62 652 run kill @e[type=#boat,dx=-80,dy=105,dz=-80]
 execute in airworld positioned -57 -62 652 run kill @e[type=#chest_boat,dx=-80,dy=105,dz=-80]
 execute in airworld positioned -57 -62 652 run kill @e[type=minecart,dx=-80,dy=105,dz=-80]

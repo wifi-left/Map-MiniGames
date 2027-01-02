@@ -272,9 +272,10 @@ scoreboard players reset * bw.board
 # 队伍数量开关（bw.teamcount state：2 = 两队，其它值 / 没设过 = 四队）
 # bw.mode state 现在直接用到 0..7，旧存档的 4..7 迁移已删除（否则新模式一 reload 就被冲掉）
 
-# 如果小游戏派对没有启动，则删除计分板重建。
-execute unless score merchant.state state matches 1.. unless score gametotal state matches 1.. run scoreboard objectives remove globle.game
-execute unless score merchant.state state matches 1.. unless score gametotal state matches 1.. run scoreboard players set globle globle.game 1
+# 没有游戏在进行时重建游戏 ID 计分板（避免过期 ID 残留）；remove 后必须重新 add，否则 rejoin 的 ID 比对永远不成立
+execute unless score bw.state state matches 1..5 unless score zombie.state state matches 1.. unless score gametotal state matches 1.. unless score merchant.state state matches 1..99 run scoreboard objectives remove globle.game
+scoreboard objectives add globle.game dummy "游戏ID，用于玩家重新加入"
+execute unless score bw.state state matches 1..5 unless score zombie.state state matches 1.. unless score gametotal state matches 1.. unless score merchant.state state matches 1..99 run scoreboard players set globle globle.game 1
 
 scoreboard players set GENERAL.dev_mode board 0
 function #minecraft:dev_on

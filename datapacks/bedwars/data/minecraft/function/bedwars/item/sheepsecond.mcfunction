@@ -2,7 +2,7 @@
 ## Datapack Upgrader v1.0.2 by wifi_left
 ## If you encounter a problem, make an issue on https://github.com/wifi-left/Datapack-Upgrader
 ## 
-playsound minecraft:entity.sheep.ambient block @a ~ ~ ~ 5 0.5 1
+playsound minecraft:entity.sheep.ambient block @a ~ ~ ~ 1 0.5 0
 scoreboard players remove @s board 1
 scoreboard players operation tmp board = @s board
 data modify block -307 124 1707 front_text.messages[2] set value ["\u00a7c\u00a7lTNT SHEEP \u00a77- ",{"score":{"objective":"board","name":"tmp"},"color":"aqua"},"\u00a7e 秒后爆炸"]

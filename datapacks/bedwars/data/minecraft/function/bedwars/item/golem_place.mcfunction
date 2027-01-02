@@ -22,7 +22,7 @@ tag @s add bw.golem
 # 效果到期后由 golem_second 回收，不再占用计分板条目
 effect give @s minecraft:night_vision 120 0 true
 # 头顶名称：每秒由 golem_second 刷新剩余血量与剩余寿命
-data merge entity @s {CustomNameVisible:1b,CustomName:'{"text":"铁傀儡守卫"}'}
+data merge entity @s {CustomNameVisible:1b,CustomName:{text:"铁傀儡守卫"}}
 # 攻击力：用原生伤害（铁傀儡一拳约 15），不做覆盖
 # 血量：铁傀儡原生 100 点，这里降到 20（先改上限，再把当前血量一起压下来）
 attribute @s minecraft:max_health base set 20

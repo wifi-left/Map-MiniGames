@@ -40,6 +40,6 @@ execute as @a[scores={team.role=1}] if score @s team.id = tmp.team.tid board run
 execute if score tmp.team.leaderonline board matches 0 run return 1
 
 # 6）其余队员：拦截
-tellraw @s ["\n§c只有队长可以加入多人游戏。\n§7队长加入后会自动把队员一起拉进游戏。\n"]
-playsound block.anvil.land player @s ~ ~ ~ 1 1 0
-return 0
+tellraw @s ["\n§c请注意你在组队中！参与游戏可能破坏组队状态！\n"]
+# playsound block.anvil.land player @s ~ ~ ~ 1 1 0
+return 1
